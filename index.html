@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mon tapis</title>
-<meta name="claude:search" content="Application web pour piloter un tapis de course en Bluetooth (FTMS ou FitShow) avec des programmes de marche personnalisés. On crée des séances par étapes de durée, vitesse et inclinaison, puis la page règle le tapis automatiquement. Écran de séance sombre façon tableau de bord, avec profil de la séance et grandes valeurs lisibles en marchant.">
+<meta name="claude:search" content="Application web pour piloter un tapis de course en Bluetooth (FTMS ou FitShow) avec des parcours de marche illustrés et commentés à la voix. Chaque parcours (forêt, col de montagne, bord de mer, ville) montre son relief, un marcheur qui avance et le dénivelé, pendant qu'un coach vocal annonce les étapes. On peut créer ses propres parcours par étapes de durée, vitesse, pente et commentaire.">
 <meta name="theme-color" content="#16191c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#eef1f3,#20252a);--ink:light-dark(#0b0d0e,#f2f4f5);
---mute:light-dark(#4d565e,#9aa4ad);--line:light-dark(#b9c1c8,#323a41);--red:#e8251a;
---bar:light-dark(#0b0d0e,#f2f4f5)}
+--mute:light-dark(#4d565e,#9aa4ad);--line:light-dark(#b9c1c8,#323a41);--red:#e8251a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
@@ -24,7 +23,7 @@ header h1{flex:1}
 .dot.on{background:#4cc471}.dot.sim{background:#e0a21a}
 #cstat{font-size:14px}
 main{max-width:900px;margin:0 auto;padding:16px}
-section[hidden],[hidden]{display:none!important}
+[hidden]{display:none!important}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
 button,select,input{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
@@ -33,12 +32,22 @@ button.stop{background:var(--red);color:#fff;border-color:var(--red)}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 input,select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;width:100%}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--red)}
 label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px;margin:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .grow{flex:1}
 .mute{color:var(--mute);font-size:14px}
 .warn{background:var(--red);color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:14px;font-weight:600}
 .note{border-left:4px solid var(--red);padding:8px 12px;background:var(--bg);font-size:14px}
+.scene{position:relative;border-radius:12px;overflow:hidden;margin-bottom:12px}
+.scene svg{display:block;width:100%;height:200px}
+.scene.sm svg{height:110px}
+.scene .cap{position:absolute;left:14px;top:10px;right:14px;line-height:1.25;pointer-events:none}
+.scene .cap b{display:block;font:700 22px/1.1 "Inter Tight",sans-serif}
+.scene.sm .cap b{font-size:18px}
+.scene .cap span{font-size:13px;font-weight:600;opacity:.8}
 .now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .tile .big{font-size:clamp(40px,13vw,64px);font-variant-numeric:tabular-nums}
@@ -48,22 +57,20 @@ label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
 .adj{display:flex;gap:8px;margin-top:8px}.adj button{flex:1;padding:0;font-size:22px}
 .clock{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
 .clock .big{font-size:clamp(48px,17vw,88px)}
-.stats{display:flex;gap:18px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 .stats b{display:block;font-size:20px;font-family:"Inter Tight",sans-serif}
-.prof{position:relative;display:flex;align-items:flex-end;gap:2px;height:110px;margin:22px 0 6px}
-.prof div.s{background:var(--bar);opacity:.8;border-radius:3px 3px 0 0;position:relative;display:flex;justify-content:center}
-.prof div.s span{position:absolute;bottom:100%;font-size:11px;color:var(--mute);white-space:nowrap}
-.prof div.s.cur{background:var(--red);opacity:1}
-.prof .cursor{position:absolute;top:-6px;bottom:0;width:2px;background:var(--red);pointer-events:none}
-.stepnow{font-size:15px;min-height:46px}.stepnow b{font-family:"Inter Tight",sans-serif}
+.stepnow{font-size:15px;min-height:46px;margin-top:12px}.stepnow b{font-family:"Inter Tight",sans-serif}
+.stepnow q{display:block;font-style:italic;margin:4px 0}
 .ctl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-top:12px}
 .ctl button{min-height:56px;font-size:18px}
-.plist{display:grid;gap:10px}
-.pitem{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0}
-.pitem .grow b{display:block}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pitem{margin:0;padding:0;overflow:hidden}
+.pitem .scene{margin:0;border-radius:0}
+.pitem .row{padding:10px 12px}
 .steps{display:grid;gap:8px}
 .step{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin:0}
 .step .n{font-weight:700;padding-bottom:12px;color:var(--mute)}
+.step .say{grid-column:2/-1}
 .step .act{display:flex;gap:4px}.step .act button{padding:0 10px;min-width:44px}
 @media(max-width:560px){.step{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.step .act{grid-column:2/-1}.step .act button{flex:1}}
 nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
@@ -73,7 +80,6 @@ nav button[aria-current=true]{opacity:1;box-shadow:inset 0 3px 0 var(--red)}
 .svc{font-size:14px;padding-left:20px}.svc li{margin:2px 0;overflow-wrap:anywhere}
 dialog{border:0;border-radius:12px;background:var(--panel);color:var(--ink);max-width:420px;width:calc(100% - 32px)}
 dialog::backdrop{background:#0008}
-@media(prefers-reduced-motion:no-preference){.prof .cursor{transition:left .25s linear}}
 </style>
 </head>
 <body>
@@ -88,13 +94,15 @@ dialog::backdrop{background:#0008}
 <div id="lost" class="warn" hidden>Connexion au tapis perdue. La séance est en pause. Reconnecte-toi depuis l'onglet Tapis.</div>
 
 <section id="v-run">
-  <div style="margin-bottom:12px"><label for="psel">Programme</label><select id="psel"></select></div>
+  <div style="margin-bottom:12px"><label for="psel">Parcours</label><select id="psel"></select></div>
+  <div class="scene"><svg id="scn" aria-hidden="true"></svg><div class="cap" id="scap"></div></div>
   <div class="now">
     <div class="tile clock">
       <div><div class="t">Temps restant</div><div class="big" id="rem">00:00</div></div>
       <div class="stats">
         <div><span class="t">Écoulé</span><b id="ela">00:00</b></div>
         <div><span class="t">Distance</span><b id="dist">0,00 km</b></div>
+        <div><span class="t">Dénivelé</span><b id="climb">0 m</b></div>
         <div><span class="t">Étape</span><b id="stp">–</b></div>
       </div>
     </div>
@@ -111,8 +119,7 @@ dialog::backdrop{background:#0008}
       <div class="adj"><button id="im" aria-label="Moins de pente">−</button><button id="ip" aria-label="Plus de pente">+</button></div>
     </div>
   </div>
-  <div class="prof" id="prof"></div>
-  <div class="stepnow" id="stepnow">Choisis un programme puis appuie sur Démarrer.</div>
+  <div class="stepnow" id="stepnow">Choisis un parcours puis appuie sur Démarrer.</div>
   <div class="ctl">
     <button class="pri" id="go">Démarrer</button>
     <button class="stop" id="halt" disabled>Stop</button>
@@ -122,15 +129,14 @@ dialog::backdrop{background:#0008}
 
 <section id="v-prog" hidden>
   <div id="plistWrap">
-    <div class="row" style="margin-bottom:12px"><h2 class="grow" style="margin:0">Programmes</h2><button class="pri" id="pnew">Nouveau</button></div>
+    <div class="row" style="margin-bottom:12px"><h2 class="grow" style="margin:0">Parcours</h2><button class="pri" id="pnew">Nouveau</button></div>
     <div class="plist" id="plist"></div>
   </div>
   <div id="peditWrap" hidden>
-    <div class="card">
-      <label for="pname">Nom du programme</label>
-      <input id="pname" maxlength="60">
-      <div class="prof" id="pprof"></div>
-      <div class="mute" id="psum"></div>
+    <div class="scene"><svg id="pscn" aria-hidden="true"></svg><div class="cap" id="pcap"></div></div>
+    <div class="card row">
+      <div class="grow" style="flex-basis:220px"><label for="pname">Nom du parcours</label><input id="pname" maxlength="60"></div>
+      <div class="grow" style="flex-basis:160px"><label for="ptheme">Décor</label><select id="ptheme"></select></div>
     </div>
     <div class="steps" id="psteps"></div>
     <div class="row" style="margin:12px 0"><button id="padd">Ajouter une étape</button></div>
@@ -155,6 +161,17 @@ dialog::backdrop{background:#0008}
     <ul class="svc" id="svcs"></ul>
   </div>
   <div class="card">
+    <h2>Coach vocal</h2>
+    <label class="chk"><input type="checkbox" id="von"> Commenter le parcours à voix haute</label>
+    <div class="row" style="margin-top:12px">
+      <div class="grow" style="flex-basis:200px"><label for="vname">Voix</label><select id="vname"></select></div>
+      <div class="grow" style="flex-basis:160px"><label for="vrate">Débit</label><input type="range" id="vrate" min="0.8" max="1.3" step="0.05"></div>
+      <button id="vtest">Tester</button>
+    </div>
+    <p class="mute" id="vnote">Annonce chaque étape, prévient 10 secondes avant chaque changement et fait le bilan à l'arrivée. Monte le son du téléphone ou mets des écouteurs.</p>
+    <label class="chk"><input type="checkbox" id="lbeep"> Bip et vibration à chaque changement d'étape</label>
+  </div>
+  <div class="card">
     <h2>Limites de sécurité</h2>
     <div class="row">
       <div class="grow"><label for="lsmin">Vitesse min (km/h)</label><input id="lsmin" type="number" step="0.1" inputmode="decimal"></div>
@@ -162,7 +179,6 @@ dialog::backdrop{background:#0008}
       <div class="grow"><label for="limax">Inclinaison max (%)</label><input id="limax" type="number" step="1" inputmode="numeric"></div>
     </div>
     <p class="mute">Toute commande hors de ces limites est ramenée dans la plage avant d'être envoyée. KT-S4 : 1 à 12 km/h, 0 à 15 %.</p>
-    <label class="row" style="color:var(--ink);font-size:16px"><input type="checkbox" id="lbeep" style="width:auto;min-height:0"> Bip et vibration à chaque changement d'étape</label>
   </div>
   <div class="card">
     <div class="row" style="margin-bottom:8px"><h2 class="grow" style="margin:0">Journal Bluetooth</h2><button id="bcopy">Copier</button></div>
@@ -173,7 +189,7 @@ dialog::backdrop{background:#0008}
 
 <nav>
   <button data-v="run" aria-current="true">Séance</button>
-  <button data-v="prog" aria-current="false">Programmes</button>
+  <button data-v="prog" aria-current="false">Parcours</button>
   <button data-v="dev" aria-current="false">Tapis</button>
 </nav>
 
@@ -188,23 +204,127 @@ const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s/3600),
 const n1 = v => (+v).toLocaleString('fr-FR', {minimumFractionDigits:1, maximumFractionDigits:1});
 const n0 = v => (+v).toLocaleString('fr-FR', {maximumFractionDigits:1});
 
+/* ---------- décors ---------- */
+const THEMES = {
+  foret:    {n:'Forêt',       sky:['#cfe6d6','#f4f0da'], far:'#86b392', ground:'#2e6a3a', ink:'#10251a'},
+  montagne: {n:'Montagne',    sky:['#b6d3ef','#eef4fa'], far:'#97a9bd', ground:'#4a5564', ink:'#122030'},
+  cote:     {n:'Bord de mer', sky:['#ffd2a6','#fff2df'], far:'#4f9fc0', ground:'#d6ad66', ink:'#3a230d'},
+  ville:    {n:'Ville',       sky:['#d6d2f0','#f5f3fc'], far:'#a39fc6', ground:'#3b3d58', ink:'#181a2c'},
+};
+
 /* ---------- stockage ---------- */
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const S = n => ({d:n[0]*60, s:n[1], i:n[2]});
-const DEFAULTS = () => [
-  {id:'p1', name:'Marche douce · 30 min', steps:[[5,3.5,0],[20,4.5,2],[5,3.5,0]].map(S)},
-  {id:'p2', name:'Collines · 35 min', steps:[[5,4,0],[3,4.8,6],[2,5,1],[3,4.8,8],[2,5,1],[3,4.5,10],[2,5,1],[3,4.5,12],[2,5,1],[3,4.8,6],[2,5,1],[4,3.8,0]].map(S)},
-  {id:'p3', name:'Pente 12 % · 30 min', steps:[[3,4,3],[24,4.8,12],[3,4,0]].map(S)},
-  {id:'p4', name:'Marche rapide intervalles · 25 min', steps:[[4,4.5,1],[2,6,1],[2,4.5,1],[2,6.2,1],[2,4.5,1],[2,6.4,1],[2,4.5,1],[2,6.5,1],[2,4.5,1],[5,4,0]].map(S)},
+const S = n => ({d:n[0]*60, s:n[1], i:n[2], say:n[3] || ''});
+const PARCOURS = () => [
+  {id:'c1', theme:'foret', name:'Sentier forestier', steps:[
+    [4,3.8,0,'On entre dans la forêt. Échauffement tranquille, respire profondément.'],
+    [6,4.6,2,'Le sentier monte doucement entre les chênes. Allonge un peu le pas.'],
+    [4,4.8,5,'Une petite côte vers la clairière. Garde le buste droit et les bras actifs.'],
+    [5,5,1,'Voici la clairière. Le terrain s\'aplanit, profites-en pour accélérer.'],
+    [4,4.5,6,'Dernière montée jusqu\'au belvédère. Courage, la vue en vaut la peine.'],
+    [4,4.6,0,'On redescend vers le ruisseau. Garde un bon rythme.'],
+    [3,3.6,0,'Retour au parking. Ralentis et laisse ton souffle revenir.']].map(S)},
+  {id:'c2', theme:'montagne', name:'Montée au col', steps:[
+    [5,3.8,1,'Départ du village, au pied du col. On s\'échauffe sans forcer.'],
+    [6,4.2,5,'Premiers lacets. La route s\'élève au-dessus des toits.'],
+    [6,4,8,'Les sapins laissent place aux alpages. Petits pas, rythme régulier.'],
+    [3,4.5,3,'Replat près du chalet d\'alpage. Récupère un peu.'],
+    [6,3.8,11,'Le passage le plus raide. Ne t\'accroche pas aux barres, laisse tes jambes travailler.'],
+    [5,3.8,13,'Les derniers virages. On aperçoit le panneau du col !'],
+    [2,4,6,'Sommet atteint ! Savoure le paysage en marchant.'],
+    [7,4,0,'Descente tranquille vers la vallée. Relâche les épaules et récupère.']].map(S)},
+  {id:'c3', theme:'cote', name:'Balade sur la côte', steps:[
+    [3,4,0,'Départ du port. Les bateaux tanguent, on s\'échauffe.'],
+    [5,5.2,0,'Promenade le long de la plage, sur le sable dur. Marche rapide !'],
+    [2,4.5,4,'On grimpe sur la dune. Pousse bien sur les talons.'],
+    [5,5.5,1,'Sentier des douaniers, face au large. Tiens ce rythme.'],
+    [2,4.5,5,'Petite montée vers le phare.'],
+    [5,5.2,0,'Retour par la plage, le vent dans le dos.'],
+    [3,3.8,0,'Arrivée au port. Ralentis doucement.']].map(S)},
+  {id:'c4', theme:'ville', name:'Escaliers de la ville', steps:[
+    [4,4.2,0,'Départ de la gare. Échauffement dans les rues calmes.'],
+    [2,4.3,9,'Premier escalier vers la vieille ville.'],
+    [3,5.2,1,'Les quais. Marche rapide, on dépasse les passants.'],
+    [2,4.2,10,'Deuxième escalier, plus long. Reste régulier.'],
+    [3,5.3,1,'Grande avenue, à plat. Relance l\'allure.'],
+    [2,4,12,'Le grand escalier de la basilique. C\'est le plus dur !'],
+    [3,4.6,0,'Vue sur toute la ville. Récupère en marchant.'],
+    [2,4.3,8,'Les petites ruelles qui montent.'],
+    [4,5.2,0,'Retour le long du fleuve.'],
+    [5,3.8,0,'Retour à la gare. Retour au calme.']].map(S)},
 ];
-let progs = load('tapis.programs.v1', null) || DEFAULTS();
-const set = Object.assign({smin:1, smax:12, imax:15, beep:true}, load('tapis.settings.v1', {}));
+const BASIC = () => [
+  {id:'p1', theme:'foret', name:'Marche douce · 30 min', steps:[[5,3.5,0],[20,4.5,2],[5,3.5,0]].map(S)},
+  {id:'p3', theme:'montagne', name:'Pente 12 % · 30 min', steps:[[3,4,3],[24,4.8,12],[3,4,0]].map(S)},
+];
+let progs = load('tapis.programs.v1', null) || [...PARCOURS(), ...BASIC()];
+if (!load('tapis.parcours.v2', false)) { // ajoute une seule fois les parcours commentés aux programmes déjà enregistrés
+  for (const p of PARCOURS().reverse()) if (!progs.some(x => x.id === p.id)) progs.unshift(p);
+  save('tapis.parcours.v2', true);
+}
+for (const p of progs) { p.theme = THEMES[p.theme] ? p.theme : 'foret'; for (const s of p.steps) s.say ??= ''; }
+const set = Object.assign({smin:1, smax:12, imax:15, beep:true, voice:true, voiceName:'', rate:1}, load('tapis.settings.v1', {}));
 const saveProgs = () => save('tapis.programs.v1', progs);
 const saveSet = () => save('tapis.settings.v1', set);
+saveProgs();
 const clampS = v => Math.min(set.smax, Math.max(set.smin, +v || 0));
 const clampI = v => Math.min(set.imax, Math.max(0, +v || 0));
 const total = p => p.steps.reduce((a, s) => a + s.d, 0);
+const km = p => p.steps.reduce((a, s) => a + s.s * s.d / 3600, 0);
+const rise = s => s.s / 3.6 * s.d * s.i / 100;           // mètres gagnés sur une étape
+const dplus = p => p.steps.reduce((a, s) => a + rise(s), 0);
+const info = p => fmt(total(p)) + ' · ' + n1(km(p)) + ' km · D+ ' + Math.round(dplus(p)) + ' m';
+
+/* ---------- dessin du relief ---------- */
+let sid = 0;
+function scene(svg, p, t) {
+  const w = svg.clientWidth || 360, h = svg.clientHeight || 200, th = THEMES[p.theme] || THEMES.foret;
+  const id = svg.dataset.sid ||= 'g' + (++sid);
+  const tot = total(p) || 1, X = a => a / tot * w;
+  const pts = [[0, 0]]; let a = 0, z = 0;
+  for (const s of p.steps) { a += s.d; z += rise(s); pts.push([a, z]); }
+  const small = h < 150, zmax = Math.max(z, 25), Y = v => h - (small ? 8 : 14) - v / zmax * h * (small ? .3 : .52);
+  const line = pts.map(([a, v], k) => (k ? 'L' : 'M') + X(a).toFixed(1) + ',' + Y(v).toFixed(1)).join('');
+  const base = h * (small ? .62 : .5);
+  let far = '';
+  if (p.theme === 'foret') {
+    for (let x = 4; x < w; x += 13) { const t2 = 16 + (x * 37 % 13); far += `<path d="M${x - 7},${base + 24}L${x},${base + 24 - t2}L${x + 7},${base + 24}Z"/>`; }
+    far = `<g fill="${th.far}">${far}<rect y="${base + 23}" width="${w}" height="${h}"/></g>`;
+  } else if (p.theme === 'montagne') {
+    let d = `M0,${h}L0,${base + 10}`; const n = Math.max(3, Math.round(w / 110));
+    for (let k = 0; k <= n * 2; k++) d += `L${k / (n * 2) * w},${k % 2 ? base - 30 - (k * 29 % 25) : base + 12}`;
+    far = `<path d="${d}L${w},${h}Z" fill="${th.far}"/>`;
+  } else if (p.theme === 'cote') {
+    far = `<circle cx="${w * .78}" cy="${base - 14}" r="20" fill="#ffb054"/><rect y="${base + 8}" width="${w}" height="${h}" fill="${th.far}"/>` +
+      `<path d="M0,${base + 8}h${w}" stroke="#ffffff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="18 10"/>`;
+  } else {
+    for (let x = 0; x < w; x += 19) { const bh = 18 + (x * 53 % 38); far += `<rect x="${x}" y="${base + 24 - bh}" width="15" height="${h}"/>`; }
+    far = `<g fill="${th.far}">${far}</g>`;
+  }
+  let labels = '';
+  a = 0; z = 0;
+  for (const s of p.steps) {
+    const x0 = X(a), x1 = X(a + s.d), zm = z + rise(s) / 2;
+    if (!small && x1 - x0 > 30 && s.i > 0) labels += `<text x="${(x0 + x1) / 2}" y="${Y(zm) - 9}" text-anchor="middle" font-size="11" font-weight="600" fill="${th.ink}">${s.i} %</text>`;
+    a += s.d; z += rise(s);
+  }
+  let walker = '', px = 0;
+  if (t != null) {
+    const tt = Math.min(t, tot); px = X(tt); let acc = 0, zz = 0;
+    for (const s of p.steps) { if (tt <= acc + s.d) { zz += rise(s) * (tt - acc) / s.d; break; } acc += s.d; zz += rise(s); }
+    walker = `<circle cx="${px}" cy="${Y(zz)}" r="7" fill="#e8251a" stroke="#fff" stroke-width="3"/>`;
+  }
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.innerHTML = `<defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${th.sky[0]}"/><stop offset="1" stop-color="${th.sky[1]}"/></linearGradient>` +
+    `<clipPath id="${id}c"><rect width="${px}" height="${h}"/></clipPath></defs>` +
+    `<rect width="${w}" height="${h}" fill="url(#${id}s)"/>${far}` +
+    `<path d="${line}L${w},${h}L0,${h}Z" fill="${th.ground}"/>` +
+    `<path d="${line}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>` +
+    `<path d="${line}" fill="none" stroke="#e8251a" stroke-width="4" stroke-linecap="round" clip-path="url(#${id}c)"/>${labels}${walker}`;
+}
+const caption = (el, p) => { const th = THEMES[p.theme] || THEMES.foret; el.style.color = th.ink;
+  el.innerHTML = '<b>' + esc(p.name) + '</b><span>' + esc(th.n + ' · ' + info(p)) + '</span>'; };
 
 /* ---------- journal ---------- */
 const logEl = $('log');
@@ -223,9 +343,29 @@ let actx = null;
 const beep = (n = 2) => { if (!set.beep) return; try {
   actx ||= new (window.AudioContext || window.webkitAudioContext)();
   for (let k = 0; k < n; k++) { const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + k * .22;
-    o.frequency.value = 880; g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + .18);
+    o.frequency.value = 880; g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t + .18);
     o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .2); }
   navigator.vibrate?.(150); } catch {} };
+
+/* ---------- coach vocal ---------- */
+const V = {
+  ok: 'speechSynthesis' in window,
+  voices() { return this.ok ? speechSynthesis.getVoices() : []; },
+  pick() { const vs = this.voices(); return vs.find(v => v.name === set.voiceName) || vs.find(v => /^fr[-_]FR/i.test(v.lang)) || vs.find(v => /^fr/i.test(v.lang)); },
+  say(txt, now) {
+    if (!set.voice || !this.ok || !txt) return;
+    if (now) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt); u.lang = 'fr-FR'; u.rate = set.rate;
+    const v = this.pick(); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  },
+  // iOS n'autorise la voix qu'après un geste : on "réveille" la synthèse au premier appui
+  prime() { if (this.ok && set.voice) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } },
+};
+const sn = v => String(Math.round(v * 10) / 10).replace('.', ' virgule ');
+const phrase = (s, i) => sn(s) + ' kilomètres heure, ' + (i > 0 ? 'pente ' + sn(i) + ' pour cent' : 'sur le plat');
+const minutes = s => { const m = Math.floor(s / 60), x = Math.round(s % 60);
+  return (m ? m + ' minute' + (m > 1 ? 's' : '') : '') + (x && m < 5 ? (m ? ' ' : '') + x + ' secondes' : ''); };
 
 /* ---------- pilotes ---------- */
 const live = {speed:null, incline:null, dist:null};
@@ -343,17 +483,18 @@ async function connect() {
 }
 function onLost() {
   log('Déconnecté'); dev?.close?.(); dev = null; live.speed = live.incline = live.dist = null; setConn('', 'Non connecté');
-  if (run.on && !run.paused) { pauseRun(true); $('lost').hidden = false; }
+  if (run.on && !run.paused) { pauseRun(true); $('lost').hidden = false; V.say('Attention, connexion au tapis perdue.', true); }
 }
 async function startSim() { await SIM.init(); dev = SIM; setConn('sim', 'Simulateur');
   $('proto').innerHTML = '<div class="note">Mode simulateur : aucune commande n\'est envoyée à un vrai tapis.</div>'; }
 function disconnect() { if (dev === SIM) { SIM.close(); dev = null; live.speed = live.incline = null; setConn('', 'Non connecté'); ui(); } else btDevice?.gatt?.disconnect(); }
 
 /* ---------- moteur de séance ---------- */
-const run = {on:false, paused:false, acc:0, t0:0, idx:-1, prog:null, dist:0, lastT:0, s:0, i:0, wake:null, timer:null};
+const run = {on:false, paused:false, acc:0, t0:0, idx:-1, prog:null, dist:0, climb:0, lastT:0, s:0, i:0, wake:null, timer:null, said:new Set()};
 const elapsed = () => run.acc + (run.on && !run.paused ? (Date.now() - run.t0) / 1000 : 0);
 const curProg = () => progs.find(p => p.id === $('psel').value) || progs[0];
 const stepAt = (p, t) => { let a = 0; for (let k = 0; k < p.steps.length; k++) { a += p.steps[k].d; if (t < a) return k; } return -1; };
+const stepEnd = (p, k) => p.steps.slice(0, k + 1).reduce((a, s) => a + s.d, 0);
 
 async function applyTarget(s, i) {
   run.s = clampS(s); run.i = clampI(i);
@@ -367,15 +508,17 @@ async function startRun() {
   if (!dev) { if (!await ask('Aucun tapis connecté. Lancer quand même la séance en minuteur seul ?', 'Lancer')) return; }
   else if (!await ask('Le tapis va démarrer. Pose les pieds sur les bords latéraux et vérifie que la clé de sécurité est attachée.', 'C\'est parti')) return;
   beep(1);
-  Object.assign(run, {on:true, paused:false, acc:0, t0:Date.now(), idx:-1, prog:p, dist:0, lastT:Date.now()});
+  V.say(p.name + '. ' + minutes(total(p)) + ', ' + sn(Math.round(km(p) * 10) / 10) + ' kilomètres. C\'est parti !', true);
+  Object.assign(run, {on:true, paused:false, acc:0, t0:Date.now(), idx:-1, prog:p, dist:0, climb:0, lastT:Date.now(), said:new Set()});
   try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
   if (dev) { await dev.start(); resend(); }
   clearTimeout(run.timer); tick();
 }
 async function pauseRun(silent) {
   if (!run.on) return;
-  if (!run.paused) { run.acc = elapsed(); run.paused = true; if (!silent && dev) await dev.pause(); }
+  if (!run.paused) { run.acc = elapsed(); run.paused = true; if (!silent) { V.say('Pause.', true); if (dev) await dev.pause(); } }
   else { run.paused = false; run.t0 = Date.now(); run.lastT = Date.now(); $('lost').hidden = true;
+    V.say('On repart. ' + phrase(run.s, run.i) + '.', true);
     if (dev) { await dev.start(); resend(); } }
   ui();
 }
@@ -385,47 +528,58 @@ async function stopRun(done) {
   try { await run.wake?.release(); } catch {} run.wake = null;
   if (dev) await dev.stop();
   beep(done ? 3 : 1);
+  V.say((done ? 'Parcours terminé, bravo ! ' : 'Séance arrêtée. ') + minutes(run.acc) + ', ' + sn(Math.round(run.dist * 10) / 10) + ' kilomètres' +
+    (run.climb >= 1 ? ' et ' + Math.round(run.climb) + ' mètres de dénivelé.' : '.'), true);
   ui();
-  $('stepnow').innerHTML = '<b>' + (done ? 'Séance terminée' : 'Séance arrêtée') + '</b> · ' + fmt(run.acc) + ' · ' + n1(run.dist) + ' km';
+  $('stepnow').innerHTML = '<b>' + (done ? 'Parcours terminé' : 'Séance arrêtée') + '</b> · ' + fmt(run.acc) + ' · ' + n1(run.dist) + ' km · D+ ' + Math.round(run.climb) + ' m';
+}
+function coach(p, k, t) {
+  const tot = total(p), left = stepEnd(p, k) - t, nx = p.steps[k + 1];
+  const once = (key, txt) => { if (!run.said.has(key)) { run.said.add(key); V.say(txt); } };
+  if (nx && left <= 10 && p.steps[k].d >= 30) once('pre' + k, 'Dans 10 secondes : ' + phrase(nx.s, nx.i) + '.');
+  if (tot >= 900 && t >= tot / 2 && left > 12) once('mid', 'Mi-parcours. Tu fais du bon travail, continue comme ça.');
+  if (tot >= 300 && tot - t <= 60 && left > 12) once('last', 'Plus qu\'une minute !');
 }
 function tick() {
   if (!run.on) return;
   const p = run.prog, t = elapsed(), k = stepAt(p, t);
-  if (!run.paused) { const now = Date.now(), sp = live.speed ?? run.s; run.dist += sp * (now - run.lastT) / 3600000; run.lastT = now; }
+  if (!run.paused) { const now = Date.now(), dt = (now - run.lastT) / 1000, sp = live.speed ?? run.s, inc = live.incline ?? run.i;
+    run.dist += sp * dt / 3600; run.climb += sp / 3.6 * dt * Math.max(0, inc) / 100; run.lastT = now; }
   if (k === -1) { stopRun(true); return; }
-  if (k !== run.idx) { run.idx = k; const st = p.steps[k]; applyTarget(st.s, st.i);
-    if (k > 0) { beep(2); setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3000); } }
+  if (k !== run.idx) {
+    run.idx = k; const st = p.steps[k]; applyTarget(st.s, st.i);
+    V.say((st.say ? st.say + ' ' : k ? 'Étape ' + (k + 1) + '. ' : '') + phrase(st.s, st.i) + ', pendant ' + minutes(st.d) + '.', k > 0);
+    if (k > 0) { beep(2); setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3000); }
+  }
+  if (!run.paused) coach(p, k, t);
   ui();
   run.timer = setTimeout(tick, 250);
 }
 const nudge = (ds, di) => { if (!run.on || run.paused) return; applyTarget(run.s + ds, run.i + di); ui(); };
 
 /* ---------- affichage ---------- */
-function profile(el, p, cur) {
-  const tot = total(p) || 1;
-  el.innerHTML = p.steps.map((s, k) => '<div class="s' + (k === cur ? ' cur' : '') + '" style="flex:' + s.d + ' 1 0;height:' + (14 + s.i / 15 * 86) + '%" title="' +
-    esc(fmt(s.d) + ' · ' + n1(s.s) + ' km/h · ' + s.i + ' %') + '">' + (s.d / tot > .07 ? '<span>' + n1(s.s) + '</span>' : '') + '</div>').join('') +
-    (cur != null ? '<div class="cursor" id="' + el.id + 'c"></div>' : '');
-}
-let lastKey = null;
+let lastStep = null;
 function ui() {
   const p = run.prog && (run.on || run.acc) ? run.prog : curProg();
+  if (!p) return;
   const tot = total(p), t = Math.min(elapsed(), tot), k = run.on ? run.idx : -1;
   $('rem').textContent = fmt(tot - t); $('ela').textContent = fmt(t);
   $('dist').textContent = (dev === FTMS && live.dist != null && run.on ? live.dist : run.dist).toLocaleString('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' km';
+  $('climb').textContent = Math.round(run.climb) + ' m';
   $('stp').textContent = (k >= 0 ? k + 1 : '–') + '/' + p.steps.length;
   $('spd').textContent = n1(live.speed ?? (run.on && !run.paused ? run.s : 0));
   $('inc').textContent = n0(live.incline ?? (run.on ? run.i : 0));
   $('spdT').textContent = run.on ? 'cible ' + n1(run.s) + ' km/h' : 'cible –';
   $('incT').textContent = run.on ? 'cible ' + n0(run.i) + ' %' : 'cible –';
-  const key = k + ':' + p.id + ':' + JSON.stringify(p.steps).length;
-  if (lastKey !== key) { profile($('prof'), p, k); lastKey = key; }
-  const c = $('profc'); if (c) c.style.left = (t / (tot || 1) * 100) + '%';
+  if (!$('v-run').hidden) { scene($('scn'), p, run.on || run.acc ? t : null); caption($('scap'), p); }
   if (run.on) {
-    const st = p.steps[k], nx = p.steps[k + 1];
-    if (st) { const end = p.steps.slice(0, k + 1).reduce((a, s) => a + s.d, 0);
-      $('stepnow').innerHTML = (run.paused ? '<b>En pause</b> · ' : '') + 'Étape ' + (k + 1) + ' : <b>' + n1(st.s) + ' km/h · ' + st.i + ' %</b>, encore ' + fmt(end - t) +
-        '<br><span class="mute">' + (nx ? 'Ensuite : ' + n1(nx.s) + ' km/h · ' + nx.i + ' % pendant ' + fmt(nx.d) : 'Dernière étape') + '</span>'; }
+    const st = p.steps[k], nx = p.steps[k + 1], key = k + ':' + run.paused + ':' + Math.round(stepEnd(p, k) - t);
+    if (st && lastStep !== key) {
+      lastStep = key;
+      $('stepnow').innerHTML = (run.paused ? '<b>En pause</b> · ' : '') + 'Étape ' + (k + 1) + ' : <b>' + n1(st.s) + ' km/h · ' + st.i + ' %</b>, encore ' + fmt(stepEnd(p, k) - t) +
+        (st.say ? '<q>' + esc(st.say) + '</q>' : '<br>') +
+        '<span class="mute">' + (nx ? 'Ensuite : ' + n1(nx.s) + ' km/h · ' + nx.i + ' % pendant ' + fmt(nx.d) : 'Dernière étape') + '</span>';
+    }
   }
   $('go').textContent = !run.on ? 'Démarrer' : run.paused ? 'Reprendre' : 'Pause';
   $('halt').disabled = !run.on; $('psel').disabled = run.on;
@@ -435,21 +589,24 @@ function fillSelect() {
   const v = $('psel').value || load('tapis.last', '');
   $('psel').innerHTML = progs.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + ' (' + fmt(total(p)) + ')</option>').join('');
   if (progs.some(p => p.id === v)) $('psel').value = v;
-  lastKey = null; ui();
+  ui();
 }
-// rafraîchit l'affichage des valeurs mesurées même hors séance
 setInterval(() => { if (!run.on) ui(); }, 500);
 
 /* ---------- éditeur ---------- */
 let edit = null;
 function renderList() {
-  $('plist').innerHTML = progs.map(p => '<div class="card pitem"><div class="grow"><b>' + esc(p.name) + '</b><span class="mute">' + fmt(total(p)) + ' · ' + p.steps.length + ' étapes · max ' +
-    n1(Math.max(...p.steps.map(s => s.s))) + ' km/h · ' + Math.max(...p.steps.map(s => s.i)) + ' %</span></div>' +
-    '<button data-e="' + esc(p.id) + '">Modifier</button><button data-c="' + esc(p.id) + '">Copier</button><button class="pri" data-r="' + esc(p.id) + '">Choisir</button></div>').join('');
+  $('plist').innerHTML = progs.map(p => '<div class="card pitem"><div class="scene sm"><svg data-p="' + esc(p.id) + '" aria-hidden="true"></svg><div class="cap"></div></div>' +
+    '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">Choisir</button><button data-e="' + esc(p.id) + '">Modifier</button><button data-c="' + esc(p.id) + '">Copier</button></div></div>').join('');
+  drawList();
+}
+function drawList() {
+  for (const svg of $('plist').querySelectorAll('svg[data-p]')) { const p = progs.find(x => x.id === svg.dataset.p); if (!p) continue;
+    scene(svg, p, null); caption(svg.nextElementSibling, p); }
 }
 function openEdit(p) {
   edit = JSON.parse(JSON.stringify(p));
-  $('plistWrap').hidden = true; $('peditWrap').hidden = false; $('pname').value = edit.name;
+  $('plistWrap').hidden = true; $('peditWrap').hidden = false; $('pname').value = edit.name; $('ptheme').value = edit.theme;
   $('pdel').hidden = !progs.some(x => x.id === edit.id);
   renderSteps(); scrollTo(0, 0);
 }
@@ -458,29 +615,29 @@ function renderSteps() {
     '<div><label>Durée (min)</label><input type="number" step="0.5" min="0.5" inputmode="decimal" data-f="d" value="' + (s.d / 60) + '"></div>' +
     '<div><label>Vitesse (km/h)</label><input type="number" step="0.1" min="' + set.smin + '" max="' + set.smax + '" inputmode="decimal" data-f="s" value="' + s.s + '"></div>' +
     '<div><label>Pente (%)</label><input type="number" step="1" min="0" max="' + set.imax + '" inputmode="numeric" data-f="i" value="' + s.i + '"></div>' +
-    '<div class="act"><button data-a="up" aria-label="Monter">↑</button><button data-a="dn" aria-label="Descendre">↓</button><button data-a="dup" aria-label="Dupliquer">×2</button><button data-a="rm" aria-label="Supprimer">✕</button></div></div>').join('');
+    '<div class="act"><button data-a="up" aria-label="Monter">↑</button><button data-a="dn" aria-label="Descendre">↓</button><button data-a="dup" aria-label="Dupliquer">×2</button><button data-a="rm" aria-label="Supprimer">✕</button></div>' +
+    '<div class="say"><label>Commentaire du coach (facultatif)</label><input data-f="say" maxlength="200" placeholder="Ex. : la montée commence, garde le rythme" value="' + esc(s.say || '') + '"></div></div>').join('');
   editSummary();
 }
-function editSummary() {
-  profile($('pprof'), edit);
-  const km = edit.steps.reduce((a, s) => a + s.s * s.d / 3600, 0);
-  $('psum').textContent = fmt(total(edit)) + ' · ' + edit.steps.length + ' étapes · environ ' + n1(km) + ' km';
-}
+function editSummary() { if (!edit) return; edit.name = $('pname').value || 'Sans nom'; scene($('pscn'), edit, null); caption($('pcap'), edit); }
 
 /* ---------- événements ---------- */
 const showView = v => {
   document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-current', x.dataset.v === v));
   for (const x of ['run', 'prog', 'dev']) $('v-' + x).hidden = x !== v;
   if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; renderList(); }
+  if (v === 'run') ui();
   scrollTo(0, 0);
 };
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => showView(b.dataset.v));
+const ro = new ResizeObserver(() => { ui(); if (!$('v-prog').hidden) $('peditWrap').hidden ? drawList() : editSummary(); });
+ro.observe(document.querySelector('main'));
 
-$('go').onclick = () => run.on ? pauseRun() : startRun();
+$('go').onclick = () => { V.prime(); run.on ? pauseRun() : startRun(); };
 $('halt').onclick = () => stopRun(false);
 $('sm').onclick = () => nudge(-.5, 0); $('sp').onclick = () => nudge(.5, 0);
 $('im').onclick = () => nudge(0, -1); $('ip').onclick = () => nudge(0, 1);
-$('psel').onchange = () => { save('tapis.last', $('psel').value); run.acc = 0; run.dist = 0; run.prog = null; lastKey = null;
+$('psel').onchange = () => { save('tapis.last', $('psel').value); run.acc = 0; run.dist = 0; run.climb = 0; run.prog = null;
   $('stepnow').textContent = 'Prêt. Appuie sur Démarrer.'; ui(); };
 
 $('bconn').onclick = connect; $('bsim').onclick = startSim; $('bdisc').onclick = disconnect;
@@ -493,30 +650,48 @@ $('lsmax').onchange = e => { set.smax = Math.max(set.smin, +e.target.value || 12
 $('limax').onchange = e => { set.imax = Math.max(0, +e.target.value || 0); e.target.value = set.imax; saveSet(); };
 $('lbeep').onchange = e => { set.beep = e.target.checked; saveSet(); };
 
+// coach vocal
+$('von').checked = set.voice; $('vrate').value = set.rate;
+const fillVoices = () => {
+  const vs = V.voices(), fr = vs.filter(v => /^fr/i.test(v.lang)), list = fr.length ? fr : vs;
+  $('vname').innerHTML = '<option value="">Automatique (français)</option>' + list.map(v => '<option value="' + esc(v.name) + '">' + esc(v.name + ' · ' + v.lang) + '</option>').join('');
+  $('vname').value = list.some(v => v.name === set.voiceName) ? set.voiceName : '';
+};
+if (V.ok) { fillVoices(); speechSynthesis.addEventListener?.('voiceschanged', fillVoices); }
+else { $('vnote').textContent = 'Ce navigateur ne propose pas de synthèse vocale.'; $('von').disabled = $('vtest').disabled = true; }
+$('von').onchange = e => { set.voice = e.target.checked; saveSet(); };
+$('vname').onchange = e => { set.voiceName = e.target.value; saveSet(); };
+$('vrate').onchange = e => { set.rate = +e.target.value; saveSet(); };
+$('vtest').onclick = () => { const was = set.voice; set.voice = true; V.say('Bonjour ! Prêt pour la montée au col ? ' + phrase(4.5, 8) + '.', true); set.voice = was; };
+
+// éditeur
+$('ptheme').innerHTML = Object.entries(THEMES).map(([k, t]) => '<option value="' + k + '">' + t.n + '</option>').join('');
 $('plist').onclick = e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.e) openEdit(progs.find(p => p.id === b.dataset.e));
   if (b.dataset.c) { const p = progs.find(p => p.id === b.dataset.c); openEdit({...JSON.parse(JSON.stringify(p)), id:'p' + Date.now(), name:p.name + ' (copie)'}); }
   if (b.dataset.r && !run.on) { $('psel').value = b.dataset.r; $('psel').onchange(); showView('run'); } };
-$('pnew').onclick = () => openEdit({id:'p' + Date.now(), name:'Mon programme', steps:[S([5,3.5,0]), S([20,4.5,3]), S([5,3.5,0])]});
-$('psteps').oninput = e => { const f = e.target.dataset.f; if (!f) return; const k = +e.target.closest('.step').dataset.k, v = +e.target.value;
-  if (f === 'd') edit.steps[k].d = Math.max(30, Math.round(v * 60) || 30);
-  if (f === 's') edit.steps[k].s = Math.round(clampS(v) * 10) / 10;
-  if (f === 'i') edit.steps[k].i = Math.round(clampI(v));
+$('pnew').onclick = () => openEdit({id:'p' + Date.now(), theme:'foret', name:'Mon parcours', steps:[S([5,3.5,0,'Échauffement, on démarre en douceur.']), S([20,4.5,3]), S([5,3.5,0,'Retour au calme.'])]});
+$('psteps').oninput = e => { const f = e.target.dataset.f; if (!f) return; const k = +e.target.closest('.step').dataset.k, v = e.target.value;
+  if (f === 'd') edit.steps[k].d = Math.max(30, Math.round(+v * 60) || 30);
+  if (f === 's') edit.steps[k].s = Math.round(clampS(+v) * 10) / 10;
+  if (f === 'i') edit.steps[k].i = Math.round(clampI(+v));
+  if (f === 'say') edit.steps[k].say = v;
   editSummary(); };
-$('psteps').onchange = e => { if (e.target.dataset.f) renderSteps(); };
+$('psteps').onchange = e => { const f = e.target.dataset.f; if (f && f !== 'say') renderSteps(); };
 $('psteps').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = +b.closest('.step').dataset.k, st = edit.steps;
   if (b.dataset.a === 'up' && k > 0) [st[k - 1], st[k]] = [st[k], st[k - 1]];
   if (b.dataset.a === 'dn' && k < st.length - 1) [st[k + 1], st[k]] = [st[k], st[k + 1]];
-  if (b.dataset.a === 'dup') st.splice(k + 1, 0, {...st[k]});
+  if (b.dataset.a === 'dup') st.splice(k + 1, 0, {...st[k], say:''});
   if (b.dataset.a === 'rm' && st.length > 1) st.splice(k, 1);
   renderSteps(); };
-$('padd').onclick = () => { edit.steps.push({...(edit.steps.at(-1) || S([5,4,0]))}); renderSteps(); };
-$('pname').oninput = e => edit.name = e.target.value;
-$('psave').onclick = () => { edit.name = edit.name.trim() || 'Sans nom'; const k = progs.findIndex(p => p.id === edit.id);
+$('padd').onclick = () => { edit.steps.push({...(edit.steps.at(-1) || S([5,4,0])), say:''}); renderSteps(); };
+$('pname').oninput = editSummary;
+$('ptheme').onchange = e => { edit.theme = e.target.value; editSummary(); };
+$('psave').onclick = () => { edit.name = $('pname').value.trim() || 'Sans nom'; const k = progs.findIndex(p => p.id === edit.id);
   if (k >= 0) progs[k] = edit; else progs.push(edit); saveProgs(); fillSelect(); $('plistWrap').hidden = false; $('peditWrap').hidden = true; renderList(); };
-$('pcancel').onclick = () => { $('plistWrap').hidden = false; $('peditWrap').hidden = true; };
+$('pcancel').onclick = () => { $('plistWrap').hidden = false; $('peditWrap').hidden = true; drawList(); };
 $('pdel').onclick = async () => { if (!await ask('Supprimer « ' + edit.name + ' » ?', 'Supprimer')) return;
-  progs = progs.filter(p => p.id !== edit.id); if (!progs.length) progs = DEFAULTS(); saveProgs(); fillSelect(); $('pcancel').onclick(); renderList(); };
+  progs = progs.filter(p => p.id !== edit.id); if (!progs.length) progs = [...PARCOURS(), ...BASIC()]; saveProgs(); fillSelect(); $('pcancel').onclick(); renderList(); };
 
 document.addEventListener('visibilitychange', async () => {
   if (run.on && document.visibilityState === 'visible') try { run.wake = await navigator.wakeLock?.request('screen'); } catch {} });
