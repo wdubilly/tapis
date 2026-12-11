@@ -57,6 +57,24 @@ label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16
 .adj{display:flex;gap:8px;margin-top:8px}.adj button{flex:1;padding:0;font-size:22px}
 .clock{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
 .clock .big{font-size:clamp(48px,17vw,88px)}
+/* frise de la séance : un segment par étape, hauteur selon la pente, rempli au fil du temps */
+.tl{flex-basis:100%;display:flex;align-items:flex-end;gap:2px;height:30px;margin-top:4px}
+.tl div{position:relative;background:var(--line);border-radius:2px;overflow:hidden;min-width:2px}
+.tl div i{position:absolute;inset:0 auto 0 0;background:var(--red)}
+.tl div.cur{outline:2px solid var(--ink);outline-offset:1px}
+/* jauge de l'étape en cours */
+.gauge{grid-column:1/-1;display:flex;gap:16px;align-items:center}
+.gauge svg{width:clamp(120px,34vw,170px);flex:none}
+.gauge .gb{fill:none;stroke:var(--line);stroke-width:10}
+.gauge .gf{fill:none;stroke:var(--red);stroke-width:10;stroke-linecap:round;stroke-dasharray:326.73;transition:stroke-dashoffset .25s linear}
+.gauge .gt{font:700 26px "Inter Tight",sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+.gauge .gs{font-size:11px;fill:var(--mute)}
+.gauge .gi b{display:block;font:700 22px/1.15 "Inter Tight",sans-serif}
+.gauge .gi .nx{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.gauge.soon .gf{stroke:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.gauge.soon svg{animation:blink 1s steps(2) infinite}}
+@keyframes blink{50%{opacity:.45}}
+.hud .bar{display:flex;gap:2px;background:none}.hud .bar div{position:relative;background:#fff4;border-radius:2px;overflow:hidden}.hud .bar div i{position:absolute;inset:0 auto 0 0;background:var(--red)}
 .stats{display:flex;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 .stats b{display:block;font-size:20px;font-family:"Inter Tight",sans-serif}
 .stepnow{font-size:15px;min-height:46px;margin-top:12px}.stepnow b{font-family:"Inter Tight",sans-serif}
@@ -164,6 +182,16 @@ dialog::backdrop{background:#0008}
         <div><span class="t">Cœur</span><b id="hr" style="color:var(--red)">–</b></div>
         <div><span class="t">Étape</span><b id="stp">–</b></div>
       </div>
+      <div class="tl" id="tl" aria-hidden="true"></div>
+    </div>
+    <div class="tile gauge" id="gauge">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" class="gb"/>
+        <circle cx="60" cy="60" r="52" class="gf" id="gf" transform="rotate(-90 60 60)"/>
+        <text x="60" y="64" text-anchor="middle" class="gt" id="gt">00:00</text>
+        <text x="60" y="84" text-anchor="middle" class="gs">de l'étape</text>
+      </svg>
+      <div class="gi" id="gi"></div>
     </div>
     <div class="tile">
       <div class="t">Vitesse</div>
@@ -793,6 +821,7 @@ function ui() {
   $('steps').textContent = nf(run.steps || 0);
   const hb = heart(); $('hr').textContent = hb ? hb.v : '–'; $('kcalL').textContent = kcalMode();
   $('stp').textContent = (k >= 0 ? k + 1 : '–') + '/' + p.steps.length;
+  gaugeUi(p, t, k);
   $('spd').textContent = n1(live.speed ?? (run.on && !run.paused ? run.s : 0));
   $('inc').textContent = n0(live.incline ?? (run.on ? run.i : 0));
   $('spdT').textContent = run.on ? 'cible ' + n1(run.s) + ' km/h' : 'cible –';
@@ -800,17 +829,33 @@ function ui() {
   if (!$('v-run').hidden) { scene($('scn'), p, run.on || run.acc ? t : null); caption($('scap'), p); }
   if (typeof Vd !== 'undefined') Vd.hud(p, t, tot, k);
   if (run.on) {
-    const st = p.steps[k], nx = p.steps[k + 1], key = k + ':' + run.paused + ':' + Math.round(stepEnd(p, k) - t);
+    // la jauge montre déjà l'étape : ici seulement la pause et le commentaire du coach
+    const st = p.steps[k], key = k + ':' + run.paused;
     if (st && lastStep !== key) {
       lastStep = key;
-      $('stepnow').innerHTML = (run.paused ? '<b>En pause</b> · ' : '') + 'Étape ' + (k + 1) + ' : <b>' + n1(st.s) + ' km/h · ' + st.i + ' %</b>, encore ' + fmt(stepEnd(p, k) - t) +
-        (st.say ? '<q>' + esc(st.say) + '</q>' : '<br>') +
-        '<span class="mute">' + (nx ? 'Ensuite : ' + n1(nx.s) + ' km/h · ' + nx.i + ' % pendant ' + fmt(nx.d) : 'Dernière étape') + '</span>';
+      $('stepnow').innerHTML = (run.paused ? '<b>En pause</b>' : '') + (st.say ? '<q>' + esc(st.say) + '</q>' : '');
     }
   }
   $('go').textContent = !run.on ? 'Démarrer' : run.paused ? 'Reprendre' : 'Pause';
   $('halt').disabled = !run.on; $('psel').disabled = $('pload').disabled = run.on;
   for (const b of ['sm', 'sp', 'im', 'ip']) $(b).disabled = !run.on || run.paused;
+}
+// segments de la frise : largeur = durée, hauteur = pente (si tall), remplissage = temps écoulé dans l'étape
+function segs(p, t, tall) {
+  const im = Math.max(1, ...p.steps.map(s => s.i)); let a = 0;
+  return p.steps.map(s => { const f = Math.min(1, Math.max(0, (t - a) / s.d)), cur = run.on && t >= a && t < a + s.d; a += s.d;
+    return '<div' + (cur ? ' class="cur"' : '') + ' style="flex:' + s.d + ' 1 0;height:' + (tall ? 30 + s.i / im * 70 : 100) + '%"><i style="width:' + (f * 100) + '%"></i></div>'; }).join('');
+}
+function gaugeUi(p, t, k) {
+  const kk = run.on ? k : run.acc ? p.steps.length - 1 : 0, st = p.steps[kk]; if (!st) return;
+  const left = run.on ? stepEnd(p, kk) - t : run.acc ? 0 : st.d, nx = p.steps[kk + 1];
+  $('gf').style.strokeDashoffset = 326.73 * (1 - left / st.d);
+  $('gt').textContent = fmt(left);
+  $('gauge').classList.toggle('soon', run.on && !run.paused && left <= 10 && !!nx);
+  $('gi').innerHTML = '<span class="mute">' + (run.on ? 'Étape ' + (kk + 1) + ' / ' + p.steps.length : run.acc ? 'Parcours terminé' : 'Première étape') + '</span>' +
+    '<b>' + n1(st.s) + ' km/h · ' + n0(st.i) + ' %</b>' +
+    (nx ? '<span class="nx">Ensuite : ' + n1(nx.s) + ' km/h · ' + n0(nx.i) + ' %<br>pendant ' + fmt(nx.d) + '</span>' : '<span class="nx">' + (run.acc && !run.on ? 'Bravo !' : 'Dernière étape') + '</span>');
+  $('tl').innerHTML = segs(p, t, true);
 }
 function fillSelect() {
   const v = $('psel').value || load('tapis.last', '');
@@ -987,10 +1032,11 @@ var Vd = {
   hud(p, t, tot, k) {
     if (!this.cur) return;
     const sp = live.speed ?? (run.on ? run.s : 0), inc = live.incline ?? (run.on ? run.i : 0), hb = heart(), st = run.on ? p.steps[k] : null;
-    $('hud').innerHTML = '<div><b>' + fmt(tot - t) + '</b><span>restant</span></div><div><b>' + n1(sp) + '</b><span>km/h</span></div><div><b>' + n0(inc) + ' %</b><span>pente</span></div>' +
+    $('hud').innerHTML = (st ? '<div><b>' + fmt(stepEnd(p, k) - t) + '</b><span>étape ' + (k + 1) + '/' + p.steps.length + '</span></div>' : '') +
+      '<div><b>' + fmt(tot - t) + '</b><span>restant</span></div><div><b>' + n1(sp) + '</b><span>km/h</span></div><div><b>' + n0(inc) + ' %</b><span>pente</span></div>' +
       (hb ? '<div><b>' + hb.v + '</b><span>♥ bpm</span></div>' : '') + '<div><b>' + nf(run.steps || 0) + '</b><span>pas</span></div>' +
       (st?.say ? '<div style="flex-basis:100%;font-size:14px">' + esc(st.say) + '</div>' : '') +
-      '<div class="bar"><i style="width:' + (t / (tot || 1) * 100) + '%"></i></div>';
+      '<div class="bar">' + segs(p, t, false) + '</div>';
   },
 };
 
