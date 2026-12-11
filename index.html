@@ -76,6 +76,7 @@ label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16
 /* historique */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
 .kpis div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.kpis.odd div:first-child{grid-column:1/-1}
 .kpis b{display:block;font:700 28px/1.1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
 .kpis span{font-size:13px;color:var(--mute)}
 .weeks{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:20px}
@@ -126,6 +127,7 @@ dialog::backdrop{background:#0008}
         <div><span class="t">Écoulé</span><b id="ela">00:00</b></div>
         <div><span class="t">Distance</span><b id="dist">0,00 km</b></div>
         <div><span class="t">Dénivelé</span><b id="climb">0 m</b></div>
+        <div><span class="t">Pas</span><b id="steps">0</b></div>
         <div><span class="t" id="kcalL">Calories</span><b id="kcal">0</b></div>
         <div><span class="t">Cœur</span><b id="hr" style="color:var(--red)">–</b></div>
         <div><span class="t">Étape</span><b id="stp">–</b></div>
@@ -571,6 +573,10 @@ const kcalPerSec = (kmh, pct, hr) => {
   const v = kmh * 1000 / 60;
   return (restKcalMin() + (.1 * v + 1.8 * v * Math.max(0, pct) / 100) * (set.weight + (run.load || 0)) / 1000 * 5) / 60;
 };
+// longueur d'un pas (m) : proportionnelle à la taille, s'allonge avec la vitesse
+// (≈ 0,41 × taille à 4,5 km/h, soit ~100-105 pas/min ; ~80 pas/min à 3 km/h, ~120 à 6 km/h)
+const stepLen = kmh => (set.height > 0 ? set.height : (set.sex === 'f' ? 163 : 176)) / 100 * (.26 + .033 * Math.min(Math.max(kmh, 2), 7.5));
+const nf = v => Math.round(v).toLocaleString('fr-FR');
 const kcalMode = () => heart() && (set.sex === 'h' || set.sex === 'f') && set.age > 0 ? 'Calories (cœur)' : 'Calories';
 const elapsed = () => run.acc + (run.on && !run.paused ? (Date.now() - run.t0) / 1000 : 0);
 const curProg = () => progs.find(p => p.id === $('psel').value) || progs[0];
@@ -591,7 +597,7 @@ async function startRun() {
   beep(1);
   V.say(p.name + '. ' + minutes(total(p)) + ', ' + sn(Math.round(km(p) * 10) / 10) + ' kilomètres' +
     (set.load > 0 ? ', avec ' + sn(set.load) + ' kilos de lest' : '') + '. C\'est parti !', true);
-  Object.assign(run, {load:set.load,on:true, paused:false, acc:0, t0:Date.now(), idx:-1, prog:p, dist:0, climb:0, kcal:0, lastT:Date.now(), said:new Set(), samples:[], startAt:Date.now(), nextSample:0, hrSum:0, hrT:0, hrMax:0, nextHrSay:300});
+  Object.assign(run, {load:set.load,on:true, paused:false, acc:0, t0:Date.now(), idx:-1, prog:p, dist:0, climb:0, kcal:0, lastT:Date.now(), said:new Set(), samples:[], startAt:Date.now(), nextSample:0, hrSum:0, hrT:0, hrMax:0, nextHrSay:300, steps:0});
   try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
   if (dev) { await dev.start(); resend(); }
   clearTimeout(run.timer); tick();
@@ -610,7 +616,7 @@ async function stopRun(done) {
   try { await run.wake?.release(); } catch {} run.wake = null;
   if (dev) await dev.stop();
   beep(done ? 3 : 1);
-  V.say((done ? 'Parcours terminé, bravo ! ' : 'Séance arrêtée. ') + minutes(run.acc) + ', ' + sn(Math.round(run.dist * 10) / 10) + ' kilomètres' +
+  V.say((done ? 'Parcours terminé, bravo ! ' : 'Séance arrêtée. ') + minutes(run.acc) + ', ' + Math.round(run.steps) + ' pas, ' + sn(Math.round(run.dist * 10) / 10) + ' kilomètres' +
     (run.climb >= 1 ? ' et ' + Math.round(run.climb) + ' mètres de dénivelé.' : '.') +
     (run.hrT > 30 ? ' Fréquence cardiaque moyenne : ' + Math.round(run.hrSum / run.hrT) + '.' : ''), true);
   ui();
@@ -620,10 +626,10 @@ async function stopRun(done) {
     hist.unshift({id:'s' + run.startAt, at:run.startAt, name:p.name, theme:p.theme, done:!!done, dur:Math.round(run.acc), load:run.load || 0,
       km:Math.round(run.dist * 1000) / 1000, climb:Math.round(run.climb), kcal:Math.round(run.kcal),
       avg:run.acc ? Math.round(run.dist / run.acc * 36000) / 10 : 0, maxS:Math.max(0, ...sp), maxI:Math.max(0, ...run.samples.map(x => x[2])),
-      hrAvg:run.hrT > 30 ? Math.round(run.hrSum / run.hrT) : 0, hrMax:run.hrT > 30 ? run.hrMax : 0, samples:run.samples});
+      steps:Math.round(run.steps), hrAvg:run.hrT > 30 ? Math.round(run.hrSum / run.hrT) : 0, hrMax:run.hrT > 30 ? run.hrMax : 0, samples:run.samples});
     saveHist();
   }
-  $('stepnow').innerHTML = '<b>' + (done ? 'Parcours terminé' : 'Séance arrêtée') + '</b> · ' + fmt(run.acc) + ' · ' + n1(run.dist) + ' km · D+ ' + Math.round(run.climb) + ' m · ' + Math.round(run.kcal) + ' kcal' +
+  $('stepnow').innerHTML = '<b>' + (done ? 'Parcours terminé' : 'Séance arrêtée') + '</b> · ' + fmt(run.acc) + ' · ' + nf(run.steps) + ' pas · ' + n1(run.dist) + ' km · D+ ' + Math.round(run.climb) + ' m · ' + Math.round(run.kcal) + ' kcal' +
     (run.hrT > 30 ? ' · ♥ ' + Math.round(run.hrSum / run.hrT) + ' moy.' : '') + (saved ? '<br><span class="mute">Séance enregistrée dans l\'historique.</span>' : '');
 }
 
@@ -642,8 +648,8 @@ function renderHist() {
   const mx = Math.max(...wkm, .1);
   $('hbody').innerHTML =
     '<h2 style="font-size:16px;color:var(--mute)">Cette semaine · ' + cur.length + ' séance' + (cur.length > 1 ? 's' : '') + '</h2>' +
-    '<div class="kpis">' + [[hm(sum(cur, 'dur')), 'de marche'], [n1(sum(cur, 'km')) + ' km', 'parcourus'],
-      [Math.round(sum(cur, 'climb')) + ' m', 'de dénivelé'], [Math.round(sum(cur, 'kcal')), 'kcal estimées']].map(([v, l]) => '<div><b>' + v + '</b><span>' + l + '</span></div>').join('') + '</div>' +
+    '<div class="kpis odd">' + [[hm(sum(cur, 'dur')), 'de marche'], [n1(sum(cur, 'km')) + ' km', 'parcourus'],
+      [Math.round(sum(cur, 'climb')) + ' m', 'de dénivelé'], [Math.round(sum(cur, 'kcal')), 'kcal estimées'], [nf(sum(cur, 'steps')), 'pas']].map(([v, l]) => '<div><b>' + v + '</b><span>' + l + '</span></div>').join('') + '</div>' +
     '<div class="card"><h2 style="font-size:16px">Kilomètres par semaine</h2><div class="weeks">' +
       weeks.map((w, k) => '<div' + (k === 7 ? ' class="cur"' : '') + '><em>' + (wkm[k] ? n1(wkm[k]) : '') + '</em><i style="height:' + (wkm[k] / mx * 100) + '%"></i>' +
         new Date(w).toLocaleDateString('fr-FR', {day:'numeric', month:'numeric'}) + '</div>').join('') + '</div></div>' +
@@ -651,7 +657,7 @@ function renderHist() {
       '<div><b>' + hm(sum(hist, 'dur')) + '</b><span>au total</span></div><div><b>' + Math.round(sum(hist, 'climb')) + ' m</b><span>de D+ au total</span></div></div>' +
     hist.map(r => '<details class="card sess" data-id="' + esc(r.id) + '"><summary><span class="sw" style="background:' + (THEMES[r.theme] || THEMES.foret).ground + '"></span><div class="grow">' +
       '<b>' + esc(r.name) + '</b>' + (r.done ? '' : ' <span class="mute">(arrêtée)</span>') + '<div class="mute">' + esc(dfmt(r.at)) + '</div>' +
-      '<div class="chips"><span><b>' + fmt(r.dur) + '</b></span><span><b>' + n1(r.km) + '</b> km</span><span>D+ <b>' + r.climb + '</b> m</span><span><b>' + r.kcal + '</b> kcal</span>' + (r.load ? '<span>Lest <b>' + n0(r.load) + '</b> kg</span>' : '') + '</div></div></summary>' +
+      '<div class="chips"><span><b>' + fmt(r.dur) + '</b></span><span><b>' + n1(r.km) + '</b> km</span><span>D+ <b>' + r.climb + '</b> m</span><span><b>' + r.kcal + '</b> kcal</span>' + (r.steps ? '<span><b>' + nf(r.steps) + '</b> pas</span>' : '') + (r.load ? '<span>Lest <b>' + n0(r.load) + '</b> kg</span>' : '') + '</div></div></summary>' +
       '<div class="body"><div class="chips"><span>Vitesse moyenne <b>' + n1(r.avg) + '</b> km/h</span><span>Vitesse max <b>' + n1(r.maxS) + '</b> km/h</span><span>Pente max <b>' + n0(r.maxI) + '</b> %</span>' +
       (r.hrAvg ? '<span>Cœur moyen <b>' + r.hrAvg + '</b> bpm</span><span>Cœur max <b>' + r.hrMax + '</b> bpm</span>' : '') + '</div>' +
       '<svg aria-label="Vitesse, pente et fréquence cardiaque pendant la séance"></svg><div class="row"><div class="legend grow"><span><i style="background:var(--red)"></i>Vitesse</span><span><i style="background:var(--mute)"></i>Pente</span>' +
@@ -681,8 +687,8 @@ $('hbody').onclick = async e => { const b = e.target.closest('button[data-del]')
   if (!await ask('Supprimer cette séance de l\'historique ?', 'Supprimer')) return;
   hist = hist.filter(r => r.id !== b.dataset.del); saveHist(); renderHist(); };
 $('hexp').onclick = () => {
-  const rows = [['date', 'parcours', 'terminee', 'duree_s', 'distance_km', 'denivele_m', 'kcal', 'vitesse_moy_kmh', 'vitesse_max_kmh', 'pente_max_pct', 'lest_kg', 'fc_moy', 'fc_max'],
-    ...hist.map(r => [new Date(r.at).toLocaleString('sv-SE'), '"' + r.name.replace(/"/g, '""') + '"', r.done ? 1 : 0, r.dur, r.km, r.climb, r.kcal, r.avg, r.maxS, r.maxI, r.load || 0, r.hrAvg || '', r.hrMax || ''])];
+  const rows = [['date', 'parcours', 'terminee', 'duree_s', 'distance_km', 'denivele_m', 'kcal', 'vitesse_moy_kmh', 'vitesse_max_kmh', 'pente_max_pct', 'lest_kg', 'fc_moy', 'fc_max', 'pas'],
+    ...hist.map(r => [new Date(r.at).toLocaleString('sv-SE'), '"' + r.name.replace(/"/g, '""') + '"', r.done ? 1 : 0, r.dur, r.km, r.climb, r.kcal, r.avg, r.maxS, r.maxI, r.load || 0, r.hrAvg || '', r.hrMax || '', r.steps || ''])];
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(r => r.join(';')).join('\n')], {type:'text/csv'}));
   a.download = 'seances-tapis.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
@@ -701,7 +707,7 @@ function tick() {
   if (!run.paused) { const now = Date.now(), dt = (now - run.lastT) / 1000, sp = live.speed ?? run.s, inc = live.incline ?? run.i;
     run.dist += sp * dt / 3600; run.climb += sp / 3.6 * dt * Math.max(0, inc) / 100; run.lastT = now;
     const hr = heart()?.v || 0;
-    if (sp > .3) run.kcal += kcalPerSec(sp, inc, hr) * dt;
+    if (sp > .3) { run.kcal += kcalPerSec(sp, inc, hr) * dt; run.steps += sp / 3.6 * dt / stepLen(sp); }
     if (hr) { run.hrSum += hr * dt; run.hrT += dt; run.hrMax = Math.max(run.hrMax, hr); }
     if (t >= run.nextSample) { run.samples.push([Math.round(t), Math.round(sp * 10) / 10, Math.round(inc * 10) / 10, hr]); run.nextSample = t + 10; } }
   if (k === -1) { stopRun(true); return; }
@@ -726,6 +732,7 @@ function ui() {
   $('dist').textContent = (dev === FTMS && live.dist != null && run.on ? live.dist : run.dist).toLocaleString('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' km';
   $('climb').textContent = Math.round(run.climb) + ' m';
   $('kcal').textContent = Math.round(run.kcal);
+  $('steps').textContent = nf(run.steps || 0);
   const hb = heart(); $('hr').textContent = hb ? hb.v : '–'; $('kcalL').textContent = kcalMode();
   $('stp').textContent = (k >= 0 ? k + 1 : '–') + '/' + p.steps.length;
   $('spd').textContent = n1(live.speed ?? (run.on && !run.paused ? run.s : 0));
@@ -799,7 +806,7 @@ $('go').onclick = () => { V.prime(); run.on ? pauseRun() : startRun(); };
 $('halt').onclick = () => stopRun(false);
 $('sm').onclick = () => nudge(-.5, 0); $('sp').onclick = () => nudge(.5, 0);
 $('im').onclick = () => nudge(0, -1); $('ip').onclick = () => nudge(0, 1);
-$('psel').onchange = () => { save('tapis.last', $('psel').value); run.acc = 0; run.dist = 0; run.climb = 0; run.kcal = 0; run.prog = null;
+$('psel').onchange = () => { save('tapis.last', $('psel').value); run.acc = 0; run.dist = 0; run.climb = 0; run.kcal = 0; run.steps = 0; run.prog = null;
   $('stepnow').textContent = 'Prêt. Appuie sur Démarrer.'; ui(); };
 
 $('bconn').onclick = connect; $('bsim').onclick = startSim; $('bdisc').onclick = disconnect;
