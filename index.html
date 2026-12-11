@@ -6,6 +6,11 @@
 <title>Mon tapis</title>
 <meta name="claude:search" content="Application web pour piloter un tapis de course en Bluetooth (FTMS ou FitShow) avec des parcours de marche illustrés et commentés à la voix. Chaque parcours (forêt, col de montagne, bord de mer, ville) montre son relief, un marcheur qui avance et le dénivelé, pendant qu'un coach vocal annonce les étapes. On peut créer ses propres parcours par étapes de durée, vitesse, pente et commentaire.">
 <meta name="theme-color" content="#16191c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +25,7 @@ h1{font-size:22px}h2{font-size:20px;margin:0 0 12px}
 header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--ink);color:var(--bg)}
 header h1{flex:1}
 .dot{width:12px;height:12px;border-radius:50%;background:#7b848c;flex:none}
-.dot.on{background:#4cc471}.dot.sim{background:#e0a21a}
+.dot.on{background:#4cc471}.dot.sim,.dot.wait{background:#e0a21a}
 #cstat{font-size:14px}
 main{max-width:900px;margin:0 auto;padding:16px}
 [hidden]{display:none!important}
@@ -156,14 +161,26 @@ nav button{background:none;border:0;border-radius:0;color:var(--bg);opacity:.6;m
 .vwrap.theater .hud b{font-size:clamp(28px,6vw,56px)}.vwrap.theater .hud span{font-size:15px}
 .mbar{display:flex;gap:10px;align-items:center;margin:-2px 0 12px;font-size:14px;color:var(--mute)}
 .mbar input{width:110px;padding:0;border:0;background:none;accent-color:var(--red)}
-label.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;font-weight:600;cursor:pointer;font-size:16px;margin:0}
-label.pri{background:var(--ink);color:var(--bg)}
+label.btn{color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;font-weight:600;cursor:pointer;font-size:16px;margin:0}
+label.btn.pri{background:var(--ink);color:var(--bg)}
 .mrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .mrow .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mrow input{width:84px}
 nav button[aria-current=true]{opacity:1;box-shadow:inset 0 3px 0 var(--red)}
 #log{font:12px/1.4 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 .svc{font-size:14px;padding-left:20px}.svc li{margin:2px 0;overflow-wrap:anywhere}
+/* objectifs, records, plan */
+.goal{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:4px 0 12px}.goal i{display:block;height:100%;background:var(--red)}
+.goal.ok i{background:#2f9e57}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 16px;font-size:13px;color:var(--mute)}
+.recs b{display:block;font:700 20px/1.2 "Inter Tight",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.today{flex-basis:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;background:var(--panel);font-size:14px}
+.today b{font-family:"Inter Tight",sans-serif;font-size:16px}
+.plweek{list-style:none;padding:0;margin:8px 0}.plweek li{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.plweek li.ok{color:var(--mute)}.plweek li.ok::before{content:"✓";color:#2f9e57;font-weight:700}
+.plweek li.nx::before{content:"→";color:var(--red);font-weight:700}
+.plweek li:not(.ok):not(.nx)::before{content:"·";color:var(--mute);font-weight:700}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end;margin-bottom:12px}
 dialog{border:0;border-radius:12px;background:var(--panel);color:var(--ink);max-width:420px;width:calc(100% - 32px)}
 dialog::backdrop{background:#0008}
 </style>
@@ -182,8 +199,10 @@ dialog::backdrop{background:#0008}
 
 <section id="v-run">
   <div class="row" style="margin-bottom:12px;align-items:end">
+    <div class="today" id="today" hidden></div>
     <div class="grow" style="flex-basis:200px"><label for="psel">Parcours</label><select id="psel"></select></div>
     <div style="width:120px"><label for="pload">Lest (kg)</label><input id="pload" type="number" min="0" max="60" step="0.5" inputmode="decimal"></div>
+    <div class="grow" style="flex-basis:170px"><label for="zsel">Zone cardio</label><select id="zsel"></select></div>
     <div class="grow" style="flex-basis:150px"><label for="msel">Musique</label><select id="msel"></select></div>
     <div class="grow" style="flex-basis:150px"><label for="vsel">Vidéo du parcours</label><select id="vsel"></select></div>
   </div>
@@ -209,7 +228,7 @@ dialog::backdrop{background:#0008}
         <div><span class="t">Dénivelé</span><b id="climb">0 m</b></div>
         <div><span class="t">Pas</span><b id="steps">0</b></div>
         <div><span class="t" id="kcalL">Calories</span><b id="kcal">0</b></div>
-        <div><span class="t">Cœur</span><b id="hr" style="color:var(--red)">–</b></div>
+        <div><span class="t" id="hrL">Cœur</span><b id="hr" style="color:var(--red)">–</b></div>
         <div><span class="t">Étape</span><b id="stp">–</b></div>
       </div>
       <div class="tl" id="tl" aria-hidden="true"></div>
@@ -246,7 +265,31 @@ dialog::backdrop{background:#0008}
 
 <section id="v-prog" hidden>
   <div id="plistWrap">
-    <div class="row" style="margin-bottom:12px"><h2 class="grow" style="margin:0">Parcours</h2><button class="pri" id="pnew">Nouveau</button></div>
+    <div class="card" id="plan"></div>
+    <div class="row" style="margin-bottom:12px"><h2 style="margin:0;flex-basis:100%">Parcours</h2>
+      <button id="pgenb" class="grow">Générer</button>
+      <label class="btn grow" for="gpxf" style="border:1px solid var(--line);background:var(--panel);justify-content:center;text-align:center">Import GPX</label><input type="file" id="gpxf" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+      <button class="pri grow" id="pnew">Nouveau</button></div>
+    <div class="card" id="pgen" hidden>
+      <h2>Générer une séance</h2>
+      <div class="form">
+        <div><label for="gmin">Durée (min)</label><input id="gmin" type="number" min="10" max="180" step="5" value="40" inputmode="numeric"></div>
+        <div><label for="glvl">Difficulté</label><select id="glvl"><option value="0">Facile</option><option value="1" selected>Moyenne</option><option value="2">Soutenue</option></select></div>
+        <div><label for="gtype">Type</label><select id="gtype"><option value="plat">Plat, allure variée</option><option value="cotes">Côtes</option><option value="inter">Intervalles</option><option value="prog">Montée progressive</option></select></div>
+      </div>
+      <div class="row"><button class="pri grow" id="ggo">Créer et modifier</button><button id="gno">Annuler</button></div>
+    </div>
+    <div class="card" id="pgpx" hidden>
+      <h2>Importer une randonnée</h2>
+      <p class="mute" id="gpxinfo" style="margin-top:0"></p>
+      <div class="form">
+        <div><label for="xname">Nom</label><input id="xname" maxlength="60"></div>
+        <div><label for="xspd">Vitesse de marche (km/h)</label><input id="xspd" type="number" min="2" max="8" step="0.1" value="4.5" inputmode="decimal"></div>
+        <div><label for="xmax">Durée max (min, 0 = tout)</label><input id="xmax" type="number" min="0" max="300" step="5" value="0" inputmode="numeric"></div>
+      </div>
+      <p class="mute">Les montées sont reproduites par la pente du tapis (limitée à ta pente max). Les descentes deviennent du plat : le tapis ne descend pas. Avec une durée max, le parcours est raccourci en gardant le même profil.</p>
+      <div class="row"><button class="pri grow" id="xgo">Créer et modifier</button><button id="xno">Annuler</button></div>
+    </div>
     <div class="plist" id="plist"></div>
   </div>
   <div id="peditWrap" hidden>
@@ -289,6 +332,7 @@ dialog::backdrop{background:#0008}
 
 <section id="v-hist" hidden>
   <div class="row" style="margin-bottom:12px"><h2 class="grow" style="margin:0">Historique</h2><button id="hexp">Exporter (CSV)</button></div>
+  <div id="hgoal"></div>
   <div id="hbody"></div>
 </section>
 
@@ -321,7 +365,24 @@ dialog::backdrop{background:#0008}
       <div class="grow"><label for="lheight">Taille (cm)</label><input id="lheight" type="number" min="120" max="230" step="1" inputmode="numeric"></div>
       <div class="grow"><label for="lweight">Poids (kg)</label><input id="lweight" type="number" min="30" max="250" step="1" inputmode="numeric"></div>
     </div>
-    <p class="mute" style="margin-bottom:0">Calories : avec une fréquence cardiaque, formule cardio de Keytel (sexe, âge, poids) ; sinon formule de marche de l'ACSM sur poids + lest, avec ton métabolisme de repos (Mifflin-St Jeor) si le profil est complet. Ce sont des estimations.</p>
+    <div class="row" style="margin-top:12px">
+      <div class="grow" style="flex-basis:220px"><label for="lkcal">Calcul des calories</label><select id="lkcal">
+        <option value="marche">Marche : vitesse, pente, poids + lest (recommandé)</option>
+        <option value="cardio">Cardio : fréquence cardiaque (Keytel)</option></select></div>
+      <div class="grow"><label for="lhrmax">FC max (bpm)</label><input id="lhrmax" type="number" min="120" max="230" step="1" inputmode="numeric"></div>
+      <div class="grow"><label for="lzlo">Zone perso min</label><input id="lzlo" type="number" min="60" max="220" step="1" inputmode="numeric"></div>
+      <div class="grow"><label for="lzhi">Zone perso max</label><input id="lzhi" type="number" min="60" max="230" step="1" inputmode="numeric"></div>
+    </div>
+    <p class="mute" style="margin-bottom:0" id="kcalnote"></p>
+  </div>
+  <div class="card">
+    <h2>Sauvegarde</h2>
+    <p class="mute" style="margin-top:0">Tes séances, parcours, plan et réglages ne sont gardés que dans ce navigateur. Exporte-les de temps en temps dans un fichier (Drive, mail…) pour ne rien perdre. Les fichiers de musique et de vidéo ne sont pas inclus ; les liens YouTube le sont.</p>
+    <div class="row">
+      <button class="pri" id="bkexp">Exporter mes données</button>
+      <label class="btn" for="bkimpf" style="border:1px solid var(--line);background:var(--panel)">Restaurer un fichier</label><input type="file" id="bkimpf" accept=".json,application/json" hidden>
+      <span class="mute" id="bkstat"></span>
+    </div>
   </div>
   <div class="card">
     <h2>Coach vocal</h2>
@@ -344,7 +405,10 @@ dialog::backdrop{background:#0008}
     <p class="mute">Toute commande hors de ces limites est ramenée dans la plage avant d'être envoyée. KT-S4 : 1 à 12 km/h, 0 à 15 %.</p>
   </div>
   <div class="card">
-    <div class="row" style="margin-bottom:8px"><h2 class="grow" style="margin:0">Journal Bluetooth</h2><button id="bcopy">Copier</button></div>
+    <h2>Journal Bluetooth</h2>
+    <p class="mute" style="margin-top:0">Si le tapis n'obéit pas, active le journal détaillé, connecte-toi, lance une séance d'une minute, puis envoie-moi le journal.</p>
+    <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="ldiag"> Journal détaillé (toutes les trames échangées)</label>
+    <div class="row" style="margin-bottom:10px"><button class="pri" id="bshare">Envoyer le journal</button><button id="bcopy">Copier</button><button id="bclr">Effacer</button></div>
     <div id="log" aria-live="off"></div>
   </div>
 </section>
@@ -429,7 +493,7 @@ if (!load('tapis.parcours.v2', false)) { // ajoute une seule fois les parcours c
   save('tapis.parcours.v2', true);
 }
 for (const p of progs) { p.theme = THEMES[p.theme] ? p.theme : 'foret'; for (const s of p.steps) s.say ??= ''; }
-const set = Object.assign({smin:1, smax:12, imax:15, beep:true, voice:true, voiceName:'', rate:1, weight:70, load:0, sex:'', age:'', height:''}, load('tapis.settings.v1', {}));
+const set = Object.assign({smin:1, smax:12, imax:15, beep:true, voice:true, voiceName:'', rate:1, weight:70, load:0, sex:'', age:'', height:'', kcalM:'marche', diag:false, zone:'', hrmax:'', zlo:'', zhi:'', goalKm:'', goalDp:''}, load('tapis.settings.v1', {}));
 const saveProgs = () => save('tapis.programs.v1', progs);
 const saveSet = () => save('tapis.settings.v1', set);
 saveProgs();
@@ -492,8 +556,17 @@ const caption = (el, p) => { const th = THEMES[p.theme] || THEMES.foret; el.styl
   el.innerHTML = '<b>' + esc(p.name) + '</b><span>' + esc(th.n + ' · ' + info(p)) + '</span>'; };
 
 /* ---------- journal ---------- */
-const logEl = $('log');
-const log = (...a) => { logEl.textContent += new Date().toLocaleTimeString('fr-FR') + '  ' + a.join(' ') + '\n'; logEl.scrollTop = logEl.scrollHeight; };
+// gardé entre deux ouvertures de l'appli (60 000 derniers caractères), pour pouvoir l'envoyer après coup
+const APP_V = '2026-12-11';
+const logEl = $('log'); logEl.textContent = load('tapis.log.v1', '');
+let logT = null;
+const log = (...a) => {
+  let t = logEl.textContent + new Date().toLocaleTimeString('fr-FR') + '  ' + a.join(' ') + '\n';
+  if (t.length > 80000) t = t.slice(t.indexOf('\n', t.length - 60000) + 1);
+  logEl.textContent = t; logEl.scrollTop = logEl.scrollHeight;
+  clearTimeout(logT); logT = setTimeout(() => save('tapis.log.v1', logEl.textContent), 800);
+};
+const dlog = (...a) => { if (set.diag) log(...a); };   // journal détaillé seulement
 const hex = v => [...new Uint8Array(v.buffer || v, v.byteOffset || 0, v.byteLength)].map(b => b.toString(16).padStart(2,'0')).join(' ');
 
 /* ---------- dialogue ---------- */
@@ -548,6 +621,7 @@ let dev = null;
 const FTMS = {
   name: 'FTMS (standard)', q: Promise.resolve(),
   async init(server) {
+    this.q = Promise.resolve();
     const svc = await server.getPrimaryService(0x1826);
     this.cp = await svc.getCharacteristic(0x2ad9);
     await this.cp.startNotifications();
@@ -571,6 +645,7 @@ const FTMS = {
     return this.q;
   },
   parse(v) {
+    dlog('← données', hex(v));
     const f = v.getUint16(0, true); let o = 2;
     if (!(f & 1)) { live.speed = v.getUint16(o, true) / 100; o += 2; }
     if (f & 2) o += 2;
@@ -598,6 +673,8 @@ const FITSHOW = {
     this.tx = chars.find(c => c.properties.write || c.properties.writeWithoutResponse);
     this.rx = chars.find(c => c.properties.notify);
     if (!this.tx || !this.rx) throw new Error('caractéristiques FitShow introuvables');
+    this.q = Promise.resolve(); clearInterval(this.timer);
+    log('FitShow : écriture', this.tx.uuid, '· notifications', this.rx.uuid);
     await this.rx.startNotifications();
     this.rx.addEventListener('characteristicvaluechanged', e => this.parse(e.target.value));
     this.timer = setInterval(() => this.send([0x51], true), 700);
@@ -605,13 +682,14 @@ const FITSHOW = {
   },
   send(p, quiet) {
     const x = p.reduce((a, b) => a ^ b, 0), fr = new Uint8Array([0x02, ...p, x, 0x03]);
-    this.q = this.q.then(() => { quiet || log('→', hex(fr));
+    this.q = this.q.then(() => { (quiet ? dlog : log)('→', hex(fr));
       return this.tx.properties.write ? this.tx.writeValueWithResponse(fr) : this.tx.writeValueWithoutResponse(fr); })
       .catch(e => log('Erreur écriture :', e.message));
     return this.q;
   },
   parse(v) {
     const b = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
+    if (b[1] === 0x51) dlog('←', hex(v));
     // position du pouls dans la trame d'état : supposée (octet 13), vérifiée par la plage plausible
     if (b[1] === 0x51) { if (b[2] === 3 && b.length > 5) { live.speed = b[3] / 10; live.incline = b[4] << 24 >> 24; if (b.length > 14) setHrT(b[13]); } else live.speed = 0; }
     else log('←', hex(v));
@@ -643,31 +721,63 @@ let btDevice = null;
 const setConn = (state, txt) => { $('cdot').className = 'dot ' + state; $('cstat').textContent = txt;
   $('bdisc').disabled = !state; $('bconn').disabled = !!state || !navigator.bluetooth; $('bsim').disabled = !!state; };
 
+let userDisc = false, reconnecting = false;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function connect() {
   try {
     btDevice = await navigator.bluetooth.requestDevice({acceptAllDevices: true, optionalServices: [0x1826, 0xfff0, 0x180a, 0x180d]});
-    log('Appareil :', btDevice.name || '(sans nom)');
+    log('Appareil :', btDevice.name || '(sans nom)', '· appli', APP_V, '·', navigator.userAgent);
     btDevice.addEventListener('gattserverdisconnected', onLost);
     setConn('', 'Connexion…');
-    const server = await btDevice.gatt.connect();
-    const ids = (await server.getPrimaryServices()).map(s => s.uuid);
-    $('svcs').innerHTML = ids.map(u => '<li>' + esc(u) + (u.startsWith('00001826') ? ' : <b>FTMS ✓</b>' : u.startsWith('0000fff0') ? ' : FitShow' : '') + '</li>').join('');
-    log('Services :', ids.join(', '));
-    const d = ids.some(u => u.startsWith('00001826')) ? FTMS : ids.some(u => u.startsWith('0000fff0')) ? FITSHOW : null;
-    if (!d) { $('proto').innerHTML = '<div class="note">Aucun protocole connu trouvé. Copie le journal et envoie-le moi.</div>'; btDevice.gatt.disconnect(); return; }
-    await d.init(server); dev = d;
-    $('proto').innerHTML = '<div class="note">Protocole détecté : <b>' + esc(dev.name) + '</b></div>';
-    setConn('on', btDevice.name || 'Tapis');
-    $('lost').hidden = true;
+    await attach(true);
   } catch (e) { log('Échec :', e.message); setConn('', 'Non connecté'); }
 }
+// (re)branche le pilote sur l'appareil déjà choisi
+async function attach(first) {
+  const server = await btDevice.gatt.connect();
+  const ids = (await server.getPrimaryServices()).map(s => s.uuid);
+  if (first) {
+    $('svcs').innerHTML = ids.map(u => '<li>' + esc(u) + (u.startsWith('00001826') ? ' : <b>FTMS ✓</b>' : u.startsWith('0000fff0') ? ' : FitShow' : '') + '</li>').join('');
+    log('Services :', ids.join(', '));
+    try { const di = await server.getPrimaryService(0x180a);   // fabricant, modèle, version : utile pour le diagnostic
+      for (const [u, nm] of [[0x2a29, 'Fabricant'], [0x2a24, 'Modèle'], [0x2a26, 'Firmware'], [0x2a27, 'Matériel']]) try {
+        log(nm + ' :', new TextDecoder().decode(await (await di.getCharacteristic(u)).readValue()).replace(/\0/g, '')); } catch {}
+    } catch {}
+  }
+  const d = ids.some(u => u.startsWith('00001826')) ? FTMS : ids.some(u => u.startsWith('0000fff0')) ? FITSHOW : null;
+  if (!d) { $('proto').innerHTML = '<div class="note">Aucun protocole connu trouvé. Envoie-moi le journal (bouton plus bas).</div>'; userDisc = true; btDevice.gatt.disconnect(); return; }
+  await d.init(server); dev = d;
+  $('proto').innerHTML = '<div class="note">Protocole détecté : <b>' + esc(dev.name) + '</b></div>';
+  setConn('on', btDevice.name || 'Tapis');
+}
 function onLost() {
-  log('Déconnecté'); dev?.close?.(); dev = null; live.speed = live.incline = live.dist = null; setConn('', 'Non connecté');
-  if (run.on && !run.paused) { pauseRun(true); $('lost').hidden = false; V.say('Attention, connexion au tapis perdue.', true); }
+  log('Déconnecté'); dev?.close?.(); dev = null; live.speed = live.incline = live.dist = null;
+  const wasRunning = run.on && !run.paused;
+  if (wasRunning) { pauseRun(true); lostMsg('Connexion au tapis perdue. La séance est en pause. Reconnexion automatique en cours…');
+    V.say('Attention, connexion au tapis perdue. Je tente de me reconnecter.', true); }
+  if (userDisc || !btDevice) { userDisc = false; setConn('', 'Non connecté'); return; }
+  reconnect();
+}
+const lostMsg = t => { $('lost').textContent = t; $('lost').hidden = !t; };
+// jusqu'à 8 essais espacés (1, 2, 4, 8, 10… s). Le tapis ne redémarre jamais seul : il faut appuyer sur Reprendre.
+async function reconnect() {
+  if (reconnecting) return; reconnecting = true;
+  try {
+    for (let k = 0; k < 8 && !userDisc; k++) {
+      setConn('wait', 'Reconnexion… ' + (k + 1) + '/8');
+      await sleep(Math.min(1000 * 2 ** k, 10000));
+      if (userDisc) break;
+      try { await attach(false); log('Reconnecté'); if (run.on) { lostMsg('Tapis reconnecté. Appuie sur Reprendre quand tu es prêt.'); V.say('Tapis reconnecté. Appuie sur Reprendre quand tu es prêt.', true); } return; }
+      catch (e) { log('Reconnexion, essai ' + (k + 1) + ' :', e.message); }
+    }
+    setConn('', 'Non connecté');
+    if (run.on) lostMsg('Impossible de se reconnecter. Rallume le Bluetooth du tapis puis reconnecte-toi depuis l\'onglet Tapis : la séance reprendra où elle en était.');
+  } finally { reconnecting = false; userDisc = false; }
 }
 async function startSim() { await SIM.init(); dev = SIM; setConn('sim', 'Simulateur');
   $('proto').innerHTML = '<div class="note">Mode simulateur : aucune commande n\'est envoyée à un vrai tapis.</div>'; }
-function disconnect() { if (dev === SIM) { SIM.close(); dev = null; live.speed = live.incline = null; setConn('', 'Non connecté'); ui(); } else btDevice?.gatt?.disconnect(); }
+function disconnect() { if (dev === SIM) { SIM.close(); dev = null; live.speed = live.incline = null; setConn('', 'Non connecté'); ui(); }
+  else { userDisc = true; if (btDevice?.gatt?.connected) btDevice.gatt.disconnect(); else if (!reconnecting) { userDisc = false; setConn('', 'Non connecté'); } } }
 
 /* ---------- moteur de séance ---------- */
 const run = {on:false, paused:false, acc:0, t0:0, idx:-1, prog:null, dist:0, climb:0, kcal:0, lastT:0, s:0, i:0, wake:null, timer:null, said:new Set(), samples:[], startAt:0, nextSample:0};
@@ -679,7 +789,7 @@ const restKcalMin = () => profileOk()
   ? (10 * set.weight + 6.25 * set.height - 5 * set.age + (set.sex === 'h' ? 5 : -161)) / 1440
   : 3.5 * set.weight / 1000 * 5;
 const kcalPerSec = (kmh, pct, hr) => {
-  if (hr && (set.sex === 'h' || set.sex === 'f') && set.age > 0) {   // Keytel et al. 2005, kcal/min
+  if (hr && set.kcalM === 'cardio' && (set.sex === 'h' || set.sex === 'f') && set.age > 0) {   // Keytel et al. 2005, kcal/min
     const k = set.sex === 'h' ? (-55.0969 + .6309 * hr + .1988 * set.weight + .2017 * set.age) / 4.184
                               : (-20.4022 + .4472 * hr - .1263 * set.weight + .074 * set.age) / 4.184;
     return Math.max(k, restKcalMin()) / 60;
@@ -691,11 +801,51 @@ const kcalPerSec = (kmh, pct, hr) => {
 // (≈ 0,41 × taille à 4,5 km/h, soit ~100-105 pas/min ; ~80 pas/min à 3 km/h, ~120 à 6 km/h)
 const stepLen = kmh => (set.height > 0 ? set.height : (set.sex === 'f' ? 163 : 176)) / 100 * (.26 + .033 * Math.min(Math.max(kmh, 2), 7.5));
 const nf = v => Math.round(v).toLocaleString('fr-FR');
-const kcalMode = () => heart() && (set.sex === 'h' || set.sex === 'f') && set.age > 0 ? 'Calories (cœur)' : 'Calories';
+const kcalMode = () => set.kcalM === 'cardio' && heart() && (set.sex === 'h' || set.sex === 'f') && set.age > 0 ? 'Calories (cœur)' : 'Calories';
 const elapsed = () => run.acc + (run.on && !run.paused ? (Date.now() - run.t0) / 1000 : 0);
 const curProg = () => progs.find(p => p.id === $('psel').value) || progs[0];
 const stepAt = (p, t) => { let a = 0; for (let k = 0; k < p.steps.length; k++) { a += p.steps[k].d; if (t < a) return k; } return -1; };
 const stepEnd = (p, k) => p.steps.slice(0, k + 1).reduce((a, s) => a + s.d, 0);
+
+/* ---------- zone cardio ---------- */
+// FC max : saisie dans le profil, sinon formule de Tanaka (208 − 0,7 × âge)
+const hrMax = () => set.hrmax > 0 ? +set.hrmax : set.age > 0 ? Math.round(208 - .7 * set.age) : 0;
+const ZONES = {z1:[.5, .6, 'Zone 1 · récupération'], z2:[.6, .7, 'Zone 2 · endurance'], z3:[.7, .8, 'Zone 3 · tempo']};
+const zoneRange = z => z === 'perso' ? (set.zlo > 0 && +set.zhi > +set.zlo ? [+set.zlo, +set.zhi] : null)
+  : ZONES[z] && hrMax() ? [Math.round(hrMax() * ZONES[z][0]), Math.round(hrMax() * ZONES[z][1])] : null;
+// l'échauffement (1re étape) et le retour au calme (dernière) ne sont pas régulés
+const regulated = (p, k) => !!run.zr && (p.steps.length < 3 || (k > 0 && k < p.steps.length - 1));
+const tgtOf = (p, k) => { const st = p.steps[k]; return regulated(p, k) ? [st.s + run.zs, st.i + run.zi] : [st.s, st.i]; };
+function zoneCtl(p, k, t) {
+  if (!regulated(p, k) || t < run.nextZ) return;
+  const hb = heart(), [lo, hi] = run.zr, st = p.steps[k];
+  if (!hb) { run.nextZ = t + 30; if (!run.said.has('znohr')) { run.said.add('znohr'); V.say('Pas de fréquence cardiaque reçue : la zone cardio est en attente.'); } return; }
+  const hr = hb.v, ci = clampI(st.i + run.zi), cs = clampS(st.s + run.zs); let msg = '';
+  // trop haut : d'abord moins de pente, puis moins vite ; trop bas : d'abord plus de pente, puis plus vite
+  if (hr > hi) { if (ci > 0) { run.zi = ci - 1 - st.i; msg = 'un peu moins de pente'; } else if (cs > set.smin) { run.zs = Math.max(-2.5, cs - .2 - st.s); msg = 'je ralentis un peu'; } }
+  else if (hr < lo) { if (ci < set.imax) { run.zi = ci + 1 - st.i; msg = 'un peu plus de pente'; } else if (cs < Math.min(set.smax, st.s + 1.5)) { run.zs = cs + .2 - st.s; msg = 'j\'accélère un peu'; } }
+  if (!msg) { run.nextZ = t + 15; return; }
+  run.nextZ = t + 40;   // le cœur met 30 à 60 s à réagir à un changement
+  applyTarget(st.s + run.zs, st.i + run.zi);
+  if (t >= run.nextZSay) { run.nextZSay = t + 90; V.say('Cœur à ' + hr + ', ' + (hr > hi ? 'au-dessus' : 'en dessous') + ' de ta zone : ' + msg + '.'); }
+}
+
+/* ---------- séance en cours sauvegardée (reprise après fermeture ou plantage) ---------- */
+const SNAP = ['prog', 'dist', 'climb', 'kcal', 'steps', 'samples', 'hrSum', 'hrT', 'hrMax', 'load', 'startAt', 'nextSample', 'nextHrSay', 'zr', 'zone', 'zs', 'zi', 'nextZ', 'nextZSay', 'planKey', 's', 'i'];
+const snap = () => { if (!run.on) return; run.snapAt = Date.now();
+  save('tapis.cur', Object.assign(Object.fromEntries(SNAP.map(k => [k, run[k]])), {acc:elapsed(), said:[...run.said], at:Date.now()})); };
+async function recover() {
+  const c = load('tapis.cur', null); if (!c?.prog?.steps?.length) return;
+  if (Date.now() - c.at > 12 * 3600e3 || c.acc < 5 || stepAt(c.prog, c.acc) < 0) { localStorage.removeItem('tapis.cur'); return; }
+  Object.assign(run, Object.fromEntries(SNAP.map(k => [k, c[k]])), {on:true, paused:true, acc:c.acc, t0:Date.now(), lastT:Date.now(), said:new Set(c.said || []), idx:stepAt(c.prog, c.acc)});
+  ui();
+  const go = await ask('Une séance interrompue a été retrouvée : « ' + c.prog.name + ' », ' + fmt(c.acc) + ' de marche. La reprendre ?', 'Reprendre', 'Enregistrer et terminer');
+  if (!go) { stopRun(false); return; }
+  lastStep = null; tick();
+  $('stepnow').innerHTML = '<b>Séance retrouvée, en pause.</b> Connecte le tapis (onglet Tapis) si besoin, puis appuie sur Reprendre.';
+}
+addEventListener('pagehide', snap);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') snap(); });
 
 async function applyTarget(s, i) {
   run.s = clampS(s); run.i = clampI(i);
@@ -711,7 +861,10 @@ async function startRun() {
   beep(1);
   V.say(p.name + '. ' + minutes(total(p)) + ', ' + sn(Math.round(km(p) * 10) / 10) + ' kilomètres' +
     (set.load > 0 ? ', avec ' + sn(set.load) + ' kilos de lest' : '') + '. C\'est parti !', true);
-  Object.assign(run, {load:set.load,on:true, paused:false, acc:0, t0:Date.now(), idx:-1, prog:p, dist:0, climb:0, kcal:0, lastT:Date.now(), said:new Set(), samples:[], startAt:Date.now(), nextSample:0, hrSum:0, hrT:0, hrMax:0, nextHrSay:300, steps:0});
+  const zr = zoneRange(set.zone);
+  Object.assign(run, {load:set.load,on:true, paused:false, acc:0, t0:Date.now(), idx:-1, prog:JSON.parse(JSON.stringify(p)), dist:0, climb:0, kcal:0, lastT:Date.now(), said:new Set(), samples:[], startAt:Date.now(), nextSample:0, hrSum:0, hrT:0, hrMax:0, nextHrSay:300, steps:0,
+    zr, zone:zr ? set.zone : '', zs:0, zi:0, nextZ:p.steps.length >= 3 ? p.steps[0].d + 60 : 60, nextZSay:0, planKey:p.planKey || null, snapAt:0});
+  if (zr) V.say('Zone cardio : entre ' + zr[0] + ' et ' + zr[1] + ' battements. J\'ajuste la pente et la vitesse pour t\'y garder.');
   try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
   M.start(); Vd.rewind();
   if (dev) { await dev.start(); resend(); }
@@ -719,7 +872,7 @@ async function startRun() {
 }
 async function pauseRun(silent) {
   if (!run.on) return;
-  if (!run.paused) { run.acc = elapsed(); run.paused = true; M.pause(); if (!silent) { V.say('Pause.', true); if (dev) await dev.pause(); } }
+  if (!run.paused) { run.acc = elapsed(); run.paused = true; M.pause(); snap(); if (!silent) { V.say('Pause.', true); if (dev) await dev.pause(); } }
   else { run.paused = false; run.t0 = Date.now(); run.lastT = Date.now(); $('lost').hidden = true; M.resume();
     V.say('On repart. ' + phrase(run.s, run.i) + '.', true);
     if (dev) { await dev.start(); resend(); } }
@@ -727,7 +880,8 @@ async function pauseRun(silent) {
 }
 async function stopRun(done) {
   if (!run.on) return;
-  run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer); M.stop(); Vd.sync();
+  run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer); M.stop(); Vd.sync(); lostMsg('');
+  localStorage.removeItem('tapis.cur');
   try { await run.wake?.release(); } catch {} run.wake = null;
   if (dev) await dev.stop();
   beep(done ? 3 : 1);
@@ -738,11 +892,19 @@ async function stopRun(done) {
   const p = run.prog, saved = run.acc >= 60;
   if (saved) {
     const sp = run.samples.map(x => x[1]);
-    hist.unshift({id:'s' + run.startAt, at:run.startAt, name:p.name, theme:p.theme, done:!!done, dur:Math.round(run.acc), load:run.load || 0,
+    const r = {id:'s' + run.startAt, at:run.startAt, name:p.name, theme:p.theme, done:!!done, dur:Math.round(run.acc), load:run.load || 0,
       km:Math.round(run.dist * 1000) / 1000, climb:Math.round(run.climb), kcal:Math.round(run.kcal),
       avg:run.acc ? Math.round(run.dist / run.acc * 36000) / 10 : 0, maxS:Math.max(0, ...sp), maxI:Math.max(0, ...run.samples.map(x => x[2])),
-      steps:Math.round(run.steps), hrAvg:run.hrT > 30 ? Math.round(run.hrSum / run.hrT) : 0, hrMax:run.hrT > 30 ? run.hrMax : 0, samples:run.samples});
-    saveHist();
+      steps:Math.round(run.steps), hrAvg:run.hrT > 30 ? Math.round(run.hrSum / run.hrT) : 0, hrMax:run.hrT > 30 ? run.hrMax : 0, samples:run.samples};
+    if (run.zr) r.zone = run.zr.join('-');
+    if (run.planKey) r.plan = run.planKey;
+    // records et objectif de la semaine, annoncés après le bilan
+    const recs = RECS.filter(([f]) => hist.length && r[f] > 0 && r[f] > Math.max(...hist.map(x => +x[f] || 0))).map(x => x[3]);
+    const wk = weekStart(Date.now()), before = goalState(hist.filter(x => x.at >= wk));
+    hist.unshift(r); saveHist();
+    const after = goalState(hist.filter(x => x.at >= wk));
+    if (run.planKey && (done || run.acc >= .8 * total(p))) planDone(run.planKey);
+    V.say((recs.length ? 'Nouveau record de ' + recs.join(' et de ') + ' ! ' : '') + (after.ok && !before.ok ? 'Objectif de la semaine atteint, bravo !' : ''));
   }
   $('stepnow').innerHTML = '<b>' + (done ? 'Parcours terminé' : 'Séance arrêtée') + '</b> · ' + fmt(run.acc) + ' · ' + nf(run.steps) + ' pas · ' + n1(run.dist) + ' km · D+ ' + Math.round(run.climb) + ' m · ' + Math.round(run.kcal) + ' kcal' +
     (run.hrT > 30 ? ' · ♥ ' + Math.round(run.hrSum / run.hrT) + ' moy.' : '') + (saved ? '<br><span class="mute">Séance enregistrée dans l\'historique.</span>' : '');
@@ -755,7 +917,52 @@ const weekStart = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); d.setD
 const dfmt = ts => new Date(ts).toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'}) + ' · ' + new Date(ts).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
 const hm = s => { const h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return h ? h + ' h ' + String(m).padStart(2, '0') : m + ' min'; };
 const sum = (a, f) => a.reduce((x, r) => x + (+r[f] || 0), 0);
+// records : [champ, libellé, format, nom prononcé]
+const RECS = [['km', 'Plus longue distance', v => n1(v) + ' km', 'distance'], ['climb', 'Plus de dénivelé', v => nf(v) + ' m', 'dénivelé'],
+  ['dur', 'Plus longue séance', v => hm(v), 'durée'], ['steps', 'Plus de pas', v => nf(v), 'pas'], ['load', 'Plus lourd lest', v => n0(v) + ' kg', 'lest']];
+const goalState = list => { const km = sum(list, 'km'), dp = sum(list, 'climb'), gk = +set.goalKm || 0, gd = +set.goalDp || 0;
+  return {km, dp, gk, gd, ok:!!(gk || gd) && (!gk || km >= gk) && (!gd || dp >= gd)}; };
+const download = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+function renderGoals() {
+  const wk = weekStart(Date.now()), g = goalState(hist.filter(r => r.at >= wk));
+  // série : semaines d'affilée où l'objectif est atteint (la semaine en cours compte si elle l'est déjà)
+  let streak = 0;
+  if (g.gk || g.gd) for (let k = g.ok ? 0 : 1; k < 104; k++) { const a = new Date(wk); a.setDate(a.getDate() - 7 * k); const b = new Date(a); b.setDate(b.getDate() + 7);
+    if (goalState(hist.filter(r => r.at >= a.getTime() && r.at < b.getTime())).ok) streak++; else break; }
+  const bar = (v, goal, txt) => '<div class="row"><span class="grow">' + txt + '</span><b>' + Math.min(100, Math.round(v / goal * 100)) + ' %</b></div>' +
+    '<div class="goal' + (v >= goal ? ' ok' : '') + '"><i style="width:' + Math.min(100, v / goal * 100) + '%"></i></div>';
+  const old = hist.length >= 5 && Date.now() - (set.lastBackup || 0) > 30 * 864e5;
+  $('hgoal').innerHTML = (old ? '<div class="note" style="margin-bottom:14px">Pense à exporter tes données de temps en temps : onglet Tapis, carte Sauvegarde.</div>' : '') +
+    '<div class="card"><h2>Objectif de la semaine</h2>' +
+    (g.gk ? bar(g.km, g.gk, n1(g.km) + ' / ' + n0(g.gk) + ' km') : '') + (g.gd ? bar(g.dp, g.gd, nf(g.dp) + ' / ' + nf(g.gd) + ' m de D+') : '') +
+    (g.gk || g.gd ? '<p style="margin:0 0 12px"><b>' + (g.ok ? 'Objectif atteint cette semaine ! ' : '') + '</b>' +
+      (streak ? 'Série : ' + streak + ' semaine' + (streak > 1 ? 's' : '') + ' d\'affilée.' : g.ok ? '' : 'Atteins-le pour lancer une série de semaines.') + '</p>'
+      : '<p class="mute" style="margin-top:0">Fixe-toi un objectif hebdomadaire en kilomètres, en dénivelé, ou les deux.</p>') +
+    '<div class="form" style="margin:0"><div><label for="ggk">Km par semaine</label><input id="ggk" type="number" min="0" max="300" step="1" inputmode="numeric" value="' + (set.goalKm || '') + '" placeholder="Ex. 15"></div>' +
+    '<div><label for="ggd">D+ par semaine (m)</label><input id="ggd" type="number" min="0" max="20000" step="50" inputmode="numeric" value="' + (set.goalDp || '') + '" placeholder="Ex. 800"></div></div></div>' +
+    (hist.length ? '<div class="card"><h2>Records</h2><div class="recs">' + RECS.map(([f, l, fm]) => { const r = hist.reduce((a, x) => (+x[f] || 0) > (+a?.[f] || 0) ? x : a, null);
+      return r ? '<div><b>' + fm(r[f]) + '</b>' + l + '<br>' + esc(new Date(r.at).toLocaleDateString('fr-FR', {day:'numeric', month:'short', year:'numeric'})) + '</div>' : ''; }).join('') + '</div></div>' : '');
+}
+$('hgoal').onchange = e => { const v = Math.max(0, Math.round(+e.target.value || 0)) || '';
+  if (e.target.id === 'ggk') set.goalKm = v; else if (e.target.id === 'ggd') set.goalDp = v; else return; saveSet(); renderGoals(); };
+// export TCX (Strava, Garmin Connect…) : un point toutes les 10 s, distance et altitude cumulées depuis la vitesse et la pente
+function tcx(r) {
+  const s = r.samples || [], iso = t => new Date(r.at + t * 1000).toISOString().replace(/\.\d+Z$/, 'Z');
+  let d = 0, z = 0; const pts = s.map((x, k) => { if (k) { const dt = x[0] - s[k - 1][0], v = s[k - 1][1] / 3.6; d += v * dt; z += v * dt * Math.max(0, s[k - 1][2]) / 100; } return [x, d, z]; });
+  const f = d > 0 && r.km > 0 ? r.km * 1000 / d : 1;
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2" xmlns:ns3="http://www.garmin.com/xmlschemas/ActivityExtension/v2">' +
+    '<Activities><Activity Sport="Other"><Id>' + iso(0) + '</Id><Lap StartTime="' + iso(0) + '"><TotalTimeSeconds>' + r.dur + '</TotalTimeSeconds>' +
+    '<DistanceMeters>' + Math.round(r.km * 1000) + '</DistanceMeters><Calories>' + Math.round(r.kcal) + '</Calories>' +
+    (r.hrAvg ? '<AverageHeartRateBpm><Value>' + r.hrAvg + '</Value></AverageHeartRateBpm><MaximumHeartRateBpm><Value>' + r.hrMax + '</Value></MaximumHeartRateBpm>' : '') +
+    '<Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod><Track>' +
+    pts.map(([x, dd, zz]) => '<Trackpoint><Time>' + iso(x[0]) + '</Time><AltitudeMeters>' + (100 + zz).toFixed(1) + '</AltitudeMeters><DistanceMeters>' + (dd * f).toFixed(1) + '</DistanceMeters>' +
+      (x[3] > 0 ? '<HeartRateBpm><Value>' + x[3] + '</Value></HeartRateBpm>' : '') +
+      '<Extensions><ns3:TPX><ns3:Speed>' + (x[1] / 3.6).toFixed(2) + '</ns3:Speed></ns3:TPX></Extensions></Trackpoint>').join('') +
+    '</Track></Lap><Notes>' + esc(r.name + ' · tapis' + (r.load ? ' · lest ' + r.load + ' kg' : '')) + '</Notes></Activity></Activities></TrainingCenterDatabase>';
+}
 function renderHist() {
+  renderGoals();
   if (!hist.length) { $('hbody').innerHTML = '<div class="card"><b>Aucune séance pour l\'instant.</b><p class="mute" style="margin-bottom:0">Chaque séance de plus d\'une minute est enregistrée ici automatiquement, avec sa durée, sa distance, son dénivelé et ses calories.</p></div>'; return; }
   const wk = weekStart(Date.now()), cur = hist.filter(r => r.at >= wk);
   const weeks = Array.from({length:8}, (_, k) => { const d = new Date(wk); d.setDate(d.getDate() - 7 * (7 - k)); return d.getTime(); });
@@ -777,7 +984,7 @@ function renderHist() {
       (r.hrAvg ? '<span>Cœur moyen <b>' + r.hrAvg + '</b> bpm</span><span>Cœur max <b>' + r.hrMax + '</b> bpm</span>' : '') + '</div>' +
       '<svg aria-label="Vitesse, pente et fréquence cardiaque pendant la séance"></svg><div class="row"><div class="legend grow"><span><i style="background:var(--red)"></i>Vitesse</span><span><i style="background:var(--mute)"></i>Pente</span>' +
       (r.hrAvg ? '<span><i style="background:var(--ink)"></i>Cœur</span>' : '') + '</div>' +
-      '<button data-del="' + esc(r.id) + '">Supprimer</button></div></div></details>').join('');
+      '<button data-tcx="' + esc(r.id) + '" title="Fichier pour Strava ou Garmin Connect">TCX</button><button data-del="' + esc(r.id) + '">Supprimer</button></div></div></details>').join('');
 }
 function sessChart(svg, r) {
   const w = svg.clientWidth || 340, h = svg.clientHeight || 140, s = r.samples || [];
@@ -798,7 +1005,10 @@ function sessChart(svg, r) {
     `<text x="${w - 6}" y="${h - 2}" font-size="11" fill="var(--mute)" text-anchor="end">${fmt(T)}</text>`;
 }
 $('hbody').addEventListener('toggle', e => { if (e.target.open) { const r = hist.find(x => x.id === e.target.dataset.id); if (r) sessChart(e.target.querySelector('svg'), r); } }, true);
-$('hbody').onclick = async e => { const b = e.target.closest('button[data-del]'); if (!b) return;
+$('hbody').onclick = async e => {
+  const x = e.target.closest('button[data-tcx]');
+  if (x) { const r = hist.find(h => h.id === x.dataset.tcx); if (r) download('marche-' + new Date(r.at).toLocaleString('sv-SE').slice(0, 16).replace(/\D/g, '') + '.tcx', tcx(r), 'application/vnd.garmin.tcx+xml'); return; }
+  const b = e.target.closest('button[data-del]'); if (!b) return;
   if (!await ask('Supprimer cette séance de l\'historique ?', 'Supprimer')) return;
   hist = hist.filter(r => r.id !== b.dataset.del); saveHist(); renderHist(); };
 $('hexp').onclick = () => {
@@ -827,11 +1037,11 @@ function tick() {
     if (t >= run.nextSample) { run.samples.push([Math.round(t), Math.round(sp * 10) / 10, Math.round(inc * 10) / 10, hr]); run.nextSample = t + 10; } }
   if (k === -1) { stopRun(true); return; }
   if (k !== run.idx) {
-    run.idx = k; const st = p.steps[k]; applyTarget(st.s, st.i);
-    V.say((st.say ? st.say + ' ' : k ? 'Étape ' + (k + 1) + '. ' : '') + phrase(st.s, st.i) + ', pendant ' + minutes(st.d) + '.', k > 0);
+    run.idx = k; const st = p.steps[k]; applyTarget(...tgtOf(p, k));
+    V.say((st.say ? st.say + ' ' : k ? 'Étape ' + (k + 1) + '. ' : '') + phrase(run.s, run.i) + ', pendant ' + minutes(st.d) + '.', k > 0);
     if (k > 0) { beep(2); setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3000); }
   }
-  if (!run.paused) coach(p, k, t);
+  if (!run.paused) { coach(p, k, t); if (run.zr) zoneCtl(p, k, t); if (Date.now() - run.snapAt > 5000) snap(); }
   M.update(); Vd.sync();
   ui();
   run.timer = setTimeout(tick, 250);
@@ -849,7 +1059,9 @@ function ui() {
   $('climb').textContent = Math.round(run.climb) + ' m';
   $('kcal').textContent = Math.round(run.kcal);
   $('steps').textContent = nf(run.steps || 0);
-  const hb = heart(); $('hr').textContent = hb ? hb.v : '–'; $('kcalL').textContent = kcalMode();
+  const hb = heart(), zr = run.on && run.zr; $('kcalL').textContent = kcalMode();
+  $('hr').textContent = hb ? hb.v + (zr ? (hb.v > zr[1] ? ' ▲' : hb.v < zr[0] ? ' ▼' : ' ✓') : '') : '–';
+  $('hrL').textContent = zr ? 'Cœur ' + zr[0] + '–' + zr[1] : 'Cœur';
   $('stp').textContent = (k >= 0 ? k + 1 : '–') + '/' + p.steps.length;
   gaugeUi(p, t, k);
   $('spd').textContent = n1(live.speed ?? (run.on && !run.paused ? run.s : 0));
@@ -867,7 +1079,7 @@ function ui() {
     }
   }
   $('go').textContent = !run.on ? 'Démarrer' : run.paused ? 'Reprendre' : 'Pause';
-  $('halt').disabled = !run.on; $('psel').disabled = $('pload').disabled = run.on;
+  $('halt').disabled = !run.on; $('psel').disabled = $('pload').disabled = $('zsel').disabled = run.on;
   document.body.classList.toggle('running', run.on);
   for (const b of ['sm', 'sp', 'im', 'ip']) $(b).disabled = !run.on || run.paused;
 }
@@ -923,6 +1135,142 @@ function renderSteps() {
   editSummary();
 }
 function editSummary() { if (!edit) return; edit.name = $('pname').value || 'Sans nom'; scene($('pscn'), edit, null); caption($('pcap'), edit); }
+
+/* ---------- générateur de séance ---------- */
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const SAY = {
+  wu:['Échauffement. On démarre en douceur, respire profondément.', 'On se met en route tranquillement. Relâche les épaules.', 'Échauffement : pas souples, regard loin devant.'],
+  cd:['Retour au calme. Ralentis et laisse ton souffle revenir.', 'On termine en douceur. Bravo pour la séance !', 'Récupération : marche tranquille, détends les bras.'],
+  up:['Ça monte ! Petits pas, buste droit.', 'Côte. Pousse sur les talons, ne t\'accroche pas aux barres.', 'La pente arrive. Garde un rythme régulier.'],
+  rec:['Récupération sur le plat. Respire.', 'On souffle un peu avant la prochaine côte.', 'Plat : relâche les épaules et récupère.'],
+  fast:['Accélère ! Marche rapide, bras actifs.', 'Allure vive, allonge le pas.', 'On envoie ! Marche dynamique.'],
+  easy:['On ralentit. Récupère en marchant.', 'Allure tranquille, reprends ton souffle.'],
+  steady:['Allure de croisière. Trouve ton rythme.', 'Rythme régulier, respiration ample.'],
+  top:['Sommet de la séance : la pente la plus forte. Tiens bon !', 'C\'est le plus dur, courage !'],
+};
+const GEN_N = {plat:'Plat varié', cotes:'Côtes', inter:'Intervalles', prog:'Montée progressive'};
+const LVL_N = ['facile', 'moyenne', 'soutenue'];
+function genProg(min, lvl, type) {
+  const L = [{s:4, i:3}, {s:4.6, i:7}, {s:5.2, i:11}][lvl] || {s:4.6, i:7}, st = [];
+  const add = (m, s, i, say = '') => { const d = Math.round(m * 2) * 30; if (d >= 30) st.push({d, s:Math.round(clampS(s) * 10) / 10, i:Math.round(clampI(i)), say}); };
+  const wu = Math.max(3, Math.round(min * .12)), cd = Math.max(3, Math.round(min * .1)); let body = Math.max(4, min - wu - cd);
+  add(wu, L.s - .6, 0, pick(SAY.wu));
+  if (type === 'prog') {   // la pente monte jusqu'aux 2/3 puis redescend
+    const n = Math.max(3, Math.round(body / 4)), m = body / n, peak = Math.round((n - 1) * .65);
+    for (let k = 0; k < n; k++) { const f = k <= peak ? k / Math.max(peak, 1) : 1 - (k - peak) / (n - peak);
+      add(m, L.s - .3 * f, 1 + (L.i + 3) * f, k === 1 ? pick(SAY.up) : k === peak ? pick(SAY.top) : k === peak + 1 ? 'Ça redescend progressivement. Garde la cadence.' : ''); }
+  } else {
+    const blk = {plat:[[5, L.s, 1, SAY.steady], [3, L.s + .5, 0, SAY.fast]], cotes:[[3, L.s - .4, L.i + 2, SAY.up], [2, L.s - .2, 1, SAY.rec]],
+                 inter:[[2, L.s + .7, 1, SAY.fast], [2, L.s - .4, 0, SAY.easy]]}[type] || [[5, L.s, 1, SAY.steady]];
+    for (let k = 0; body > .25; k++) { const [m, sp, i, bank] = blk[k % blk.length], mm = Math.min(m, body); add(mm, sp, i, k < 4 || Math.random() < .35 ? pick(bank) : ''); body -= mm; }
+  }
+  add(cd, L.s - .8, 0, pick(SAY.cd));
+  return {id:'p' + Date.now(), theme:{plat:'cote', cotes:'montagne', inter:'ville', prog:'montagne'}[type] || 'foret', name:(GEN_N[type] || 'Séance') + ' · ' + min + ' min · ' + LVL_N[lvl], steps:st};
+}
+
+/* ---------- import GPX : une vraie randonnée rejouée par la pente du tapis ---------- */
+function parseGpx(text) {
+  const x = new DOMParser().parseFromString(text, 'application/xml');
+  if (x.getElementsByTagName('parsererror').length) throw new Error('fichier GPX illisible');
+  let els = [...x.getElementsByTagNameNS('*', 'trkpt')]; if (!els.length) els = [...x.getElementsByTagNameNS('*', 'rtept')];
+  const pts = []; let lastE = NaN;
+  for (const e of els) { const lat = +e.getAttribute('lat'), lon = +e.getAttribute('lon'); let ele = parseFloat(e.getElementsByTagNameNS('*', 'ele')[0]?.textContent);
+    if (!isFinite(lat) || !isFinite(lon)) continue; if (isFinite(ele)) lastE = ele; else ele = lastE; pts.push([lat, lon, ele]); }
+  if (pts.length < 2) throw new Error('aucun tracé trouvé dans ce fichier');
+  const fe = pts.find(q => isFinite(q[2]));
+  if (!fe) throw new Error('ce tracé n\'a pas d\'altitudes. Exporte-le avec l\'altitude (Komoot, Visorando, Strava et AllTrails le font)');
+  for (const q of pts) { if (isFinite(q[2])) break; q[2] = fe[2]; }
+  const R = 6371000, rad = Math.PI / 180, out = [[0, pts[0][2]]]; let d = 0;
+  for (let k = 1; k < pts.length; k++) { const a = pts[k - 1], b = pts[k], dl = (b[0] - a[0]) * rad, dn = (b[1] - a[1]) * rad;
+    const h = Math.sin(dl / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dn / 2) ** 2; d += 2 * R * Math.asin(Math.min(1, Math.sqrt(h))); out.push([d, b[2]]); }
+  // altitude tous les 50 m, lissée sur 250 m (l'altitude GPS est bruitée)
+  const N = Math.floor(d / 50), z = []; let j = 0;
+  for (let k = 0; k <= N; k++) { const at = k * 50; while (j < out.length - 2 && out[j + 1][0] < at) j++;
+    const [d0, e0] = out[j], [d1, e1] = out[Math.min(j + 1, out.length - 1)]; z.push(e0 + (e1 - e0) * (d1 > d0 ? Math.min(1, Math.max(0, (at - d0) / (d1 - d0))) : 0)); }
+  const zs = z.map((_, k) => { let a = 0, n = 0; for (let i = Math.max(0, k - 2); i <= Math.min(z.length - 1, k + 2); i++) { a += z[i]; n++; } return a / n; });
+  let dp = 0; for (let k = 1; k < zs.length; k++) dp += Math.max(0, zs[k] - zs[k - 1]);
+  const name = (x.getElementsByTagNameNS('*', 'trk')[0] || x.getElementsByTagNameNS('*', 'metadata')[0] || x).getElementsByTagNameNS('*', 'name')[0]?.textContent?.trim() || '';
+  return {z:zs, dist:d, dp, name};
+}
+function gpxProg(g, base, maxMin, name) {
+  if (g.dist < 300 || g.z.length < 3) throw new Error('tracé trop court');
+  let steps;
+  for (const chunk of [4, 6, 8, 12, 20, 30, 50, 80, 120]) {   // en tronçons de 50 m : de 200 m à 6 km
+    steps = [];
+    for (let k = 0; k < g.z.length - 1; k += chunk) {
+      const e = Math.min(k + chunk, g.z.length - 1), len = (e - k) * 50, raw = (g.z[e] - g.z[k]) / len * 100, i = Math.round(clampI(raw)), last = steps.at(-1);
+      if (last && last.i === i) { last.len += len; last.raw = Math.min(last.raw, raw); last.up += Math.max(0, g.z[e] - g.z[k]); }
+      else steps.push({len, i, raw, up:Math.max(0, g.z[e] - g.z[k])});
+    }
+    if (steps.length <= 40) break;
+  }
+  let tot = 0;
+  for (const st of steps) { st.s = Math.round(clampS(Math.max(base * .7, base * (1 - .02 * st.i))) * 10) / 10; st.d = st.len / (st.s / 3.6); tot += st.d; }
+  const f = maxMin > 0 && tot > maxMin * 60 ? maxMin * 60 / tot : 1, out = [];
+  // durées arrondies à 30 s (pas de l'éditeur) ; les tronçons plus courts sont fondus dans le précédent
+  for (const st of steps) { const d = Math.round(st.d * f / 30) * 30, last = out.at(-1);
+    if (d < 30) { if (last) last.d += Math.round(st.d * f / 30) * 30; continue; }
+    out.push({d:Math.max(30, d), s:st.s, i:st.i, say:'', raw:st.raw, rise:st.raw * st.len / 100}); }
+  if (!out.length) throw new Error('tracé trop court');
+  const nm = name || g.name || 'Randonnée importée', set1 = (k, t) => { if (out[k] && !out[k].say) out[k].say = t; };
+  out[0].say = 'Départ de ' + nm + '. ' + sn(Math.round(g.dist / 100) / 10) + ' kilomètres' + (f < 1 ? ', raccourcis à ' + minutes(maxMin * 60) : '') + ', et ' + Math.round(g.dp * f) + ' mètres de dénivelé positif.';
+  const steep = out.reduce((a, x, k) => x.i > out[a].i ? k : a, 0); if (out[steep].i >= 4) set1(steep, 'Le passage le plus raide du parcours : ' + out[steep].i + ' pour cent. Petits pas, buste droit.');
+  let zc = 0, zmax = -Infinity, top = -1; out.forEach((x, k) => { zc += x.rise; if (zc > zmax) { zmax = zc; top = k; } });
+  if (top >= 0 && top < out.length - 1 && out[top + 1].raw < 0) set1(top + 1, 'Tu as atteint le point le plus haut du parcours. Bravo !');
+  const dn = out.findIndex(x => x.raw < -3); if (dn > 0) set1(dn, 'Sur le vrai sentier, ça descend : le tapis reste à plat. Profites-en pour récupérer.');
+  set1(out.length - 1, 'Dernière portion, l\'arrivée approche.');
+  const st = [{d:180, s:Math.round(clampS(base - .6) * 10) / 10, i:0, say:'Échauffement avant le départ de la randonnée.'},
+    ...out.map(({d, s, i, say}) => ({d, s, i, say})), {d:180, s:Math.round(clampS(base - .8) * 10) / 10, i:0, say:'Arrivée ! Retour au calme, bravo pour cette randonnée.'}];
+  return {id:'p' + Date.now(), theme:g.dp / (g.dist / 1000) > 35 ? 'montagne' : 'foret', name:nm.slice(0, 60), steps:st};
+}
+
+/* ---------- plan d'entraînement sur plusieurs semaines ---------- */
+// séances : [durée (min), difficulté 0-2, type du générateur]
+const PLANS = {
+  rando:{n:'Préparer une randonnée en montagne', w:6, d:'3 séances par semaine : montée progressive, endurance à plat et côtes, de plus en plus longues et pentues.',
+    s:w => [[30 + 5 * w, w < 2 ? 0 : 1, 'prog'], [35 + 5 * w, w < 3 ? 0 : 1, 'plat'], [30 + 5 * w, w < 2 ? 0 : w < 4 ? 1 : 2, 'cotes']]},
+  reprise:{n:'Reprise en douceur', w:4, d:'3 séances faciles par semaine, de 20 à 40 minutes.',
+    s:w => [[20 + 5 * w, 0, 'plat'], [20 + 5 * w, 0, 'prog'], [25 + 5 * w, w < 2 ? 0 : 1, 'plat']]},
+  lest:{n:'Marche lestée progressive', w:6, lest:true, d:'3 séances par semaine avec ton lest, qui augmente d\'1 kg chaque semaine à partir du lest de départ.',
+    s:w => [[35 + 3 * w, 1, 'plat'], [30 + 3 * w, w < 3 ? 0 : 1, 'cotes'], [40 + 3 * w, 0, 'prog']]},
+};
+let plan = load('tapis.plan.v1', null);   // {id, start (lundi de la 1re semaine), load0, done:['semaine-séance']}
+if (plan && !PLANS[plan.id]) plan = null;
+const savePlan = () => save('tapis.plan.v1', plan);
+const planNext = () => { if (!plan) return null; const P = PLANS[plan.id], w = Math.round((weekStart(Date.now()) - plan.start) / 6048e5);
+  if (w >= P.w) return {P, w, end:true};
+  const ss = P.s(w); return {P, w, ss, idx:ss.findIndex((_, k) => !plan.done.includes(w + '-' + k)), load:P.lest ? (plan.load0 || 5) + w : null}; };
+const sessName = ([m, l, t]) => GEN_N[t] + ' · ' + m + ' min · ' + LVL_N[l];
+function planDone(key) { if (plan && !plan.done.includes(key)) { plan.done.push(key); savePlan(); renderToday(); } }
+function preparePlan() {
+  const n = planNext(); if (!n || n.end || n.idx < 0) return;
+  const g = genProg(...n.ss[n.idx]); g.id = 'plan'; g.planKey = n.w + '-' + n.idx; g.name = 'Plan S' + (n.w + 1) + ' · ' + g.name;
+  const k = progs.findIndex(p => p.id === 'plan'); if (k >= 0) progs[k] = g; else progs.unshift(g); saveProgs();
+  if (n.load != null) { set.load = n.load; $('pload').value = n.load; saveSet(); }
+  fillSelect(); $('psel').value = 'plan'; $('psel').onchange(); showView('run');
+}
+function renderToday() {
+  const n = planNext(), el = $('today'); el.hidden = !n;
+  if (!n) return;
+  el.innerHTML = n.end ? '<span class="grow"><b>Plan terminé, bravo !</b> Choisis un nouveau plan dans l\'onglet Parcours.</span>'
+    : n.idx < 0 ? '<span class="grow"><b>Semaine ' + (n.w + 1) + ' du plan bouclée !</b> La suite lundi.</span>'
+    : '<span class="grow">Plan · semaine ' + (n.w + 1) + '/' + n.P.w + ' · séance ' + (n.idx + 1) + '/' + n.ss.length + '<br><b>' + esc(sessName(n.ss[n.idx])) + '</b>' +
+      (n.load != null ? ' · lest ' + n0(n.load) + ' kg' : '') + '</span><button class="pri" data-prep="1">Préparer</button>';
+}
+function renderPlan() {
+  const n = planNext(), el = $('plan');
+  if (!n) { el.innerHTML = '<h2>Plan d\'entraînement</h2><p class="mute" style="margin-top:0">Un programme sur plusieurs semaines : l\'appli te propose à chaque fois la prochaine séance, et la coche quand tu l\'as faite.</p>' +
+      '<div class="form"><div><label for="plsel">Plan</label><select id="plsel">' + Object.entries(PLANS).map(([k, P]) => '<option value="' + k + '">' + esc(P.n) + ' (' + P.w + ' sem.)</option>').join('') + '</select></div>' +
+      '<div id="pll0"><label for="plload">Lest de départ (kg)</label><input id="plload" type="number" min="1" max="40" step="0.5" inputmode="decimal" value="' + (set.load || 5) + '"></div></div>' +
+      '<p class="mute" id="pldesc"></p><button class="pri" data-plgo="1">Commencer cette semaine</button>';
+    const sync = () => { const P = PLANS[$('plsel').value]; $('pldesc').textContent = P.d; $('pll0').hidden = !P.lest; };
+    $('plsel').onchange = sync; sync(); return; }
+  el.innerHTML = '<h2>Plan : ' + esc(n.P.n) + '</h2>' +
+    (n.end ? '<p><b>Plan terminé, bravo !</b> ' + plan.done.length + ' séances faites.</p>'
+      : '<p class="mute" style="margin:0">Semaine ' + (n.w + 1) + ' sur ' + n.P.w + (n.load != null ? ' · lest conseillé ' + n0(n.load) + ' kg' : '') + '</p><ul class="plweek">' +
+        n.ss.map((x, k) => '<li class="' + (plan.done.includes(n.w + '-' + k) ? 'ok' : k === n.idx ? 'nx' : '') + '">' + esc(sessName(x)) + '</li>').join('') + '</ul>') +
+    '<div class="row">' + (!n.end && n.idx >= 0 ? '<button class="pri grow" data-prep="1">Préparer la prochaine séance</button>' : '') + '<button data-plstop="1">' + (n.end ? 'Choisir un autre plan' : 'Arrêter le plan') + '</button></div>';
+}
 
 /* ---------- médias : stockage (fichiers dans IndexedDB, descriptions dans localStorage) ---------- */
 const DB = { db:null,
@@ -1145,7 +1493,7 @@ const showView = v => {
   for (const x of ['run', 'prog', 'media', 'hist', 'dev']) $('v-' + x).hidden = x !== v;
   if (v === 'media') renderMedia();
   if (v === 'hist') renderHist();
-  if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; renderList(); }
+  if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = true; renderPlan(); renderList(); }
   if (v === 'run') ui();
   scrollTo(0, 0);
 };
@@ -1161,7 +1509,15 @@ $('psel').onchange = () => { save('tapis.last', $('psel').value); fillMediaSelec
   $('stepnow').textContent = 'Prêt. Appuie sur Démarrer.'; ui(); };
 
 $('bconn').onclick = connect; $('bsim').onclick = startSim; $('bdisc').onclick = disconnect;
-$('bcopy').onclick = async () => { try { await navigator.clipboard.writeText(logEl.textContent); $('bcopy').textContent = 'Copié'; } catch { $('bcopy').textContent = 'Échec'; }
+const logText = () => 'Mon tapis · appli ' + APP_V + ' · ' + navigator.userAgent + '\n' + logEl.textContent;
+$('bshare').onclick = async () => {
+  const f = new File([logText()], 'journal-tapis.txt', {type:'text/plain'});
+  if (navigator.canShare?.({files:[f]})) { try { await navigator.share({files:[f], title:'Journal du tapis'}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  download('journal-tapis.txt', logText(), 'text/plain');
+};
+$('bclr').onclick = () => { logEl.textContent = ''; save('tapis.log.v1', ''); };
+$('ldiag').checked = set.diag; $('ldiag').onchange = e => { set.diag = e.target.checked; saveSet(); log('Journal détaillé ' + (set.diag ? 'activé' : 'désactivé')); };
+$('bcopy').onclick = async () => { try { await navigator.clipboard.writeText(logText()); $('bcopy').textContent = 'Copié'; } catch { $('bcopy').textContent = 'Échec'; }
   setTimeout(() => $('bcopy').textContent = 'Copier', 1500); };
 
 $('lsmin').value = set.smin; $('lsmax').value = set.smax; $('limax').value = set.imax; $('lbeep').checked = set.beep;
@@ -1175,8 +1531,26 @@ $('pload').onchange = e => { set.load = Math.min(60, Math.max(0, Math.round((+St
 $('lweight').value = set.weight;
 $('lweight').onchange = e => { set.weight = Math.min(250, Math.max(30, +e.target.value || 70)); e.target.value = set.weight; saveSet(); };
 $('lsex').value = set.sex; $('lage').value = set.age; $('lheight').value = set.height;
-$('lsex').onchange = e => { set.sex = e.target.value; saveSet(); };
-$('lage').onchange = e => { const v = Math.round(+e.target.value); set.age = v >= 12 && v <= 100 ? v : ''; e.target.value = set.age; saveSet(); };
+$('lsex').onchange = e => { set.sex = e.target.value; saveSet(); kcalNote(); };
+$('lage').onchange = e => { const v = Math.round(+e.target.value); set.age = v >= 12 && v <= 100 ? v : ''; e.target.value = set.age; saveSet(); fillZones(); kcalNote(); };
+// calories et zones cardio
+const kcalNote = () => { $('kcalnote').textContent = (set.kcalM === 'cardio'
+  ? 'Avec une fréquence cardiaque, formule de Keytel (sexe, âge, poids requis) ; sinon formule de marche. Elle surestime souvent la marche lente.'
+  : 'Formule de marche de l\'ACSM : vitesse, pente, poids + lest, avec ton métabolisme de repos (Mifflin-St Jeor) si le profil est complet. La plus fiable pour la marche.') +
+  ' FC max ' + (set.hrmax > 0 ? 'saisie' : hrMax() ? 'estimée à ' + hrMax() + ' (208 − 0,7 × âge)' : 'inconnue : renseigne ton âge') + '. Ce sont des estimations.'; };
+function fillZones() {
+  const opt = (v, t, dis) => '<option value="' + v + '"' + (dis ? ' disabled' : '') + '>' + esc(t) + '</option>';
+  $('zsel').innerHTML = opt('', 'Libre (pas de régulation)') + Object.entries(ZONES).map(([k, z]) => { const r = zoneRange(k);
+    return opt(k, z[2] + (r ? ' · ' + r[0] + '–' + r[1] : ' (renseigne ton âge)'), !r); }).join('') +
+    opt('perso', 'Zone perso' + (zoneRange('perso') ? ' · ' + set.zlo + '–' + set.zhi : ' (à régler, onglet Tapis)'), !zoneRange('perso'));
+  if (!zoneRange(set.zone)) set.zone = '';
+  $('zsel').value = set.zone;
+}
+$('zsel').onchange = e => { set.zone = e.target.value; saveSet(); };
+$('lkcal').value = set.kcalM; $('lkcal').onchange = e => { set.kcalM = e.target.value; saveSet(); kcalNote(); };
+$('lhrmax').value = set.hrmax; $('lzlo').value = set.zlo; $('lzhi').value = set.zhi;
+$('lhrmax').onchange = e => { const v = Math.round(+e.target.value); set.hrmax = v >= 120 && v <= 230 ? v : ''; e.target.value = set.hrmax; saveSet(); fillZones(); kcalNote(); };
+for (const [id, f] of [['lzlo', 'zlo'], ['lzhi', 'zhi']]) $(id).onchange = e => { const v = Math.round(+e.target.value); set[f] = v >= 60 && v <= 230 ? v : ''; e.target.value = set[f]; saveSet(); fillZones(); };
 $('lheight').onchange = e => { const v = Math.round(+e.target.value); set.height = v >= 120 && v <= 230 ? v : ''; e.target.value = set.height; saveSet(); };
 
 // ceinture cardio / montre : service Bluetooth standard "Heart Rate" (0x180D)
@@ -1242,6 +1616,48 @@ $('pcancel').onclick = () => { $('plistWrap').hidden = false; $('peditWrap').hid
 $('pdel').onclick = async () => { if (!await ask('Supprimer « ' + edit.name + ' » ?', 'Supprimer')) return;
   progs = progs.filter(p => p.id !== edit.id); if (!progs.length) progs = [...PARCOURS(), ...BASIC()]; saveProgs(); fillSelect(); $('pcancel').onclick(); renderList(); };
 
+// générateur, GPX, plan
+$('pgenb').onclick = () => { $('pgen').hidden = false; $('pgpx').hidden = true; $('pgen').scrollIntoView({block:'nearest'}); };
+$('gno').onclick = () => $('pgen').hidden = true;
+$('ggo').onclick = () => { const m = Math.min(180, Math.max(10, Math.round(+$('gmin').value || 40))); $('pgen').hidden = true;
+  openEdit(genProg(m, +$('glvl').value, $('gtype').value)); };
+let gpxCur = null;
+const gpxEst = () => { if (!gpxCur) return; const sp = Math.min(8, Math.max(2, +$('xspd').value || 4.5));
+  $('gpxinfo').textContent = n1(gpxCur.dist / 1000) + ' km · D+ ' + nf(gpxCur.dp) + ' m · environ ' + hm(gpxCur.dist / (sp / 3.6) * 1.08) + ' à ' + n1(sp) + ' km/h sur le tapis.'; };
+$('gpxf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { gpxCur = parseGpx(await f.text()); } catch (err) { gpxCur = null; ask('Import impossible : ' + err.message + '.', 'OK', null); return; }
+  $('xname').value = (gpxCur.name || f.name.replace(/\.[^.]+$/, '')).slice(0, 60); $('pgpx').hidden = false; $('pgen').hidden = true; gpxEst(); $('pgpx').scrollIntoView({block:'nearest'}); };
+$('xspd').oninput = gpxEst;
+$('xno').onclick = () => $('pgpx').hidden = true;
+$('xgo').onclick = () => { if (!gpxCur) return;
+  try { const p = gpxProg(gpxCur, Math.min(8, Math.max(2, +$('xspd').value || 4.5)), Math.max(0, +$('xmax').value || 0), $('xname').value.trim()); $('pgpx').hidden = true; openEdit(p); }
+  catch (err) { ask('Import impossible : ' + err.message + '.', 'OK', null); } };
+$('plan').onclick = async e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.plgo) { const id = $('plsel').value; plan = {id, start:weekStart(Date.now()), load0:PLANS[id].lest ? Math.max(1, +$('plload').value || 5) : 0, done:[]}; savePlan(); renderPlan(); renderToday(); }
+  if (b.dataset.prep) preparePlan();
+  if (b.dataset.plstop && (planNext()?.end || await ask('Arrêter le plan en cours ? Les séances déjà faites restent dans l\'historique.', 'Arrêter'))) { plan = null; savePlan(); renderPlan(); renderToday(); } };
+$('today').onclick = e => { if (e.target.closest('button[data-prep]')) preparePlan(); };
+
+// sauvegarde complète dans un fichier JSON, et restauration par fusion
+$('bkexp').onclick = () => {
+  const d = {app:'tapis', v:1, at:new Date().toISOString(), settings:set, programs:progs, history:hist, plan, media:media.filter(m => m.type === 'yt')};
+  download('tapis-sauvegarde-' + new Date().toLocaleDateString('sv-SE') + '.json', JSON.stringify(d), 'application/json');
+  set.lastBackup = Date.now(); saveSet(); bkStat();
+};
+const bkStat = () => $('bkstat').textContent = set.lastBackup ? 'Dernier export : ' + new Date(set.lastBackup).toLocaleDateString('fr-FR') : 'Jamais exporté';
+$('bkimpf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let d; try { d = JSON.parse(await f.text()); if (d.app !== 'tapis') throw 0; } catch { ask('Ce fichier n\'est pas une sauvegarde de l\'appli.', 'OK', null); return; }
+  const nh = (d.history || []).filter(r => r?.id && !hist.some(x => x.id === r.id)).length;
+  if (!await ask('Restaurer cette sauvegarde ? ' + nh + ' séance(s) et ' + (d.programs || []).length + ' parcours. Rien n\'est effacé : les séances et parcours du fichier s\'ajoutent aux tiens, et ses réglages remplacent les actuels.', 'Restaurer')) return;
+  for (const r of d.history || []) if (r?.id && !hist.some(x => x.id === r.id)) hist.push(r);
+  hist.sort((a, b) => b.at - a.at); saveHist();
+  for (const p of d.programs || []) { if (!p?.id || !Array.isArray(p.steps)) continue; const k = progs.findIndex(x => x.id === p.id); if (k >= 0) progs[k] = p; else progs.push(p); } saveProgs();
+  for (const m of d.media || []) if (m?.id && m.type === 'yt' && !media.some(x => x.id === m.id)) media.push(m); saveMedia();
+  if (d.plan && !plan && PLANS[d.plan.id]) { plan = d.plan; savePlan(); }
+  if (d.settings) { Object.assign(set, d.settings); saveSet(); }
+  location.reload();
+};
+
 document.addEventListener('visibilitychange', async () => {
   if (run.on && document.visibilityState === 'visible') try { run.wake = await navigator.wakeLock?.request('screen'); } catch {} });
 
@@ -1252,8 +1668,13 @@ if (!navigator.bluetooth) {
     : 'Ce navigateur ne gère pas le Bluetooth web. Utilise Chrome ou Edge (Android, Windows, Mac), sur une adresse en https. Le simulateur fonctionne quand même.';
 }
 setConn('', 'Non connecté');
+fillZones(); kcalNote(); bkStat();
 fillSelect();
 fillMediaSelects();
+renderToday();
+navigator.storage?.persist?.();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(e => log('Mode hors ligne indisponible :', e.message));
+recover();
 }
 </script>
 </body>
