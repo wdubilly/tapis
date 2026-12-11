@@ -1,12 +1,26 @@
 # Mon tapis
 
-Application web pour piloter un tapis de marche en Bluetooth (testée en simulateur, conçue pour le **KZYNTH KT-S4**, appli d'origine FitShow) avec des parcours illustrés et commentés à la voix.
+Application web pour piloter un tapis de marche en Bluetooth avec des parcours illustrés et commentés à la voix. Voir [Compatibilité](#compatibilité).
 
 **Ouvrir l'appli : https://wdubilly.github.io/tapis/**
 
 ---
 
 ## Guide d'utilisation
+
+### Compatibilité
+
+**Tapis**
+
+| Protocole Bluetooth | Support | Remarque |
+|---|---|---|
+| **FTMS** (service standard `0x1826`) | Prévu pour tous les tapis qui le diffusent | Protocole prioritaire s'il est présent |
+| **Propriétaire** (service `0xFFF0`) | **Expérimental** | Pouls non confirmé |
+| Autre | Non supporté | L'appli affiche « Aucun protocole connu » : envoie le journal détaillé |
+
+Testée en **mode simulateur** et sur un tapis réel, où elle fonctionne très bien. Les limites de vitesse et de pente (défaut : 1 à 12 km/h, 0 à 15 %) se règlent dans l'onglet Tapis.
+
+**Capteur cardio** : toute ceinture ou montre qui diffuse le service standard Heart Rate (`0x180D`).
 
 ### Sur quel téléphone ?
 
@@ -20,9 +34,9 @@ Sur Android, menu ⋮ → **Ajouter à l'écran d'accueil** : l'appli s'ouvre al
 
 ### Première connexion
 
-1. **Ferme l'appli FitShow** : le tapis n'accepte qu'un seul appareil à la fois.
+1. Le tapis n'accepte qu'un seul appareil à la fois.
 2. Onglet **Tapis** → **Connecter le tapis** → choisis ton tapis dans la liste.
-3. Le protocole détecté s'affiche (FTMS ou FitShow).
+3. Le protocole détecté s'affiche (FTMS ou propriétaire).
 4. Ne connecte **pas** le tapis depuis les réglages Bluetooth du téléphone : uniquement depuis l'appli.
 
 Pas de tapis sous la main ? **Mode simulateur** pour tout essayer.
@@ -124,7 +138,7 @@ Application monofichier (`index.html`, HTML + CSS + JS sans dépendance), héber
 - Treadmill Data `0x2ACD` : lecture selon les bits de drapeaux (vitesse, distance, pente, pouls…).
 - Lus au démarrage : plages de vitesse `0x2AD4` et de pente `0x2AD5`, statut `0x2ADA`.
 
-**FitShow** (service propriétaire `0xFFF0`) — **expérimental**, d'après l'appli open source QZ.
+**Protocole propriétaire** (service `0xFFF0`) — **expérimental**, d'après l'appli open source QZ.
 - Trame : `02 [données] xor 03`.
 - Interrogation de l'état `[51]` toutes les 700 ms ; infos `[50 00]`.
 - Démarrer `[53 01]`, consigne `[53 02 vitesse×10 pente]`, stop `[53 03]`.
