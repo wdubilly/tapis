@@ -91,6 +91,35 @@ label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16
 .step .say{grid-column:2/-1}
 .step .act{display:flex;gap:4px}.step .act button{padding:0 10px;min-width:44px}
 @media(max-width:560px){.step{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.step .act{grid-column:2/-1}.step .act button{flex:1}}
+.hbtn{background:none;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);width:44px;padding:0;font-size:20px}
+/* paysage (téléphone couché sur la console) : 3 colonnes, tout visible sans défiler */
+@media (orientation:landscape) and (max-height:620px) and (min-width:600px){
+  header{padding:6px 16px}h1{font-size:18px}
+  body{padding-bottom:50px}
+  nav button{min-height:46px}
+  main{max-width:none;padding:10px 12px}
+  #v-run{display:grid;gap:10px;align-items:start;
+    grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);
+    grid-template-areas:"sel sel sel" "vis clock spd" "mbar gauge inc" "say gauge inc" "ctl gauge inc"}
+  #v-run > .row:first-child{grid-area:sel;margin:0!important}
+  #scnWrap,#vwrap{grid-area:vis;margin:0}
+  #scnWrap svg{height:min(190px,40vh)}
+  #mbar{grid-area:mbar;margin:0}
+  #stepnow{grid-area:say;margin:0;min-height:0;font-size:14px}
+  .ctl{grid-area:ctl;margin:0;align-self:end}.ctl button{min-height:48px}
+  #v-run > p.mute{display:none}
+  .now{display:contents}
+  .clock{grid-area:clock}.gauge{grid-area:gauge}#tspd{grid-area:spd}#tinc{grid-area:inc}
+  .clock{gap:2px 10px}.clock .big{font-size:clamp(28px,9vh,52px)}
+  .stats{gap:2px 12px}.stats b{font-size:15px}.tile .t{font-size:12px}
+  .tl{height:18px}
+  .tile{padding:8px 12px}
+  .tile .big{font-size:clamp(30px,10vh,52px)}
+  .gauge{gap:12px}.gauge svg{width:min(118px,28vh)}.gauge .gi b{font-size:17px}.gauge .gi .nx{font-size:13px;margin-top:2px}
+  .adj{margin-top:4px}.adj button{min-height:44px}
+  body.running header,body.running nav,body.running #v-run > .row:first-child{display:none}
+  body.running{padding-bottom:0}body.running main{padding-top:8px;padding-bottom:8px}
+}
 /* historique */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
 .kpis div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
@@ -143,6 +172,7 @@ dialog::backdrop{background:#0008}
 <header>
   <span class="dot" id="cdot"></span>
   <h1>Mon tapis</h1>
+  <button class="hbtn" id="bfull" aria-label="Plein écran (paysage)" title="Plein écran">⤢</button>
   <span id="cstat">Non connecté</span>
 </header>
 
@@ -193,13 +223,13 @@ dialog::backdrop{background:#0008}
       </svg>
       <div class="gi" id="gi"></div>
     </div>
-    <div class="tile">
+    <div class="tile" id="tspd">
       <div class="t">Vitesse</div>
       <div><span class="big" id="spd">0,0</span><span class="u">km/h</span></div>
       <div class="tg" id="spdT">cible –</div>
       <div class="adj"><button id="sm" aria-label="Moins vite">−</button><button id="sp" aria-label="Plus vite">+</button></div>
     </div>
-    <div class="tile">
+    <div class="tile" id="tinc">
       <div class="t">Inclinaison</div>
       <div><span class="big" id="inc">0</span><span class="u">%</span></div>
       <div class="tg" id="incT">cible –</div>
@@ -838,6 +868,7 @@ function ui() {
   }
   $('go').textContent = !run.on ? 'Démarrer' : run.paused ? 'Reprendre' : 'Pause';
   $('halt').disabled = !run.on; $('psel').disabled = $('pload').disabled = run.on;
+  document.body.classList.toggle('running', run.on);
   for (const b of ['sm', 'sp', 'im', 'ip']) $(b).disabled = !run.on || run.paused;
 }
 // segments de la frise : largeur = durée, hauteur = pente (si tall), remplissage = temps écoulé dans l'étape
@@ -1101,6 +1132,12 @@ $('mnext').onclick = () => M.skip();
 $('vfull').onclick = () => { const w = $('vwrap'), on = !w.classList.contains('theater'); w.classList.toggle('theater', on);
   if (on) w.requestFullscreen?.().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('vwrap').classList.remove('theater'); });
+// plein écran de toute l'appli + verrouillage en paysage (Android ; sur iPhone, tourner le téléphone suffit)
+if (!document.documentElement.requestFullscreen) $('bfull').hidden = true;
+$('bfull').onclick = async () => {
+  if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+  try { await document.documentElement.requestFullscreen(); await screen.orientation?.lock?.('landscape'); } catch {}
+};
 
 /* ---------- événements ---------- */
 const showView = v => {
