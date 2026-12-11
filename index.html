@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon tapis</title>
+<meta name="claude:search" content="Application web pour piloter un tapis de course en Bluetooth (FTMS ou FitShow) avec des programmes de marche personnalisés. On crée des séances par étapes de durée, vitesse et inclinaison, puis la page règle le tapis automatiquement. Écran de séance sombre façon tableau de bord, avec profil de la séance et grandes valeurs lisibles en marchant.">
+<meta name="theme-color" content="#16191c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#eef1f3,#20252a);--ink:light-dark(#0b0d0e,#f2f4f5);
+--mute:light-dark(#4d565e,#9aa4ad);--line:light-dark(#b9c1c8,#323a41);--red:#e8251a;
+--bar:light-dark(#0b0d0e,#f2f4f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:22px}h2{font-size:20px;margin:0 0 12px}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--ink);color:var(--bg)}
+header h1{flex:1}
+.dot{width:12px;height:12px;border-radius:50%;background:#7b848c;flex:none}
+.dot.on{background:#4cc471}.dot.sim{background:#e0a21a}
+#cstat{font-size:14px}
+main{max-width:900px;margin:0 auto;padding:16px}
+section[hidden],[hidden]{display:none!important}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.stop{background:var(--red);color:#fff;border-color:var(--red)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;width:100%}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+.mute{color:var(--mute);font-size:14px}
+.warn{background:var(--red);color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:14px;font-weight:600}
+.note{border-left:4px solid var(--red);padding:8px 12px;background:var(--bg);font-size:14px}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile .big{font-size:clamp(40px,13vw,64px);font-variant-numeric:tabular-nums}
+.tile .u{font-size:15px;color:var(--mute);margin-left:4px;font-family:Inter,sans-serif;font-weight:500}
+.tile .t{font-size:13px;color:var(--mute)}
+.tile .tg{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.adj{display:flex;gap:8px;margin-top:8px}.adj button{flex:1;padding:0;font-size:22px}
+.clock{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+.clock .big{font-size:clamp(48px,17vw,88px)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.stats b{display:block;font-size:20px;font-family:"Inter Tight",sans-serif}
+.prof{position:relative;display:flex;align-items:flex-end;gap:2px;height:110px;margin:22px 0 6px}
+.prof div.s{background:var(--bar);opacity:.8;border-radius:3px 3px 0 0;position:relative;display:flex;justify-content:center}
+.prof div.s span{position:absolute;bottom:100%;font-size:11px;color:var(--mute);white-space:nowrap}
+.prof div.s.cur{background:var(--red);opacity:1}
+.prof .cursor{position:absolute;top:-6px;bottom:0;width:2px;background:var(--red);pointer-events:none}
+.stepnow{font-size:15px;min-height:46px}.stepnow b{font-family:"Inter Tight",sans-serif}
+.ctl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.ctl button{min-height:56px;font-size:18px}
+.plist{display:grid;gap:10px}
+.pitem{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0}
+.pitem .grow b{display:block}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin:0}
+.step .n{font-weight:700;padding-bottom:12px;color:var(--mute)}
+.step .act{display:flex;gap:4px}.step .act button{padding:0 10px;min-width:44px}
+@media(max-width:560px){.step{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.step .act{grid-column:2/-1}.step .act button{flex:1}}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;border-radius:0;color:var(--bg);opacity:.6;min-height:60px}
+nav button[aria-current=true]{opacity:1;box-shadow:inset 0 3px 0 var(--red)}
+#log{font:12px/1.4 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.svc{font-size:14px;padding-left:20px}.svc li{margin:2px 0;overflow-wrap:anywhere}
+dialog{border:0;border-radius:12px;background:var(--panel);color:var(--ink);max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:#0008}
+@media(prefers-reduced-motion:no-preference){.prof .cursor{transition:left .25s linear}}
+</style>
+</head>
+<body>
+<header>
+  <span class="dot" id="cdot"></span>
+  <h1>Mon tapis</h1>
+  <span id="cstat">Non connecté</span>
+</header>
+
+<main>
+<div id="nobt" class="warn" hidden></div>
+<div id="lost" class="warn" hidden>Connexion au tapis perdue. La séance est en pause. Reconnecte-toi depuis l'onglet Tapis.</div>
+
+<section id="v-run">
+  <div style="margin-bottom:12px"><label for="psel">Programme</label><select id="psel"></select></div>
+  <div class="now">
+    <div class="tile clock">
+      <div><div class="t">Temps restant</div><div class="big" id="rem">00:00</div></div>
+      <div class="stats">
+        <div><span class="t">Écoulé</span><b id="ela">00:00</b></div>
+        <div><span class="t">Distance</span><b id="dist">0,00 km</b></div>
+        <div><span class="t">Étape</span><b id="stp">–</b></div>
+      </div>
+    </div>
+    <div class="tile">
+      <div class="t">Vitesse</div>
+      <div><span class="big" id="spd">0,0</span><span class="u">km/h</span></div>
+      <div class="tg" id="spdT">cible –</div>
+      <div class="adj"><button id="sm" aria-label="Moins vite">−</button><button id="sp" aria-label="Plus vite">+</button></div>
+    </div>
+    <div class="tile">
+      <div class="t">Inclinaison</div>
+      <div><span class="big" id="inc">0</span><span class="u">%</span></div>
+      <div class="tg" id="incT">cible –</div>
+      <div class="adj"><button id="im" aria-label="Moins de pente">−</button><button id="ip" aria-label="Plus de pente">+</button></div>
+    </div>
+  </div>
+  <div class="prof" id="prof"></div>
+  <div class="stepnow" id="stepnow">Choisis un programme puis appuie sur Démarrer.</div>
+  <div class="ctl">
+    <button class="pri" id="go">Démarrer</button>
+    <button class="stop" id="halt" disabled>Stop</button>
+  </div>
+  <p class="mute">Garde toujours la clé de sécurité du tapis attachée. Le bouton Stop de l'appli ne remplace pas l'arrêt d'urgence physique.</p>
+</section>
+
+<section id="v-prog" hidden>
+  <div id="plistWrap">
+    <div class="row" style="margin-bottom:12px"><h2 class="grow" style="margin:0">Programmes</h2><button class="pri" id="pnew">Nouveau</button></div>
+    <div class="plist" id="plist"></div>
+  </div>
+  <div id="peditWrap" hidden>
+    <div class="card">
+      <label for="pname">Nom du programme</label>
+      <input id="pname" maxlength="60">
+      <div class="prof" id="pprof"></div>
+      <div class="mute" id="psum"></div>
+    </div>
+    <div class="steps" id="psteps"></div>
+    <div class="row" style="margin:12px 0"><button id="padd">Ajouter une étape</button></div>
+    <div class="row">
+      <button class="pri grow" id="psave">Enregistrer</button>
+      <button id="pcancel">Annuler</button>
+      <button id="pdel" class="stop">Supprimer</button>
+    </div>
+  </div>
+</section>
+
+<section id="v-dev" hidden>
+  <div class="card">
+    <h2>Connexion</h2>
+    <p class="mute" style="margin-top:0">Ferme l'appli FitShow avant de te connecter : le tapis n'accepte qu'un seul appareil à la fois.</p>
+    <div class="row">
+      <button class="pri" id="bconn">Connecter le tapis</button>
+      <button id="bsim">Mode simulateur</button>
+      <button id="bdisc" disabled>Déconnecter</button>
+    </div>
+    <div id="proto" style="margin-top:12px"></div>
+    <ul class="svc" id="svcs"></ul>
+  </div>
+  <div class="card">
+    <h2>Limites de sécurité</h2>
+    <div class="row">
+      <div class="grow"><label for="lsmin">Vitesse min (km/h)</label><input id="lsmin" type="number" step="0.1" inputmode="decimal"></div>
+      <div class="grow"><label for="lsmax">Vitesse max (km/h)</label><input id="lsmax" type="number" step="0.1" inputmode="decimal"></div>
+      <div class="grow"><label for="limax">Inclinaison max (%)</label><input id="limax" type="number" step="1" inputmode="numeric"></div>
+    </div>
+    <p class="mute">Toute commande hors de ces limites est ramenée dans la plage avant d'être envoyée. KT-S4 : 1 à 12 km/h, 0 à 15 %.</p>
+    <label class="row" style="color:var(--ink);font-size:16px"><input type="checkbox" id="lbeep" style="width:auto;min-height:0"> Bip et vibration à chaque changement d'étape</label>
+  </div>
+  <div class="card">
+    <div class="row" style="margin-bottom:8px"><h2 class="grow" style="margin:0">Journal Bluetooth</h2><button id="bcopy">Copier</button></div>
+    <div id="log" aria-live="off"></div>
+  </div>
+</section>
+</main>
+
+<nav>
+  <button data-v="run" aria-current="true">Séance</button>
+  <button data-v="prog" aria-current="false">Programmes</button>
+  <button data-v="dev" aria-current="false">Tapis</button>
+</nav>
+
+<dialog id="dlg"><p id="dlgt"></p><div class="row"><button class="pri grow" id="dlgok">OK</button><button class="grow" id="dlgno">Annuler</button></div></dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return (h ? h + ':' + String(m).padStart(2,'0') : String(m).padStart(2,'0')) + ':' + String(x).padStart(2,'0'); };
+const n1 = v => (+v).toLocaleString('fr-FR', {minimumFractionDigits:1, maximumFractionDigits:1});
+const n0 = v => (+v).toLocaleString('fr-FR', {maximumFractionDigits:1});
+
+/* ---------- stockage ---------- */
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const S = n => ({d:n[0]*60, s:n[1], i:n[2]});
+const DEFAULTS = () => [
+  {id:'p1', name:'Marche douce · 30 min', steps:[[5,3.5,0],[20,4.5,2],[5,3.5,0]].map(S)},
+  {id:'p2', name:'Collines · 35 min', steps:[[5,4,0],[3,4.8,6],[2,5,1],[3,4.8,8],[2,5,1],[3,4.5,10],[2,5,1],[3,4.5,12],[2,5,1],[3,4.8,6],[2,5,1],[4,3.8,0]].map(S)},
+  {id:'p3', name:'Pente 12 % · 30 min', steps:[[3,4,3],[24,4.8,12],[3,4,0]].map(S)},
+  {id:'p4', name:'Marche rapide intervalles · 25 min', steps:[[4,4.5,1],[2,6,1],[2,4.5,1],[2,6.2,1],[2,4.5,1],[2,6.4,1],[2,4.5,1],[2,6.5,1],[2,4.5,1],[5,4,0]].map(S)},
+];
+let progs = load('tapis.programs.v1', null) || DEFAULTS();
+const set = Object.assign({smin:1, smax:12, imax:15, beep:true}, load('tapis.settings.v1', {}));
+const saveProgs = () => save('tapis.programs.v1', progs);
+const saveSet = () => save('tapis.settings.v1', set);
+const clampS = v => Math.min(set.smax, Math.max(set.smin, +v || 0));
+const clampI = v => Math.min(set.imax, Math.max(0, +v || 0));
+const total = p => p.steps.reduce((a, s) => a + s.d, 0);
+
+/* ---------- journal ---------- */
+const logEl = $('log');
+const log = (...a) => { logEl.textContent += new Date().toLocaleTimeString('fr-FR') + '  ' + a.join(' ') + '\n'; logEl.scrollTop = logEl.scrollHeight; };
+const hex = v => [...new Uint8Array(v.buffer || v, v.byteOffset || 0, v.byteLength)].map(b => b.toString(16).padStart(2,'0')).join(' ');
+
+/* ---------- dialogue ---------- */
+const ask = (txt, ok = 'OK', cancel = 'Annuler') => new Promise(res => {
+  $('dlgt').textContent = txt; $('dlgok').textContent = ok; $('dlgno').textContent = cancel || ''; $('dlgno').hidden = !cancel;
+  const d = $('dlg'); d.showModal();
+  $('dlgok').onclick = () => { d.close(); res(true); }; $('dlgno').onclick = () => { d.close(); res(false); };
+});
+
+/* ---------- bip ---------- */
+let actx = null;
+const beep = (n = 2) => { if (!set.beep) return; try {
+  actx ||= new (window.AudioContext || window.webkitAudioContext)();
+  for (let k = 0; k < n; k++) { const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + k * .22;
+    o.frequency.value = 880; g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + .18);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .2); }
+  navigator.vibrate?.(150); } catch {} };
+
+/* ---------- pilotes ---------- */
+const live = {speed:null, incline:null, dist:null};
+let dev = null;
+
+// FTMS : standard Bluetooth "Fitness Machine Service"
+const FTMS = {
+  name: 'FTMS (standard)', q: Promise.resolve(),
+  async init(server) {
+    const svc = await server.getPrimaryService(0x1826);
+    this.cp = await svc.getCharacteristic(0x2ad9);
+    await this.cp.startNotifications();
+    this.cp.addEventListener('characteristicvaluechanged', e => {
+      const v = e.target.value; const r = ['', 'OK', 'non supporté', 'paramètre invalide', 'échec', 'contrôle refusé'][v.getUint8(2)] || v.getUint8(2);
+      log('← réponse op 0x' + v.getUint8(1).toString(16) + ' :', r);
+    });
+    try { const d = await svc.getCharacteristic(0x2acd); await d.startNotifications();
+      d.addEventListener('characteristicvaluechanged', e => this.parse(e.target.value)); } catch (e) { log('Pas de données tapis :', e.message); }
+    try { const s = await svc.getCharacteristic(0x2ada); await s.startNotifications();
+      s.addEventListener('characteristicvaluechanged', e => log('← statut', hex(e.target.value))); } catch {}
+    for (const [u, nm, k, f] of [[0x2ad4, 'vitesse', 100, 'getUint16'], [0x2ad5, 'inclinaison', 10, 'getInt16']]) try {
+      const v = await (await svc.getCharacteristic(u)).readValue();
+      log('Plage ' + nm + ' :', v[f](0, true) / k, '→', v[f](2, true) / k, 'pas', v.getUint16(4, true) / k);
+    } catch {}
+    await this.cmd([0x00]);
+  },
+  cmd(bytes) {
+    this.q = this.q.then(async () => { log('→', hex(new Uint8Array(bytes))); await this.cp.writeValueWithResponse(new Uint8Array(bytes)); })
+      .catch(e => log('Erreur écriture :', e.message));
+    return this.q;
+  },
+  parse(v) {
+    const f = v.getUint16(0, true); let o = 2;
+    if (!(f & 1)) { live.speed = v.getUint16(o, true) / 100; o += 2; }
+    if (f & 2) o += 2;
+    if (f & 4) { live.dist = (v.getUint16(o, true) | v.getUint8(o + 2) << 16) / 1000; o += 3; }
+    if (f & 8) { live.incline = v.getInt16(o, true) / 10; o += 4; }
+  },
+  start() { return this.cmd([0x00]).then(() => this.cmd([0x07])); },
+  stop() { return this.cmd([0x08, 0x01]); },
+  pause() { return this.cmd([0x08, 0x02]); },
+  setSpeed(k) { const v = Math.round(k * 100); return this.cmd([0x02, v & 255, v >> 8]); },
+  setIncline(p) { const v = Math.round(p * 10) & 0xffff; return this.cmd([0x03, v & 255, v >> 8]); },
+};
+
+// Protocole FitShow propriétaire : EXPÉRIMENTAL (trames 02 … xor 03, d'après l'appli open source QZ)
+const FITSHOW = {
+  name: 'FitShow (expérimental)', q: Promise.resolve(), target: {s:1, i:0},
+  async init(server) {
+    const svc = await server.getPrimaryService(0xfff0);
+    const chars = await svc.getCharacteristics();
+    this.tx = chars.find(c => c.properties.write || c.properties.writeWithoutResponse);
+    this.rx = chars.find(c => c.properties.notify);
+    if (!this.tx || !this.rx) throw new Error('caractéristiques FitShow introuvables');
+    await this.rx.startNotifications();
+    this.rx.addEventListener('characteristicvaluechanged', e => this.parse(e.target.value));
+    this.timer = setInterval(() => this.send([0x51], true), 700);
+    await this.send([0x50, 0x00]);
+  },
+  send(p, quiet) {
+    const x = p.reduce((a, b) => a ^ b, 0), fr = new Uint8Array([0x02, ...p, x, 0x03]);
+    this.q = this.q.then(() => { quiet || log('→', hex(fr));
+      return this.tx.properties.write ? this.tx.writeValueWithResponse(fr) : this.tx.writeValueWithoutResponse(fr); })
+      .catch(e => log('Erreur écriture :', e.message));
+    return this.q;
+  },
+  parse(v) {
+    const b = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
+    if (b[1] === 0x51) { if (b[2] === 3 && b.length > 5) { live.speed = b[3] / 10; live.incline = b[4] << 24 >> 24; } else live.speed = 0; }
+    else log('←', hex(v));
+  },
+  start() { return this.send([0x53, 0x01]); },
+  stop() { return this.send([0x53, 0x03]); },
+  pause() { return this.send([0x53, 0x03]); },
+  setSpeed(k) { this.target.s = k; return this.send([0x53, 0x02, Math.round(k * 10), Math.round(this.target.i)]); },
+  setIncline(p) { this.target.i = p; return this.send([0x53, 0x02, Math.round(this.target.s * 10), Math.round(p)]); },
+  close() { clearInterval(this.timer); },
+};
+
+// Simulateur : pour tester l'appli sans tapis
+const SIM = {
+  name: 'Simulateur', tgt: {s:0, i:0}, run: false,
+  async init() { live.speed = 0; live.incline = 0; live.dist = null;
+    this.iv = setInterval(() => {
+      const ts = this.run ? this.tgt.s : 0;
+      live.speed = +(live.speed + Math.sign(ts - live.speed) * Math.min(.2, Math.abs(ts - live.speed))).toFixed(2);
+      live.incline = +(live.incline + Math.sign(this.tgt.i - live.incline) * Math.min(.5, Math.abs(this.tgt.i - live.incline))).toFixed(1);
+    }, 250); },
+  start() { this.run = true; log('SIM démarrage'); }, stop() { this.run = false; this.tgt.i = 0; log('SIM arrêt'); }, pause() { this.run = false; log('SIM pause'); },
+  setSpeed(k) { this.tgt.s = k; log('SIM vitesse', k); }, setIncline(p) { this.tgt.i = p; log('SIM pente', p); },
+  close() { clearInterval(this.iv); },
+};
+
+let btDevice = null;
+const setConn = (state, txt) => { $('cdot').className = 'dot ' + state; $('cstat').textContent = txt;
+  $('bdisc').disabled = !state; $('bconn').disabled = !!state || !navigator.bluetooth; $('bsim').disabled = !!state; };
+
+async function connect() {
+  try {
+    btDevice = await navigator.bluetooth.requestDevice({acceptAllDevices: true, optionalServices: [0x1826, 0xfff0, 0x180a, 0x180d]});
+    log('Appareil :', btDevice.name || '(sans nom)');
+    btDevice.addEventListener('gattserverdisconnected', onLost);
+    setConn('', 'Connexion…');
+    const server = await btDevice.gatt.connect();
+    const ids = (await server.getPrimaryServices()).map(s => s.uuid);
+    $('svcs').innerHTML = ids.map(u => '<li>' + esc(u) + (u.startsWith('00001826') ? ' : <b>FTMS ✓</b>' : u.startsWith('0000fff0') ? ' : FitShow' : '') + '</li>').join('');
+    log('Services :', ids.join(', '));
+    const d = ids.some(u => u.startsWith('00001826')) ? FTMS : ids.some(u => u.startsWith('0000fff0')) ? FITSHOW : null;
+    if (!d) { $('proto').innerHTML = '<div class="note">Aucun protocole connu trouvé. Copie le journal et envoie-le moi.</div>'; btDevice.gatt.disconnect(); return; }
+    await d.init(server); dev = d;
+    $('proto').innerHTML = '<div class="note">Protocole détecté : <b>' + esc(dev.name) + '</b></div>';
+    setConn('on', btDevice.name || 'Tapis');
+    $('lost').hidden = true;
+  } catch (e) { log('Échec :', e.message); setConn('', 'Non connecté'); }
+}
+function onLost() {
+  log('Déconnecté'); dev?.close?.(); dev = null; live.speed = live.incline = live.dist = null; setConn('', 'Non connecté');
+  if (run.on && !run.paused) { pauseRun(true); $('lost').hidden = false; }
+}
+async function startSim() { await SIM.init(); dev = SIM; setConn('sim', 'Simulateur');
+  $('proto').innerHTML = '<div class="note">Mode simulateur : aucune commande n\'est envoyée à un vrai tapis.</div>'; }
+function disconnect() { if (dev === SIM) { SIM.close(); dev = null; live.speed = live.incline = null; setConn('', 'Non connecté'); ui(); } else btDevice?.gatt?.disconnect(); }
+
+/* ---------- moteur de séance ---------- */
+const run = {on:false, paused:false, acc:0, t0:0, idx:-1, prog:null, dist:0, lastT:0, s:0, i:0, wake:null, timer:null};
+const elapsed = () => run.acc + (run.on && !run.paused ? (Date.now() - run.t0) / 1000 : 0);
+const curProg = () => progs.find(p => p.id === $('psel').value) || progs[0];
+const stepAt = (p, t) => { let a = 0; for (let k = 0; k < p.steps.length; k++) { a += p.steps[k].d; if (t < a) return k; } return -1; };
+
+async function applyTarget(s, i) {
+  run.s = clampS(s); run.i = clampI(i);
+  if (dev && run.on && !run.paused) { await dev.setSpeed(run.s); await dev.setIncline(run.i); }
+}
+// le tapis fait souvent un compte à rebours de 3 s au démarrage : on renvoie la consigne ensuite
+const resend = () => setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3500);
+
+async function startRun() {
+  const p = curProg(); if (!p || !p.steps.length) return;
+  if (!dev) { if (!await ask('Aucun tapis connecté. Lancer quand même la séance en minuteur seul ?', 'Lancer')) return; }
+  else if (!await ask('Le tapis va démarrer. Pose les pieds sur les bords latéraux et vérifie que la clé de sécurité est attachée.', 'C\'est parti')) return;
+  beep(1);
+  Object.assign(run, {on:true, paused:false, acc:0, t0:Date.now(), idx:-1, prog:p, dist:0, lastT:Date.now()});
+  try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
+  if (dev) { await dev.start(); resend(); }
+  clearTimeout(run.timer); tick();
+}
+async function pauseRun(silent) {
+  if (!run.on) return;
+  if (!run.paused) { run.acc = elapsed(); run.paused = true; if (!silent && dev) await dev.pause(); }
+  else { run.paused = false; run.t0 = Date.now(); run.lastT = Date.now(); $('lost').hidden = true;
+    if (dev) { await dev.start(); resend(); } }
+  ui();
+}
+async function stopRun(done) {
+  if (!run.on) return;
+  run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer);
+  try { await run.wake?.release(); } catch {} run.wake = null;
+  if (dev) await dev.stop();
+  beep(done ? 3 : 1);
+  ui();
+  $('stepnow').innerHTML = '<b>' + (done ? 'Séance terminée' : 'Séance arrêtée') + '</b> · ' + fmt(run.acc) + ' · ' + n1(run.dist) + ' km';
+}
+function tick() {
+  if (!run.on) return;
+  const p = run.prog, t = elapsed(), k = stepAt(p, t);
+  if (!run.paused) { const now = Date.now(), sp = live.speed ?? run.s; run.dist += sp * (now - run.lastT) / 3600000; run.lastT = now; }
+  if (k === -1) { stopRun(true); return; }
+  if (k !== run.idx) { run.idx = k; const st = p.steps[k]; applyTarget(st.s, st.i);
+    if (k > 0) { beep(2); setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3000); } }
+  ui();
+  run.timer = setTimeout(tick, 250);
+}
+const nudge = (ds, di) => { if (!run.on || run.paused) return; applyTarget(run.s + ds, run.i + di); ui(); };
+
+/* ---------- affichage ---------- */
+function profile(el, p, cur) {
+  const tot = total(p) || 1;
+  el.innerHTML = p.steps.map((s, k) => '<div class="s' + (k === cur ? ' cur' : '') + '" style="flex:' + s.d + ' 1 0;height:' + (14 + s.i / 15 * 86) + '%" title="' +
+    esc(fmt(s.d) + ' · ' + n1(s.s) + ' km/h · ' + s.i + ' %') + '">' + (s.d / tot > .07 ? '<span>' + n1(s.s) + '</span>' : '') + '</div>').join('') +
+    (cur != null ? '<div class="cursor" id="' + el.id + 'c"></div>' : '');
+}
+let lastKey = null;
+function ui() {
+  const p = run.prog && (run.on || run.acc) ? run.prog : curProg();
+  const tot = total(p), t = Math.min(elapsed(), tot), k = run.on ? run.idx : -1;
+  $('rem').textContent = fmt(tot - t); $('ela').textContent = fmt(t);
+  $('dist').textContent = (dev === FTMS && live.dist != null && run.on ? live.dist : run.dist).toLocaleString('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' km';
+  $('stp').textContent = (k >= 0 ? k + 1 : '–') + '/' + p.steps.length;
+  $('spd').textContent = n1(live.speed ?? (run.on && !run.paused ? run.s : 0));
+  $('inc').textContent = n0(live.incline ?? (run.on ? run.i : 0));
+  $('spdT').textContent = run.on ? 'cible ' + n1(run.s) + ' km/h' : 'cible –';
+  $('incT').textContent = run.on ? 'cible ' + n0(run.i) + ' %' : 'cible –';
+  const key = k + ':' + p.id + ':' + JSON.stringify(p.steps).length;
+  if (lastKey !== key) { profile($('prof'), p, k); lastKey = key; }
+  const c = $('profc'); if (c) c.style.left = (t / (tot || 1) * 100) + '%';
+  if (run.on) {
+    const st = p.steps[k], nx = p.steps[k + 1];
+    if (st) { const end = p.steps.slice(0, k + 1).reduce((a, s) => a + s.d, 0);
+      $('stepnow').innerHTML = (run.paused ? '<b>En pause</b> · ' : '') + 'Étape ' + (k + 1) + ' : <b>' + n1(st.s) + ' km/h · ' + st.i + ' %</b>, encore ' + fmt(end - t) +
+        '<br><span class="mute">' + (nx ? 'Ensuite : ' + n1(nx.s) + ' km/h · ' + nx.i + ' % pendant ' + fmt(nx.d) : 'Dernière étape') + '</span>'; }
+  }
+  $('go').textContent = !run.on ? 'Démarrer' : run.paused ? 'Reprendre' : 'Pause';
+  $('halt').disabled = !run.on; $('psel').disabled = run.on;
+  for (const b of ['sm', 'sp', 'im', 'ip']) $(b).disabled = !run.on || run.paused;
+}
+function fillSelect() {
+  const v = $('psel').value || load('tapis.last', '');
+  $('psel').innerHTML = progs.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + ' (' + fmt(total(p)) + ')</option>').join('');
+  if (progs.some(p => p.id === v)) $('psel').value = v;
+  lastKey = null; ui();
+}
+// rafraîchit l'affichage des valeurs mesurées même hors séance
+setInterval(() => { if (!run.on) ui(); }, 500);
+
+/* ---------- éditeur ---------- */
+let edit = null;
+function renderList() {
+  $('plist').innerHTML = progs.map(p => '<div class="card pitem"><div class="grow"><b>' + esc(p.name) + '</b><span class="mute">' + fmt(total(p)) + ' · ' + p.steps.length + ' étapes · max ' +
+    n1(Math.max(...p.steps.map(s => s.s))) + ' km/h · ' + Math.max(...p.steps.map(s => s.i)) + ' %</span></div>' +
+    '<button data-e="' + esc(p.id) + '">Modifier</button><button data-c="' + esc(p.id) + '">Copier</button><button class="pri" data-r="' + esc(p.id) + '">Choisir</button></div>').join('');
+}
+function openEdit(p) {
+  edit = JSON.parse(JSON.stringify(p));
+  $('plistWrap').hidden = true; $('peditWrap').hidden = false; $('pname').value = edit.name;
+  $('pdel').hidden = !progs.some(x => x.id === edit.id);
+  renderSteps(); scrollTo(0, 0);
+}
+function renderSteps() {
+  $('psteps').innerHTML = edit.steps.map((s, k) => '<div class="card step" data-k="' + k + '"><span class="n">' + (k + 1) + '</span>' +
+    '<div><label>Durée (min)</label><input type="number" step="0.5" min="0.5" inputmode="decimal" data-f="d" value="' + (s.d / 60) + '"></div>' +
+    '<div><label>Vitesse (km/h)</label><input type="number" step="0.1" min="' + set.smin + '" max="' + set.smax + '" inputmode="decimal" data-f="s" value="' + s.s + '"></div>' +
+    '<div><label>Pente (%)</label><input type="number" step="1" min="0" max="' + set.imax + '" inputmode="numeric" data-f="i" value="' + s.i + '"></div>' +
+    '<div class="act"><button data-a="up" aria-label="Monter">↑</button><button data-a="dn" aria-label="Descendre">↓</button><button data-a="dup" aria-label="Dupliquer">×2</button><button data-a="rm" aria-label="Supprimer">✕</button></div></div>').join('');
+  editSummary();
+}
+function editSummary() {
+  profile($('pprof'), edit);
+  const km = edit.steps.reduce((a, s) => a + s.s * s.d / 3600, 0);
+  $('psum').textContent = fmt(total(edit)) + ' · ' + edit.steps.length + ' étapes · environ ' + n1(km) + ' km';
+}
+
+/* ---------- événements ---------- */
+const showView = v => {
+  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-current', x.dataset.v === v));
+  for (const x of ['run', 'prog', 'dev']) $('v-' + x).hidden = x !== v;
+  if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; renderList(); }
+  scrollTo(0, 0);
+};
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => showView(b.dataset.v));
+
+$('go').onclick = () => run.on ? pauseRun() : startRun();
+$('halt').onclick = () => stopRun(false);
+$('sm').onclick = () => nudge(-.5, 0); $('sp').onclick = () => nudge(.5, 0);
+$('im').onclick = () => nudge(0, -1); $('ip').onclick = () => nudge(0, 1);
+$('psel').onchange = () => { save('tapis.last', $('psel').value); run.acc = 0; run.dist = 0; run.prog = null; lastKey = null;
+  $('stepnow').textContent = 'Prêt. Appuie sur Démarrer.'; ui(); };
+
+$('bconn').onclick = connect; $('bsim').onclick = startSim; $('bdisc').onclick = disconnect;
+$('bcopy').onclick = async () => { try { await navigator.clipboard.writeText(logEl.textContent); $('bcopy').textContent = 'Copié'; } catch { $('bcopy').textContent = 'Échec'; }
+  setTimeout(() => $('bcopy').textContent = 'Copier', 1500); };
+
+$('lsmin').value = set.smin; $('lsmax').value = set.smax; $('limax').value = set.imax; $('lbeep').checked = set.beep;
+$('lsmin').onchange = e => { set.smin = Math.max(0.5, +e.target.value || 1); e.target.value = set.smin; saveSet(); };
+$('lsmax').onchange = e => { set.smax = Math.max(set.smin, +e.target.value || 12); e.target.value = set.smax; saveSet(); };
+$('limax').onchange = e => { set.imax = Math.max(0, +e.target.value || 0); e.target.value = set.imax; saveSet(); };
+$('lbeep').onchange = e => { set.beep = e.target.checked; saveSet(); };
+
+$('plist').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.e) openEdit(progs.find(p => p.id === b.dataset.e));
+  if (b.dataset.c) { const p = progs.find(p => p.id === b.dataset.c); openEdit({...JSON.parse(JSON.stringify(p)), id:'p' + Date.now(), name:p.name + ' (copie)'}); }
+  if (b.dataset.r && !run.on) { $('psel').value = b.dataset.r; $('psel').onchange(); showView('run'); } };
+$('pnew').onclick = () => openEdit({id:'p' + Date.now(), name:'Mon programme', steps:[S([5,3.5,0]), S([20,4.5,3]), S([5,3.5,0])]});
+$('psteps').oninput = e => { const f = e.target.dataset.f; if (!f) return; const k = +e.target.closest('.step').dataset.k, v = +e.target.value;
+  if (f === 'd') edit.steps[k].d = Math.max(30, Math.round(v * 60) || 30);
+  if (f === 's') edit.steps[k].s = Math.round(clampS(v) * 10) / 10;
+  if (f === 'i') edit.steps[k].i = Math.round(clampI(v));
+  editSummary(); };
+$('psteps').onchange = e => { if (e.target.dataset.f) renderSteps(); };
+$('psteps').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = +b.closest('.step').dataset.k, st = edit.steps;
+  if (b.dataset.a === 'up' && k > 0) [st[k - 1], st[k]] = [st[k], st[k - 1]];
+  if (b.dataset.a === 'dn' && k < st.length - 1) [st[k + 1], st[k]] = [st[k], st[k + 1]];
+  if (b.dataset.a === 'dup') st.splice(k + 1, 0, {...st[k]});
+  if (b.dataset.a === 'rm' && st.length > 1) st.splice(k, 1);
+  renderSteps(); };
+$('padd').onclick = () => { edit.steps.push({...(edit.steps.at(-1) || S([5,4,0]))}); renderSteps(); };
+$('pname').oninput = e => edit.name = e.target.value;
+$('psave').onclick = () => { edit.name = edit.name.trim() || 'Sans nom'; const k = progs.findIndex(p => p.id === edit.id);
+  if (k >= 0) progs[k] = edit; else progs.push(edit); saveProgs(); fillSelect(); $('plistWrap').hidden = false; $('peditWrap').hidden = true; renderList(); };
+$('pcancel').onclick = () => { $('plistWrap').hidden = false; $('peditWrap').hidden = true; };
+$('pdel').onclick = async () => { if (!await ask('Supprimer « ' + edit.name + ' » ?', 'Supprimer')) return;
+  progs = progs.filter(p => p.id !== edit.id); if (!progs.length) progs = DEFAULTS(); saveProgs(); fillSelect(); $('pcancel').onclick(); renderList(); };
+
+document.addEventListener('visibilitychange', async () => {
+  if (run.on && document.visibilityState === 'visible') try { run.wake = await navigator.wakeLock?.request('screen'); } catch {} });
+
+if (!navigator.bluetooth) {
+  $('nobt').hidden = false;
+  $('nobt').textContent = /iPhone|iPad/.test(navigator.userAgent)
+    ? 'Safari ne gère pas le Bluetooth web. Sur iPhone, ouvre cette page dans l\'appli gratuite Bluefy. Le simulateur fonctionne quand même.'
+    : 'Ce navigateur ne gère pas le Bluetooth web. Utilise Chrome ou Edge (Android, Windows, Mac), sur une adresse en https. Le simulateur fonctionne quand même.';
+}
+setConn('', 'Non connecté');
+fillSelect();
+}
+</script>
+</body>
+</html>
