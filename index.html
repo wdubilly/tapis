@@ -73,7 +73,27 @@ label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16
 .step .say{grid-column:2/-1}
 .step .act{display:flex;gap:4px}.step .act button{padding:0 10px;min-width:44px}
 @media(max-width:560px){.step{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.step .act{grid-column:2/-1}.step .act button{flex:1}}
-nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+/* historique */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.kpis div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.kpis b{display:block;font:700 28px/1.1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.kpis span{font-size:13px;color:var(--mute)}
+.weeks{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:20px}
+.weeks div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mute);gap:4px}
+.weeks i{display:block;width:100%;max-width:44px;background:var(--ink);border-radius:4px 4px 0 0;min-height:2px}
+.weeks div.cur i{background:var(--red)}
+.weeks em{font-style:normal;font-weight:600;color:var(--ink)}
+.sess{margin:0 0 10px;padding:0;overflow:hidden}
+.sess summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 14px;min-height:44px}
+.sess summary::-webkit-details-marker{display:none}
+.sess .sw{width:10px;align-self:stretch;border-radius:4px;flex:none}
+.sess .chips{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sess .chips b{color:var(--ink)}
+.sess .body{padding:0 14px 14px}
+.sess svg{display:block;width:100%;height:140px;margin:6px 0}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
 nav button{background:none;border:0;border-radius:0;color:var(--bg);opacity:.6;min-height:60px}
 nav button[aria-current=true]{opacity:1;box-shadow:inset 0 3px 0 var(--red)}
 #log{font:12px/1.4 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -103,6 +123,7 @@ dialog::backdrop{background:#0008}
         <div><span class="t">Écoulé</span><b id="ela">00:00</b></div>
         <div><span class="t">Distance</span><b id="dist">0,00 km</b></div>
         <div><span class="t">Dénivelé</span><b id="climb">0 m</b></div>
+        <div><span class="t">Calories</span><b id="kcal">0</b></div>
         <div><span class="t">Étape</span><b id="stp">–</b></div>
       </div>
     </div>
@@ -148,6 +169,11 @@ dialog::backdrop{background:#0008}
   </div>
 </section>
 
+<section id="v-hist" hidden>
+  <div class="row" style="margin-bottom:12px"><h2 class="grow" style="margin:0">Historique</h2><button id="hexp">Exporter (CSV)</button></div>
+  <div id="hbody"></div>
+</section>
+
 <section id="v-dev" hidden>
   <div class="card">
     <h2>Connexion</h2>
@@ -177,8 +203,9 @@ dialog::backdrop{background:#0008}
       <div class="grow"><label for="lsmin">Vitesse min (km/h)</label><input id="lsmin" type="number" step="0.1" inputmode="decimal"></div>
       <div class="grow"><label for="lsmax">Vitesse max (km/h)</label><input id="lsmax" type="number" step="0.1" inputmode="decimal"></div>
       <div class="grow"><label for="limax">Inclinaison max (%)</label><input id="limax" type="number" step="1" inputmode="numeric"></div>
+      <div class="grow"><label for="lweight">Ton poids (kg)</label><input id="lweight" type="number" step="1" inputmode="numeric"></div>
     </div>
-    <p class="mute">Toute commande hors de ces limites est ramenée dans la plage avant d'être envoyée. KT-S4 : 1 à 12 km/h, 0 à 15 %.</p>
+    <p class="mute">Toute commande hors de ces limites est ramenée dans la plage avant d'être envoyée. KT-S4 : 1 à 12 km/h, 0 à 15 %. Le poids sert à estimer les calories (formule de marche de l'ACSM).</p>
   </div>
   <div class="card">
     <div class="row" style="margin-bottom:8px"><h2 class="grow" style="margin:0">Journal Bluetooth</h2><button id="bcopy">Copier</button></div>
@@ -190,6 +217,7 @@ dialog::backdrop{background:#0008}
 <nav>
   <button data-v="run" aria-current="true">Séance</button>
   <button data-v="prog" aria-current="false">Parcours</button>
+  <button data-v="hist" aria-current="false">Historique</button>
   <button data-v="dev" aria-current="false">Tapis</button>
 </nav>
 
@@ -264,7 +292,7 @@ if (!load('tapis.parcours.v2', false)) { // ajoute une seule fois les parcours c
   save('tapis.parcours.v2', true);
 }
 for (const p of progs) { p.theme = THEMES[p.theme] ? p.theme : 'foret'; for (const s of p.steps) s.say ??= ''; }
-const set = Object.assign({smin:1, smax:12, imax:15, beep:true, voice:true, voiceName:'', rate:1}, load('tapis.settings.v1', {}));
+const set = Object.assign({smin:1, smax:12, imax:15, beep:true, voice:true, voiceName:'', rate:1, weight:70}, load('tapis.settings.v1', {}));
 const saveProgs = () => save('tapis.programs.v1', progs);
 const saveSet = () => save('tapis.settings.v1', set);
 saveProgs();
@@ -490,7 +518,9 @@ async function startSim() { await SIM.init(); dev = SIM; setConn('sim', 'Simulat
 function disconnect() { if (dev === SIM) { SIM.close(); dev = null; live.speed = live.incline = null; setConn('', 'Non connecté'); ui(); } else btDevice?.gatt?.disconnect(); }
 
 /* ---------- moteur de séance ---------- */
-const run = {on:false, paused:false, acc:0, t0:0, idx:-1, prog:null, dist:0, climb:0, lastT:0, s:0, i:0, wake:null, timer:null, said:new Set()};
+const run = {on:false, paused:false, acc:0, t0:0, idx:-1, prog:null, dist:0, climb:0, kcal:0, lastT:0, s:0, i:0, wake:null, timer:null, said:new Set(), samples:[], startAt:0, nextSample:0};
+// dépense énergétique de la marche (équation ACSM) : VO2 = 3,5 + 0,1·v + 1,8·v·pente (v en m/min), 5 kcal par litre d'O2
+const kcalPerSec = (kmh, pct) => { const v = kmh * 1000 / 60; return (3.5 + .1 * v + 1.8 * v * Math.max(0, pct) / 100) * set.weight / 1000 * 5 / 60; };
 const elapsed = () => run.acc + (run.on && !run.paused ? (Date.now() - run.t0) / 1000 : 0);
 const curProg = () => progs.find(p => p.id === $('psel').value) || progs[0];
 const stepAt = (p, t) => { let a = 0; for (let k = 0; k < p.steps.length; k++) { a += p.steps[k].d; if (t < a) return k; } return -1; };
@@ -509,7 +539,7 @@ async function startRun() {
   else if (!await ask('Le tapis va démarrer. Pose les pieds sur les bords latéraux et vérifie que la clé de sécurité est attachée.', 'C\'est parti')) return;
   beep(1);
   V.say(p.name + '. ' + minutes(total(p)) + ', ' + sn(Math.round(km(p) * 10) / 10) + ' kilomètres. C\'est parti !', true);
-  Object.assign(run, {on:true, paused:false, acc:0, t0:Date.now(), idx:-1, prog:p, dist:0, climb:0, lastT:Date.now(), said:new Set()});
+  Object.assign(run, {on:true, paused:false, acc:0, t0:Date.now(), idx:-1, prog:p, dist:0, climb:0, kcal:0, lastT:Date.now(), said:new Set(), samples:[], startAt:Date.now(), nextSample:0});
   try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
   if (dev) { await dev.start(); resend(); }
   clearTimeout(run.timer); tick();
@@ -531,8 +561,71 @@ async function stopRun(done) {
   V.say((done ? 'Parcours terminé, bravo ! ' : 'Séance arrêtée. ') + minutes(run.acc) + ', ' + sn(Math.round(run.dist * 10) / 10) + ' kilomètres' +
     (run.climb >= 1 ? ' et ' + Math.round(run.climb) + ' mètres de dénivelé.' : '.'), true);
   ui();
-  $('stepnow').innerHTML = '<b>' + (done ? 'Parcours terminé' : 'Séance arrêtée') + '</b> · ' + fmt(run.acc) + ' · ' + n1(run.dist) + ' km · D+ ' + Math.round(run.climb) + ' m';
+  const p = run.prog, saved = run.acc >= 60;
+  if (saved) {
+    const sp = run.samples.map(x => x[1]);
+    hist.unshift({id:'s' + run.startAt, at:run.startAt, name:p.name, theme:p.theme, done:!!done, dur:Math.round(run.acc),
+      km:Math.round(run.dist * 1000) / 1000, climb:Math.round(run.climb), kcal:Math.round(run.kcal),
+      avg:run.acc ? Math.round(run.dist / run.acc * 36000) / 10 : 0, maxS:Math.max(0, ...sp), maxI:Math.max(0, ...run.samples.map(x => x[2])),
+      samples:run.samples});
+    saveHist();
+  }
+  $('stepnow').innerHTML = '<b>' + (done ? 'Parcours terminé' : 'Séance arrêtée') + '</b> · ' + fmt(run.acc) + ' · ' + n1(run.dist) + ' km · D+ ' + Math.round(run.climb) + ' m · ' + Math.round(run.kcal) + ' kcal' +
+    (saved ? '<br><span class="mute">Séance enregistrée dans l\'historique.</span>' : '');
 }
+
+/* ---------- historique ---------- */
+let hist = load('tapis.history.v1', []);
+const saveHist = () => save('tapis.history.v1', hist);
+const weekStart = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); };
+const dfmt = ts => new Date(ts).toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'}) + ' · ' + new Date(ts).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+const hm = s => { const h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return h ? h + ' h ' + String(m).padStart(2, '0') : m + ' min'; };
+const sum = (a, f) => a.reduce((x, r) => x + (+r[f] || 0), 0);
+function renderHist() {
+  if (!hist.length) { $('hbody').innerHTML = '<div class="card"><b>Aucune séance pour l\'instant.</b><p class="mute" style="margin-bottom:0">Chaque séance de plus d\'une minute est enregistrée ici automatiquement, avec sa durée, sa distance, son dénivelé et ses calories.</p></div>'; return; }
+  const wk = weekStart(Date.now()), cur = hist.filter(r => r.at >= wk);
+  const weeks = Array.from({length:8}, (_, k) => { const d = new Date(wk); d.setDate(d.getDate() - 7 * (7 - k)); return d.getTime(); });
+  const wkm = weeks.map((w, k) => sum(hist.filter(r => r.at >= w && r.at < (weeks[k + 1] ?? Infinity)), 'km'));
+  const mx = Math.max(...wkm, .1);
+  $('hbody').innerHTML =
+    '<h2 style="font-size:16px;color:var(--mute)">Cette semaine · ' + cur.length + ' séance' + (cur.length > 1 ? 's' : '') + '</h2>' +
+    '<div class="kpis">' + [[hm(sum(cur, 'dur')), 'de marche'], [n1(sum(cur, 'km')) + ' km', 'parcourus'],
+      [Math.round(sum(cur, 'climb')) + ' m', 'de dénivelé'], [Math.round(sum(cur, 'kcal')), 'kcal estimées']].map(([v, l]) => '<div><b>' + v + '</b><span>' + l + '</span></div>').join('') + '</div>' +
+    '<div class="card"><h2 style="font-size:16px">Kilomètres par semaine</h2><div class="weeks">' +
+      weeks.map((w, k) => '<div' + (k === 7 ? ' class="cur"' : '') + '><em>' + (wkm[k] ? n1(wkm[k]) : '') + '</em><i style="height:' + (wkm[k] / mx * 100) + '%"></i>' +
+        new Date(w).toLocaleDateString('fr-FR', {day:'numeric', month:'numeric'}) + '</div>').join('') + '</div></div>' +
+    '<div class="kpis"><div><b>' + hist.length + '</b><span>séances au total</span></div><div><b>' + n1(sum(hist, 'km')) + ' km</b><span>au total</span></div>' +
+      '<div><b>' + hm(sum(hist, 'dur')) + '</b><span>au total</span></div><div><b>' + Math.round(sum(hist, 'climb')) + ' m</b><span>de D+ au total</span></div></div>' +
+    hist.map(r => '<details class="card sess" data-id="' + esc(r.id) + '"><summary><span class="sw" style="background:' + (THEMES[r.theme] || THEMES.foret).ground + '"></span><div class="grow">' +
+      '<b>' + esc(r.name) + '</b>' + (r.done ? '' : ' <span class="mute">(arrêtée)</span>') + '<div class="mute">' + esc(dfmt(r.at)) + '</div>' +
+      '<div class="chips"><span><b>' + fmt(r.dur) + '</b></span><span><b>' + n1(r.km) + '</b> km</span><span>D+ <b>' + r.climb + '</b> m</span><span><b>' + r.kcal + '</b> kcal</span></div></div></summary>' +
+      '<div class="body"><div class="chips"><span>Vitesse moyenne <b>' + n1(r.avg) + '</b> km/h</span><span>Vitesse max <b>' + n1(r.maxS) + '</b> km/h</span><span>Pente max <b>' + n0(r.maxI) + '</b> %</span></div>' +
+      '<svg aria-label="Vitesse et pente pendant la séance"></svg><div class="row"><div class="legend grow"><span><i style="background:var(--red)"></i>Vitesse</span><span><i style="background:var(--mute)"></i>Pente</span></div>' +
+      '<button data-del="' + esc(r.id) + '">Supprimer</button></div></div></details>').join('');
+}
+function sessChart(svg, r) {
+  const w = svg.clientWidth || 340, h = svg.clientHeight || 140, s = r.samples || [];
+  if (s.length < 2) { svg.innerHTML = ''; return; }
+  const T = Math.max(s.at(-1)[0], 1), ms = Math.max(...s.map(x => x[1]), 1), mi = Math.max(15, ...s.map(x => x[2]));
+  const X = t => t / T * (w - 40) + 34, Ys = v => h - 18 - v / ms * (h - 30), Yi = v => h - 18 - v / mi * (h - 30);
+  const pi = s.map((x, k) => (k ? 'L' : 'M') + X(x[0]).toFixed(1) + ',' + Yi(x[2]).toFixed(1)).join('');
+  const ps = s.map((x, k) => (k ? 'L' : 'M') + X(x[0]).toFixed(1) + ',' + Ys(x[1]).toFixed(1)).join('');
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.innerHTML = `<path d="${pi}L${X(T)},${h - 18}L${X(0)},${h - 18}Z" fill="var(--mute)" opacity=".25"/><path d="${ps}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/>` +
+    `<line x1="34" x2="${w - 6}" y1="${h - 18}" y2="${h - 18}" stroke="var(--line)"/>` +
+    `<text x="0" y="${Ys(ms) + 4}" font-size="11" fill="var(--red)">${n1(ms)}</text><text x="0" y="${h - 14}" font-size="11" fill="var(--mute)">0</text>` +
+    `<text x="${w - 6}" y="${h - 2}" font-size="11" fill="var(--mute)" text-anchor="end">${fmt(T)}</text>`;
+}
+$('hbody').addEventListener('toggle', e => { if (e.target.open) { const r = hist.find(x => x.id === e.target.dataset.id); if (r) sessChart(e.target.querySelector('svg'), r); } }, true);
+$('hbody').onclick = async e => { const b = e.target.closest('button[data-del]'); if (!b) return;
+  if (!await ask('Supprimer cette séance de l\'historique ?', 'Supprimer')) return;
+  hist = hist.filter(r => r.id !== b.dataset.del); saveHist(); renderHist(); };
+$('hexp').onclick = () => {
+  const rows = [['date', 'parcours', 'terminee', 'duree_s', 'distance_km', 'denivele_m', 'kcal', 'vitesse_moy_kmh', 'vitesse_max_kmh', 'pente_max_pct'],
+    ...hist.map(r => [new Date(r.at).toLocaleString('sv-SE'), '"' + r.name.replace(/"/g, '""') + '"', r.done ? 1 : 0, r.dur, r.km, r.climb, r.kcal, r.avg, r.maxS, r.maxI])];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(r => r.join(';')).join('\n')], {type:'text/csv'}));
+  a.download = 'seances-tapis.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
 function coach(p, k, t) {
   const tot = total(p), left = stepEnd(p, k) - t, nx = p.steps[k + 1];
   const once = (key, txt) => { if (!run.said.has(key)) { run.said.add(key); V.say(txt); } };
@@ -544,7 +637,9 @@ function tick() {
   if (!run.on) return;
   const p = run.prog, t = elapsed(), k = stepAt(p, t);
   if (!run.paused) { const now = Date.now(), dt = (now - run.lastT) / 1000, sp = live.speed ?? run.s, inc = live.incline ?? run.i;
-    run.dist += sp * dt / 3600; run.climb += sp / 3.6 * dt * Math.max(0, inc) / 100; run.lastT = now; }
+    run.dist += sp * dt / 3600; run.climb += sp / 3.6 * dt * Math.max(0, inc) / 100; run.lastT = now;
+    if (sp > .3) run.kcal += kcalPerSec(sp, inc) * dt;
+    if (t >= run.nextSample) { run.samples.push([Math.round(t), Math.round(sp * 10) / 10, Math.round(inc * 10) / 10]); run.nextSample = t + 10; } }
   if (k === -1) { stopRun(true); return; }
   if (k !== run.idx) {
     run.idx = k; const st = p.steps[k]; applyTarget(st.s, st.i);
@@ -566,6 +661,7 @@ function ui() {
   $('rem').textContent = fmt(tot - t); $('ela').textContent = fmt(t);
   $('dist').textContent = (dev === FTMS && live.dist != null && run.on ? live.dist : run.dist).toLocaleString('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' km';
   $('climb').textContent = Math.round(run.climb) + ' m';
+  $('kcal').textContent = Math.round(run.kcal);
   $('stp').textContent = (k >= 0 ? k + 1 : '–') + '/' + p.steps.length;
   $('spd').textContent = n1(live.speed ?? (run.on && !run.paused ? run.s : 0));
   $('inc').textContent = n0(live.incline ?? (run.on ? run.i : 0));
@@ -624,7 +720,8 @@ function editSummary() { if (!edit) return; edit.name = $('pname').value || 'San
 /* ---------- événements ---------- */
 const showView = v => {
   document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-current', x.dataset.v === v));
-  for (const x of ['run', 'prog', 'dev']) $('v-' + x).hidden = x !== v;
+  for (const x of ['run', 'prog', 'hist', 'dev']) $('v-' + x).hidden = x !== v;
+  if (v === 'hist') renderHist();
   if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; renderList(); }
   if (v === 'run') ui();
   scrollTo(0, 0);
@@ -637,7 +734,7 @@ $('go').onclick = () => { V.prime(); run.on ? pauseRun() : startRun(); };
 $('halt').onclick = () => stopRun(false);
 $('sm').onclick = () => nudge(-.5, 0); $('sp').onclick = () => nudge(.5, 0);
 $('im').onclick = () => nudge(0, -1); $('ip').onclick = () => nudge(0, 1);
-$('psel').onchange = () => { save('tapis.last', $('psel').value); run.acc = 0; run.dist = 0; run.climb = 0; run.prog = null;
+$('psel').onchange = () => { save('tapis.last', $('psel').value); run.acc = 0; run.dist = 0; run.climb = 0; run.kcal = 0; run.prog = null;
   $('stepnow').textContent = 'Prêt. Appuie sur Démarrer.'; ui(); };
 
 $('bconn').onclick = connect; $('bsim').onclick = startSim; $('bdisc').onclick = disconnect;
@@ -649,6 +746,8 @@ $('lsmin').onchange = e => { set.smin = Math.max(0.5, +e.target.value || 1); e.t
 $('lsmax').onchange = e => { set.smax = Math.max(set.smin, +e.target.value || 12); e.target.value = set.smax; saveSet(); };
 $('limax').onchange = e => { set.imax = Math.max(0, +e.target.value || 0); e.target.value = set.imax; saveSet(); };
 $('lbeep').onchange = e => { set.beep = e.target.checked; saveSet(); };
+$('lweight').value = set.weight;
+$('lweight').onchange = e => { set.weight = Math.min(250, Math.max(30, +e.target.value || 70)); e.target.value = set.weight; saveSet(); };
 
 // coach vocal
 $('von').checked = set.voice; $('vrate').value = set.rate;
