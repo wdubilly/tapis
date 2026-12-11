@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setup, done } from './helpers/setup.js';
+import { useProg } from './helpers/prog.js';
+import { recordSession } from '../src/record.js';
+import { initVoice } from '../src/voice.js';
+import { ctx, set } from '../src/store.js';
+import { run } from '../src/runstate.js';
+import { weekStart } from '../src/history.js';
+
+const finish = (e, o = {}) => { const p = useProg(e); Object.assign(run, {prog: p, startAt: Date.now(), acc: 180, dist: 1, climb: 20, kcal: 50, steps: 2000, load: 0,
+  samples: [[0, 3, 0, 0], [10, 4, 5, 110]], hrT: 0, hrSum: 0, hrMax: 0, zr: null, planKey: null}, o); };
+const said = e => e.speech.spoken.map(u => u.text);
+test('première séance : enregistrée sans record annoncé', async () => {
+  const e = await setup(); initVoice(); finish(e); recordSession(true); const r = ctx.hist[0];
+  assert.equal(r.name, 'Test'); assert.equal(r.done, true); assert.equal(r.km, 1); assert.equal(r.avg, 20); assert.equal(r.maxS, 4); assert.equal(r.maxI, 5); assert.equal(r.hrAvg, 0); assert.equal(r.zone, undefined); assert.equal(r.plan, undefined);
+  assert.deepEqual(said(e), []); assert.ok(e.storage.getItem('tapis.history.v1')); done();
+});
+test('records battus : annoncés ensemble', async () => {
+  const e = await setup(); initVoice(); ctx.hist = [{id: 'a', at: 1, km: 1, climb: 5, dur: 100, steps: 10, load: 0}]; finish(e, {load: 3, dist: 2}); recordSession(false);
+  assert.match(said(e)[0], /Nouveau record de distance et de dénivelé et de durée et de pas et de lest !/); assert.equal(ctx.hist.length, 2); assert.equal(ctx.hist[0].done, false);
+  finish(e, {dist: 0.5, climb: 1, acc: 10, steps: 5, load: 0}); recordSession(false); assert.equal(said(e).length, 1); done();
+});
+test('zone cardio, fréquence cardiaque, durée nulle', async () => {
+  const e = await setup(); finish(e, {zr: [110, 130], hrT: 60, hrSum: 6600, hrMax: 125, acc: 0}); recordSession(true); const r = ctx.hist[0];
+  assert.equal(r.zone, '110-130'); assert.equal(r.hrAvg, 110); assert.equal(r.hrMax, 125); assert.equal(r.avg, 0); done();
+});
+test('objectif de la semaine atteint par cette séance', async () => {
+  const e = await setup(); initVoice(); set.goalKm = 1; finish(e, {startAt: weekStart(Date.now()) + 1}); ctx.hist = []; recordSession(true); assert.match(said(e)[0], /Objectif de la semaine atteint, bravo/);
+  recordSession(true); assert.equal(said(e).length, 1); done();
+});
+test('plan : la séance est cochée si elle est terminée ou faite à 80 %', async () => {
+  const e = await setup(); ctx.plan = {id: 'reprise', start: weekStart(Date.now()), load0: 0, done: []};
+  finish(e, {planKey: '0-0', acc: 100}); recordSession(false); assert.deepEqual(ctx.plan.done, []); assert.equal(ctx.hist[0].plan, '0-0');
+  finish(e, {planKey: '0-0', acc: 150}); recordSession(false); assert.deepEqual(ctx.plan.done, ['0-0']);
+  finish(e, {planKey: '0-1', acc: 10}); recordSession(true); assert.deepEqual(ctx.plan.done, ['0-0', '0-1']); done();
+});

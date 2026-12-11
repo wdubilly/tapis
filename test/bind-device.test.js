@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setup, tick, done, flush } from './helpers/setup.js';
+import { bindDevice, checkBluetooth, logText } from '../src/bind-device.js';
+import { initLog } from '../src/log.js';
+import { APP_V } from '../src/config.js';
+import { set } from '../src/store.js';
+
+test('logText : version, navigateur et contenu du journal', async () => {
+  const e = await setup(); e.el('log').textContent = 'ligne\n'; assert.equal(logText(), 'Mon tapis · appli ' + APP_V + ' · Chrome\nligne\n'); done();
+});
+test('boutons de connexion branchés sur la connexion, le simulateur et la déconnexion', async () => {
+  const e = await setup(); bindDevice(); assert.equal(typeof e.el('bconn').onclick, 'function'); assert.equal(typeof e.el('bsim').onclick, 'function'); assert.equal(typeof e.el('bdisc').onclick, 'function'); done();
+});
+test('partage du journal : fichier partagé, annulation, échec puis téléchargement, partage indisponible', async () => {
+  const e = await setup(); bindDevice(); const shared = []; navigator.share = async d => { shared.push(d); };
+  await e.el('bshare').onclick(); assert.equal(shared.length, 1); assert.equal(shared[0].files[0].name, 'journal-tapis.txt'); assert.equal(e.doc.body.calls.length, 0);
+  navigator.share = async () => { throw Object.assign(new Error('x'), {name: 'AbortError'}); }; await e.el('bshare').onclick(); assert.equal(e.doc.body.calls.length, 0);
+  navigator.share = async () => { throw new Error('autre'); }; await e.el('bshare').onclick(); assert.equal(e.doc.body.calls[0][1].download, 'journal-tapis.txt');
+  navigator.canShare = undefined; await e.el('bshare').onclick(); assert.equal(e.doc.body.calls.filter(c => c[0] === 'append').length, 2); done();
+});
+test('effacer le journal : affichage et copie enregistrée', async () => {
+  const e = await setup(); e.storage.setItem('tapis.log.v1', JSON.stringify('ancien')); initLog(); bindDevice(); assert.equal(e.el('log').textContent, 'ancien'); e.el('bclr').onclick(); assert.equal(e.el('log').textContent, ''); assert.equal(e.storage.getItem('tapis.log.v1'), '""'); done();
+});
+test('journal détaillé : case cochée, réglage enregistré', async () => {
+  const e = await setup(); set.diag = true; bindDevice(); assert.equal(e.el('ldiag').checked, true); e.el('ldiag').onchange({target: {checked: false}}); assert.equal(set.diag, false); assert.match(e.el('log').textContent, /Journal détaillé désactivé/);
+  e.el('ldiag').onchange({target: {checked: true}}); assert.match(e.el('log').textContent, /activé/); done();
+});
+test('copie du journal : réussite puis échec, libellé rétabli', async () => {
+  const e = await setup(); bindDevice(); await e.el('bcopy').onclick(); assert.equal(e.el('bcopy').textContent, 'Copié'); assert.match(navigator.clipboard.text, /^Mon tapis/); tick(1600); assert.equal(e.el('bcopy').textContent, 'Copier');
+  navigator.clipboard.writeText = async () => { throw new Error('refusé'); }; await e.el('bcopy').onclick(); assert.equal(e.el('bcopy').textContent, 'Échec'); await flush(); done();
+});
+test('checkBluetooth : message adapté au navigateur, rien si disponible', async () => {
+  const e = await setup({bluetooth: false}); checkBluetooth(); assert.equal(e.el('nobt').hidden, false); assert.match(e.el('nobt').textContent, /Utilise Chrome ou Edge/);
+  const f = await setup({bluetooth: false, ua: 'iPhone Safari'}); checkBluetooth(); assert.match(f.el('nobt').textContent, /Bluefy/); done();
+});
+test('checkBluetooth : navigateur compatible', async () => {
+  const e = await setup({bluetooth: {}}); checkBluetooth(); assert.equal(e.el('nobt').hidden, false); assert.equal(e.el('nobt').textContent, ''); done();
+});

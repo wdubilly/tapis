@@ -1,0 +1,60 @@
+// Actions de l'onglet Médias et du plein écran.
+import { detectBpm } from './bpm.js';
+import { ask } from './dialog.js';
+import { ui } from './display.js';
+import { $ } from './dom.js';
+import { newId } from './format.js';
+import { log } from './log.js';
+import { DB } from './mediadb.js';
+import { renderMedia } from './mediaview.js';
+import { M } from './music.js';
+import { curProg, run } from './runstate.js';
+import { ctx, saveMedia, saveProgs, saveSet, set } from './store.js';
+import { Vd } from './video.js';
+
+export function bindMedia() {
+  $('maddf').onchange = async e => {
+    navigator.storage?.persist?.();
+    for (const f of [...e.target.files]) {
+      const m = {id:newId(), type:'audio', name:f.name.replace(/\.[^.]+$/, ''), bpm:null};
+      try { await DB.put(m.id, f); } catch (err) { log('Stockage impossible :', err.message); continue; }
+      ctx.media.push(m); saveMedia(); renderMedia();
+      m.bpm = await detectBpm(f); saveMedia(); renderMedia();
+    }
+    e.target.value = '';
+  };
+  $('vaddf').onchange = async e => {
+    navigator.storage?.persist?.();
+    const f = e.target.files[0]; if (!f) return;
+    const m = {id:newId(), type:'video', name:f.name.replace(/\.[^.]+$/, ''), kmh:5};
+    try { await DB.put(m.id, f); ctx.media.push(m); saveMedia(); renderMedia(); } catch (err) { ask('La vidéo n\'a pas pu être enregistrée : ' + err.message, 'OK', null); }
+    e.target.value = '';
+  };
+  $('ytadd').onclick = () => {
+    const u = $('yturl').value.trim(), id = (u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(u) ? u : '');
+    if (!id) { ask('Lien YouTube non reconnu. Copie le lien de partage de la vidéo (youtu.be/… ou youtube.com/watch?v=…).', 'OK', null); return; }
+    ctx.media.push({id:newId(), type:'yt', yt:id, name:$('ytname').value.trim() || 'Vidéo YouTube', kmh:Math.min(15, Math.max(1, +$('ytkmh').value || 5))});
+    saveMedia(); $('yturl').value = $('ytname').value = ''; renderMedia();
+  };
+  for (const el of [$('mlist'), $('vlist')]) {
+    el.onchange = e => { const f = e.target.dataset.f; if (!f) return; const m = ctx.media.find(x => x.id === e.target.closest('.mrow').dataset.id); if (!m) return;
+      m[f] = f === 'bpm' ? Math.round(+e.target.value) || 0 : Math.min(15, Math.max(1, +e.target.value || 5)); saveMedia(); };
+    el.onclick = async e => { const b = e.target.closest('button[data-rm]'); if (!b) return; const m = ctx.media.find(x => x.id === b.dataset.rm);
+      if (!m || !await ask('Supprimer « ' + m.name + ' » ?', 'Supprimer')) return;
+      ctx.media = ctx.media.filter(x => x !== m); saveMedia(); if (m.type !== 'yt') DB.del(m.id).catch(() => {});
+      for (const p of ctx.progs) if (p.video === m.id) delete p.video; saveProgs(); renderMedia(); };
+  }
+  $('msel').onchange = e => { M.mode = e.target.value; set.music = M.mode; saveSet(); if (run.on) { M.prime(); M.start(); if (run.paused) M.pause(); } else M.bar(); };
+  $('vsel').onchange = e => { const p = curProg(); if (!p) return; if (e.target.value) p.video = e.target.value; else delete p.video; saveProgs(); Vd.load(p); ui(); };
+  $('mvol').oninput = e => { M.vol = +e.target.value; set.mvol = M.vol; saveSet(); M.apply(); };
+  $('mnext').onclick = () => M.skip();
+  $('vfull').onclick = () => { const w = $('vwrap'), on = !w.classList.contains('theater'); w.classList.toggle('theater', on);
+    if (on) w.requestFullscreen?.().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('vwrap').classList.remove('theater'); });
+  // plein écran de toute l'appli + verrouillage en paysage (Android ; sur iPhone, tourner le téléphone suffit)
+  if (!document.documentElement.requestFullscreen) $('bfull').hidden = true;
+  $('bfull').onclick = async () => {
+    if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+    try { await document.documentElement.requestFullscreen(); await screen.orientation?.lock?.('landscape'); } catch {}
+  };
+}

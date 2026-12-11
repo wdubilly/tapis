@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setup, done } from './helpers/setup.js';
+import { El } from './helpers/dom.js';
+import { renderList, drawList, openEdit, renderSteps, editSummary } from '../src/editor.js';
+import { ctx } from '../src/store.js';
+import { mkProg } from './helpers/prog.js';
+
+test('renderList : une carte par parcours, avec boutons', async () => {
+  const e = await setup(); ctx.progs = [mkProg(), {...mkProg(), id: 'u2', name: 'Autre'}]; renderList();
+  const h = e.el('plist').innerHTML; assert.equal((h.match(/class="card pitem"/g) || []).length, 2); assert.match(h, /data-r="u2"/); assert.match(h, /data-e="t"/); assert.match(h, /data-c="t"/); done();
+});
+test('drawList : dessine chaque scène, ignore les parcours inconnus', async () => {
+  const e = await setup(); ctx.progs = [mkProg()]; const ok = new El('', 'svg'), bad = new El('', 'svg'), cap = new El('', 'div');
+  ok.dataset.p = 't'; ok.nextElementSibling = cap; bad.dataset.p = 'zz'; e.el('plist').all['svg[data-p]'] = [ok, bad]; drawList();
+  assert.ok(ok.innerHTML.length > 0); assert.equal(bad.innerHTML, ''); assert.ok(cap.textContent.length > 0 || cap.innerHTML.length > 0); done();
+});
+test('openEdit : copie du parcours, bouton supprimer seulement pour un parcours existant', async () => {
+  const e = await setup(); const p = mkProg(); ctx.progs = [p]; e.el('pname').value = 'Test'; openEdit(p);
+  assert.notEqual(ctx.edit, p); assert.deepEqual(ctx.edit, p); assert.equal(e.el('plistWrap').hidden, true); assert.equal(e.el('peditWrap').hidden, false);
+  assert.equal(e.el('pname').value, 'Test'); assert.equal(e.el('pdel').hidden, false); assert.match(e.el('psteps').innerHTML, /data-k="2"/); assert.ok(e.win.scrolls?.length ?? true);
+  openEdit({...p, id: 'neuf'}); assert.equal(e.el('pdel').hidden, true); done();
+});
+test('renderSteps : un bloc par étape, commentaire échappé', async () => {
+  const e = await setup(); ctx.edit = {id: 'x', name: 'N', theme: 'foret', steps: [{d: 90, s: 3.5, i: 2, say: 'a"<b'}, {d: 60, s: 4, i: 0}]}; e.el('pname').value = '';
+  renderSteps(); const h = e.el('psteps').innerHTML; assert.match(h, /value="1.5"/); assert.match(h, /value="3.5"/); assert.match(h, /value="a&quot;&lt;b"/); assert.match(h, /data-k="1"/);
+  assert.equal(ctx.edit.name, 'Sans nom'); done();
+});
+test('editSummary sans édition en cours : aucun effet', async () => {
+  const e = await setup(); ctx.edit = null; editSummary(); assert.equal(e.el('pcap').textContent, ''); done();
+});

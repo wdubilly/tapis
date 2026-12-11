@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setup, done, flush } from './helpers/setup.js';
+import { useProg, begin } from './helpers/prog.js';
+import { Vd } from '../src/video.js';
+import { DB } from '../src/mediadb.js';
+import { ctx } from '../src/store.js';
+import { run } from '../src/runstate.js';
+import { live } from '../src/live.js';
+
+const media = [{id: 'f', type: 'video', name: 'Film', kmh: 5}, {id: 'y', type: 'yt', name: 'Tube', yt: 'abc', kmh: 4}, {id: 'g', type: 'video', name: 'Autre'}];
+const init = () => { Object.assign(Vd, {cur: null, yt: null, url: null}); DB.db = null; ctx.media = media; live.speed = null; };
+const player = (o = {}) => ({state: 1, rate: 1, calls: [], pauseVideo() { this.calls.push('pause'); }, playVideo() { this.calls.push('play'); }, seekTo(t) { this.calls.push('seek' + t); },
+  getPlayerState() { return this.state; }, getPlaybackRate() { return this.rate; }, setPlaybackRate(r) { this.rate = r; this.calls.push('rate' + r); }, cueVideoById(id) { this.calls.push('cue' + id); }, ...o});
+
+test('load : sans vidéo, relief illustré affiché', async () => {
+  const e = await setup(); init(); Vd.load({}); assert.equal(e.el('vwrap').hidden, false); Vd.cur = media[0]; Vd.load({}); assert.equal(e.el('vwrap').hidden, true); assert.equal(e.el('scnWrap').hidden, false); assert.equal(Vd.cur, null); Vd.load(null); assert.equal(Vd.cur, null); done();
+});
+test('load : fichier vidéo lu depuis la base, ancienne adresse libérée', async () => {
+  const e = await setup(); init(); await DB.put('f', new Blob(['v'])); Vd.url = 'blob:old'; Vd.load({video: 'f'}); await flush(); assert.equal(e.el('vwrap').hidden, false); assert.equal(e.el('vid').hidden, false); assert.equal(e.el('ytbox').hidden, true);
+  assert.ok(e.el('vid').src.startsWith('blob:')); assert.notEqual(Vd.url, 'blob:old'); const c = Vd.cur; Vd.load({video: 'f'}); assert.equal(Vd.cur, c); done();
+});
+test('load : fichier introuvable, ou vidéo changée entre-temps', async () => {
+  const e = await setup(); init(); Vd.load({video: 'f'}); await flush(); assert.match(e.el('vmsg').textContent, /introuvable/); assert.equal(e.el('vmsg').hidden, false);
+  init(); await DB.put('g', new Blob(['v'])); e.el('vid').src = ''; Vd.load({video: 'g'}); Vd.cur = null; await flush(); assert.equal(e.el('vid').src, ''); done();
+});
+test('loadYt : script chargé une fois, erreur réseau signalée', async () => {
+  const e = await setup(); init(); Vd.load({video: 'y'}); assert.equal(e.el('ytbox').hidden, false); assert.equal(e.el('vid').hidden, true); const s = e.doc.head.calls[0][1]; assert.equal(s.src, 'https://www.youtube.com/iframe_api');
+  s.onerror(); assert.match(e.el('vmsg').textContent, /Impossible de charger YouTube/); e.doc.one['script[src*="youtube.com/iframe_api"]'] = s; Vd.loadYt('z'); assert.equal(e.doc.head.calls.length, 1); done();
+});
+test('loadYt : lecteur créé, prêt (muet et synchronisé), erreur de lecture intégrée', async () => {
+  const e = await setup(); init(); let opts; globalThis.YT = {Player: class { constructor(id, o) { opts = o; this.o = o; Object.assign(this, player()); } mute() { this.muted = true; } }};
+  Vd.load({video: 'y'}); window.onYouTubeIframeAPIReady(); assert.equal(opts.videoId, 'abc'); assert.equal(opts.playerVars.mute, 1); const t = {mute() { this.m = 1; }}; run.on = false; opts.events.onReady({target: t}); assert.equal(t.m, 1);
+  opts.events.onError(); assert.match(e.el('vmsg').textContent, /auteur interdit/); Vd.cur = null; Vd.yt = null; window.onYouTubeIframeAPIReady(); assert.equal(opts.videoId, 'abc'); delete globalThis.YT; done();
+});
+test('loadYt : lecteur existant, on change de vidéo', async () => {
+  await setup(); init(); Vd.yt = player(); Vd.load({video: 'y'}); assert.deepEqual(Vd.yt.calls, ['pause', 'cueabc']); Vd.yt = {}; Vd.cur = null; Vd.load({video: 'y'}); done();
+});
+test('rewind : vidéo, YouTube, rien', async () => {
+  const e = await setup(); init(); Vd.rewind(); Vd.cur = media[0]; e.el('vid').currentTime = 9; Vd.rewind(); assert.equal(e.el('vid').currentTime, 0);
+  Vd.cur = media[1]; Vd.yt = player(); Vd.rewind(); assert.deepEqual(Vd.yt.calls, ['seek0']); Vd.yt = null; Vd.rewind(); Vd.yt = {}; Vd.rewind(); done();
+});
+test('sync fichier : vitesse de lecture, lecture, pause', async () => {
+  const e = await setup(); init(); Vd.sync(); const v = e.el('vid'); Vd.cur = media[0]; useProg(e); await begin(e); live.speed = 10; Vd.sync(); assert.equal(v.playbackRate, 2); assert.equal(v.paused, false);
+  live.speed = 2.5; v.paused = false; Vd.sync(); assert.equal(v.playbackRate, .5); Vd.cur = media[2]; live.speed = 5; Vd.sync(); assert.equal(v.playbackRate, 1); Vd.sync();
+  run.paused = true; Vd.sync(); assert.equal(v.paused, true); Vd.sync(); live.speed = null; run.paused = false; run.s = 5; v.paused = true; Vd.sync(); assert.equal(v.paused, false); done();
+});
+test('sync YouTube : cadence, relance, pause', async () => {
+  const e = await setup(); init(); useProg(e); await begin(e); Vd.cur = media[1]; Vd.yt = {}; Vd.sync(); live.speed = 4;
+  Vd.yt = player({getAvailablePlaybackRates: () => [.5, 1, 2], rate: 2}); Vd.sync(); assert.deepEqual(Vd.yt.calls, ['rate1']); Vd.sync(); assert.equal(Vd.yt.calls.length, 1);
+  Vd.yt = player({state: 0}); Vd.sync(); assert.ok(Vd.yt.calls.includes('seek0')); Vd.yt = player({state: 2}); Vd.sync(); assert.ok(Vd.yt.calls.includes('play')); Vd.yt = player({state: 3}); Vd.sync(); assert.ok(!Vd.yt.calls.includes('play'));
+  Vd.yt = player(); live.speed = 4; Vd.sync(); assert.equal(Vd.yt.rate, 1); run.paused = true; Vd.sync(); assert.ok(Vd.yt.calls.includes('pause')); Vd.yt = player({state: 2}); Vd.sync(); assert.deepEqual(Vd.yt.calls, []); assert.ok(e); done();
+});
+test('hud : étape, restant, vitesse, pente, cœur, pas et commentaire', async () => {
+  const e = await setup(); init(); const p = useProg(e); await begin(e); Vd.hud(p, 5, 100, 0); assert.equal(e.el('hud').innerHTML, ''); Vd.cur = media[0]; live.speed = 4; live.incline = 3; run.steps = 1200; live.hrS = 120; live.hrSAt = Date.now();
+  Vd.hud(p, 5, 100, 0); const h = e.el('hud').innerHTML; assert.match(h, /étape 1\/3/); assert.match(h, /<b>4,0<\/b><span>km\/h/); assert.match(h, /3 %/); assert.match(h, /♥ bpm/); assert.match(h, /1 200/); assert.match(h, /class="bar"/);
+  p.steps[0].say = 'Allez <b>'; Vd.hud(p, 5, 100, 0); assert.match(e.el('hud').innerHTML, /Allez &lt;b&gt;/); done();
+});
+test('hud hors séance : sans étape ni cœur, valeurs à zéro', async () => {
+  const e = await setup(); init(); const p = useProg(e); run.on = false; Vd.cur = media[0]; Vd.hud(p, 0, 60, 0); const h = e.el('hud').innerHTML; assert.doesNotMatch(h, /étape/); assert.doesNotMatch(h, /♥/); assert.match(h, /<b>0,0<\/b>/); done();
+});
+test('sync YouTube : lecteur sans liste de vitesses, vitesse normale', async () => {
+  const e = await setup(); init(); useProg(e); await begin(e); Vd.cur = media[1]; live.speed = 4; Vd.yt = player({rate: 2}); Vd.sync(); assert.equal(Vd.yt.rate, 1); done();
+});
+test('sync YouTube : vitesse de lecture rapprochée de celles proposées', async () => {
+  const e = await setup(); init(); useProg(e); await begin(e); Vd.cur = media[1]; live.speed = 7.6; Vd.yt = player({getAvailablePlaybackRates: () => [.5, 1, 1.5, 2]}); Vd.sync(); assert.equal(Vd.yt.rate, 2); done();
+});

@@ -1,0 +1,68 @@
+// Affichage de l'onglet Séance.
+import { $ } from './dom.js';
+import { kcalMode } from './energy.js';
+import { esc, fmt, n0, n1, nf } from './format.js';
+import { FTMS } from './ftms.js';
+import { heart, live } from './live.js';
+import { total } from './program.js';
+import { curProg, elapsed, run, stepEnd } from './runstate.js';
+import { caption, scene } from './scene.js';
+import { ctx, load } from './store.js';
+import { Vd } from './video.js';
+
+export function ui() {
+  const p = run.prog && (run.on || run.acc) ? run.prog : curProg();
+  if (!p) return;
+  const tot = total(p), t = Math.min(elapsed(), tot), k = run.on ? run.idx : -1;
+  $('rem').textContent = fmt(tot - t); $('ela').textContent = fmt(t);
+  $('dist').textContent = (ctx.dev === FTMS && live.dist != null && run.on ? live.dist : run.dist).toLocaleString('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' km';
+  $('climb').textContent = Math.round(run.climb) + ' m';
+  $('kcal').textContent = Math.round(run.kcal);
+  $('steps').textContent = nf(run.steps || 0);
+  const hb = heart(), zr = run.on && run.zr; $('kcalL').textContent = kcalMode();
+  $('hr').textContent = hb ? hb.v + (zr ? (hb.v > zr[1] ? ' ▲' : hb.v < zr[0] ? ' ▼' : ' ✓') : '') : '–';
+  $('hrL').textContent = zr ? 'Cœur ' + zr[0] + '–' + zr[1] : 'Cœur';
+  $('stp').textContent = (k >= 0 ? k + 1 : '–') + '/' + p.steps.length;
+  gaugeUi(p, t, k);
+  $('spd').textContent = n1(live.speed ?? (run.on && !run.paused ? run.s : 0));
+  $('inc').textContent = n0(live.incline ?? (run.on ? run.i : 0));
+  $('spdT').textContent = run.on ? 'cible ' + n1(run.s) + ' km/h' : 'cible –';
+  $('incT').textContent = run.on ? 'cible ' + n0(run.i) + ' %' : 'cible –';
+  if (!$('v-run').hidden) { scene($('scn'), p, run.on || run.acc ? t : null); caption($('scap'), p); }
+  Vd.hud(p, t, tot, k);
+  if (run.on) {
+    // la jauge montre déjà l'étape : ici seulement la pause et le commentaire du coach
+    const st = p.steps[k], key = k + ':' + run.paused;
+    if (st && ctx.lastStep !== key) {
+      ctx.lastStep = key;
+      $('stepnow').innerHTML = (run.paused ? '<b>En pause</b>' : '') + (st.say ? '<q>' + esc(st.say) + '</q>' : '');
+    }
+  }
+  $('go').textContent = !run.on ? 'Démarrer' : run.paused ? 'Reprendre' : 'Pause';
+  $('halt').disabled = !run.on; $('psel').disabled = $('pload').disabled = $('zsel').disabled = run.on;
+  document.body.classList.toggle('running', run.on);
+  for (const b of ['sm', 'sp', 'im', 'ip']) $(b).disabled = !run.on || run.paused;
+}
+// segments de la frise : largeur = durée, hauteur = pente (si tall), remplissage = temps écoulé dans l'étape
+export function segs(p, t, tall) {
+  const im = Math.max(1, ...p.steps.map(s => s.i)); let a = 0;
+  return p.steps.map(s => { const f = Math.min(1, Math.max(0, (t - a) / s.d)), cur = run.on && t >= a && t < a + s.d; a += s.d;
+    return '<div' + (cur ? ' class="cur"' : '') + ' style="flex:' + s.d + ' 1 0;height:' + (tall ? 30 + s.i / im * 70 : 100) + '%"><i style="width:' + (f * 100) + '%"></i></div>'; }).join('');
+}
+export function gaugeUi(p, t, k) {
+  const kk = run.on ? k : run.acc ? p.steps.length - 1 : 0, st = p.steps[kk]; if (!st) return;
+  const left = run.on ? stepEnd(p, kk) - t : run.acc ? 0 : st.d, nx = p.steps[kk + 1];
+  $('gf').style.strokeDashoffset = 326.73 * (1 - left / st.d);
+  $('gt').textContent = fmt(left);
+  $('gauge').classList.toggle('soon', run.on && !run.paused && left <= 10 && !!nx);
+  $('gi').innerHTML = '<span class="mute">' + (run.on ? 'Étape ' + (kk + 1) + ' / ' + p.steps.length : run.acc ? 'Parcours terminé' : 'Première étape') + '</span>' +
+    '<b>' + n1(st.s) + ' km/h · ' + n0(st.i) + ' %</b>' +
+    (nx ? '<span class="nx">Ensuite : ' + n1(nx.s) + ' km/h · ' + n0(nx.i) + ' %<br>pendant ' + fmt(nx.d) + '</span>' : '<span class="nx">' + (run.acc && !run.on ? 'Bravo !' : 'Dernière étape') + '</span>');
+  $('tl').innerHTML = segs(p, t, true);
+}
+export function fillSelect() {
+  const v = $('psel').value || load('tapis.last', '');
+  $('psel').innerHTML = ctx.progs.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + ' (' + fmt(total(p)) + ')</option>').join('');
+  if (ctx.progs.some(p => p.id === v)) $('psel').value = v;
+  ui();
+}

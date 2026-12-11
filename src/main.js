@@ -1,0 +1,34 @@
+// Démarrage de l'appli.
+import { bindBackup, bkStat } from './backup.js';
+import { bindDevice, checkBluetooth } from './bind-device.js';
+import { bindEditor } from './bind-editor.js';
+import { bindMedia } from './bind-media.js';
+import { bindProfile, fillZones, kcalNote } from './bind-profile.js';
+import { bindRun } from './bind-run.js';
+import { bindVoice } from './bind-voice.js';
+import { setConn } from './connection.js';
+import { fillSelect } from './display.js';
+import { $ } from './dom.js';
+import { bindHistory } from './histview.js';
+import { bindHrSensor } from './hrsensor.js';
+import { initLog, log } from './log.js';
+import { fillMediaSelects } from './mediaview.js';
+import { initMusic } from './music.js';
+import { bindNav } from './nav.js';
+import { renderToday } from './plan.js';
+import { bindSnapshot, recover } from './snapshot.js';
+import { initStore } from './store.js';
+import { loadViews } from './views.js';
+import { initVoice } from './voice.js';
+
+export async function boot() {
+  initStore(); await loadViews(); initLog(); initVoice(); initMusic();
+  bindNav(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot();
+  checkBluetooth(); setConn('', 'Non connecté');
+  fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday();
+  navigator.storage?.persist?.();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(e => log('Mode hors ligne indisponible :', e.message));
+  recover();
+}
+// démarre l'appli ; en cas d'échec de chargement, affiche l'erreur
+export const start = () => boot().catch(e => { $('nobt').hidden = false; $('nobt').textContent = 'Chargement impossible : ' + e.message; });

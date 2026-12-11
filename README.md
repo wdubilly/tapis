@@ -119,53 +119,17 @@ Onglet Tapis → coche **Journal détaillé** → connecte-toi → lance une sé
 
 ---
 
-## Notes techniques
+## Pour les développeurs
 
-Application monofichier (`index.html`, HTML + CSS + JS sans dépendance), hébergée sur GitHub Pages. Le Bluetooth web exige HTTPS.
+Application web statique : modules JavaScript natifs (aucun outil de build), hébergée sur GitHub Pages. Le Bluetooth web exige HTTPS.
 
-### Fichiers
+- [Structure du code](docs/structure.md) : un fichier par rôle, 200 lignes au maximum chacun.
+- [Protocoles, stockage et formules](docs/protocoles.md) : FTMS, protocole propriétaire, clés de stockage, calculs.
+- [Tests et couverture](docs/tests.md) : tests unitaires, couverture à 100 % et rapport lcov.
 
-| Fichier | Rôle |
-|---|---|
-| `index.html` | toute l'appli |
-| `sw.js` | service worker : réseau d'abord pour l'appli, cache en secours ; polices en cache |
-| `manifest.webmanifest`, `icon-*.png` | appli installable |
-
-### Protocoles Bluetooth
-
-**FTMS** (service standard `0x1826`) — prioritaire si présent.
-- Control Point `0x2AD9` : `00` prise de contrôle, `07` démarrer, `08 01` stop, `08 02` pause, `02` + vitesse (uint16, 0,01 km/h), `03` + pente (sint16, 0,1 %).
-- Treadmill Data `0x2ACD` : lecture selon les bits de drapeaux (vitesse, distance, pente, pouls…).
-- Lus au démarrage : plages de vitesse `0x2AD4` et de pente `0x2AD5`, statut `0x2ADA`.
-
-**Protocole propriétaire** (service `0xFFF0`) — **expérimental**, d'après l'appli open source QZ.
-- Trame : `02 [données] xor 03`.
-- Interrogation de l'état `[51]` toutes les 700 ms ; infos `[50 00]`.
-- Démarrer `[53 01]`, consigne `[53 02 vitesse×10 pente]`, stop `[53 03]`.
-- Réponse d'état : octet 2 = 3 → en marche ; octet 3 = vitesse×10 ; octet 4 = pente ; pouls supposé à l'octet 13 (à confirmer).
-
-**Cardio** : service standard Heart Rate `0x180D` / `0x2A37`.
-
-### Stockage (localStorage, sauf mention)
-
-| Clé | Contenu |
-|---|---|
-| `tapis.programs.v1` | parcours `{id, theme, name, steps:[{d (s), s (km/h), i (%), say}], video?, planKey?}` |
-| `tapis.settings.v1` | réglages et profil |
-| `tapis.history.v1` | séances, avec un point `[t, vitesse, pente, pouls]` toutes les 10 s |
-| `tapis.plan.v1` | plan en cours `{id, start, load0, done}` |
-| `tapis.media.v1` | descriptions des musiques et vidéos |
-| `tapis.cur` | séance en cours (reprise après plantage) |
-| `tapis.log.v1` | journal Bluetooth |
-| IndexedDB `tapis-media` | fichiers audio et vidéo |
-
-### Formules
-
-- Calories marche (ACSM) : VO2 = 3,5 + 0,1·v + 1,8·v·pente (v en m/min), 5 kcal/L, sur poids + lest ; repos par Mifflin-St Jeor si profil complet.
-- Calories cardio : Keytel et al. 2005.
-- Longueur de pas : taille × (0,26 + 0,033 × vitesse), vitesse bornée à 2–7,5 km/h.
-- FC max : Tanaka (208 − 0,7 × âge).
-
-### Tester
-
-Mode simulateur dans l'onglet Tapis : il simule montée en vitesse, pente et pouls, sans rien envoyer à un vrai tapis.
+```
+npm install        # une seule fois (installe c8)
+npm test           # tests unitaires
+npm run coverage   # tests + couverture 100 % + coverage/lcov.info
+npm run lines      # vérifie les 200 lignes maximum par fichier
+```

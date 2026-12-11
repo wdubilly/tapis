@@ -1,0 +1,22 @@
+// Boutons de l'onglet Séance.
+import { nudge } from './control.js';
+import { ui } from './display.js';
+import { $ } from './dom.js';
+import { fillMediaSelects } from './mediaview.js';
+import { M } from './music.js';
+import { run } from './runstate.js';
+import { pauseRun, startRun, stopRun } from './session.js';
+import { save } from './store.js';
+import { V } from './voice.js';
+
+export function bindRun() {
+  setInterval(() => { if (!run.on) ui(); }, 500);
+  $('go').onclick = () => { V.prime(); M.prime(); run.on ? pauseRun() : startRun(); };
+  $('halt').onclick = () => stopRun(false);
+  $('sm').onclick = () => nudge(-.5, 0); $('sp').onclick = () => nudge(.5, 0);
+  $('im').onclick = () => nudge(0, -1); $('ip').onclick = () => nudge(0, 1);
+  $('psel').onchange = () => { save('tapis.last', $('psel').value); fillMediaSelects(); run.acc = 0; run.dist = 0; run.climb = 0; run.kcal = 0; run.steps = 0; run.prog = null;
+    $('stepnow').textContent = 'Prêt. Appuie sur Démarrer.'; ui(); };
+  document.addEventListener('visibilitychange', async () => {
+    if (run.on && document.visibilityState === 'visible') try { run.wake = await navigator.wakeLock?.request('screen'); } catch {} });
+}

@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setup, done } from './helpers/setup.js';
+import { renderMedia, fillMediaSelects } from '../src/mediaview.js';
+import { M } from '../src/music.js';
+import { Vd } from '../src/video.js';
+import { ctx, set } from '../src/store.js';
+import { mkProg } from './helpers/prog.js';
+
+const media = () => [{id: 'a1', type: 'audio', name: 'Chanson <1>', bpm: 120}, {id: 'a2', type: 'audio', name: 'Analyse', bpm: null}, {id: 'a3', type: 'audio', name: 'Sans tempo', bpm: 0},
+  {id: 'v1', type: 'video', name: 'Film', kmh: 6}, {id: 'y1', type: 'yt', name: 'Tube', yt: 'abcdefghijk'}];
+const init = () => { Vd.cur = null; M.mode = 'off'; ctx.media = media(); };
+test('renderMedia : listes de musiques et de vidéos', async () => {
+  const e = await setup(); init(); renderMedia(); const m = e.el('mlist').innerHTML, v = e.el('vlist').innerHTML;
+  assert.match(m, /Chanson &lt;1&gt;/); assert.match(m, /value="120"/); assert.match(m, /analyse du tempo/); assert.match(m, /value="" placeholder="BPM"/);
+  assert.match(v, /value="6"/); assert.match(v, /fichier/); assert.match(v, /YouTube/); assert.match(v, /value="5"/); assert.match(v, /data-rm="y1"/); done();
+});
+test('renderMedia : listes vides', async () => {
+  const e = await setup(); init(); ctx.media = []; renderMedia(); assert.match(e.el('mlist').innerHTML, /Aucune musique/); assert.match(e.el('vlist').innerHTML, /Aucune vidéo/); done();
+});
+test('fillMediaSelects : choix de musique et de vidéo, mode « mes musiques » sans titre repasse à off', async () => {
+  const e = await setup(); init(); M.mode = 'mine'; ctx.progs = [{...mkProg(), video: 'v1'}]; set.prog = 't'; fillMediaSelects();
+  assert.match(e.el('msel').innerHTML, /Mes musiques \(3\)/); assert.doesNotMatch(e.el('msel').innerHTML, /disabled/); assert.equal(e.el('msel').value, 'mine'); assert.equal(e.el('vsel').value, 'v1'); assert.match(e.el('vsel').innerHTML, /Relief illustré/);
+  ctx.media = []; ctx.progs = [{...mkProg(), video: 'zz'}]; fillMediaSelects(); assert.equal(M.mode, 'off'); assert.match(e.el('msel').innerHTML, /disabled/); assert.equal(e.el('vsel').value, ''); done();
+});

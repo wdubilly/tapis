@@ -1,0 +1,66 @@
+// Musique : rythme intégré ou morceaux de l'utilisateur calés sur la cadence.
+import { $ } from './dom.js';
+import { stepLen } from './energy.js';
+import { live } from './live.js';
+import { log } from './log.js';
+import { DB } from './mediadb.js';
+import { curProg, run } from './runstate.js';
+import { ctx, set } from './store.js';
+
+// cadence de pas actuelle (pas/min), ou prévue si la séance n'est pas lancée
+export const cadence = () => { const sp = run.on && !run.paused ? (live.speed > .5 ? live.speed : run.s) : (run.s || curProg()?.steps[0]?.s || 4.5);
+  return sp / 3.6 / stepLen(sp) * 60; };
+export const M = {
+  ctx:null, gain:null, src:null, aud:new Audio(), vol:.7, ducked:false, mode:'off', playing:false,
+  list:[], idx:0, url:null, cur:null, timer:null, next:0, beat:0,
+  prime() { try {
+    this.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); this.ctx.resume();
+    if (!this.gain) { this.gain = this.ctx.createGain(); this.gain.connect(this.ctx.destination); }
+    if (!this.src) { this.src = this.ctx.createMediaElementSource(this.aud); this.src.connect(this.gain); }
+    this.apply(); } catch (e) { log('Audio :', e.message); } },
+  apply() { if (this.gain) this.gain.gain.setTargetAtTime(this.vol * (this.ducked ? .3 : 1), this.ctx.currentTime, .1); },
+  duck(on) { this.ducked = on; this.apply(); },
+  start() { this.stop(); if (this.mode === 'off') return; this.prime(); this.playing = true;
+    if (this.mode === 'beat') this.beatStart(); else this.playMine(true); this.bar(); },
+  pause() { if (!this.playing) return; this.aud.pause(); clearInterval(this.timer); this.timer = null; },
+  resume() { if (!this.playing) return; if (this.mode === 'beat') this.beatStart(); else this.aud.play().catch(() => {}); },
+  stop() { this.playing = false; this.aud.pause(); clearInterval(this.timer); this.timer = null; this.bar(); },
+  // rythme intégré : un temps = un pas
+  beatStart() { clearInterval(this.timer); this.next = this.ctx.currentTime + .1; this.timer = setInterval(() => this.sched(), 50); },
+  sched() { const spb = 60 / cadence(); while (this.next < this.ctx.currentTime + .25) { this.note(this.next, this.beat, spb); this.next += spb; this.beat++; } },
+  noise() { const c = this.ctx; if (!this.nb) { this.nb = c.createBuffer(1, c.sampleRate * .2, c.sampleRate); const d = this.nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const s = c.createBufferSource(); s.buffer = this.nb; return s; },
+  note(t, b, spb) {
+    const c = this.ctx, env = (node, a, dur, at = t) => { const e = c.createGain(); e.gain.setValueAtTime(a, at); e.gain.exponentialRampToValueAtTime(.001, at + dur); node.connect(e).connect(this.gain); };
+    if (b % 2 === 0) { const o = c.createOscillator(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + .12); env(o, .9, .25); o.start(t); o.stop(t + .3); }
+    else { const n = this.noise(), f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800; n.connect(f); env(f, .3, .12); n.start(t); n.stop(t + .15); }
+    { const h = t + spb / 2, n = this.noise(), f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7000; n.connect(f); env(f, .1, .04, h); n.start(h); n.stop(h + .05); }
+    const root = [55, 43.65, 65.41, 49][Math.floor(b / 8) % 4], o = c.createOscillator(), f = c.createBiquadFilter();
+    o.type = 'sawtooth'; o.frequency.value = b % 4 === 3 ? root * 1.5 : root; f.type = 'lowpass'; f.frequency.value = 400; o.connect(f); env(f, .25, spb * .8); o.start(t); o.stop(t + spb);
+    if (b % 2 === 0) { const a = c.createOscillator(); a.type = 'triangle'; a.frequency.value = root * 4 * [1, 1.2, 1.5, 2][(b / 2) % 4]; env(a, .06, spb * 1.5); a.start(t); a.stop(t + spb * 1.6); }
+  },
+  // mes musiques : tempo ajusté à la cadence (×0,8 à ×1,25), hauteur du son conservée
+  async playMine(fresh) {
+    const tracks = ctx.media.filter(m => m.type === 'audio'); if (!tracks.length) return;
+    if (fresh || !this.list.length) { this.list = tracks.map(m => m.id).sort(() => Math.random() - .5); this.idx = 0; }
+    const m = ctx.media.find(x => x.id === this.list[this.idx % this.list.length]), blob = m && await DB.get(m.id);
+    if (!blob) { log('Musique introuvable :', m?.name); return; }
+    if (this.url) URL.revokeObjectURL(this.url);
+    this.url = URL.createObjectURL(blob); this.cur = m;
+    const a = this.aud; a.src = this.url; a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = true;
+    this.update();
+    if (this.playing && !run.paused) a.play().catch(e => log('Musique :', e.message));
+  },
+  skip() { if (this.mode === 'mine' && this.playing) { this.idx++; this.playMine(false); } },
+  rate() { const bpm = this.cur?.bpm; if (!bpm) return 1; const c = cadence();
+    // on cale le morceau sur la cadence, ou sur sa moitié / son double, en choisissant le facteur le plus proche de 1
+    const best = [.5, 1, 2].map(k => c / (bpm * k)).reduce((a, r) => Math.abs(Math.log(r)) < Math.abs(Math.log(a)) ? r : a);
+    return Math.min(1.25, Math.max(.8, best)); },
+  update() { if (this.mode === 'mine' && this.playing) { const r = this.rate(); if (Math.abs(this.aud.playbackRate - r) > .01) this.aud.playbackRate = r; } this.barTick(); },
+  bar() { $('mbar').hidden = this.mode === 'off'; $('mnext').hidden = this.mode !== 'mine'; $('mvol').value = this.vol; this.barTick(); },
+  barTick() { if (this.mode === 'off') return; const c = Math.round(cadence()) + ' pas/min';
+    $('mnow').textContent = this.mode === 'beat' ? '♪ Rythme intégré · ' + c
+      : this.cur && this.playing ? '♪ ' + this.cur.name + ' · ' + (this.cur.bpm ? this.cur.bpm + ' BPM ×' + this.aud.playbackRate.toFixed(2).replace('.', ',') + ' → ' + c : 'tempo inconnu')
+      : '♪ Mes musiques · ' + c; },
+};
+export const initMusic = () => { M.vol = set.mvol ?? .7; M.mode = set.music || 'off'; M.aud.onended = () => M.skip(); };

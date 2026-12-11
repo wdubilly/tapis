@@ -1,0 +1,24 @@
+{
+  "all": true,
+  "src": [
+    "src",
+    "sw.js"
+  ],
+  "include": [
+    "src/**/*.js",
+    "sw.js"
+  ],
+  "exclude": [
+    "test/**",
+    "tools/**"
+  ],
+  "reporter": [
+    "text-summary",
+    "lcov"
+  ],
+  "check-coverage": true,
+  "lines": 100,
+  "branches": 100,
+  "functions": 100,
+  "statements": 100
+}

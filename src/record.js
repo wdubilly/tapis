@@ -1,0 +1,25 @@
+// Enregistrement d'une séance terminée : records, objectif de la semaine, plan.
+import { RECS, goalState, weekStart } from './history.js';
+import { planDone } from './plan.js';
+import { total } from './program.js';
+import { run } from './runstate.js';
+import { ctx, saveHist } from './store.js';
+import { V } from './voice.js';
+
+export function recordSession(done) {
+  const p = run.prog;
+  const sp = run.samples.map(x => x[1]);
+  const r = {id:'s' + run.startAt, at:run.startAt, name:p.name, theme:p.theme, done:!!done, dur:Math.round(run.acc), load:run.load || 0,
+    km:Math.round(run.dist * 1000) / 1000, climb:Math.round(run.climb), kcal:Math.round(run.kcal),
+    avg:run.acc ? Math.round(run.dist / run.acc * 36000) / 10 : 0, maxS:Math.max(0, ...sp), maxI:Math.max(0, ...run.samples.map(x => x[2])),
+    steps:Math.round(run.steps), hrAvg:run.hrT > 30 ? Math.round(run.hrSum / run.hrT) : 0, hrMax:run.hrT > 30 ? run.hrMax : 0, samples:run.samples};
+  if (run.zr) r.zone = run.zr.join('-');
+  if (run.planKey) r.plan = run.planKey;
+  // records et objectif de la semaine, annoncés après le bilan
+  const recs = RECS.filter(([f]) => ctx.hist.length && r[f] > 0 && r[f] > Math.max(...ctx.hist.map(x => +x[f] || 0))).map(x => x[3]);
+  const wk = weekStart(Date.now()), before = goalState(ctx.hist.filter(x => x.at >= wk));
+  ctx.hist.unshift(r); saveHist();
+  const after = goalState(ctx.hist.filter(x => x.at >= wk));
+  if (run.planKey && (done || run.acc >= .8 * total(p))) planDone(run.planKey);
+  V.say((recs.length ? 'Nouveau record de ' + recs.join(' et de ') + ' ! ' : '') + (after.ok && !before.ok ? 'Objectif de la semaine atteint, bravo !' : ''));
+}

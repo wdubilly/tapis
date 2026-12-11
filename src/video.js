@@ -1,0 +1,60 @@
+// Vidéo de parcours : fichier ou YouTube, lue à la vitesse du tapis.
+import { segs } from './display.js';
+import { $ } from './dom.js';
+import { esc, fmt, n0, n1, nf } from './format.js';
+import { heart, live } from './live.js';
+import { DB } from './mediadb.js';
+import { run, stepEnd } from './runstate.js';
+import { ctx } from './store.js';
+
+export const Vd = {
+  cur:null, yt:null, url:null,
+  load(p) {
+    const m = ctx.media.find(x => x.id === p?.video) || null;
+    if (m === this.cur) return;
+    this.cur = m; $('vmsg').hidden = true;
+    $('vwrap').hidden = !m; $('scnWrap').hidden = !!m;
+    $('vid').hidden = m?.type !== 'video'; $('ytbox').hidden = m?.type !== 'yt';
+    $('vid').pause(); this.yt?.pauseVideo?.();
+    if (!m) return;
+    if (m.type === 'video') DB.get(m.id).then(b => { if (!b) return this.msg('Fichier vidéo introuvable.'); if (this.cur !== m) return;
+      if (this.url) URL.revokeObjectURL(this.url); this.url = URL.createObjectURL(b); $('vid').src = this.url; });
+    else this.loadYt(m.yt);
+  },
+  loadYt(id) {
+    if (this.yt?.cueVideoById) { this.yt.cueVideoById(id); return; }
+    window.onYouTubeIframeAPIReady = () => {
+      this.yt = new YT.Player('ytp', {videoId:this.cur?.yt || id, playerVars:{playsinline:1, controls:0, rel:0, mute:1, disablekb:1, iv_load_policy:3},
+        events:{onReady:e => { e.target.mute(); this.sync(); },
+                onError:() => this.msg('Cette vidéo YouTube ne peut pas être lue ici : son auteur interdit la lecture intégrée. Essaie-en une autre.')}});
+    };
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+      const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
+      s.onerror = () => this.msg('Impossible de charger YouTube. Vérifie la connexion internet.'); document.head.append(s);
+    }
+  },
+  msg(t) { $('vmsg').textContent = t; $('vmsg').hidden = false; },
+  rewind() { if (!this.cur) return; if (this.cur.type === 'video') $('vid').currentTime = 0; else this.yt?.seekTo?.(0, true); },
+  // la vidéo défile à la vitesse du tapis : vitesse de lecture = vitesse du tapis / vitesse filmée
+  sync() {
+    const m = this.cur; if (!m) return;
+    const sp = live.speed ?? (run.on && !run.paused ? run.s : 0), go = run.on && !run.paused && sp > .5;
+    let r = Math.min(2, Math.max(.25, sp / (m.kmh || 5)));
+    if (m.type === 'video') { const v = $('vid');
+      if (go) { if (Math.abs(v.playbackRate - r) > .02) v.playbackRate = r; if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); }
+    else if (this.yt?.getPlayerState) { const st = this.yt.getPlayerState();
+      if (go) { const rates = this.yt.getAvailablePlaybackRates?.() || [1]; r = rates.reduce((a, b) => Math.abs(b - r) < Math.abs(a - r) ? b : a, 1);
+        if (this.yt.getPlaybackRate() !== r) this.yt.setPlaybackRate(r);
+        if (st === 0) this.yt.seekTo(0, true); else if (st !== 1 && st !== 3) this.yt.playVideo(); }
+      else if (st === 1) this.yt.pauseVideo(); }
+  },
+  hud(p, t, tot, k) {
+    if (!this.cur) return;
+    const sp = live.speed ?? (run.on ? run.s : 0), inc = live.incline ?? (run.on ? run.i : 0), hb = heart(), st = run.on ? p.steps[k] : null;
+    $('hud').innerHTML = (st ? '<div><b>' + fmt(stepEnd(p, k) - t) + '</b><span>étape ' + (k + 1) + '/' + p.steps.length + '</span></div>' : '') +
+      '<div><b>' + fmt(tot - t) + '</b><span>restant</span></div><div><b>' + n1(sp) + '</b><span>km/h</span></div><div><b>' + n0(inc) + ' %</b><span>pente</span></div>' +
+      (hb ? '<div><b>' + hb.v + '</b><span>♥ bpm</span></div>' : '') + '<div><b>' + nf(run.steps || 0) + '</b><span>pas</span></div>' +
+      (st?.say ? '<div style="flex-basis:100%;font-size:14px">' + esc(st.say) + '</div>' : '') +
+      '<div class="bar">' + segs(p, t, false) + '</div>';
+  },
+};

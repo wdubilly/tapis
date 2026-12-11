@@ -1,0 +1,42 @@
+  <div id="plistWrap">
+    <div class="card" id="plan"></div>
+    <div class="row" style="margin-bottom:12px"><h2 style="margin:0;flex-basis:100%">Parcours</h2>
+      <button id="pgenb" class="grow">Générer</button>
+      <label class="btn grow" for="gpxf" style="border:1px solid var(--line);background:var(--panel);justify-content:center;text-align:center">Import GPX</label><input type="file" id="gpxf" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+      <button class="pri grow" id="pnew">Nouveau</button></div>
+    <div class="card" id="pgen" hidden>
+      <h2>Générer une séance</h2>
+      <div class="form">
+        <div><label for="gmin">Durée (min)</label><input id="gmin" type="number" min="10" max="180" step="5" value="40" inputmode="numeric"></div>
+        <div><label for="glvl">Difficulté</label><select id="glvl"><option value="0">Facile</option><option value="1" selected>Moyenne</option><option value="2">Soutenue</option></select></div>
+        <div><label for="gtype">Type</label><select id="gtype"><option value="plat">Plat, allure variée</option><option value="cotes">Côtes</option><option value="inter">Intervalles</option><option value="prog">Montée progressive</option></select></div>
+      </div>
+      <div class="row"><button class="pri grow" id="ggo">Créer et modifier</button><button id="gno">Annuler</button></div>
+    </div>
+    <div class="card" id="pgpx" hidden>
+      <h2>Importer une randonnée</h2>
+      <p class="mute" id="gpxinfo" style="margin-top:0"></p>
+      <div class="form">
+        <div><label for="xname">Nom</label><input id="xname" maxlength="60"></div>
+        <div><label for="xspd">Vitesse de marche (km/h)</label><input id="xspd" type="number" min="2" max="8" step="0.1" value="4.5" inputmode="decimal"></div>
+        <div><label for="xmax">Durée max (min, 0 = tout)</label><input id="xmax" type="number" min="0" max="300" step="5" value="0" inputmode="numeric"></div>
+      </div>
+      <p class="mute">Les montées sont reproduites par la pente du tapis (limitée à ta pente max). Les descentes deviennent du plat : le tapis ne descend pas. Avec une durée max, le parcours est raccourci en gardant le même profil.</p>
+      <div class="row"><button class="pri grow" id="xgo">Créer et modifier</button><button id="xno">Annuler</button></div>
+    </div>
+    <div class="plist" id="plist"></div>
+  </div>
+  <div id="peditWrap" hidden>
+    <div class="scene"><svg id="pscn" aria-hidden="true"></svg><div class="cap" id="pcap"></div></div>
+    <div class="card row">
+      <div class="grow" style="flex-basis:220px"><label for="pname">Nom du parcours</label><input id="pname" maxlength="60"></div>
+      <div class="grow" style="flex-basis:160px"><label for="ptheme">Décor</label><select id="ptheme"></select></div>
+    </div>
+    <div class="steps" id="psteps"></div>
+    <div class="row" style="margin:12px 0"><button id="padd">Ajouter une étape</button></div>
+    <div class="row">
+      <button class="pri grow" id="psave">Enregistrer</button>
+      <button id="pcancel">Annuler</button>
+      <button id="pdel" class="stop">Supprimer</button>
+    </div>
+  </div>

@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setup, done, flush } from './helpers/setup.js';
+import { El } from './helpers/dom.js';
+import { boot, start } from '../src/main.js';
+
+const sw = () => { const regs = []; navigator.serviceWorker = {regs, register: u => { regs.push(u); return navigator.serviceWorker.result ?? Promise.resolve(); }}; return navigator.serviceWorker; };
+const page = e => { e.doc.one.main = new El('main'); e.doc.all['nav button'] = []; };
+test('boot : écrans chargés, onglets branchés, service worker enregistré', async () => {
+  const e = await setup(); page(e); const s = sw(); await boot(); assert.match(e.el('v-run').innerHTML, /views\/run\.html/); assert.deepEqual(s.regs, ['sw.js']); assert.equal(e.el('conn').textContent !== undefined, true); done();
+});
+test('boot : pas de service worker hors https ou sans prise en charge ; échec d\'enregistrement journalisé', async () => {
+  const e = await setup(); page(e); location.protocol = 'http:'; sw(); await boot(); assert.equal(navigator.serviceWorker.regs.length, 0);
+  location.protocol = 'https:'; delete navigator.serviceWorker; await boot(); const s = sw(); s.result = Promise.reject(new Error('refusé')); await boot(); await flush(); assert.equal(s.regs.length, 1); done();
+});
+test('start : erreur de chargement affichée à la place de l\'appli', async () => {
+  const e = await setup(); page(e); globalThis.fetch = async () => ({ok: false}); start(); await flush(); await flush(); assert.equal(e.el('nobt').hidden, false); assert.match(e.el('nobt').textContent, /^Chargement impossible : écran \w+ introuvable$/); done();
+});
+test('entry : lance l\'appli à l\'import', async () => {
+  const e = await setup(); page(e); sw(); await import('../src/entry.js'); await flush(); await flush(); assert.match(e.el('v-dev').innerHTML, /views\/dev\.html/); done();
+});

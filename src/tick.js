@@ -1,0 +1,45 @@
+// Boucle de la séance (toutes les 250 ms) et annonces du coach.
+import { applyTarget } from './control.js';
+import { ui } from './display.js';
+import { kcalPerSec, stepLen } from './energy.js';
+import { minutes, phrase } from './format.js';
+import { heart, live } from './live.js';
+import { M } from './music.js';
+import { total } from './program.js';
+import { elapsed, run, stepAt, stepEnd } from './runstate.js';
+import { stopRun } from './session.js';
+import { snap } from './snapshot.js';
+import { beep } from './sound.js';
+import { Vd } from './video.js';
+import { V } from './voice.js';
+import { tgtOf, zoneCtl } from './zone.js';
+
+export function coach(p, k, t) {
+  const tot = total(p), left = stepEnd(p, k) - t, nx = p.steps[k + 1];
+  const once = (key, txt) => { if (!run.said.has(key)) { run.said.add(key); V.say(txt); } };
+  if (nx && left <= 10 && p.steps[k].d >= 30) once('pre' + k, 'Dans 10 secondes : ' + phrase(nx.s, nx.i) + '.');
+  if (tot >= 900 && t >= tot / 2 && left > 12) once('mid', 'Mi-parcours. Tu fais du bon travail, continue comme ça.');
+  if (tot >= 300 && tot - t <= 60 && left > 12) once('last', 'Plus qu\'une minute !');
+  const hr = heart();   // fréquence annoncée toutes les 5 minutes, hors des moments où le coach parle déjà
+  if (hr && t >= run.nextHrSay && left > 15 && t - (stepEnd(p, k) - p.steps[k].d) > 15) { run.nextHrSay = t + 300; V.say('Cœur à ' + hr.v + '.'); }
+}
+export function tick() {
+  if (!run.on) return;
+  const p = run.prog, t = elapsed(), k = stepAt(p, t);
+  if (!run.paused) { const now = Date.now(), dt = (now - run.lastT) / 1000, sp = live.speed ?? run.s, inc = live.incline ?? run.i;
+    run.dist += sp * dt / 3600; run.climb += sp / 3.6 * dt * Math.max(0, inc) / 100; run.lastT = now;
+    const hr = heart()?.v || 0;
+    if (sp > .3) { run.kcal += kcalPerSec(sp, inc, hr) * dt; run.steps += sp / 3.6 * dt / stepLen(sp); }
+    if (hr) { run.hrSum += hr * dt; run.hrT += dt; run.hrMax = Math.max(run.hrMax, hr); }
+    if (t >= run.nextSample) { run.samples.push([Math.round(t), Math.round(sp * 10) / 10, Math.round(inc * 10) / 10, hr]); run.nextSample = t + 10; } }
+  if (k === -1) { stopRun(true); return; }
+  if (k !== run.idx) {
+    run.idx = k; const st = p.steps[k]; applyTarget(...tgtOf(p, k));
+    V.say((st.say ? st.say + ' ' : k ? 'Étape ' + (k + 1) + '. ' : '') + phrase(run.s, run.i) + ', pendant ' + minutes(st.d) + '.', k > 0);
+    if (k > 0) { beep(2); setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3000); }
+  }
+  if (!run.paused) { coach(p, k, t); if (run.zr) zoneCtl(p, k, t); if (Date.now() - run.snapAt > 5000) snap(); }
+  M.update(); Vd.sync();
+  ui();
+  run.timer = setTimeout(tick, 250);
+}

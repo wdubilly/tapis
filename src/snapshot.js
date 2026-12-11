@@ -1,0 +1,27 @@
+// Séance en cours sauvegardée (reprise après fermeture ou plantage).
+import { ask } from './dialog.js';
+import { ui } from './display.js';
+import { $ } from './dom.js';
+import { fmt } from './format.js';
+import { elapsed, run, stepAt } from './runstate.js';
+import { stopRun } from './session.js';
+import { ctx, load, save } from './store.js';
+import { tick } from './tick.js';
+
+export const SNAP = ['prog', 'dist', 'climb', 'kcal', 'steps', 'samples', 'hrSum', 'hrT', 'hrMax', 'load', 'startAt', 'nextSample', 'nextHrSay', 'zr', 'zone', 'zs', 'zi', 'nextZ', 'nextZSay', 'planKey', 's', 'i'];
+export const snap = () => { if (!run.on) return; run.snapAt = Date.now();
+  save('tapis.cur', Object.assign(Object.fromEntries(SNAP.map(k => [k, run[k]])), {acc:elapsed(), said:[...run.said], at:Date.now()})); };
+export async function recover() {
+  const c = load('tapis.cur', null); if (!c?.prog?.steps?.length) return;
+  if (Date.now() - c.at > 12 * 3600e3 || c.acc < 5 || stepAt(c.prog, c.acc) < 0) { localStorage.removeItem('tapis.cur'); return; }
+  Object.assign(run, Object.fromEntries(SNAP.map(k => [k, c[k]])), {on:true, paused:true, acc:c.acc, t0:Date.now(), lastT:Date.now(), said:new Set(c.said || []), idx:stepAt(c.prog, c.acc)});
+  ui();
+  const go = await ask('Une séance interrompue a été retrouvée : « ' + c.prog.name + ' », ' + fmt(c.acc) + ' de marche. La reprendre ?', 'Reprendre', 'Enregistrer et terminer');
+  if (!go) { stopRun(false); return; }
+  ctx.lastStep = null; tick();
+  $('stepnow').innerHTML = '<b>Séance retrouvée, en pause.</b> Connecte le tapis (onglet Tapis) si besoin, puis appuie sur Reprendre.';
+}
+export function bindSnapshot() {
+  addEventListener('pagehide', snap);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') snap(); });
+}

@@ -1,0 +1,63 @@
+  <div class="row" style="margin-bottom:12px;align-items:end">
+    <div class="today" id="today" hidden></div>
+    <div class="grow" style="flex-basis:200px"><label for="psel">Parcours</label><select id="psel"></select></div>
+    <div style="width:120px"><label for="pload">Lest (kg)</label><input id="pload" type="number" min="0" max="60" step="0.5" inputmode="decimal"></div>
+    <div class="grow" style="flex-basis:170px"><label for="zsel">Zone cardio</label><select id="zsel"></select></div>
+    <div class="grow" style="flex-basis:150px"><label for="msel">Musique</label><select id="msel"></select></div>
+    <div class="grow" style="flex-basis:150px"><label for="vsel">Vidéo du parcours</label><select id="vsel"></select></div>
+  </div>
+  <div class="scene" id="scnWrap"><svg id="scn" aria-hidden="true"></svg><div class="cap" id="scap"></div></div>
+  <div class="vwrap" id="vwrap" hidden>
+    <video id="vid" playsinline muted loop preload="auto"></video>
+    <div id="ytbox"><div id="ytp"></div></div>
+    <div class="hud" id="hud"></div>
+    <button class="vfull" id="vfull" aria-label="Plein écran">⤢</button>
+    <div class="vmsg" id="vmsg" hidden></div>
+  </div>
+  <div class="mbar" id="mbar" hidden>
+    <span class="grow" id="mnow"></span>
+    <input type="range" id="mvol" min="0" max="1" step="0.05" aria-label="Volume de la musique">
+    <button id="mnext">Suivant</button>
+  </div>
+  <div class="now">
+    <div class="tile clock">
+      <div><div class="t">Temps restant</div><div class="big" id="rem">00:00</div></div>
+      <div class="stats">
+        <div><span class="t">Écoulé</span><b id="ela">00:00</b></div>
+        <div><span class="t">Distance</span><b id="dist">0,00 km</b></div>
+        <div><span class="t">Dénivelé</span><b id="climb">0 m</b></div>
+        <div><span class="t">Pas</span><b id="steps">0</b></div>
+        <div><span class="t" id="kcalL">Calories</span><b id="kcal">0</b></div>
+        <div><span class="t" id="hrL">Cœur</span><b id="hr" style="color:var(--red)">–</b></div>
+        <div><span class="t">Étape</span><b id="stp">–</b></div>
+      </div>
+      <div class="tl" id="tl" aria-hidden="true"></div>
+    </div>
+    <div class="tile gauge" id="gauge">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" class="gb"/>
+        <circle cx="60" cy="60" r="52" class="gf" id="gf" transform="rotate(-90 60 60)"/>
+        <text x="60" y="64" text-anchor="middle" class="gt" id="gt">00:00</text>
+        <text x="60" y="84" text-anchor="middle" class="gs">de l'étape</text>
+      </svg>
+      <div class="gi" id="gi"></div>
+    </div>
+    <div class="tile" id="tspd">
+      <div class="t">Vitesse</div>
+      <div><span class="big" id="spd">0,0</span><span class="u">km/h</span></div>
+      <div class="tg" id="spdT">cible –</div>
+      <div class="adj"><button id="sm" aria-label="Moins vite">−</button><button id="sp" aria-label="Plus vite">+</button></div>
+    </div>
+    <div class="tile" id="tinc">
+      <div class="t">Inclinaison</div>
+      <div><span class="big" id="inc">0</span><span class="u">%</span></div>
+      <div class="tg" id="incT">cible –</div>
+      <div class="adj"><button id="im" aria-label="Moins de pente">−</button><button id="ip" aria-label="Plus de pente">+</button></div>
+    </div>
+  </div>
+  <div class="stepnow" id="stepnow">Choisis un parcours puis appuie sur Démarrer.</div>
+  <div class="ctl">
+    <button class="pri" id="go">Démarrer</button>
+    <button class="stop" id="halt" disabled>Stop</button>
+  </div>
+  <p class="mute">Garde toujours la clé de sécurité du tapis attachée. Le bouton Stop de l'appli ne remplace pas l'arrêt d'urgence physique.</p>

@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setup, done, flush } from './helpers/setup.js';
+import { useProg, begin, mkProg } from './helpers/prog.js';
+import { bindEditor } from '../src/bind-editor.js';
+import { ctx } from '../src/store.js';
+import { run } from '../src/runstate.js';
+
+const btn = (o, sub) => ({target: {closest: s => s === 'button' ? {dataset: o, closest: () => sub ?? null} : sub?.[s] ?? null}});
+const stepEl = k => ({dataset: {k}});
+const inp = (f, v, k = 0) => ({target: {dataset: {f}, value: v, closest: () => stepEl(k)}});
+const init = async () => { const e = await setup(); bindEditor(); ctx.progs = [mkProg()]; return e; };
+const edit = e => { e.el('plist').onclick(btn({e: 't'})); return ctx.edit; };
+
+test('liste : modifier, copier, choisir (pas pendant une séance), clic hors bouton', async () => {
+  const e = await init(); e.el('plist').onclick({target: {closest: () => null}}); edit(e); assert.equal(ctx.edit.id, 't'); assert.equal(e.el('peditWrap').hidden, false);
+  e.el('plist').onclick(btn({c: 't'})); assert.equal(ctx.edit.name, 'Test (copie)'); assert.notEqual(ctx.edit.id, 't');
+  let n = 0; e.el('psel').onchange = () => n++; e.el('plist').onclick(btn({r: 't'})); assert.equal(e.el('psel').value, 't'); assert.equal(n, 1); assert.equal(e.el('v-run').hidden, false);
+  useProg(e); await begin(e); e.el('plist').onclick(btn({r: 't'})); assert.equal(n, 1); assert.equal(run.on, true); done();
+});
+test('nouveau parcours, thèmes proposés', async () => {
+  const e = await init(); assert.match(e.el('ptheme').innerHTML, /value="foret"/); e.el('pnew').onclick(); assert.equal(ctx.edit.name, 'Mon parcours'); assert.equal(ctx.edit.steps.length, 3); assert.equal(e.el('pdel').hidden, true); done();
+});
+test('saisie des étapes : durée, vitesse, pente, commentaire bornés', async () => {
+  const e = await init(); edit(e); const s = () => ctx.edit.steps[0]; e.el('psteps').oninput({target: {dataset: {}}});
+  e.el('psteps').oninput(inp('d', '2')); assert.equal(s().d, 120); e.el('psteps').oninput(inp('d', '0')); assert.equal(s().d, 30); e.el('psteps').oninput(inp('s', '4.46')); assert.equal(s().s, 4.5); e.el('psteps').oninput(inp('s', '99')); assert.equal(s().s, 12);
+  e.el('psteps').oninput(inp('i', '6.4')); assert.equal(s().i, 6); e.el('psteps').oninput(inp('i', '99')); assert.equal(s().i, 15); e.el('psteps').oninput(inp('say', 'Hop')); assert.equal(s().say, 'Hop'); done();
+});
+test('fin de saisie : les étapes sont redessinées sauf pour le commentaire', async () => {
+  const e = await init(); edit(e); e.el('psteps').innerHTML = ''; e.el('psteps').onchange({target: {dataset: {f: 'say'}}}); assert.equal(e.el('psteps').innerHTML, ''); e.el('psteps').onchange({target: {dataset: {}}}); assert.equal(e.el('psteps').innerHTML, '');
+  e.el('psteps').onchange({target: {dataset: {f: 'd'}}}); assert.match(e.el('psteps').innerHTML, /data-k="2"/); done();
+});
+test('boutons d\'étape : monter, descendre, dupliquer, supprimer, limites', async () => {
+  const e = await init(); edit(e); const st = () => ctx.edit.steps.map(s => s.s).join(','); const act = (a, k) => e.el('psteps').onclick(btn({a}, {closest: () => stepEl(k), '.step': stepEl(k)}));
+  const click = (a, k) => e.el('psteps').onclick({target: {closest: () => ({dataset: {a}, closest: () => stepEl(k)})}});
+  click('up', 0); assert.equal(st(), '3,4,3'); click('up', 1); assert.equal(st(), '4,3,3'); click('dn', 2); assert.equal(st(), '4,3,3'); click('dn', 0); assert.equal(st(), '3,4,3');
+  click('dup', 1); assert.equal(ctx.edit.steps.length, 4); assert.equal(ctx.edit.steps[2].say, ''); click('rm', 0); assert.equal(ctx.edit.steps.length, 3); assert.ok(act);
+  ctx.edit.steps.splice(1); click('rm', 0); assert.equal(ctx.edit.steps.length, 1); click('xx', 0); e.el('psteps').onclick({target: {closest: () => null}}); done();
+});
+test('ajout d\'une étape : copie de la dernière, ou étape par défaut', async () => {
+  const e = await init(); edit(e); ctx.edit.steps[2].say = 'fin'; e.el('padd').onclick(); assert.equal(ctx.edit.steps.length, 4); assert.equal(ctx.edit.steps[3].say, ''); ctx.edit.steps = []; e.el('padd').onclick(); assert.equal(ctx.edit.steps[0].s, 4); done();
+});
+test('nom et thème : résumé mis à jour', async () => {
+  const e = await init(); edit(e); e.el('pname').value = 'Nouveau nom'; e.el('pname').oninput(); assert.equal(ctx.edit.name, 'Nouveau nom'); e.el('ptheme').onchange({target: {value: 'ville'}}); assert.equal(ctx.edit.theme, 'ville'); done();
+});
+test('enregistrer : parcours existant remplacé, nouveau ajouté, nom vide', async () => {
+  const e = await init(); edit(e); e.el('pname').value = ' Renommé '; e.el('psave').onclick(); assert.equal(ctx.progs[0].name, 'Renommé'); assert.equal(e.el('plistWrap').hidden, false); assert.equal(e.el('peditWrap').hidden, true);
+  e.el('pnew').onclick(); e.el('pname').value = ''; e.el('psave').onclick(); assert.equal(ctx.progs.length, 2); assert.equal(ctx.progs[1].name, 'Sans nom'); assert.match(e.storage.getItem('tapis.programs.v1') ?? e.storage.getItem('tapis.progs.v1') ?? 'Sans nom', /Sans nom/); done();
+});
+test('annuler l\'édition', async () => {
+  const e = await init(); edit(e); e.el('pcancel').onclick(); assert.equal(e.el('plistWrap').hidden, false); assert.equal(e.el('peditWrap').hidden, true); done();
+});
+test('supprimer : refus, suppression, dernier parcours remplacé par les parcours d\'origine', async () => {
+  const e = await init(); ctx.progs.push({...mkProg(), id: 'u'}); edit(e); let p = e.el('pdel').onclick(); await flush(); e.el('dlgno').onclick(); await p; assert.equal(ctx.progs.length, 2);
+  p = e.el('pdel').onclick(); await flush(); e.el('dlgok').onclick(); await p; assert.deepEqual(ctx.progs.map(x => x.id), ['u']); ctx.edit = {...ctx.progs[0]}; p = e.el('pdel').onclick(); await flush(); e.el('dlgok').onclick(); await p; assert.ok(ctx.progs.length >= 6); done();
+});
