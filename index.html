@@ -94,8 +94,26 @@ label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16
 .sess svg{display:block;width:100%;height:140px;margin:6px 0}
 .legend{display:flex;gap:16px;font-size:13px;color:var(--mute)}
 .legend i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
-nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
-nav button{background:none;border:0;border-radius:0;color:var(--bg);opacity:.6;min-height:60px}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;border-radius:0;color:var(--bg);opacity:.6;min-height:60px;padding:0 2px;font-size:14px}
+/* vidéo et musique */
+.vwrap{position:relative;background:#000;border-radius:12px;overflow:hidden;margin-bottom:12px;aspect-ratio:16/9}
+.vwrap video,.vwrap #ytbox,.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.vwrap #ytbox{pointer-events:none}
+.hud{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;color:#fff;background:linear-gradient(transparent,#000c);display:flex;gap:14px;flex-wrap:wrap;align-items:end;font-variant-numeric:tabular-nums}
+.hud b{display:block;font:700 22px/1 "Inter Tight",sans-serif}.hud span{font-size:12px;opacity:.85}
+.hud .bar{flex-basis:100%;height:4px;background:#fff4;border-radius:2px}.hud .bar i{display:block;height:100%;background:var(--red);border-radius:2px}
+.vfull{position:absolute;top:8px;right:8px;background:#0008;color:#fff;border:0;width:44px;padding:0;font-size:20px}
+.vmsg{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-align:center;padding:20px;background:#000a}
+.vwrap.theater{position:fixed;inset:0;z-index:50;border-radius:0;margin:0;aspect-ratio:auto}
+.vwrap.theater .hud b{font-size:clamp(28px,6vw,56px)}.vwrap.theater .hud span{font-size:15px}
+.mbar{display:flex;gap:10px;align-items:center;margin:-2px 0 12px;font-size:14px;color:var(--mute)}
+.mbar input{width:110px;padding:0;border:0;background:none;accent-color:var(--red)}
+label.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;font-weight:600;cursor:pointer;font-size:16px;margin:0}
+label.pri{background:var(--ink);color:var(--bg)}
+.mrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.mrow .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow input{width:84px}
 nav button[aria-current=true]{opacity:1;box-shadow:inset 0 3px 0 var(--red)}
 #log{font:12px/1.4 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 .svc{font-size:14px;padding-left:20px}.svc li{margin:2px 0;overflow-wrap:anywhere}
@@ -118,8 +136,22 @@ dialog::backdrop{background:#0008}
   <div class="row" style="margin-bottom:12px;align-items:end">
     <div class="grow" style="flex-basis:200px"><label for="psel">Parcours</label><select id="psel"></select></div>
     <div style="width:120px"><label for="pload">Lest (kg)</label><input id="pload" type="number" min="0" max="60" step="0.5" inputmode="decimal"></div>
+    <div class="grow" style="flex-basis:150px"><label for="msel">Musique</label><select id="msel"></select></div>
+    <div class="grow" style="flex-basis:150px"><label for="vsel">Vidéo du parcours</label><select id="vsel"></select></div>
   </div>
-  <div class="scene"><svg id="scn" aria-hidden="true"></svg><div class="cap" id="scap"></div></div>
+  <div class="scene" id="scnWrap"><svg id="scn" aria-hidden="true"></svg><div class="cap" id="scap"></div></div>
+  <div class="vwrap" id="vwrap" hidden>
+    <video id="vid" playsinline muted loop preload="auto"></video>
+    <div id="ytbox"><div id="ytp"></div></div>
+    <div class="hud" id="hud"></div>
+    <button class="vfull" id="vfull" aria-label="Plein écran">⤢</button>
+    <div class="vmsg" id="vmsg" hidden></div>
+  </div>
+  <div class="mbar" id="mbar" hidden>
+    <span class="grow" id="mnow"></span>
+    <input type="range" id="mvol" min="0" max="1" step="0.05" aria-label="Volume de la musique">
+    <button id="mnext">Suivant</button>
+  </div>
   <div class="now">
     <div class="tile clock">
       <div><div class="t">Temps restant</div><div class="big" id="rem">00:00</div></div>
@@ -173,6 +205,28 @@ dialog::backdrop{background:#0008}
       <button id="pdel" class="stop">Supprimer</button>
     </div>
   </div>
+</section>
+
+<section id="v-media" hidden>
+  <div class="card">
+    <h2>Mes musiques</h2>
+    <p class="mute" style="margin-top:0">Ajoute des fichiers audio depuis ton téléphone. L'appli détecte leur tempo et ajuste leur vitesse à ta cadence de pas, sans changer la hauteur du son. Les morceaux entre 90 et 130 BPM donnent le meilleur résultat.</p>
+    <label class="pri btn" for="maddf">Ajouter des musiques</label><input type="file" id="maddf" accept="audio/*" multiple hidden>
+    <div id="mlist" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>Mes vidéos de parcours</h2>
+    <p class="mute" style="margin-top:0">Une balade filmée à la première personne défile à la vitesse du tapis. Indique la vitesse de marche de la personne qui filmait : environ 5 km/h pour une balade, 4 km/h en montée.</p>
+    <label class="pri btn" for="vaddf">Ajouter une vidéo (fichier)</label><input type="file" id="vaddf" accept="video/*" hidden>
+    <div class="row" style="margin-top:12px;align-items:end">
+      <div class="grow" style="flex-basis:220px"><label for="yturl">Lien YouTube</label><input id="yturl" inputmode="url" placeholder="https://youtu.be/…"></div>
+      <div class="grow" style="flex-basis:140px"><label for="ytname">Nom</label><input id="ytname" maxlength="60" placeholder="Balade en forêt"></div>
+      <div style="width:110px"><label for="ytkmh">Vitesse filmée</label><input id="ytkmh" type="number" step="0.1" min="1" max="15" value="5" inputmode="decimal"></div>
+      <button id="ytadd">Ajouter</button>
+    </div>
+    <div id="vlist" style="margin-top:12px"></div>
+  </div>
+  <p class="mute">Musiques et vidéos restent sur ce téléphone, dans le navigateur. Les vidéos YouTube sont lues avec le lecteur officiel ; certaines interdisent la lecture intégrée.</p>
 </section>
 
 <section id="v-hist" hidden>
@@ -241,6 +295,7 @@ dialog::backdrop{background:#0008}
 <nav>
   <button data-v="run" aria-current="true">Séance</button>
   <button data-v="prog" aria-current="false">Parcours</button>
+  <button data-v="media" aria-current="false">Médias</button>
   <button data-v="hist" aria-current="false">Historique</button>
   <button data-v="dev" aria-current="false">Tapis</button>
 </nav>
@@ -409,6 +464,7 @@ const V = {
     if (now) speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(txt); u.lang = 'fr-FR'; u.rate = set.rate;
     const v = this.pick(); if (v) u.voice = v;
+    u.onstart = () => M.duck(true); u.onend = u.onerror = () => M.duck(false);   // baisse la musique pendant que le coach parle
     speechSynthesis.speak(u);
   },
   // iOS n'autorise la voix qu'après un geste : on "réveille" la synthèse au premier appui
@@ -599,20 +655,21 @@ async function startRun() {
     (set.load > 0 ? ', avec ' + sn(set.load) + ' kilos de lest' : '') + '. C\'est parti !', true);
   Object.assign(run, {load:set.load,on:true, paused:false, acc:0, t0:Date.now(), idx:-1, prog:p, dist:0, climb:0, kcal:0, lastT:Date.now(), said:new Set(), samples:[], startAt:Date.now(), nextSample:0, hrSum:0, hrT:0, hrMax:0, nextHrSay:300, steps:0});
   try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
+  M.start(); Vd.rewind();
   if (dev) { await dev.start(); resend(); }
   clearTimeout(run.timer); tick();
 }
 async function pauseRun(silent) {
   if (!run.on) return;
-  if (!run.paused) { run.acc = elapsed(); run.paused = true; if (!silent) { V.say('Pause.', true); if (dev) await dev.pause(); } }
-  else { run.paused = false; run.t0 = Date.now(); run.lastT = Date.now(); $('lost').hidden = true;
+  if (!run.paused) { run.acc = elapsed(); run.paused = true; M.pause(); if (!silent) { V.say('Pause.', true); if (dev) await dev.pause(); } }
+  else { run.paused = false; run.t0 = Date.now(); run.lastT = Date.now(); $('lost').hidden = true; M.resume();
     V.say('On repart. ' + phrase(run.s, run.i) + '.', true);
     if (dev) { await dev.start(); resend(); } }
   ui();
 }
 async function stopRun(done) {
   if (!run.on) return;
-  run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer);
+  run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer); M.stop(); Vd.sync();
   try { await run.wake?.release(); } catch {} run.wake = null;
   if (dev) await dev.stop();
   beep(done ? 3 : 1);
@@ -717,6 +774,7 @@ function tick() {
     if (k > 0) { beep(2); setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3000); }
   }
   if (!run.paused) coach(p, k, t);
+  M.update(); Vd.sync();
   ui();
   run.timer = setTimeout(tick, 250);
 }
@@ -740,6 +798,7 @@ function ui() {
   $('spdT').textContent = run.on ? 'cible ' + n1(run.s) + ' km/h' : 'cible –';
   $('incT').textContent = run.on ? 'cible ' + n0(run.i) + ' %' : 'cible –';
   if (!$('v-run').hidden) { scene($('scn'), p, run.on || run.acc ? t : null); caption($('scap'), p); }
+  if (typeof Vd !== 'undefined') Vd.hud(p, t, tot, k);
   if (run.on) {
     const st = p.steps[k], nx = p.steps[k + 1], key = k + ':' + run.paused + ':' + Math.round(stepEnd(p, k) - t);
     if (st && lastStep !== key) {
@@ -789,10 +848,219 @@ function renderSteps() {
 }
 function editSummary() { if (!edit) return; edit.name = $('pname').value || 'Sans nom'; scene($('pscn'), edit, null); caption($('pcap'), edit); }
 
+/* ---------- médias : stockage (fichiers dans IndexedDB, descriptions dans localStorage) ---------- */
+const DB = { db:null,
+  open() { return this.db ||= new Promise((res, rej) => { const r = indexedDB.open('tapis-media', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('blobs'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  async tx(mode, fn) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('blobs', mode), q = fn(t.objectStore('blobs'));
+    t.oncomplete = () => res(q?.result); t.onerror = () => rej(t.error); }); },
+  put(id, blob) { return this.tx('readwrite', s => s.put(blob, id)); },
+  get(id) { return this.tx('readonly', s => s.get(id)); },
+  del(id) { return this.tx('readwrite', s => s.delete(id)); },
+};
+let media = load('tapis.media.v1', []);   // {id, type:'audio'|'video'|'yt', name, bpm, kmh, yt}
+const saveMedia = () => save('tapis.media.v1', media);
+
+// tempo d'un morceau : enveloppe d'énergie (attaques) puis autocorrélation entre 60 et 180 BPM
+async function detectBpm(file) {
+  const ac = new (window.AudioContext || window.webkitAudioContext)();
+  try {
+    const buf = await ac.decodeAudioData(await file.arrayBuffer());
+    const d = buf.getChannelData(0), sr = buf.sampleRate, hop = 512, fr = sr / hop;
+    const a = Math.floor(Math.min(buf.duration * .25, 30) * sr), z = Math.min(d.length, a + 60 * sr), env = [];
+    let prev = 0;
+    for (let i = a; i + hop < z; i += hop) { let e = 0; for (let j = i; j < i + hop; j++) e += d[j] * d[j]; e = Math.sqrt(e / hop); env.push(Math.max(0, e - prev)); prev = e; }
+    let best = 0, bpm = 0;
+    for (let b = 60; b <= 180; b += .5) {
+      const lag = fr * 60 / b, L = Math.floor(lag), f = lag - L; let s = 0;
+      for (let i = 0; i + L + 1 < env.length; i++) s += env[i] * (env[i + L] * (1 - f) + env[i + L + 1] * f);
+      s *= 1 - Math.abs(b - 115) / 400;
+      if (s > best) { best = s; bpm = b; }
+    }
+    while (bpm && bpm < 80) bpm *= 2; while (bpm > 160) bpm /= 2;
+    return Math.round(bpm);
+  } catch (e) { log('Tempo non détecté :', e.message); return 0; } finally { ac.close?.(); }
+}
+
+// cadence de pas actuelle (pas/min), ou prévue si la séance n'est pas lancée
+const cadence = () => { const sp = run.on && !run.paused ? (live.speed > .5 ? live.speed : run.s) : (run.s || curProg()?.steps[0]?.s || 4.5);
+  return sp / 3.6 / stepLen(sp) * 60; };
+
+/* ---------- musique ---------- */
+var M = {
+  ctx:null, gain:null, src:null, aud:new Audio(), vol:set.mvol ?? .7, ducked:false, mode:set.music || 'off', playing:false,
+  list:[], idx:0, url:null, cur:null, timer:null, next:0, beat:0,
+  prime() { try {
+    this.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); this.ctx.resume();
+    if (!this.gain) { this.gain = this.ctx.createGain(); this.gain.connect(this.ctx.destination); }
+    if (!this.src) { this.src = this.ctx.createMediaElementSource(this.aud); this.src.connect(this.gain); }
+    this.apply(); } catch (e) { log('Audio :', e.message); } },
+  apply() { if (this.gain) this.gain.gain.setTargetAtTime(this.vol * (this.ducked ? .3 : 1), this.ctx.currentTime, .1); },
+  duck(on) { this.ducked = on; this.apply(); },
+  start() { this.stop(); if (this.mode === 'off') return; this.prime(); this.playing = true;
+    if (this.mode === 'beat') this.beatStart(); else this.playMine(true); this.bar(); },
+  pause() { if (!this.playing) return; this.aud.pause(); clearInterval(this.timer); this.timer = null; },
+  resume() { if (!this.playing) return; if (this.mode === 'beat') this.beatStart(); else this.aud.play().catch(() => {}); },
+  stop() { this.playing = false; this.aud.pause(); clearInterval(this.timer); this.timer = null; this.bar(); },
+  // rythme intégré : un temps = un pas
+  beatStart() { clearInterval(this.timer); this.next = this.ctx.currentTime + .1; this.timer = setInterval(() => this.sched(), 50); },
+  sched() { const spb = 60 / cadence(); while (this.next < this.ctx.currentTime + .25) { this.note(this.next, this.beat, spb); this.next += spb; this.beat++; } },
+  noise() { const c = this.ctx; if (!this.nb) { this.nb = c.createBuffer(1, c.sampleRate * .2, c.sampleRate); const d = this.nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const s = c.createBufferSource(); s.buffer = this.nb; return s; },
+  note(t, b, spb) {
+    const c = this.ctx, env = (node, a, dur, at = t) => { const e = c.createGain(); e.gain.setValueAtTime(a, at); e.gain.exponentialRampToValueAtTime(.001, at + dur); node.connect(e).connect(this.gain); };
+    if (b % 2 === 0) { const o = c.createOscillator(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + .12); env(o, .9, .25); o.start(t); o.stop(t + .3); }
+    else { const n = this.noise(), f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800; n.connect(f); env(f, .3, .12); n.start(t); n.stop(t + .15); }
+    { const h = t + spb / 2, n = this.noise(), f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7000; n.connect(f); env(f, .1, .04, h); n.start(h); n.stop(h + .05); }
+    const root = [55, 43.65, 65.41, 49][Math.floor(b / 8) % 4], o = c.createOscillator(), f = c.createBiquadFilter();
+    o.type = 'sawtooth'; o.frequency.value = b % 4 === 3 ? root * 1.5 : root; f.type = 'lowpass'; f.frequency.value = 400; o.connect(f); env(f, .25, spb * .8); o.start(t); o.stop(t + spb);
+    if (b % 2 === 0) { const a = c.createOscillator(); a.type = 'triangle'; a.frequency.value = root * 4 * [1, 1.2, 1.5, 2][(b / 2) % 4]; env(a, .06, spb * 1.5); a.start(t); a.stop(t + spb * 1.6); }
+  },
+  // mes musiques : tempo ajusté à la cadence (×0,8 à ×1,25), hauteur du son conservée
+  async playMine(fresh) {
+    const tracks = media.filter(m => m.type === 'audio'); if (!tracks.length) return;
+    if (fresh || !this.list.length) { this.list = tracks.map(m => m.id).sort(() => Math.random() - .5); this.idx = 0; }
+    const m = media.find(x => x.id === this.list[this.idx % this.list.length]), blob = m && await DB.get(m.id);
+    if (!blob) { log('Musique introuvable :', m?.name); return; }
+    if (this.url) URL.revokeObjectURL(this.url);
+    this.url = URL.createObjectURL(blob); this.cur = m;
+    const a = this.aud; a.src = this.url; a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = true;
+    this.update();
+    if (this.playing && !run.paused) a.play().catch(e => log('Musique :', e.message));
+  },
+  skip() { if (this.mode === 'mine' && this.playing) { this.idx++; this.playMine(false); } },
+  rate() { const bpm = this.cur?.bpm; if (!bpm) return 1; const c = cadence();
+    // on cale le morceau sur la cadence, ou sur sa moitié / son double, en choisissant le facteur le plus proche de 1
+    const best = [.5, 1, 2].map(k => c / (bpm * k)).reduce((a, r) => Math.abs(Math.log(r)) < Math.abs(Math.log(a)) ? r : a);
+    return Math.min(1.25, Math.max(.8, best)); },
+  update() { if (this.mode === 'mine' && this.playing) { const r = this.rate(); if (Math.abs(this.aud.playbackRate - r) > .01) this.aud.playbackRate = r; } this.barTick(); },
+  bar() { $('mbar').hidden = this.mode === 'off'; $('mnext').hidden = this.mode !== 'mine'; $('mvol').value = this.vol; this.barTick(); },
+  barTick() { if (this.mode === 'off') return; const c = Math.round(cadence()) + ' pas/min';
+    $('mnow').textContent = this.mode === 'beat' ? '♪ Rythme intégré · ' + c
+      : this.cur && this.playing ? '♪ ' + this.cur.name + ' · ' + (this.cur.bpm ? this.cur.bpm + ' BPM ×' + this.aud.playbackRate.toFixed(2).replace('.', ',') + ' → ' + c : 'tempo inconnu')
+      : '♪ Mes musiques · ' + c; },
+};
+M.aud.onended = () => M.skip();
+
+/* ---------- vidéo de parcours ---------- */
+var Vd = {
+  cur:null, yt:null, url:null,
+  load(p) {
+    const m = media.find(x => x.id === p?.video) || null;
+    if (m === this.cur) return;
+    this.cur = m; $('vmsg').hidden = true;
+    $('vwrap').hidden = !m; $('scnWrap').hidden = !!m;
+    $('vid').hidden = m?.type !== 'video'; $('ytbox').hidden = m?.type !== 'yt';
+    $('vid').pause(); this.yt?.pauseVideo?.();
+    if (!m) return;
+    if (m.type === 'video') DB.get(m.id).then(b => { if (!b) return this.msg('Fichier vidéo introuvable.'); if (this.cur !== m) return;
+      if (this.url) URL.revokeObjectURL(this.url); this.url = URL.createObjectURL(b); $('vid').src = this.url; });
+    else this.loadYt(m.yt);
+  },
+  loadYt(id) {
+    if (this.yt?.cueVideoById) { this.yt.cueVideoById(id); return; }
+    window.onYouTubeIframeAPIReady = () => {
+      this.yt = new YT.Player('ytp', {videoId:this.cur?.yt || id, playerVars:{playsinline:1, controls:0, rel:0, mute:1, disablekb:1, iv_load_policy:3},
+        events:{onReady:e => { e.target.mute(); this.sync(); },
+                onError:() => this.msg('Cette vidéo YouTube ne peut pas être lue ici : son auteur interdit la lecture intégrée. Essaie-en une autre.')}});
+    };
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+      const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
+      s.onerror = () => this.msg('Impossible de charger YouTube. Vérifie la connexion internet.'); document.head.append(s);
+    }
+  },
+  msg(t) { $('vmsg').textContent = t; $('vmsg').hidden = false; },
+  rewind() { if (!this.cur) return; if (this.cur.type === 'video') $('vid').currentTime = 0; else this.yt?.seekTo?.(0, true); },
+  // la vidéo défile à la vitesse du tapis : vitesse de lecture = vitesse du tapis / vitesse filmée
+  sync() {
+    const m = this.cur; if (!m) return;
+    const sp = live.speed ?? (run.on && !run.paused ? run.s : 0), go = run.on && !run.paused && sp > .5;
+    let r = Math.min(2, Math.max(.25, sp / (m.kmh || 5)));
+    if (m.type === 'video') { const v = $('vid');
+      if (go) { if (Math.abs(v.playbackRate - r) > .02) v.playbackRate = r; if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); }
+    else if (this.yt?.getPlayerState) { const st = this.yt.getPlayerState();
+      if (go) { const rates = this.yt.getAvailablePlaybackRates?.() || [1]; r = rates.reduce((a, b) => Math.abs(b - r) < Math.abs(a - r) ? b : a, 1);
+        if (this.yt.getPlaybackRate() !== r) this.yt.setPlaybackRate(r);
+        if (st === 0) this.yt.seekTo(0, true); else if (st !== 1 && st !== 3) this.yt.playVideo(); }
+      else if (st === 1) this.yt.pauseVideo(); }
+  },
+  hud(p, t, tot, k) {
+    if (!this.cur) return;
+    const sp = live.speed ?? (run.on ? run.s : 0), inc = live.incline ?? (run.on ? run.i : 0), hb = heart(), st = run.on ? p.steps[k] : null;
+    $('hud').innerHTML = '<div><b>' + fmt(tot - t) + '</b><span>restant</span></div><div><b>' + n1(sp) + '</b><span>km/h</span></div><div><b>' + n0(inc) + ' %</b><span>pente</span></div>' +
+      (hb ? '<div><b>' + hb.v + '</b><span>♥ bpm</span></div>' : '') + '<div><b>' + nf(run.steps || 0) + '</b><span>pas</span></div>' +
+      (st?.say ? '<div style="flex-basis:100%;font-size:14px">' + esc(st.say) + '</div>' : '') +
+      '<div class="bar"><i style="width:' + (t / (tot || 1) * 100) + '%"></i></div>';
+  },
+};
+
+/* ---------- onglet Médias ---------- */
+function renderMedia() {
+  const row = m => '<div class="mrow" data-id="' + esc(m.id) + '"><span class="nm">' + esc(m.name) + '</span>' +
+    (m.type === 'audio'
+      ? (m.bpm === null ? '<span class="mute">analyse du tempo…</span>' : '<input type="number" min="40" max="220" data-f="bpm" value="' + (m.bpm || '') + '" placeholder="BPM" aria-label="Tempo en BPM"><span class="mute">BPM</span>')
+      : '<input type="number" min="1" max="15" step="0.1" data-f="kmh" value="' + (m.kmh || 5) + '" aria-label="Vitesse filmée en km/h"><span class="mute">km/h · ' + (m.type === 'yt' ? 'YouTube' : 'fichier') + '</span>') +
+    '<button data-rm="' + esc(m.id) + '" aria-label="Supprimer">✕</button></div>';
+  const a = media.filter(m => m.type === 'audio'), v = media.filter(m => m.type !== 'audio');
+  $('mlist').innerHTML = a.length ? a.map(row).join('') : '<p class="mute">Aucune musique pour l\'instant.</p>';
+  $('vlist').innerHTML = v.length ? v.map(row).join('') : '<p class="mute">Aucune vidéo pour l\'instant.</p>';
+  fillMediaSelects();
+}
+function fillMediaSelects() {
+  const n = media.filter(m => m.type === 'audio').length;
+  if (M.mode === 'mine' && !n) M.mode = 'off';
+  $('msel').innerHTML = '<option value="off">Aucune</option><option value="beat">Rythme intégré (suit tes pas)</option><option value="mine"' + (n ? '' : ' disabled') + '>Mes musiques (' + n + ')</option>';
+  $('msel').value = M.mode;
+  const p = curProg(), vs = media.filter(m => m.type !== 'audio');
+  $('vsel').innerHTML = '<option value="">Relief illustré</option>' + vs.map(m => '<option value="' + esc(m.id) + '">' + esc(m.name) + '</option>').join('');
+  $('vsel').value = vs.some(m => m.id === p?.video) ? p.video : '';
+  Vd.load(p); M.bar();
+}
+const newId = () => 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+$('maddf').onchange = async e => {
+  navigator.storage?.persist?.();
+  for (const f of [...e.target.files]) {
+    const m = {id:newId(), type:'audio', name:f.name.replace(/\.[^.]+$/, ''), bpm:null};
+    try { await DB.put(m.id, f); } catch (err) { log('Stockage impossible :', err.message); continue; }
+    media.push(m); saveMedia(); renderMedia();
+    m.bpm = await detectBpm(f); saveMedia(); renderMedia();
+  }
+  e.target.value = '';
+};
+$('vaddf').onchange = async e => {
+  navigator.storage?.persist?.();
+  const f = e.target.files[0]; if (!f) return;
+  const m = {id:newId(), type:'video', name:f.name.replace(/\.[^.]+$/, ''), kmh:5};
+  try { await DB.put(m.id, f); media.push(m); saveMedia(); renderMedia(); } catch (err) { ask('La vidéo n\'a pas pu être enregistrée : ' + err.message, 'OK', null); }
+  e.target.value = '';
+};
+$('ytadd').onclick = () => {
+  const u = $('yturl').value.trim(), id = (u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(u) ? u : '');
+  if (!id) { ask('Lien YouTube non reconnu. Copie le lien de partage de la vidéo (youtu.be/… ou youtube.com/watch?v=…).', 'OK', null); return; }
+  media.push({id:newId(), type:'yt', yt:id, name:$('ytname').value.trim() || 'Vidéo YouTube', kmh:Math.min(15, Math.max(1, +$('ytkmh').value || 5))});
+  saveMedia(); $('yturl').value = $('ytname').value = ''; renderMedia();
+};
+for (const el of [$('mlist'), $('vlist')]) {
+  el.onchange = e => { const f = e.target.dataset.f; if (!f) return; const m = media.find(x => x.id === e.target.closest('.mrow').dataset.id); if (!m) return;
+    m[f] = f === 'bpm' ? Math.round(+e.target.value) || 0 : Math.min(15, Math.max(1, +e.target.value || 5)); saveMedia(); };
+  el.onclick = async e => { const b = e.target.closest('button[data-rm]'); if (!b) return; const m = media.find(x => x.id === b.dataset.rm);
+    if (!m || !await ask('Supprimer « ' + m.name + ' » ?', 'Supprimer')) return;
+    media = media.filter(x => x !== m); saveMedia(); if (m.type !== 'yt') DB.del(m.id).catch(() => {});
+    for (const p of progs) if (p.video === m.id) delete p.video; saveProgs(); renderMedia(); };
+}
+$('msel').onchange = e => { M.mode = e.target.value; set.music = M.mode; saveSet(); if (run.on) { M.prime(); M.start(); if (run.paused) M.pause(); } else M.bar(); };
+$('vsel').onchange = e => { const p = curProg(); if (!p) return; if (e.target.value) p.video = e.target.value; else delete p.video; saveProgs(); Vd.load(p); ui(); };
+$('mvol').oninput = e => { M.vol = +e.target.value; set.mvol = M.vol; saveSet(); M.apply(); };
+$('mnext').onclick = () => M.skip();
+$('vfull').onclick = () => { const w = $('vwrap'), on = !w.classList.contains('theater'); w.classList.toggle('theater', on);
+  if (on) w.requestFullscreen?.().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('vwrap').classList.remove('theater'); });
+
 /* ---------- événements ---------- */
 const showView = v => {
   document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-current', x.dataset.v === v));
-  for (const x of ['run', 'prog', 'hist', 'dev']) $('v-' + x).hidden = x !== v;
+  for (const x of ['run', 'prog', 'media', 'hist', 'dev']) $('v-' + x).hidden = x !== v;
+  if (v === 'media') renderMedia();
   if (v === 'hist') renderHist();
   if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; renderList(); }
   if (v === 'run') ui();
@@ -802,11 +1070,11 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => showView(
 const ro = new ResizeObserver(() => { ui(); if (!$('v-prog').hidden) $('peditWrap').hidden ? drawList() : editSummary(); });
 ro.observe(document.querySelector('main'));
 
-$('go').onclick = () => { V.prime(); run.on ? pauseRun() : startRun(); };
+$('go').onclick = () => { V.prime(); M.prime(); run.on ? pauseRun() : startRun(); };
 $('halt').onclick = () => stopRun(false);
 $('sm').onclick = () => nudge(-.5, 0); $('sp').onclick = () => nudge(.5, 0);
 $('im').onclick = () => nudge(0, -1); $('ip').onclick = () => nudge(0, 1);
-$('psel').onchange = () => { save('tapis.last', $('psel').value); run.acc = 0; run.dist = 0; run.climb = 0; run.kcal = 0; run.steps = 0; run.prog = null;
+$('psel').onchange = () => { save('tapis.last', $('psel').value); fillMediaSelects(); run.acc = 0; run.dist = 0; run.climb = 0; run.kcal = 0; run.steps = 0; run.prog = null;
   $('stepnow').textContent = 'Prêt. Appuie sur Démarrer.'; ui(); };
 
 $('bconn').onclick = connect; $('bsim').onclick = startSim; $('bdisc').onclick = disconnect;
@@ -902,6 +1170,7 @@ if (!navigator.bluetooth) {
 }
 setConn('', 'Non connecté');
 fillSelect();
+fillMediaSelects();
 }
 </script>
 </body>
