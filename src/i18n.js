@@ -21,6 +21,10 @@ const seg = s => { const k = s.trim(); const r = k && look(k); return r ? s.repl
 export const trHtml = h => L.lang === 'fr' ? h
   : h.replace(/(aria-label|placeholder|title|alt)="([^"]+)"/g, (m, a, s) => a + '="' + seg(s) + '"').replace(/>([^<]+)</g, (m, s) => '>' + seg(s) + '<');
 // la page de l'appli (en-tête, onglets, dialogues), traduite une fois au démarrage, avant tout branchement
+// texte enregistré (parcours fournis, historique) dans n'importe quelle langue : redonné dans la langue de l'appli
+const BACK = Object.fromEntries(Object.values(DICTS).flatMap(d => Object.entries(d).map(([fr, x]) => [x, fr])));
+export const retr = s => s && t(BACK[s] ?? s);
+export const relang = progs => { for (const p of progs) { p.name = retr(p.name); for (const s of p.steps) s.say = retr(s.say); } };
 export function trShell() {
   if (L.lang === 'fr') return;
   document.body.innerHTML = trHtml(document.body.innerHTML);

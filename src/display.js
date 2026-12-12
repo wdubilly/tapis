@@ -24,7 +24,7 @@ export function ui() {
   $('steps').textContent = nf(run.steps || 0);
   const hb = heart(), zr = run.on && run.zr; $('kcalL').textContent = kcalMode();
   $('hr').textContent = hb ? hb.v + (zr ? (hb.v > zr[1] ? ' ▲' : hb.v < zr[0] ? ' ▼' : ' ✓') : '') : '–';
-  $('hrL').textContent = zr ? 'Cœur ' + zr[0] + '–' + zr[1] : 'Cœur';
+  $('hrL').textContent = tr('Cœur') + (zr ? ' ' + zr[0] + '–' + zr[1] : '');
   $('stp').textContent = (k >= 0 ? k + 1 : '–') + '/' + p.steps.length;
   gaugeUi(p, t, k);
   $('spd').textContent = n1(spd(live.speed ?? (run.on && !run.paused ? run.s : 0))); $('spdU').textContent = sU();

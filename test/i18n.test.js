@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { setup, done } from './helpers/setup.js';
-import { L, pickLang, t, trHtml, trShell } from '../src/i18n.js';
+import { L, pickLang, relang, retr, t, trHtml, trShell } from '../src/i18n.js';
 import { EN } from '../src/lang/en.js';
 import { set } from '../src/store.js';
 import { RECS } from '../src/history.js';
@@ -34,7 +34,7 @@ test('écrans : textes et attributs traduits, espaces gardés, rien en français
 // textes qui restent tels quels dans toutes les langues : noms propres, sigles, liens, lieux des parcours d'exemple
 const SAME = /^(Treadtrek|OK|FTMS|0xFFF0|Visorando|IGN Rando|Wikiloc|Komoot|AllTrails|gpx\.studio|OpenRunner|https:\/\/youtu\.be\/…|km\/h|0 m|0,00 km|–|[\d\s:.,]+|Français|English)$/;
 const PLACES = /^(Vidauban|Le Cannet|De L'Avelan|Cantal)/;
-const segments = h => [...h.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '').matchAll(/(?:aria-label|placeholder|title|alt)="([^"]+)"|>([^<]+)</g)]
+const segments = h => [...h.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').matchAll(/(?:aria-label|placeholder|title|alt)="([^"]+)"|>([^<]+)</g)]
   .map(m => (m[1] ?? m[2]).trim().replace(/\s+/g, ' ')).filter(s => /[A-Za-zÀ-ÿ]/.test(s) && !SAME.test(s) && !PLACES.test(s));
 // textes écrits directement dans le 1er argument de t(…) ou tr(…), y compris les deux branches d'un « a ? 'x' : 'y' »
 // (pas ceux des valeurs {…} ni des appels imbriqués, vérifiés à leur propre t)
@@ -60,4 +60,9 @@ test('dictionnaire anglais complet : chaque texte des écrans et chaque t(\'…\
   const missing = [...new Set([...html, ...code, ...tables])].filter(k => !(k in EN));
   assert.deepEqual(missing, [], 'à traduire en anglais');
   for (const [k, v] of Object.entries(EN)) assert.deepEqual(v.match(/\{\w+\}/g)?.sort(), k.match(/\{\w+\}/g)?.sort(), 'valeurs {…} différentes : ' + k);
+});
+test('parcours enregistrés : textes connus redonnés dans la langue de l\'appli, dans les deux sens ; textes perso intacts', async () => {
+  await setup(); const p = () => ({name: 'Montée au col', steps: [{say: 'Retour au calme.'}, {say: ''}, {say: 'Mon texte'}]}); const a = p();
+  en(); relang([a]); assert.equal(a.name, 'Climb to the pass'); assert.deepEqual(a.steps.map(s => s.say), ['Cool-down.', '', 'Mon texte']);
+  fr(); relang([a]); assert.deepEqual(a, p()); assert.equal(retr(undefined), undefined); done();
 });

@@ -35,7 +35,7 @@ export const EN_VIEWS2 = {
   'Mettre la musique en pause': 'Pause the music', 'Morceau suivant': 'Next track', 'Volume de la musique': 'Music volume',
   'Lest (kg)': 'Load (kg)', 'Zone cardio': 'Heart rate zone', 'Musique': 'Music', 'Vidéo du parcours': 'Route video', '🔇 Son': '🔇 Sound',
   'Temps restant': 'Time left', 'Écoulé': 'Elapsed', 'Distance': 'Distance', 'Dénivelé': 'Climb', 'Pas': 'Steps', 'Calories': 'Calories',
-  'Cœur': 'Heart', 'Étape': 'Step', 'Vitesse': 'Speed', 'cible –': 'target –', 'Inclinaison': 'Incline',
+  'Cœur': 'Heart', 'Étape': 'Step', 'de l\'étape': 'of step', 'Vitesse': 'Speed', 'cible –': 'target –', 'Inclinaison': 'Incline',
   'Choisis un parcours puis appuie sur Démarrer.': 'Choose a route, then press Start.',
   'Garde toujours la clé de sécurité du tapis attachée. Le bouton Stop de l\'appli ne remplace pas l\'arrêt d\'urgence physique.':
     'Always keep the treadmill safety key attached. The app Stop button does not replace the physical emergency stop.',

@@ -20,6 +20,7 @@ Règle du dépôt : **200 lignes au maximum par fichier**, code comme documentat
 | `og.png`, `sitemap.xml`, `robots.txt` | référencement : image d'aperçu des liens partagés (1200 × 630), plan du site pour la Search Console ; titre, description et données structurées dans le `<head>` de `index.html` et `app.html` |
 | mesure d'audience | script Umami Cloud dans `index.html` et `app.html` (site partagé avec un autre projet : filtrer par *Hostname* `treadtrek.netlify.app`) ; `data-domains` : rien n'est compté en local ni ailleurs ; les onglets (`#…`) comptent comme des pages |
 | `fonts/`, `css/fonts.css` | polices hébergées avec l'appli (Inter, Space Grotesk, Bricolage Grotesque, Fraunces ; sous-ensemble latin ; licence `fonts/OFL.txt`) : aucune requête vers Google |
+| `en/index.html` | page de présentation en anglais (`/en/`), liée à la française par `hreflang` et dans `sitemap.xml` |
 | `index.html`, `css/site.css`, `img/` | page de présentation à la racine du site, statique (sans JavaScript, sauf le renvoi vers l'appli d'un ancien lien `#onglet` ou de l'appli installée) : fonctions, compatibilité, questions fréquentes (données structurées FAQPage), captures d'écran |
 | `netlify.toml` | hébergement Netlify (`treadtrek.netlify.app`) : publie `dist/` après `npm run build`, `/app` → `app.html`, en-têtes de cache et de sécurité |
 | `tools/check-lines.mjs` | vérifie la limite de 200 lignes |
@@ -38,6 +39,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | Appareils | `connection`, `ftms`, `proprio`, `sim`, `hrsensor`, `bind-device` |
 | Voix et sons | `voice`, `sound`, `music`, `bpm`, `video`, `mediadb`, `mediaview`, `bind-media`, `bind-voice` |
 | Historique | `history`, `histview`, `tcx`, `backup` |
+| Langue et unités | `i18n` (`t`, `trHtml`, `relang`), `lang/en*` (dictionnaires anglais), `units` (km ou miles) |
 | Affichage | `display`, `scene`, `mapview`, `themes`, `dialog`, `log`, `dom`, `format`, `bind-run`, `bind-profile` |
 
 ## Principes
@@ -45,6 +47,14 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 - Les modules sont des modules ES natifs : aucun outil de build, les fichiers sont servis tels quels par GitHub Pages.
 - L'état partagé vit dans quelques objets (`ctx`, `set`, `run`, `live`) dont on ne remplace jamais la référence, seulement les champs.
 - Les écrans HTML sont vides au chargement de la page ; `bind*` branche les boutons une fois les écrans insérés.
+
+## Langue et unités
+
+- Français par défaut ; anglais si le téléphone ne parle pas français, ou au choix dans ⚙ → Apparence (`set.lang`, puis rechargement).
+- Le texte français sert de clé : `t('Texte français', {vars})`. Les écrans `views/*.html` et `app.html` sont traduits au chargement (`trHtml`). Les dictionnaires sont dans `src/lang/` (200 lignes chacun au plus, réunis par `en.js`).
+- Un test vérifie que chaque texte des écrans et chaque `t('…')` du code a sa traduction, avec les mêmes `{variables}`. Dans un fichier où `t` est le temps écoulé, on importe `t as tr`.
+- Contenu fourni (parcours, plans, phrases du coach) : écrit en français, traduit à la création ; `relang` redonne au démarrage les parcours enregistrés dans la langue de l'appli.
+- Unités : le tapis, les parcours et l'historique restent en km/h et en km. `units.js` convertit l'affichage, la saisie et les annonces en miles (Réglages, sinon automatiquement aux États-Unis et au Royaume-Uni). Champs de vitesse marqués `data-kmh` dans les écrans.
 
 ## Un module, une ligne
 

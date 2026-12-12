@@ -1,4 +1,5 @@
 // Dessin du relief d'un parcours (SVG) et de sa légende.
+import { t } from './i18n.js';
 import { THEMES } from './themes.js';
 import { total, rise, info } from './program.js';
 import { esc } from './format.js';
@@ -50,4 +51,4 @@ export function scene(svg, p, t) {
     `<path d="${line}" fill="none" stroke="#e8251a" stroke-width="4" stroke-linecap="round" clip-path="url(#${id}c)"/>${labels}${walker}`;
 }
 export const caption = (el, p) => { const th = THEMES[p.theme] || THEMES.foret; el.style.color = th.ink;
-  el.innerHTML = '<b>' + esc(p.name) + '</b><span>' + esc(th.n + ' · ' + info(p)) + '</span>'; };
+  el.innerHTML = '<b>' + esc(p.name) + '</b><span>' + esc(t(th.n) + ' · ' + info(p)) + '</span>'; };

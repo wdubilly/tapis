@@ -5,7 +5,7 @@ import { build } from 'esbuild';
 import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const OUT = process.argv[2] || 'dist';
-const COPY = ['index.html', 'app.html', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'og.png',
+const COPY = ['index.html', 'en', 'app.html', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'og.png',
   'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'css', 'fonts', 'img', 'gpx', 'music', 'views'];
 rmSync(OUT, {recursive: true, force: true});
 for (const f of COPY) cpSync(f, OUT + '/' + f, {recursive: true});

@@ -12,7 +12,7 @@ import { fillSelect } from './display.js';
 import { $ } from './dom.js';
 import { bindHistory } from './histview.js';
 import { bindHrSensor } from './hrsensor.js';
-import { pickLang, t, trShell } from './i18n.js';
+import { pickLang, relang, t, trShell } from './i18n.js';
 import { initLog, log } from './log.js';
 import { fillMediaSelects } from './mediaview.js';
 import { initMusic } from './music.js';
@@ -23,13 +23,13 @@ import { bindShare } from './share.js';
 import { bindSnapshot, recover } from './snapshot.js';
 import { subOf, viewOf } from './router.js';
 import { reloadOnUpdate } from './update.js';
-import { initStore } from './store.js';
+import { ctx, initStore } from './store.js';
 import { pickUnits } from './units.js';
 import { loadViews, parkViews } from './views.js';
 import { initVoice } from './voice.js';
 
 export async function boot() {
-  initStore(); pickLang(); pickUnits(); trShell(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
+  initStore(); pickLang(); relang(ctx.progs); pickUnits(); trShell(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
   bindNav(); bindAppearance(); bindShare(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot();
   checkBluetooth(); adaptPlatform(); setConn('', t('Non connecté'));
   fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday(); parkViews(); showView(viewOf(location.hash), true, subOf(location.hash));   // l'onglet de l'adresse (actualisation), sinon Parcours
