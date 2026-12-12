@@ -1,0 +1,25 @@
+# Netlify : site statique, aucun build. Le dossier publié est la racine du dépôt.
+[build]
+  publish = "."
+  command = ""
+
+# Le service worker et la page doivent toujours être revérifiés, sinon la mise à jour de l'appli tarde
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+
+# En-têtes de sécurité de base
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

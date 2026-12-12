@@ -77,3 +77,7 @@ details.gpxsrc{margin:0 0 14px;font-size:14px}details.gpxsrc summary{cursor:poin
 .tile.big .samples{margin:8px 0 4px;color:#ffffffd9}
 .tile.big .samples button{background:#ffffff1f;border-color:#ffffff33;color:#fff}.tile.big .samples i{color:#ffffffb3}
 .tile.big .samples button:hover{background:#ffffff33}.tile.big details summary{color:#ffffffd9}.tile.big details a{color:#ffd23f}
+/* fiche GPX : « Marcher ce parcours » sur toute la largeur, les deux autres boutons dessous */
+.gpxact button{flex:1 1 auto;white-space:nowrap}.gpxact #xrun{flex-basis:100%}
+/* liens en forme de bouton (Réglages → Aide) */
+a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-weight:600;text-decoration:none}

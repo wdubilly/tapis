@@ -1,8 +1,8 @@
-# Mon tapis
+# Treadtrek
 
 Application web pour piloter un tapis de marche en Bluetooth avec des parcours illustrés et commentés à la voix. Voir [Compatibilité](#compatibilité).
 
-**Ouvrir l'appli : https://wdubilly.github.io/tapis/**
+**Ouvrir l'appli : https://treadtrek.netlify.app/** (en attendant la mise en ligne sur Netlify : https://wdubilly.github.io/tapis/) · Présentation : [decouvrir.html](https://treadtrek.netlify.app/decouvrir.html)
 
 ---
 

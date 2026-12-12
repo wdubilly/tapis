@@ -1,4 +1,4 @@
-# Mon tapis — guide pour agents
+# Treadtrek (ex « Mon tapis ») — guide pour agents
 
 Appli web statique (modules ES natifs, aucun build) qui pilote un tapis de marche en Bluetooth. Publiée par GitHub Pages depuis `main`. Utilisateur francophone : réponses, messages d'interface et commits en français.
 

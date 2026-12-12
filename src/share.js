@@ -9,7 +9,7 @@ export async function shareApp() {
   let msg = '';
   try {
     if (!navigator.share) throw new Error('partage non géré');
-    await navigator.share({title: 'Mon tapis', text: 'Pilote ton tapis de marche en Bluetooth avec Mon tapis.', url});
+    await navigator.share({title: 'Treadtrek', text: 'De vraies randonnées sur ton tapis de marche, piloté en Bluetooth : Treadtrek.', url});
   } catch (e) { if (e.name !== 'AbortError') msg = await copy(url); }
   $('shappmsg').textContent = msg;
 }

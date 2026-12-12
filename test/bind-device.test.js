@@ -7,7 +7,7 @@ import { APP_V } from '../src/config.js';
 import { set } from '../src/store.js';
 
 test('logText : version, navigateur et contenu du journal', async () => {
-  const e = await setup(); e.el('log').textContent = 'ligne\n'; assert.equal(logText(), 'Mon tapis · appli ' + APP_V + ' · Chrome\nligne\n'); done();
+  const e = await setup(); e.el('log').textContent = 'ligne\n'; assert.equal(logText(), 'Treadtrek · appli ' + APP_V + ' · Chrome\nligne\n'); done();
 });
 test('boutons de connexion branchés sur la connexion, le simulateur et la déconnexion', async () => {
   const e = await setup(); bindDevice(); assert.equal(typeof e.el('bconn').onclick, 'function'); assert.equal(typeof e.el('bsim').onclick, 'function'); assert.equal(typeof e.el('bdisc').onclick, 'function'); done();
@@ -27,7 +27,7 @@ test('journal détaillé : case cochée, réglage enregistré', async () => {
   e.el('ldiag').onchange({target: {checked: true}}); assert.match(e.el('log').textContent, /activé/); done();
 });
 test('copie du journal : réussite puis échec, libellé rétabli', async () => {
-  const e = await setup(); bindDevice(); await e.el('bcopy').onclick(); assert.equal(e.el('bcopy').textContent, 'Copié'); assert.match(navigator.clipboard.text, /^Mon tapis/); tick(1600); assert.equal(e.el('bcopy').textContent, 'Copier');
+  const e = await setup(); bindDevice(); await e.el('bcopy').onclick(); assert.equal(e.el('bcopy').textContent, 'Copié'); assert.match(navigator.clipboard.text, /^Treadtrek/); tick(1600); assert.equal(e.el('bcopy').textContent, 'Copier');
   navigator.clipboard.writeText = async () => { throw new Error('refusé'); }; await e.el('bcopy').onclick(); assert.equal(e.el('bcopy').textContent, 'Échec'); await flush(); done();
 });
 test('checkBluetooth : message adapté au navigateur, rien si disponible', async () => {

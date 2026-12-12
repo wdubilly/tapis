@@ -1,0 +1,43 @@
+/* Page de présentation (decouvrir.html) : statique, sans JavaScript, mêmes couleurs que l'appli */
+:root{--bg:#0b0f14;--card:#141b24;--line:#232d3a;--ink:#e8edf3;--mute:#9aa7b6;--acc:#b6ff3b;--on:#0b0f14;--gold:#ffd23f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--gold)}
+img{max-width:100%;height:auto;display:block}
+.top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:#0b0f14e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:20px;text-decoration:none}
+.brand img{border-radius:8px}
+main{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3.5vw,32px);line-height:1.2;margin:0 0 18px}
+h3{font-size:18px;margin:22px 0 6px;color:var(--gold)}
+.lead{font-size:clamp(18px,2.4vw,21px);color:var(--mute);max-width:46em;margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--acc);color:var(--on);font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.small{min-height:38px;padding:0 16px;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 34px}
+.cta span{color:var(--mute);font-size:15px}
+.shot{margin:0}
+.shot img{border-radius:18px;border:1px solid var(--line);box-shadow:0 20px 50px #0008}
+.shot.wide img{width:100%}
+figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;margin-bottom:10px;border-radius:50%;background:var(--gold);color:var(--on);font-weight:800}
+.split{display:grid;gap:32px;align-items:center;grid-template-columns:1fr}
+.split .shot img{max-width:min(380px,100%);margin:0 auto}
+.feat{padding-left:20px}
+.feat li{margin:6px 0}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{margin:10px 0 0;color:var(--mute)}
+.end{text-align:center}
+footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--mute);font-size:15px}
+@media (min-width:800px){
+  .split{grid-template-columns:2fr 3fr}
+  .split.rev{grid-template-columns:3fr 2fr}
+  .split.rev .shot{order:2}
+}

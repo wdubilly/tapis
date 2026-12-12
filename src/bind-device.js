@@ -7,7 +7,7 @@ import { log, logEl } from './log.js';
 import { platform } from './platform.js';
 import { save, saveSet, set } from './store.js';
 
-export const logText = () => 'Mon tapis · appli ' + APP_V + ' · ' + navigator.userAgent + '\n' + logEl().textContent;
+export const logText = () => 'Treadtrek · appli ' + APP_V + ' · ' + navigator.userAgent + '\n' + logEl().textContent;
 export function bindDevice() {
   $('bconn').onclick = connect; $('bsim').onclick = startSim; $('bdisc').onclick = disconnect;
   $('bshare').onclick = async () => {
