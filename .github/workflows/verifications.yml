@@ -1,0 +1,27 @@
+# Vérifications (les mêmes que Netlify avant chaque publication, voir netlify.toml) :
+# failles des dépendances, tests et couverture 100 %, 200 lignes par fichier.
+# À chaque envoi et chaque demande de fusion, et chaque lundi pour repérer une faille découverte entre-temps.
+name: Vérifications
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # actions fixées sur un commit exact (comme MapLibre) : une étiquette déplacée ne change rien
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check

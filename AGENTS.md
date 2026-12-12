@@ -14,7 +14,7 @@ npm run check      # les trois vérifications ci-dessus (audit, coverage, lines)
 npm run build      # version en ligne dans dist/ (modules et feuilles regroupés), comme sur Netlify
 ```
 
-Avant de rendre un travail : `npm run check` doit passer. Netlify le relance avant chaque publication (`netlify.toml`) : s'il échoue, rien n'est mis en ligne. Si une faille vient d'une sous-dépendance sans version saine de l'outil, la corriger par `overrides` dans `package.json`.
+Avant de rendre un travail : `npm run check` doit passer. Netlify le relance avant chaque publication (`netlify.toml`) : s'il échoue, rien n'est mis en ligne. GitHub le relance aussi à chaque envoi et chaque lundi (`.github/workflows/verifications.yml`) : résultat visible sur chaque commit (`gh run list`). Si une faille vient d'une sous-dépendance sans version saine de l'outil, la corriger par `overrides` dans `package.json`.
 
 Bibliothèques chargées depuis un CDN (MapLibre dans `src/mapview.js`) : version exacte et empreinte `integrity` (SRI), à recalculer à chaque changement de version.
 
