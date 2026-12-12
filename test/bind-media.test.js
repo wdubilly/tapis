@@ -37,8 +37,8 @@ test('modification du tempo ou de la vitesse filmée', async () => {
   const e = await init(); ctx.media = [{id: 'a', type: 'audio', name: 'A', bpm: 100}, {id: 'v', type: 'video', name: 'V', kmh: 5}];
   e.el('mlist').onchange({target: {dataset: {f: 'bpm'}, value: '123.6', closest: () => ({dataset: {id: 'a'}})}}); assert.equal(ctx.media[0].bpm, 124);
   e.el('mlist').onchange({target: {dataset: {f: 'bpm'}, value: 'x', closest: () => ({dataset: {id: 'a'}})}}); assert.equal(ctx.media[0].bpm, 0);
-  const r = v => e.el('vlist').onchange({target: {dataset: {f: 'kmh'}, value: v, closest: () => ({dataset: {id: 'v'}})}}); r('50'); assert.equal(ctx.media[1].kmh, 15); r('0'); assert.equal(ctx.media[1].kmh, 5); r('0.2'); assert.equal(ctx.media[1].kmh, 1);
-  e.el('vlist').onchange({target: {dataset: {}, value: '1'}}); e.el('vlist').onchange({target: {dataset: {f: 'kmh'}, value: '7', closest: () => ({dataset: {id: 'zz'}})}}); assert.equal(ctx.media[1].kmh, 1); done();
+  const r = v => e.el('vlist').onchange({target: {dataset: {f: 'kmh'}, value: v, closest: () => ({dataset: {id: 'v'}})}}); r('50'); assert.equal(ctx.media[1].kmh, 15); r('0'); assert.equal(ctx.media[1].kmh, 0); r('0.2'); assert.equal(ctx.media[1].kmh, .2); r('abc'); assert.equal(ctx.media[1].kmh, 5); r('-3'); assert.equal(ctx.media[1].kmh, 0);
+  e.el('vlist').onchange({target: {dataset: {}, value: '1'}}); e.el('vlist').onchange({target: {dataset: {f: 'kmh'}, value: '7', closest: () => ({dataset: {id: 'zz'}})}}); assert.equal(ctx.media[1].kmh, 0); done();
 });
 test('suppression d\'un média : confirmation, parcours détachés, fichier effacé ; refus, inconnu', async () => {
   const e = await init(); await DB.put('a', new Blob(['x'])); ctx.media = [{id: 'a', type: 'audio', name: 'A', bpm: 1}, {id: 'y', type: 'yt', name: 'Y', yt: 'x'}]; ctx.progs = [{id: 'p', name: 'P', steps: [], video: 'y'}, {id: 'q', name: 'Q', steps: []}];

@@ -36,9 +36,17 @@ test('loadYt : lecteur créé, prêt (muet et synchronisé), erreur de lecture i
 test('loadYt : lecteur existant, on change de vidéo', async () => {
   await setup(); init(); Vd.yt = player(); Vd.load({video: 'y'}); assert.deepEqual(Vd.yt.calls, ['pause', 'cueabc']); Vd.yt = {}; Vd.cur = null; Vd.load({video: 'y'}); done();
 });
-test('rewind : vidéo, YouTube, rien', async () => {
-  const e = await setup(); init(); Vd.rewind(); Vd.cur = media[0]; e.el('vid').currentTime = 9; Vd.rewind(); assert.equal(e.el('vid').currentTime, 0);
-  Vd.cur = media[1]; Vd.yt = player(); Vd.rewind(); assert.deepEqual(Vd.yt.calls, ['seek0']); Vd.yt = null; Vd.rewind(); Vd.yt = {}; Vd.rewind(); done();
+test('resume et save : position mémorisée par vidéo, reprise vidéo et YouTube', async () => {
+  const e = await setup(); init(); const v = e.el('vid'); Vd.resume(); Vd.save(); Vd.cur = media[0]; v.currentTime = .5; Vd.save(); v.currentTime = 90; Vd.save(); assert.equal(Vd.saved, 90);
+  v.currentTime = 0; Vd.resume(); assert.equal(v.currentTime, 90); Vd.cur = media[2]; v.currentTime = 7; Vd.resume(); assert.equal(v.currentTime, 0);
+  Vd.cur = media[1]; Vd.yt = player({getCurrentTime: () => 120}); Vd.save(); Vd.resume(); assert.deepEqual(Vd.yt.calls, ['seek120']); Vd.yt = {}; Vd.save(); Vd.resume(); Vd.yt = null; Vd.resume(); assert.equal(Vd.pos(), 0); done();
+});
+test('sync : la position est enregistrée toutes les 5 s de lecture', async () => {
+  const e = await setup(); init(); const v = e.el('vid'); Vd.cur = media[0]; Vd.saved = 0; v.currentTime = 3; Vd.sync(); assert.equal(Vd.saved, 0); v.currentTime = 6; Vd.sync(); assert.equal(Vd.saved, 6); done();
+});
+test('lecture normale (vitesse filmée 0) : jamais accélérée, ni pour un fichier ni pour YouTube', async () => {
+  const e = await setup(); init(); useProg(e); await begin(e); live.speed = 8; const v = e.el('vid'); Vd.cur = {id: 'n', type: 'video', kmh: 0}; Vd.sync(); assert.equal(v.playbackRate, 1);
+  Vd.cur = {id: 'm', type: 'yt', kmh: 0}; Vd.yt = player({rate: 2, getAvailablePlaybackRates: () => [.5, 1, 2]}); Vd.sync(); assert.equal(Vd.yt.rate, 1); done();
 });
 test('sync fichier : vitesse de lecture, lecture, pause', async () => {
   const e = await setup(); init(); Vd.sync(); const v = e.el('vid'); Vd.cur = media[0]; useProg(e); await begin(e); live.speed = 10; Vd.sync(); assert.equal(v.playbackRate, 2); assert.equal(v.paused, false);
