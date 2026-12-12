@@ -31,6 +31,8 @@ label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16
 .pitem{margin:0;padding:0;overflow:hidden}
 .pitem .scene{margin:0;border-radius:0}
 .pitem .row{padding:10px 12px}
+/* boutons des cartes de parcours : jamais plus étroits que leur texte (passage à la ligne si la carte est étroite), « Choisir » plus large */
+.pitem .row button{flex:1 1 auto;padding:0 12px;white-space:nowrap}.pitem .row button.grow{flex:2 1 auto}
 .steps{display:grid;gap:8px}
 .step{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin:0}
 .step .n{font-weight:700;padding-bottom:12px;color:var(--mute)}
