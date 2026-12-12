@@ -132,6 +132,7 @@ export const EN_APP = {
   'Le partage et l\'aide ont leur propre entrée dans les réglages ; la version et les mentions légales sont dans « À propos ».': 'Sharing and help now have their own entries in Settings; the version and legal notice are under “About”.',
   'Réglages rangés par rubrique : profil, coach et séance, tapis, langue et apparence, données, aide. Nouvelle icône d\'engrenage.': 'Settings organised by topic: profile, coach and session, treadmill, language and appearance, data, help. New gear icon.',
   'Présentation et contact ont chacun leur entrée dans les réglages.': 'Presentation and contact each have their own entry in Settings.',
+  'Langue et apparence ont chacune leur rubrique dans les réglages.': 'Language and appearance each have their own section in Settings.',
   'Quoi de neuf dans la version {v}': 'What\'s new in version {v}', 'OK, compris': 'OK, got it',
   'Cet encadré « Quoi de neuf » après chaque mise à jour.': 'This “What\'s new” box after each update.',
   'Mentions légales, confidentialité et page de contact : Réglages, carte Aide.': 'Legal notice, privacy and contact page: Settings, Help card.',
