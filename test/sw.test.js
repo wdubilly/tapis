@@ -8,7 +8,7 @@ const handlers = {}, store = new Map(), log = { skip: 0, claim: 0, added: null, 
 const cache = { addAll: async l => { log.added = l; }, put: async (r, v) => { store.set(r.url, v); } };
 globalThis.self = { addEventListener: (t, f) => { handlers[t] = f; }, skipWaiting: () => { log.skip++; }, clients: { claim: () => { log.claim++; } } };
 globalThis.location = { origin: 'https://wdubilly.github.io' };
-globalThis.caches = { open: async () => cache, keys: async () => ['tapis-v2', 'tapis-v39', 'autre'], delete: async k => { log.deleted.push(k); },
+globalThis.caches = { open: async () => cache, keys: async () => ['tapis-v2', 'tapis-v' + APP_V, 'autre'], delete: async k => { log.deleted.push(k); },
   match: async r => store.get(r === './app.html' ? 'https://wdubilly.github.io/tapis/app.html' : r.url) };
 await import('../sw.js');
 const req = (url, method = 'GET') => ({ url, method });
@@ -22,7 +22,7 @@ test('la liste du cache contient tous les fichiers du dépôt qui servent à l\'
   for (const f of log.added.filter(x => x !== './')) assert.ok(existsSync(f), f + ' absent');
   const src = readdirSync('src', {recursive: true}).filter(f => f.endsWith('.js')).map(f => './src/' + f), views = readdirSync('views').map(f => './views/' + f);
   for (const f of [...src, ...views, ...readdirSync('css').map(f => './css/' + f), './index.html', './app.html', ...readdirSync('fonts').filter(f => f.endsWith('.woff2')).map(f => './fonts/' + f)]) assert.ok(log.added.includes(f), f + ' manquant dans le cache');
-  assert.match(readFileSync('sw.js', 'utf8'), new RegExp("const C = 'tapis-v" + APP_V + "'"));   // version affichée = version du cache
+  assert.ok(readFileSync('sw.js', 'utf8').includes("const C = 'tapis-v" + APP_V + "';"));   // version affichée = version du cache
 });
 test('activation : anciens caches supprimés, pages reprises en main', async () => {
   await fire('activate', {}).p; assert.deepEqual(log.deleted, ['tapis-v2', 'autre']); assert.equal(log.claim, 1);
