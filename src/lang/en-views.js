@@ -38,6 +38,7 @@ export const EN_VIEWS = {
   'Des milliers de vraies randonnées, à télécharger puis importer :': 'Thousands of real hikes to download and import:',
   '. Pour dessiner le tien :': '. To draw your own:', '(gratuit, sans compte) ou': '(free, no account) or', ', puis « Exporter en GPX ».': ', then “Export to GPX”.',
   'Générer une séance': 'Generate a session', 'Durée et difficulté : la séance est prête.': 'Duration and difficulty: the session is ready.',
+  'Une vraie randonnée (GPX) : la pente du tapis suit le terrain.': 'A real hike (GPX): the treadmill incline follows the terrain.',
   'Créer mon parcours': 'Create my route', 'Tes étapes : vitesse, pente, commentaires.': 'Your own steps: speed, incline, comments.',
   'Plan d\'entraînement': 'Training plan', 'Plusieurs semaines guidées, séance après séance.': 'Several guided weeks, session after session.',
   'Durée (min)': 'Duration (min)', 'Difficulté': 'Difficulty', 'Facile': 'Easy', 'Moyenne': 'Moderate', 'Soutenue': 'Hard', 'Type': 'Type',

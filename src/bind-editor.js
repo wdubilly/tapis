@@ -58,7 +58,7 @@ export function bindEditor() {
   $('pdel').onclick = async () => { if (await delProg(ctx.edit)) $('pcancel').onclick(); };
 
   // générateur, GPX, plan
-  $('pgenb').onclick = () => { $('pgen').hidden = false; $('pgpx').hidden = true; Pv.hide(); $('pgen').scrollIntoView({block:'nearest'}); };
+  $('pgenb').onclick = () => { $('pgen').hidden = false; $('pgpx').hidden = $('pmapc').hidden = true; Pv.hide(); $('pgen').scrollIntoView({block:'nearest'}); };
   $('gno').onclick = () => $('pgen').hidden = true;
   $('tplan').onclick = () => { $('plan').hidden = false; $('plan').scrollIntoView({block:'nearest'}); };
   $('ggo').onclick = () => { const m = Math.min(180, Math.max(10, Math.round(+$('gmin').value || 40))); $('pgen').hidden = true;

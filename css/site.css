@@ -34,6 +34,7 @@ figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
 .cards h3{margin:0 0 8px;font-size:19px}
 .cards ul{margin:0;padding-left:18px;color:var(--mute)}
 .cards li{margin:6px 0}
+.cards p{margin:0;color:var(--mute)}.modes{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
 .faq summary{cursor:pointer;font-weight:700}
 .faq p{margin:10px 0 0;color:var(--mute)}
