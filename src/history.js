@@ -1,12 +1,14 @@
 // Semaines, records et objectif hebdomadaire.
 import { $ } from './dom.js';
 import { esc, hm, n0, n1, nf, sum } from './format.js';
+import { L, t } from './i18n.js';
 import { ctx, set } from './store.js';
+import { U, dU, dst } from './units.js';
 
 export const weekStart = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); };
-export const dfmt = ts => new Date(ts).toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'}) + ' · ' + new Date(ts).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
-// records : [champ, libellé, format, nom prononcé]
-export const RECS = [['km', 'Plus longue distance', v => n1(v) + ' km', 'distance'], ['climb', 'Plus de dénivelé', v => nf(v) + ' m', 'dénivelé'],
+export const dfmt = ts => new Date(ts).toLocaleDateString(L.loc, {weekday:'short', day:'numeric', month:'short'}) + ' · ' + new Date(ts).toLocaleTimeString(L.loc, {hour:'2-digit', minute:'2-digit'});
+// records : [champ, libellé, format, nom prononcé] (libellés en français, traduits à l'affichage)
+export const RECS = [['km', 'Plus longue distance', v => n1(dst(v)) + ' ' + dU(), 'distance'], ['climb', 'Plus de dénivelé', v => nf(v) + ' m', 'dénivelé'],
   ['dur', 'Plus longue séance', v => hm(v), 'durée'], ['steps', 'Plus de pas', v => nf(v), 'pas'], ['load', 'Plus lourd lest', v => n0(v) + ' kg', 'lest']];
 export const goalState = list => { const km = sum(list, 'km'), dp = sum(list, 'climb'), gk = +set.goalKm || 0, gd = +set.goalDp || 0;
   return {km, dp, gk, gd, ok:!!(gk || gd) && (!gk || km >= gk) && (!gd || dp >= gd)}; };
@@ -19,14 +21,14 @@ export function renderGoals() {
   const bar = (v, goal, txt) => '<div class="row"><span class="grow">' + txt + '</span><b>' + Math.min(100, Math.round(v / goal * 100)) + ' %</b></div>' +
     '<div class="goal' + (v >= goal ? ' ok' : '') + '"><i style="width:' + Math.min(100, v / goal * 100) + '%"></i></div>';
   const old = ctx.hist.length >= 5 && Date.now() - (set.lastBackup || 0) > 30 * 864e5;
-  $('hgoal').innerHTML = (old ? '<div class="note" style="margin-bottom:14px">Pense à exporter tes données de temps en temps : bouton ⚙, carte Sauvegarde.</div>' : '') +
-    '<div class="card"><h2>Objectif de la semaine</h2>' +
-    (g.gk ? bar(g.km, g.gk, n1(g.km) + ' / ' + n0(g.gk) + ' km') : '') + (g.gd ? bar(g.dp, g.gd, nf(g.dp) + ' / ' + nf(g.gd) + ' m de D+') : '') +
-    (g.gk || g.gd ? '<p style="margin:0 0 12px"><b>' + (g.ok ? 'Objectif atteint cette semaine ! ' : '') + '</b>' +
-      (streak ? 'Série : ' + streak + ' semaine' + (streak > 1 ? 's' : '') + ' d\'affilée.' : 'Atteins-le pour lancer une série de semaines.') + '</p>'
-      : '<p class="mute" style="margin-top:0">Fixe-toi un objectif hebdomadaire en kilomètres, en dénivelé, ou les deux.</p>') +
-    '<div class="form" style="margin:0"><div><label for="ggk">Km par semaine</label><input id="ggk" type="number" min="0" max="300" step="1" inputmode="numeric" value="' + (set.goalKm || '') + '" placeholder="Ex. 15"></div>' +
-    '<div><label for="ggd">D+ par semaine (m)</label><input id="ggd" type="number" min="0" max="20000" step="50" inputmode="numeric" value="' + (set.goalDp || '') + '" placeholder="Ex. 800"></div></div></div>' +
-    (ctx.hist.length ? '<div class="card"><h2>Records</h2><div class="recs">' + RECS.map(([f, l, fm]) => { const r = ctx.hist.reduce((a, x) => (+x[f] || 0) > (+a?.[f] || 0) ? x : a, null);
-      return r ? '<div><b>' + fm(r[f]) + '</b>' + l + '<br>' + esc(new Date(r.at).toLocaleDateString('fr-FR', {day:'numeric', month:'short', year:'numeric'})) + '</div>' : ''; }).join('') + '</div></div>' : '');
+  $('hgoal').innerHTML = (old ? '<div class="note" style="margin-bottom:14px">' + t('Pense à exporter tes données de temps en temps : bouton ⚙, carte Sauvegarde.') + '</div>' : '') +
+    '<div class="card"><h2>' + t('Objectif de la semaine') + '</h2>' +
+    (g.gk ? bar(g.km, g.gk, n1(dst(g.km)) + ' / ' + n0(dst(g.gk)) + ' ' + dU()) : '') + (g.gd ? bar(g.dp, g.gd, nf(g.dp) + ' / ' + nf(g.gd) + ' ' + t('m de D+')) : '') +
+    (g.gk || g.gd ? '<p style="margin:0 0 12px"><b>' + (g.ok ? t('Objectif atteint cette semaine !') + ' ' : '') + '</b>' +
+      (streak ? t(streak > 1 ? 'Série : {n} semaines d\'affilée.' : 'Série : {n} semaine d\'affilée.', {n: streak}) : t('Atteins-le pour lancer une série de semaines.')) + '</p>'
+      : '<p class="mute" style="margin-top:0">' + t('Fixe-toi un objectif hebdomadaire en kilomètres, en dénivelé, ou les deux.') + '</p>') +
+    '<div class="form" style="margin:0"><div><label for="ggk">' + (U.mi ? t('Miles par semaine') : t('Km par semaine')) + '</label><input id="ggk" type="number" min="0" max="300" step="1" inputmode="numeric" value="' + (set.goalKm ? Math.round(dst(set.goalKm)) : '') + '" placeholder="' + t('Ex. {n}', {n: U.mi ? 10 : 15}) + '"></div>' +
+    '<div><label for="ggd">' + t('D+ par semaine (m)') + '</label><input id="ggd" type="number" min="0" max="20000" step="50" inputmode="numeric" value="' + (set.goalDp || '') + '" placeholder="' + t('Ex. {n}', {n: 800}) + '"></div></div></div>' +
+    (ctx.hist.length ? '<div class="card"><h2>' + t('Records') + '</h2><div class="recs">' + RECS.map(([f, l, fm]) => { const r = ctx.hist.reduce((a, x) => (+x[f] || 0) > (+a?.[f] || 0) ? x : a, null);
+      return r ? '<div><b>' + fm(r[f]) + '</b>' + t(l) + '<br>' + esc(new Date(r.at).toLocaleDateString(L.loc, {day:'numeric', month:'short', year:'numeric'})) + '</div>' : ''; }).join('') + '</div></div>' : '');
 }

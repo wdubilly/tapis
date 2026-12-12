@@ -3,35 +3,37 @@ import { ask } from './dialog.js';
 import { $ } from './dom.js';
 import { download, esc, fmt, hm, n0, n1, nf, sum } from './format.js';
 import { dfmt, renderGoals, weekStart } from './history.js';
+import { L, t } from './i18n.js';
 import { ctx, saveHist, saveSet, set } from './store.js';
 import { tcx } from './tcx.js';
 import { THEMES } from './themes.js';
+import { U, dU, dst, sU, spd, toKm } from './units.js';
 
 export function renderHist() {
   renderGoals();
-  const stopped = ctx.hist.filter(r => !r.done).length; $('hclean').hidden = !stopped; $('hclean').textContent = 'Supprimer les séances arrêtées (' + stopped + ')';
-  if (!ctx.hist.length) { $('hbody').innerHTML = '<div class="card"><b>Aucune séance pour l\'instant.</b><p class="mute" style="margin-bottom:0">Chaque séance de plus d\'une minute est enregistrée ici automatiquement, avec sa durée, sa distance, son dénivelé et ses calories.</p></div>'; return; }
+  const stopped = ctx.hist.filter(r => !r.done).length; $('hclean').hidden = !stopped; $('hclean').textContent = t('Supprimer les séances arrêtées ({n})', {n: stopped});
+  if (!ctx.hist.length) { $('hbody').innerHTML = '<div class="card"><b>' + t('Aucune séance pour l\'instant.') + '</b><p class="mute" style="margin-bottom:0">' + t('Chaque séance de plus d\'une minute est enregistrée ici automatiquement, avec sa durée, sa distance, son dénivelé et ses calories.') + '</p></div>'; return; }
   const wk = weekStart(Date.now()), cur = ctx.hist.filter(r => r.at >= wk);
   const weeks = Array.from({length:8}, (_, k) => { const d = new Date(wk); d.setDate(d.getDate() - 7 * (7 - k)); return d.getTime(); });
   const wkm = weeks.map((w, k) => sum(ctx.hist.filter(r => r.at >= w && r.at < (weeks[k + 1] ?? Infinity)), 'km'));
   const mx = Math.max(...wkm, .1);
   $('hbody').innerHTML =
-    '<h2 style="font-size:16px;color:var(--mute)">Cette semaine · ' + cur.length + ' séance' + (cur.length > 1 ? 's' : '') + '</h2>' +
-    '<div class="kpis odd">' + [[hm(sum(cur, 'dur')), 'de marche'], [n1(sum(cur, 'km')) + ' km', 'parcourus'],
-      [Math.round(sum(cur, 'climb')) + ' m', 'de dénivelé'], [Math.round(sum(cur, 'kcal')), 'kcal estimées'], [nf(sum(cur, 'steps')), 'pas']].map(([v, l]) => '<div><b>' + v + '</b><span>' + l + '</span></div>').join('') + '</div>' +
-    '<div class="card"><h2 style="font-size:16px">Kilomètres par semaine</h2><div class="weeks">' +
-      weeks.map((w, k) => '<div' + (k === 7 ? ' class="cur"' : '') + '><em>' + (wkm[k] ? n1(wkm[k]) : '') + '</em><i style="height:' + (wkm[k] / mx * 100) + '%"></i>' +
-        new Date(w).toLocaleDateString('fr-FR', {day:'numeric', month:'numeric'}) + '</div>').join('') + '</div></div>' +
-    '<div class="kpis"><div><b>' + ctx.hist.length + '</b><span>séances au total</span></div><div><b>' + n1(sum(ctx.hist, 'km')) + ' km</b><span>au total</span></div>' +
-      '<div><b>' + hm(sum(ctx.hist, 'dur')) + '</b><span>au total</span></div><div><b>' + Math.round(sum(ctx.hist, 'climb')) + ' m</b><span>de D+ au total</span></div></div>' +
+    '<h2 style="font-size:16px;color:var(--mute)">' + t(cur.length > 1 ? 'Cette semaine · {n} séances' : 'Cette semaine · {n} séance', {n: cur.length}) + '</h2>' +
+    '<div class="kpis odd">' + [[hm(sum(cur, 'dur')), t('de marche')], [n1(dst(sum(cur, 'km'))) + ' ' + dU(), t('parcourus')],
+      [Math.round(sum(cur, 'climb')) + ' m', t('de dénivelé')], [Math.round(sum(cur, 'kcal')), t('kcal estimées')], [nf(sum(cur, 'steps')), t('pas')]].map(([v, l]) => '<div><b>' + v + '</b><span>' + l + '</span></div>').join('') + '</div>' +
+    '<div class="card"><h2 style="font-size:16px">' + (U.mi ? t('Miles par semaine') : t('Kilomètres par semaine')) + '</h2><div class="weeks">' +
+      weeks.map((w, k) => '<div' + (k === 7 ? ' class="cur"' : '') + '><em>' + (wkm[k] ? n1(dst(wkm[k])) : '') + '</em><i style="height:' + (wkm[k] / mx * 100) + '%"></i>' +
+        new Date(w).toLocaleDateString(L.loc, {day:'numeric', month:'numeric'}) + '</div>').join('') + '</div></div>' +
+    '<div class="kpis"><div><b>' + ctx.hist.length + '</b><span>' + t('séances au total') + '</span></div><div><b>' + n1(dst(sum(ctx.hist, 'km'))) + ' ' + dU() + '</b><span>' + t('au total') + '</span></div>' +
+      '<div><b>' + hm(sum(ctx.hist, 'dur')) + '</b><span>' + t('au total') + '</span></div><div><b>' + Math.round(sum(ctx.hist, 'climb')) + ' m</b><span>' + t('de D+ au total') + '</span></div></div>' +
     ctx.hist.map(r => '<details class="card sess" data-id="' + esc(r.id) + '"><summary><span class="sw" style="background:' + (THEMES[r.theme] || THEMES.foret).ground + '"></span><div class="grow">' +
-      '<b>' + esc(r.name) + '</b>' + (r.done ? '' : ' <span class="mute">(arrêtée)</span>') + '<div class="mute">' + esc(dfmt(r.at)) + '</div>' +
-      '<div class="chips"><span><b>' + fmt(r.dur) + '</b></span><span><b>' + n1(r.km) + '</b> km</span><span>D+ <b>' + r.climb + '</b> m</span><span><b>' + r.kcal + '</b> kcal</span>' + (r.steps ? '<span><b>' + nf(r.steps) + '</b> pas</span>' : '') + (r.load ? '<span>Lest <b>' + n0(r.load) + '</b> kg</span>' : '') + '</div></div></summary>' +
-      '<div class="body"><div class="chips"><span>Vitesse moyenne <b>' + n1(r.avg) + '</b> km/h</span><span>Vitesse max <b>' + n1(r.maxS) + '</b> km/h</span><span>Pente max <b>' + n0(r.maxI) + '</b> %</span>' +
-      (r.hrAvg ? '<span>Cœur moyen <b>' + r.hrAvg + '</b> bpm</span><span>Cœur max <b>' + r.hrMax + '</b> bpm</span>' : '') + '</div>' +
-      '<svg aria-label="Vitesse, pente et fréquence cardiaque pendant la séance"></svg><div class="row"><div class="legend grow"><span><i style="background:var(--acc)"></i>Vitesse</span><span><i style="background:var(--mute)"></i>Pente</span>' +
-      (r.hrAvg ? '<span><i style="background:var(--ink)"></i>Cœur</span>' : '') + '</div>' +
-      '<button data-tcx="' + esc(r.id) + '" title="Fichier pour Strava ou Garmin Connect">TCX</button><button data-del="' + esc(r.id) + '">Supprimer</button></div></div></details>').join('');
+      '<b>' + esc(r.name) + '</b>' + (r.done ? '' : ' <span class="mute">' + t('(arrêtée)') + '</span>') + '<div class="mute">' + esc(dfmt(r.at)) + '</div>' +
+      '<div class="chips"><span><b>' + fmt(r.dur) + '</b></span><span><b>' + n1(dst(r.km)) + '</b> ' + dU() + '</span><span>' + t('D+ {m} m', {m: '<b>' + r.climb + '</b>'}) + '</span><span><b>' + r.kcal + '</b> kcal</span>' + (r.steps ? '<span>' + t('{n} pas', {n: '<b>' + nf(r.steps) + '</b>'}) + '</span>' : '') + (r.load ? '<span>' + t('Lest {kg} kg', {kg: '<b>' + n0(r.load) + '</b>'}) + '</span>' : '') + '</div></div></summary>' +
+      '<div class="body"><div class="chips"><span>' + t('Vitesse moyenne') + ' <b>' + n1(spd(r.avg)) + '</b> ' + sU() + '</span><span>' + t('Vitesse max') + ' <b>' + n1(spd(r.maxS)) + '</b> ' + sU() + '</span><span>' + t('Pente max') + ' <b>' + n0(r.maxI) + '</b> %</span>' +
+      (r.hrAvg ? '<span>' + t('Cœur moyen') + ' <b>' + r.hrAvg + '</b> bpm</span><span>' + t('Cœur max') + ' <b>' + r.hrMax + '</b> bpm</span>' : '') + '</div>' +
+      '<svg aria-label="' + t('Vitesse, pente et fréquence cardiaque pendant la séance') + '"></svg><div class="row"><div class="legend grow"><span><i style="background:var(--acc)"></i>' + t('Vitesse') + '</span><span><i style="background:var(--mute)"></i>' + t('Pente') + '</span>' +
+      (r.hrAvg ? '<span><i style="background:var(--ink)"></i>' + t('Cœur') + '</span>' : '') + '</div>' +
+      '<button data-tcx="' + esc(r.id) + '" title="' + t('Fichier pour Strava ou Garmin Connect') + '">TCX</button><button data-del="' + esc(r.id) + '">' + t('Supprimer') + '</button></div></div></details>').join('');
 }
 export function sessChart(svg, r) {
   const w = svg.clientWidth || 340, h = svg.clientHeight || 140, s = r.samples || [];
@@ -53,16 +55,16 @@ export function sessChart(svg, r) {
 }
 export function bindHistory() {
   $('hgoal').onchange = e => { const v = Math.max(0, Math.round(+e.target.value || 0)) || '';
-    if (e.target.id === 'ggk') set.goalKm = v; else if (e.target.id === 'ggd') set.goalDp = v; else return; saveSet(); renderGoals(); };
+    if (e.target.id === 'ggk') set.goalKm = v && Math.round(toKm(v) * 10) / 10; else if (e.target.id === 'ggd') set.goalDp = v; else return; saveSet(); renderGoals(); };
   $('hbody').addEventListener('toggle', e => { if (e.target.open) { const r = ctx.hist.find(x => x.id === e.target.dataset.id); if (r) sessChart(e.target.querySelector('svg'), r); } }, true);
   $('hbody').onclick = async e => {
     const x = e.target.closest('button[data-tcx]');
     if (x) { const r = ctx.hist.find(h => h.id === x.dataset.tcx); if (r) download('marche-' + new Date(r.at).toLocaleString('sv-SE').slice(0, 16).replace(/\D/g, '') + '.tcx', tcx(r), 'application/vnd.garmin.tcx+xml'); return; }
     const b = e.target.closest('button[data-del]'); if (!b) return;
-    if (!await ask('Supprimer cette séance de l\'historique ?', 'Supprimer')) return;
+    if (!await ask(t('Supprimer cette séance de l\'historique ?'), t('Supprimer'))) return;
     ctx.hist = ctx.hist.filter(r => r.id !== b.dataset.del); saveHist(); renderHist(); };
   $('hclean').onclick = async () => { const n = ctx.hist.filter(r => !r.done).length;
-    if (!await ask('Supprimer ' + (n > 1 ? 'les ' + n + ' séances arrêtées' : 'la séance arrêtée') + ' de l\'historique ? Les séances terminées sont conservées.', 'Supprimer')) return;
+    if (!await ask(n > 1 ? t('Supprimer les {n} séances arrêtées de l\'historique ? Les séances terminées sont conservées.', {n}) : t('Supprimer la séance arrêtée de l\'historique ? Les séances terminées sont conservées.'), t('Supprimer'))) return;
     ctx.hist = ctx.hist.filter(r => r.done); saveHist(); renderHist(); };
   $('hexp').onclick = () => {
     const rows = [['date', 'parcours', 'terminee', 'duree_s', 'distance_km', 'denivele_m', 'kcal', 'vitesse_moy_kmh', 'vitesse_max_kmh', 'pente_max_pct', 'lest_kg', 'fc_moy', 'fc_max', 'pas'],

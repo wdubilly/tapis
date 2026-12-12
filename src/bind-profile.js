@@ -1,4 +1,5 @@
 // Profil, calories, limites de sécurité et zones cardio.
+import { t } from './i18n.js';
 import { renderWelcome } from './welcome.js';
 import { $ } from './dom.js';
 import { esc } from './format.js';
@@ -7,14 +8,14 @@ import { ZONES, hrMax, zoneRange } from './zone.js';
 import { inSpd, toKmh } from './units.js';
 
 export const kcalNote = () => { $('kcalnote').textContent = (set.kcalM === 'cardio'
-  ? 'Avec une fréquence cardiaque, formule de Keytel (sexe, âge, poids requis) ; sinon formule de marche. Elle surestime souvent la marche lente.'
-  : 'Formule de marche de l\'ACSM : vitesse, pente, poids + lest, avec ton métabolisme de repos (Mifflin-St Jeor) si le profil est complet. La plus fiable pour la marche.') +
-  ' FC max ' + (set.hrmax > 0 ? 'saisie' : hrMax() ? 'estimée à ' + hrMax() + ' (208 − 0,7 × âge)' : 'inconnue : renseigne ton âge') + '. Ce sont des estimations.'; };
+  ? t('Avec une fréquence cardiaque, formule de Keytel (sexe, âge, poids requis) ; sinon formule de marche. Elle surestime souvent la marche lente.')
+  : t('Formule de marche de l\'ACSM : vitesse, pente, poids + lest, avec ton métabolisme de repos (Mifflin-St Jeor) si le profil est complet. La plus fiable pour la marche.')) +
+  ' ' + t('FC max') + ' ' + (set.hrmax > 0 ? t('saisie') : hrMax() ? t('estimée à {v} (208 − 0,7 × âge)', {v: hrMax()}) : t('inconnue : renseigne ton âge')) + '. ' + t('Ce sont des estimations.'); };
 export function fillZones() {
-  const opt = (v, t, dis) => '<option value="' + v + '"' + (dis ? ' disabled' : '') + '>' + esc(t) + '</option>';
-  $('zsel').innerHTML = opt('', 'Libre (pas de régulation)') + Object.entries(ZONES).map(([k, z]) => { const r = zoneRange(k);
-    return opt(k, z[2] + (r ? ' · ' + r[0] + '–' + r[1] : ' (renseigne ton âge)'), !r); }).join('') +
-    opt('perso', 'Zone perso' + (zoneRange('perso') ? ' · ' + set.zlo + '–' + set.zhi : ' (à régler dans ⚙)'), !zoneRange('perso'));
+  const opt = (v, txt, dis) => '<option value="' + v + '"' + (dis ? ' disabled' : '') + '>' + esc(txt) + '</option>';
+  $('zsel').innerHTML = opt('', t('Libre (pas de régulation)')) + Object.entries(ZONES).map(([k, z]) => { const r = zoneRange(k);
+    return opt(k, t(z[2]) + (r ? ' · ' + r[0] + '–' + r[1] : ' ' + t('(renseigne ton âge)')), !r); }).join('') +
+    opt('perso', t('Zone perso') + (zoneRange('perso') ? ' · ' + set.zlo + '–' + set.zhi : ' ' + t('(à régler dans ⚙)')), !zoneRange('perso'));
   if (!zoneRange(set.zone)) set.zone = '';
   $('zsel').value = set.zone;
 }

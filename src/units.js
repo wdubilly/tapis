@@ -9,6 +9,7 @@ export function pickUnits() { U.mi = set.units ? set.units === 'mi' : /-(US|GB|L
 export const spd = kmh => U.mi ? kmh / MI : kmh;     // vitesse affichée
 export const toKmh = v => U.mi ? v * MI : v;         // vitesse saisie → km/h
 export const dst = km => U.mi ? km / MI : km;        // distance affichée
+export const toKm = v => U.mi ? v * MI : v;          // distance saisie → km
 export const inSpd = kmh => Math.round(spd(kmh) * 10) / 10;   // valeur d'un champ de vitesse
 export const sU = () => U.mi ? 'mph' : 'km/h';
 // écran HTML en miles : libellés « (km/h) » et champs de vitesse marqués data-kmh (valeur, min, max) convertis
