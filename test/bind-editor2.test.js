@@ -59,3 +59,10 @@ test('tuiles : « Randonnée sur carte » ouvre le choix du fichier, « Plan d\'
   const e = await init(); e.el('tgpx').onclick(); assert.deepEqual(e.el('gpxf').calls.at(-1), ['click']);
   e.el('plan').hidden = true; e.el('tplan').onclick(); assert.equal(e.el('plan').hidden, false); assert.deepEqual(e.el('plan').calls.at(-1), ['scrollIntoView', {block: 'nearest'}]); done();
 });
+test('parcours d\'exemple : le GPX livré avec l\'appli s\'ouvre comme un fichier importé', async () => {
+  const e = await init(); const urls = []; globalThis.fetch = async u => { urls.push(u); return u.includes('absent') ? {ok: false} : {ok: true, text: async () => hill(80)}; };
+  const b = gx => ({target: {closest: s => s === 'button[data-gx]' ? {dataset: {gx}} : null}});
+  assert.equal(e.el('samples').onclick({target: {closest: () => null}}), undefined);
+  await e.el('samples').onclick(b('Escarcé.gpx')); assert.deepEqual(urls, ['gpx/Escarc%C3%A9.gpx']); assert.equal(e.el('pgpx').hidden, false); assert.equal(e.el('xname').value, 'Tour'); assert.ok(ctx.gpxCur.track.length > 10);
+  await e.el('samples').onclick(b('absent.gpx')); await flush(); assert.equal(e.el('pgpx').hidden, true); assert.match(e.el('dlgt').textContent, /parcours d'exemple introuvable/); done();
+});

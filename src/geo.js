@@ -41,13 +41,21 @@ export function profile(pts, name = '') {
 }
 
 // altitudes manquantes : demandées au service gratuit Open-Meteo (modèle de terrain Copernicus), par paquets de 100 points
+const NET = 'relief introuvable. Vérifie la connexion internet et réessaie';
+// le service limite le nombre de points demandés par minute (réponse 429) : on patiente 10 puis 20 s avant d'abandonner
+async function getJson(url) {
+  for (let n = 0; ; n++) {
+    const r = await fetch(url).catch(() => null);
+    if (r?.status === 429 && n < 2) { await new Promise(ok => setTimeout(ok, 10000 * (n + 1))); continue; }
+    if (r?.status === 429) throw new Error('le service de relief est saturé (trop de demandes). Réessaie dans une minute');
+    if (!r?.ok) throw new Error(NET);
+    return r.json().catch(() => { throw new Error(NET); });
+  }
+}
 export async function relief(pts) {
   const out = [];
   for (let k = 0; k < pts.length; k += 100) {
-    const c = pts.slice(k, k + 100), q = i => c.map(p => p[i].toFixed(5)).join(',');
-    let j;
-    try { const r = await fetch(ELEV + '?latitude=' + q(0) + '&longitude=' + q(1)); if (!r.ok) throw new Error(); j = await r.json(); }
-    catch { throw new Error('relief introuvable. Vérifie la connexion internet et réessaie'); }
+    const c = pts.slice(k, k + 100), q = i => c.map(p => p[i].toFixed(5)).join(','), j = await getJson(ELEV + '?latitude=' + q(0) + '&longitude=' + q(1));
     c.forEach((p, i) => out.push([p[0], p[1], Number(j.elevation?.[i] ?? NaN)]));
   }
   return out;

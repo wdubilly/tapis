@@ -19,6 +19,12 @@ import { THEMES } from './themes.js';
 
 export const gpxEst = () => { if (!ctx.gpxCur) return; const sp = Math.min(8, Math.max(2, +$('xspd').value || 4.5));
   $('gpxinfo').textContent = n1(ctx.gpxCur.dist / 1000) + ' km · D+ ' + nf(ctx.gpxCur.dp) + ' m · environ ' + hm(ctx.gpxCur.dist / (sp / 3.6) * 1.08) + ' à ' + n1(sp) + ' km/h sur le tapis.'; };
+// un GPX sans altitudes attend le relief en ligne : la fiche s'ouvre tout de suite, bouton Créer grisé pendant la recherche
+async function importGpx(read, fname) {
+  ctx.gpxCur = null; Pv.hide(); $('xgo').disabled = true; $('gpxinfo').textContent = 'Lecture du tracé et du relief…'; $('pgpx').hidden = false; $('pgen').hidden = true;
+  try { ctx.gpxCur = await loadGpx(await read()); } catch (err) { $('pgpx').hidden = true; ask('Import impossible : ' + err.message + '.', 'OK', null); return; } finally { $('xgo').disabled = false; }
+  $('xname').value = (ctx.gpxCur.name || fname.replace(/\.[^.]+$/, '')).slice(0, 60); gpxEst(); Pv.show(ctx.gpxCur.track); $('pgpx').scrollIntoView({block:'nearest'});
+}
 export function bindEditor() {
   $('ptheme').innerHTML = Object.entries(THEMES).map(([k, t]) => '<option value="' + k + '">' + t.n + '</option>').join('');
   $('plist').onclick = e => { const b = e.target.closest('button'); if (!b) return;
@@ -55,11 +61,10 @@ export function bindEditor() {
   $('tplan').onclick = () => { $('plan').hidden = false; $('plan').scrollIntoView({block:'nearest'}); };
   $('ggo').onclick = () => { const m = Math.min(180, Math.max(10, Math.round(+$('gmin').value || 40))); $('pgen').hidden = true;
     openEdit(genProg(m, +$('glvl').value, $('gtype').value)); };
-  // un GPX sans altitudes attend le relief en ligne : la fiche s'ouvre tout de suite, bouton Créer grisé pendant la recherche
-  $('gpxf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    ctx.gpxCur = null; Pv.hide(); $('xgo').disabled = true; $('gpxinfo').textContent = 'Lecture du tracé et du relief…'; $('pgpx').hidden = false; $('pgen').hidden = true;
-    try { ctx.gpxCur = await loadGpx(await f.text()); } catch (err) { $('pgpx').hidden = true; ask('Import impossible : ' + err.message + '.', 'OK', null); return; } finally { $('xgo').disabled = false; }
-    $('xname').value = (ctx.gpxCur.name || f.name.replace(/\.[^.]+$/, '')).slice(0, 60); gpxEst(); Pv.show(ctx.gpxCur.track); $('pgpx').scrollIntoView({block:'nearest'}); };
+  $('gpxf').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) return importGpx(() => f.text(), f.name); };
+  // parcours d'exemple livrés avec l'appli (dossier gpx/), ouverts comme un fichier importé
+  $('samples').onclick = e => { const b = e.target.closest('button[data-gx]'); if (!b) return;
+    return importGpx(async () => { const r = await fetch('gpx/' + encodeURIComponent(b.dataset.gx)); if (!r.ok) throw new Error('parcours d\'exemple introuvable'); return r.text(); }, b.dataset.gx); };
   $('xspd').oninput = gpxEst;
   $('xno').onclick = () => { $('pgpx').hidden = true; Pv.hide(); };
   $('xgo').onclick = () => { if (!ctx.gpxCur) return;

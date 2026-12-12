@@ -70,3 +70,5 @@ dialog::backdrop{background:#0008}
 .tile .go{margin-top:auto;padding:8px 16px;border-radius:99px;background:#ffd23f;color:#1b1340!important;font-weight:700;font-size:14px}
 details.gpxsrc{margin:0 0 14px;font-size:14px}details.gpxsrc summary{cursor:pointer;color:var(--mute)}details.gpxsrc p{margin:8px 0 0;line-height:1.5}details.gpxsrc a{color:var(--acc)}
 .pitem .scene{position:relative}.badge{position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:99px;background:#123150e6;color:#ffd23f;font-size:12px;font-weight:700}
+.samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}.samples span{flex-basis:100%}
+.samples button{min-height:36px;padding:0 12px;border-radius:99px;font-size:14px}.samples i{font-style:normal;color:var(--mute);font-weight:500}

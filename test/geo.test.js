@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setup, done } from './helpers/setup.js';
+import { setup, tick, done, flush } from './helpers/setup.js';
 import { gpx } from './helpers/xml.js';
 import { ELEV, along, at, bearing, cumul, hav, profile, relief, thin } from '../src/geo.js';
 import { gpxProg, loadGpx, parseGpx } from '../src/gpx.js';
@@ -41,7 +41,15 @@ test('relief : Open-Meteo par paquets de 100 points ; valeur absente = NaN', asy
 });
 test('relief : service en erreur ou pas de réseau → message clair', async () => {
   await setup(); globalThis.fetch = async () => ({ok: false}); await assert.rejects(relief(north(3)), /relief introuvable\. Vérifie la connexion internet/);
-  globalThis.fetch = async () => { throw new TypeError('Failed to fetch'); }; await assert.rejects(relief(north(3)), /relief introuvable/); done();
+  globalThis.fetch = async () => { throw new TypeError('Failed to fetch'); }; await assert.rejects(relief(north(3)), /relief introuvable/);
+  globalThis.fetch = async () => ({ok: true, json: async () => { throw new SyntaxError('JSON'); }}); await assert.rejects(relief(north(3)), /relief introuvable/); done();
+});
+test('relief : trop de demandes (429) → patiente 10 puis 20 s et réessaie, puis message « saturé »', async () => {
+  await setup(); let n = 0; globalThis.fetch = async () => (++n < 3 ? {ok: false, status: 429} : {ok: true, status: 200, json: async () => ({elevation: [5, 6]})});
+  let out; relief(north(2)).then(o => { out = o; }); await flush(); assert.equal(n, 1); tick(9999); await flush(); assert.equal(n, 1); tick(1); await flush(); assert.equal(n, 2);
+  tick(20000); await flush(); await flush(); assert.equal(n, 3); assert.deepEqual(out.map(q => q[2]), [5, 6]);
+  globalThis.fetch = async () => ({ok: false, status: 429}); const p = assert.rejects(relief(north(2)), /saturé \(trop de demandes\)\. Réessaie dans une minute/);
+  await flush(); tick(10000); await flush(); tick(20000); await flush(); await p; done();
 });
 test('loadGpx : avec altitudes, aucune requête ; sans altitudes, relief en ligne', async () => {
   await setup(); let n = 0; globalThis.fetch = async u => { n++; const k = new URL(u).searchParams.get('latitude').split(',').length; return {ok: true, json: async () => ({elevation: Array.from({length: k}, (_, i) => 300 + i * 2)})}; };
