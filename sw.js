@@ -1,10 +1,11 @@
 // Mode hors ligne : l'appli est servie depuis le cache si le réseau manque.
 // Pages de l'appli : réseau d'abord, toujours revalidé (jamais de mélange ancien/nouveau avec le cache HTTP), cache en secours.
 // Polices Google : cache d'abord. YouTube et le reste : jamais mis en cache.
-const C = 'tapis-v27';
+const C = 'tapis-v28';
 const SHELL = [
   './',
   './index.html',
+  './app.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -93,7 +94,7 @@ self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin === location.origin)
-    e.respondWith(fetch(r, {cache:'no-cache'}).then(res => put(r, res)).catch(() => caches.match(r, {ignoreSearch:true}).then(m => m || caches.match('./'))));
+    e.respondWith(fetch(r, {cache:'no-cache'}).then(res => put(r, res)).catch(() => caches.match(r, {ignoreSearch:true}).then(m => m || caches.match('./app.html'))));
   else if (/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))
     e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => put(r, res))));
 });

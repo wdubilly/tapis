@@ -8,7 +8,7 @@ Règle du dépôt : **200 lignes au maximum par fichier**, code comme documentat
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | squelette de la page : en-tête, navigation, boîte de dialogue, `<script type="module" src="src/entry.js">` |
+| `app.html` | l'appli, servie sur `/app` : squelette de la page : en-tête, navigation, boîte de dialogue, `<script type="module" src="src/entry.js">` |
 | `css/themes.css` | les 3 ambiances (variables de couleur, forme, police) |
 | `css/app.css` | composants de base, en-tête, navigation |
 | `css/run.css` | écran Séance (portrait et paysage) |
@@ -17,9 +17,9 @@ Règle du dépôt : **200 lignes au maximum par fichier**, code comme documentat
 | `views/*.html` | les cinq écrans (séance, parcours, médias, historique, tapis), chargés au démarrage |
 | `sw.js` | service worker : réseau d'abord pour l'appli, cache en secours ; polices en cache |
 | `manifest.webmanifest`, `icon-*.png` | appli installable |
-| `og.png`, `sitemap.xml`, `robots.txt` | référencement : image d'aperçu des liens partagés (1200 × 630), plan du site pour la Search Console ; titre, description et données structurées dans le `<head>` de `index.html` |
-| `decouvrir.html`, `css/site.css`, `img/` | page de présentation statique (sans JavaScript) : fonctions, compatibilité, questions fréquentes (données structurées FAQPage), captures d'écran |
-| `netlify.toml` | hébergement Netlify (`treadtrek.netlify.app`) : aucun build, en-têtes de cache et de sécurité |
+| `og.png`, `sitemap.xml`, `robots.txt` | référencement : image d'aperçu des liens partagés (1200 × 630), plan du site pour la Search Console ; titre, description et données structurées dans le `<head>` de `index.html` et `app.html` |
+| `index.html`, `css/site.css`, `img/` | page de présentation à la racine du site, statique (sans JavaScript, sauf le renvoi vers l'appli d'un ancien lien `#onglet` ou de l'appli installée) : fonctions, compatibilité, questions fréquentes (données structurées FAQPage), captures d'écran |
+| `netlify.toml` | hébergement Netlify (`treadtrek.netlify.app`) : aucun build, `/app` → `app.html`, en-têtes de cache et de sécurité |
 | `tools/check-lines.mjs` | vérifie la limite de 200 lignes |
 
 Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SHELL` de `sw.js` (un test le vérifie).

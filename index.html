@@ -3,74 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Treadtrek : randonnées réelles sur ton tapis de marche</title>
-<meta name="description" content="Pilote ton tapis de marche en Bluetooth depuis le navigateur : vraies randonnées GPX sur carte en relief, la pente suit le terrain, coach vocal, séances et plans d'entraînement. Gratuit, sans compte.">
+<title>Treadtrek : de vraies randonnées sur ton tapis de marche</title>
+<meta name="description" content="Treadtrek transforme ton tapis de marche en sentier : importe une randonnée GPX, marche sur une carte en relief et la pente du tapis suit le terrain. Bluetooth, coach vocal, gratuit et sans compte.">
 <link rel="canonical" href="https://treadtrek.netlify.app/">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Treadtrek">
-<meta property="og:title" content="Treadtrek : randonnées réelles sur ton tapis de marche">
-<meta property="og:description" content="Pilote ton tapis de marche en Bluetooth depuis le navigateur : vraies randonnées GPX sur carte en relief, la pente suit le terrain, coach vocal, séances et plans d'entraînement. Gratuit, sans compte.">
+<meta property="og:title" content="Treadtrek : de vraies randonnées sur ton tapis de marche">
+<meta property="og:description" content="Importe une randonnée GPX, marche sur une carte en relief : la pente du tapis suit le terrain. Gratuit, sans compte.">
 <meta property="og:url" content="https://treadtrek.netlify.app/">
 <meta property="og:image" content="https://treadtrek.netlify.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Treadtrek : un tracé de randonnée qui monte entre des montagnes">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Treadtrek","url":"https://treadtrek.netlify.app/","inLanguage":"fr",
-"description":"Pilote ton tapis de marche en Bluetooth depuis le navigateur : vraies randonnées GPX sur carte en relief, la pente suit le terrain, coach vocal, séances et plans d'entraînement. Gratuit, sans compte.","applicationCategory":"HealthApplication","operatingSystem":"Navigateur web avec Web Bluetooth (Chrome, Edge, Android)",
-"image":"https://treadtrek.netlify.app/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
-"featureList":["Pilotage Bluetooth FTMS du tapis de marche","Randonnées GPX sur carte en relief","Pente automatique selon le dénivelé","Coach vocal","Séances générées et plans d'entraînement","Historique et export CSV"]}
+<link rel="stylesheet" href="css/site.css">
+<script>
+// appli installée (écran d'accueil) ou ancien lien vers un onglet (…/#historique) : directement dans l'appli
+if (location.hash || matchMedia('(display-mode: standalone)').matches) location.replace('app' + location.hash);
 </script>
-<meta name="claude:search" content="Application web pour piloter un tapis de course en Bluetooth (FTMS ou protocole propriétaire) avec des parcours de marche illustrés et commentés à la voix. Chaque parcours (forêt, col de montagne, bord de mer, ville) montre son relief, un marcheur qui avance et le dénivelé, pendant qu'un coach vocal annonce les étapes. On peut créer ses propres parcours par étapes de durée, vitesse, pente et commentaire.">
-<meta name="theme-color" content="#0b0f14">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Bricolage+Grotesque:wght@600;800&family=Fraunces:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/themes.css">
-<link rel="stylesheet" href="css/app.css">
-<link rel="stylesheet" href="css/run.css">
-<link rel="stylesheet" href="css/hist.css">
-<link rel="stylesheet" href="css/media.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[
+{"@type":"Question","name":"Mon tapis de marche est-il compatible ?","acceptedAnswer":{"@type":"Answer","text":"Treadtrek fonctionne avec les tapis qui diffusent le service Bluetooth standard FTMS (Fitness Machine Service), c'est-à-dire la plupart des tapis connectés récents. Un mode simulateur permet de tout essayer sans tapis."}},
+{"@type":"Question","name":"Sur quel téléphone ou ordinateur ?","acceptedAnswer":{"@type":"Answer","text":"Android avec Chrome ou Edge, et les ordinateurs Windows, Mac ou Chromebook avec Chrome ou Edge. Sur iPhone et iPad, utilise l'appli gratuite Bluefy, car Safari ne gère pas le Bluetooth web."}},
+{"@type":"Question","name":"Faut-il créer un compte ?","acceptedAnswer":{"@type":"Answer","text":"Non. Treadtrek s'ouvre dans le navigateur, sans inscription. Tes parcours, ton profil et ton historique restent sur ton appareil."}},
+{"@type":"Question","name":"Est-ce gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, Treadtrek est gratuit et sans publicité."}},
+{"@type":"Question","name":"Où trouver des randonnées GPX ?","acceptedAnswer":{"@type":"Answer","text":"Sur Visorando, IGN Rando, Wikiloc, Komoot ou AllTrails, qui proposent le téléchargement en GPX. Pour dessiner ton propre tracé : gpx.studio ou OpenRunner. Sept parcours d'exemple sont aussi fournis dans l'appli."}},
+{"@type":"Question","name":"Que se passe-t-il dans les descentes ?","acceptedAnswer":{"@type":"Answer","text":"Un tapis de marche ne descend pas : les descentes deviennent du plat. Les montées sont reproduites par la pente du tapis, dans la limite de la pente maximale que tu as réglée."}}]}
+</script>
 </head>
 <body>
-<header>
-  <span class="dot" id="cdot"></span>
-  <h1>Treadtrek</h1>
-  <button class="hbtn" id="bfull" aria-label="Plein écran (paysage)" title="Plein écran">⤢</button>
-  <span id="cstat">Non connecté</span>
-  <button class="hbtn" id="bset" aria-label="Réglages" title="Réglages" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+<header class="top">
+  <a class="brand" href="./"><img src="icon-192.png" alt="" width="32" height="32">Treadtrek</a>
+  <a class="btn small" href="app">Ouvrir l'appli</a>
 </header>
 
 <main>
-<div id="nobt" class="warn" hidden></div>
-<div id="lost" class="warn" hidden>Connexion au tapis perdue. La séance est en pause. Reconnecte-toi depuis l'onglet Tapis.</div>
+<section class="hero">
+  <h1>De vraies randonnées sur ton tapis de marche</h1>
+  <p class="lead">Importe un parcours GPX, marche sur une carte en relief : la pente de ton tapis suit le terrain, mètre après mètre. Treadtrek pilote ton tapis en Bluetooth, directement depuis le navigateur.</p>
+  <p class="cta"><a class="btn" href="app">Ouvrir Treadtrek</a> <span>Gratuit · sans compte · sans installation</span></p>
+  <figure class="shot wide">
+    <img src="img/ecran-carte.jpg" width="692" height="372" alt="Aperçu d'une randonnée importée : le tracé jaune sur une vue satellite en relief des collines de Vidauban, dans le Var">
+    <figcaption>La colline de Châteauneuf, à Vidauban : 7,7 km et 203 m de dénivelé, à marcher depuis son salon. Imagerie © Esri, Maxar, Earthstar Geographics · Relief © Mapzen</figcaption>
+  </figure>
+</section>
 
-<section id="v-run" data-view="run"></section>
-<section id="v-prog" data-view="prog" hidden></section>
-<section id="v-media" data-view="media" hidden></section>
-<section id="v-hist" data-view="hist" hidden></section>
-<section id="v-dev" data-view="dev" hidden></section>
-<section id="v-reg" data-view="reg" hidden></section>
+<section>
+  <h2>Comment ça marche</h2>
+  <ol class="steps">
+    <li><b>Connecte ton tapis</b> en Bluetooth depuis l'onglet Tapis. Pas de tapis sous la main ? Le mode simulateur permet de tout essayer.</li>
+    <li><b>Choisis une randonnée</b> : importe un fichier GPX ou essaie l'un des sept parcours d'exemple. Le relief est retrouvé automatiquement s'il manque.</li>
+    <li><b>Marche</b> : la carte avance avec toi, le coach vocal annonce les montées, et la pente du tapis s'ajuste toute seule.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Tout ce que fait Treadtrek</h2>
+  <div class="cards">
+    <article><h3>Randonnées sur carte</h3><ul>
+      <li>Importe n'importe quelle randonnée GPX, ou l'un des sept exemples.</li>
+      <li>Carte 3D : vue satellite, relief, ciel, et un point qui avance avec toi.</li>
+      <li>La pente du tapis suit le dénivelé réel ; les descentes deviennent du plat.</li>
+      <li>Trop long ? Raccourcis-la en gardant le profil, ou reprends-la là où tu t'étais arrêté.</li></ul></article>
+    <article><h3>Coach et séances</h3><ul>
+      <li>Coach vocal : chaque étape annoncée, compte à rebours, bilan à l'arrivée.</li>
+      <li>Parcours illustrés fournis : forêt, col de montagne, bord de mer, escaliers de la ville.</li>
+      <li>Séance générée en un clic : plat varié, côtes, intervalles ou montée progressive.</li>
+      <li>Tes propres parcours, et des plans d'entraînement sur plusieurs semaines.</li></ul></article>
+    <article><h3>Zone cardio</h3><ul>
+      <li>Connecte une ceinture ou une montre cardio Bluetooth.</li>
+      <li>Choisis une zone : Treadtrek ajuste la pente, puis la vitesse, pour t'y garder.</li>
+      <li>Le pouls des poignées du tapis est aussi lu s'il est envoyé.</li></ul></article>
+    <article><h3>Musique et vidéo</h3><ul>
+      <li>Tes musiques, dont le tempo s'adapte à ta cadence de marche.</li>
+      <li>Une vidéo de balade filmée (fichier ou YouTube) qui défile à la vitesse du tapis.</li>
+      <li>Ou un rythme intégré, un temps par pas.</li></ul></article>
+    <article><h3>Suivi et export</h3><ul>
+      <li>Historique, objectif de la semaine (km ou D+), séries de semaines réussies et records.</li>
+      <li>Calories calculées selon ton profil, la pente et ton éventuel lest.</li>
+      <li>Export CSV, et fichier TCX pour Strava ou Garmin Connect.</li>
+      <li>Sauvegarde de tes données dans un fichier, à restaurer quand tu veux.</li></ul></article>
+    <article><h3>Pensé pour le tapis</h3><ul>
+      <li>Trois ambiances au choix, grands chiffres et plein écran en paysage.</li>
+      <li>Installable sur l'écran d'accueil, fonctionne sans internet.</li>
+      <li>Mode simulateur pour tout essayer sans tapis.</li>
+      <li>Après une coupure, le tapis ne redémarre jamais tout seul.</li></ul></article>
+  </div>
+</section>
+
+<section class="split rev">
+  <figure class="shot"><img src="img/ecran-seance.jpg" width="824" height="890" alt="Écran Séance de Treadtrek : choix du parcours Sentier forestier et profil du relief" loading="lazy"></figure>
+  <div>
+    <h2>Compatibilité</h2>
+    <h3>Tapis</h3>
+    <p>Les tapis qui diffusent le service Bluetooth standard <b>FTMS</b> (Fitness Machine Service), c'est-à-dire la plupart des tapis connectés récents. Pas encore reconnu ? L'appli l'indique et propose d'envoyer un journal détaillé.</p>
+    <h3>Cardio</h3>
+    <p>Toute ceinture ou montre qui diffuse la fréquence cardiaque en Bluetooth (service standard Heart Rate).</p>
+    <h3>Appareils</h3>
+    <ul>
+      <li><b>Android</b> : Chrome ou Edge.</li>
+      <li><b>Ordinateur</b> (Windows, Mac, Chromebook) : Chrome ou Edge.</li>
+      <li><b>iPhone, iPad</b> : l'appli gratuite Bluefy (Safari ne gère pas le Bluetooth web).</li>
+    </ul>
+    <p>Installée sur l'écran d'accueil, l'appli s'ouvre comme une vraie appli et fonctionne sans internet (sauf la carte et les vidéos en ligne).</p>
+  </div>
+</section>
+
+<section class="split">
+  <figure class="shot"><img src="img/ecran-randonnee.jpg" width="824" height="540" alt="Écran Parcours de Treadtrek : la tuile Randonnée sur carte avec le bouton Importer un GPX" loading="lazy"></figure>
+  <div>
+    <h2>Où trouver des randonnées ?</h2>
+    <p>Des milliers de vraies randonnées se téléchargent en GPX sur <a href="https://www.visorando.com/" rel="noopener">Visorando</a>, <a href="https://ignrando.fr/" rel="noopener">IGN Rando</a>, <a href="https://fr.wikiloc.com/" rel="noopener">Wikiloc</a>, <a href="https://www.komoot.com/fr-fr" rel="noopener">Komoot</a> ou <a href="https://www.alltrails.com/fr" rel="noopener">AllTrails</a>.</p>
+    <p>Pour dessiner ton propre tracé : <a href="https://gpx.studio/fr" rel="noopener">gpx.studio</a> (gratuit, sans compte) ou <a href="https://www.openrunner.com/" rel="noopener">OpenRunner</a>. Le relief est retrouvé automatiquement si le fichier n'en a pas.</p>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Mon tapis de marche est-il compatible ?</summary><p>Treadtrek fonctionne avec les tapis qui diffusent le service Bluetooth standard FTMS, c'est-à-dire la plupart des tapis connectés récents. Le mode simulateur permet de tout essayer sans tapis ; si ton tapis n'est pas reconnu, l'appli l'indique.</p></details>
+  <details><summary>Faut-il créer un compte ?</summary><p>Non. Treadtrek s'ouvre dans le navigateur, sans inscription. Tes parcours, ton profil et ton historique restent sur ton appareil.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, gratuit et sans publicité.</p></details>
+  <details><summary>Que se passe-t-il dans les descentes ?</summary><p>Un tapis de marche ne descend pas : les descentes deviennent du plat. Les montées sont reproduites par la pente du tapis, dans la limite de la pente maximale que tu as réglée.</p></details>
+  <details><summary>Une randonnée de 15 km, c'est long sur un tapis…</summary><p>Tu peux la raccourcir en gardant le même profil (option « Durée max »), ou la marcher en plusieurs fois : Treadtrek garde l'endroit où tu t'es arrêté.</p></details>
+</section>
+
+<section class="end">
+  <h2>Prêt à partir en randonnée ?</h2>
+  <p><a class="btn" href="app">Ouvrir Treadtrek</a></p>
+</section>
 </main>
 
-<div id="tcd" hidden><div id="tcdn" class="big"></div><div id="tcdt"></div></div>
-<div id="cd" hidden role="alert"><div id="cdn" class="big"></div><button id="cdno">Annuler</button></div>
-<nav>
-  <button data-v="run" aria-current="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg><span>Séance</span></button>
-  <button data-v="prog" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6-11 4 7 3-4 5 8z"/></svg><span>Parcours</span></button>
-  <button data-v="media" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg><span>Médias</span></button>
-  <button data-v="hist" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Historique</span></button>
-  <button data-v="dev" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></svg><span>Tapis</span></button>
-</nav>
-
-<dialog id="dlg"><p id="dlgt"></p><div class="row"><button class="pri grow" id="dlgok">OK</button><button class="grow" id="dlgno">Annuler</button></div></dialog>
-
-<script type="module" src="src/entry.js"></script>
+<footer>
+  <p>Treadtrek · <a href="app">L'appli</a> · <a href="https://github.com/wdubilly/tapis" rel="noopener">Code source</a></p>
+</footer>
 </body>
 </html>

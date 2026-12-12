@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
 import { shareApp, bindShare } from '../src/share.js';
 
-const lieu = () => { location.origin = 'https://exemple.fr'; location.pathname = '/tapis/'; };
+const lieu = () => { location.origin = 'https://exemple.fr'; location.pathname = '/tapis/app'; };
 test('partage : feuille de partage du téléphone, annulation sans message', async () => {
   const e = await setup(); lieu(); const sent = [];
   navigator.share = async d => { sent.push(d); }; bindShare(); await e.el('shareapp').onclick();

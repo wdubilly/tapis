@@ -5,7 +5,7 @@ const copy = async url => {
   try { await navigator.clipboard.writeText(url); return 'Lien copié : ' + url; } catch { return 'Copie impossible. Le lien : ' + url; }
 };
 export async function shareApp() {
-  const url = location.origin + location.pathname;
+  const url = location.origin + location.pathname.replace(/[^/]*$/, '');   // la présentation (racine du site), pas l'appli
   let msg = '';
   try {
     if (!navigator.share) throw new Error('partage non géré');

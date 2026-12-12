@@ -3,7 +3,7 @@
   "short_name": "Treadtrek",
   "description": "Pilote ton tapis de marche en Bluetooth avec des parcours commentés à la voix.",
   "lang": "fr",
-  "start_url": "./",
+  "start_url": "app",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

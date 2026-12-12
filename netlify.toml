@@ -9,6 +9,10 @@
   [headers.values]
     Cache-Control = "no-cache"
 [[headers]]
+  for = "/app.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
   for = "/index.html"
   [headers.values]
     Cache-Control = "no-cache"
@@ -23,3 +27,9 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# l'appli est servie sur /app (fichier app.html) ; la présentation est la racine
+[[redirects]]
+  from = "/app"
+  to = "/app.html"
+  status = 200

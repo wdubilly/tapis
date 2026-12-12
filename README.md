@@ -2,7 +2,7 @@
 
 Application web pour piloter un tapis de marche en Bluetooth avec des parcours illustrés et commentés à la voix. Voir [Compatibilité](#compatibilité).
 
-**Ouvrir l'appli : https://treadtrek.netlify.app/** (en attendant la mise en ligne sur Netlify : https://wdubilly.github.io/tapis/) · Présentation : [decouvrir.html](https://treadtrek.netlify.app/decouvrir.html)
+**Ouvrir l'appli : https://treadtrek.netlify.app/app** · présentation : https://treadtrek.netlify.app/ (en attendant Netlify : https://wdubilly.github.io/tapis/app)
 
 ---
 
@@ -75,7 +75,7 @@ Si l'appli se ferme en pleine séance, elle te propose de la reprendre à la ré
 
 ### Parcours
 
-Chaque onglet a sa propre adresse (`…/tapis/#historique`, `#seance`, `#parcours`, `#medias`, `#tapis`, `#reglages`) : les boutons Précédent / Suivant du navigateur changent d'onglet, et actualiser la page garde l'onglet en cours. L'éditeur ouvert a aussi son adresse (`#parcours/modifier/…`) : Précédent le referme, et une actualisation le rouvre avec les changements pas encore enregistrés.
+Chaque onglet a sa propre adresse (`…/app#historique`, `#seance`, `#parcours`, `#medias`, `#tapis`, `#reglages`) : les boutons Précédent / Suivant du navigateur changent d'onglet, et actualiser la page garde l'onglet en cours. L'éditeur ouvert a aussi son adresse (`#parcours/modifier/…`) : Précédent le referme, et une actualisation le rouvre avec les changements pas encore enregistrés.
 
 L'appli s'ouvre sur l'onglet **Parcours**, avec un accueil et des tuiles de choix : **Randonnée sur carte** (mise en avant), **Générer une séance**, **Créer mon parcours**, **Plan d'entraînement**. Les parcours importés d'un GPX portent le badge « Carte ». Onglet **Parcours** :
 

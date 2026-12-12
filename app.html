@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treadtrek : randonnées réelles sur ton tapis de marche</title>
+<meta name="description" content="Pilote ton tapis de marche en Bluetooth depuis le navigateur : vraies randonnées GPX sur carte en relief, la pente suit le terrain, coach vocal, séances et plans d'entraînement. Gratuit, sans compte.">
+<link rel="canonical" href="https://treadtrek.netlify.app/app">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Treadtrek">
+<meta property="og:title" content="Treadtrek : randonnées réelles sur ton tapis de marche">
+<meta property="og:description" content="Pilote ton tapis de marche en Bluetooth depuis le navigateur : vraies randonnées GPX sur carte en relief, la pente suit le terrain, coach vocal, séances et plans d'entraînement. Gratuit, sans compte.">
+<meta property="og:url" content="https://treadtrek.netlify.app/app">
+<meta property="og:image" content="https://treadtrek.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Treadtrek : un tracé de randonnée qui monte entre des montagnes">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Treadtrek","url":"https://treadtrek.netlify.app/app","inLanguage":"fr",
+"description":"Pilote ton tapis de marche en Bluetooth depuis le navigateur : vraies randonnées GPX sur carte en relief, la pente suit le terrain, coach vocal, séances et plans d'entraînement. Gratuit, sans compte.","applicationCategory":"HealthApplication","operatingSystem":"Navigateur web avec Web Bluetooth (Chrome, Edge, Android)",
+"image":"https://treadtrek.netlify.app/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+"featureList":["Pilotage Bluetooth FTMS du tapis de marche","Randonnées GPX sur carte en relief","Pente automatique selon le dénivelé","Coach vocal","Séances générées et plans d'entraînement","Historique et export CSV"]}
+</script>
+<meta name="claude:search" content="Application web pour piloter un tapis de course en Bluetooth (FTMS ou protocole propriétaire) avec des parcours de marche illustrés et commentés à la voix. Chaque parcours (forêt, col de montagne, bord de mer, ville) montre son relief, un marcheur qui avance et le dénivelé, pendant qu'un coach vocal annonce les étapes. On peut créer ses propres parcours par étapes de durée, vitesse, pente et commentaire.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Bricolage+Grotesque:wght@600;800&family=Fraunces:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/run.css">
+<link rel="stylesheet" href="css/hist.css">
+<link rel="stylesheet" href="css/media.css">
+</head>
+<body>
+<header>
+  <span class="dot" id="cdot"></span>
+  <h1>Treadtrek</h1>
+  <button class="hbtn" id="bfull" aria-label="Plein écran (paysage)" title="Plein écran">⤢</button>
+  <span id="cstat">Non connecté</span>
+  <button class="hbtn" id="bset" aria-label="Réglages" title="Réglages" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+</header>
+
+<main>
+<div id="nobt" class="warn" hidden></div>
+<div id="lost" class="warn" hidden>Connexion au tapis perdue. La séance est en pause. Reconnecte-toi depuis l'onglet Tapis.</div>
+
+<section id="v-run" data-view="run"></section>
+<section id="v-prog" data-view="prog" hidden></section>
+<section id="v-media" data-view="media" hidden></section>
+<section id="v-hist" data-view="hist" hidden></section>
+<section id="v-dev" data-view="dev" hidden></section>
+<section id="v-reg" data-view="reg" hidden></section>
+</main>
+
+<div id="tcd" hidden><div id="tcdn" class="big"></div><div id="tcdt"></div></div>
+<div id="cd" hidden role="alert"><div id="cdn" class="big"></div><button id="cdno">Annuler</button></div>
+<nav>
+  <button data-v="run" aria-current="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg><span>Séance</span></button>
+  <button data-v="prog" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6-11 4 7 3-4 5 8z"/></svg><span>Parcours</span></button>
+  <button data-v="media" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg><span>Médias</span></button>
+  <button data-v="hist" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Historique</span></button>
+  <button data-v="dev" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></svg><span>Tapis</span></button>
+</nav>
+
+<dialog id="dlg"><p id="dlgt"></p><div class="row"><button class="pri grow" id="dlgok">OK</button><button class="grow" id="dlgno">Annuler</button></div></dialog>
+
+<script type="module" src="src/entry.js"></script>
+</body>
+</html>
