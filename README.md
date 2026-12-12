@@ -103,7 +103,7 @@ Onglet **Historique** : objectif de la semaine (km et/ou D+), série de semaines
 
 ### Profil et calories
 
-Onglet Réglages → **Profil** : sexe, âge, taille, poids. Ils servent aux calories, au nombre de pas et aux zones cardio.
+Bouton ⚙ (en haut à droite) → **Profil** : sexe, âge, taille, poids. Ils servent aux calories, au nombre de pas et aux zones cardio.
 
 Calories, au choix :
 - **Marche** (par défaut, recommandé) : formule de l'ACSM sur vitesse, pente, poids + lest.
@@ -113,7 +113,7 @@ Ce sont des estimations.
 
 ### Sauvegarder ses données
 
-Tout est stocké **dans le navigateur du téléphone**. Onglet Réglages → **Sauvegarde** → **Exporter mes données** de temps en temps (Drive, mail…). **Restaurer un fichier** fusionne la sauvegarde avec les données actuelles. Les fichiers de musique et de vidéo ne sont pas inclus.
+Tout est stocké **dans le navigateur du téléphone**. Bouton ⚙ (en haut à droite) → **Sauvegarde** → **Exporter mes données** de temps en temps (Drive, mail…). **Restaurer un fichier** fusionne la sauvegarde avec les données actuelles. Les fichiers de musique et de vidéo ne sont pas inclus.
 
 ### Le tapis n'obéit pas ?
 
