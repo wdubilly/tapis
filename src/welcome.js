@@ -12,6 +12,6 @@ const cheer = n => n ? n + (n > 1 ? ' séances' : ' séance') + ' cette semaine,
 export function renderWelcome(now = new Date()) {
   const n = ctx.hist.filter(r => r.at >= weekStart(now.getTime())).length, miss = missing();
   $('welcome').innerHTML = '<b class="big">' + esc(greeting(now.getHours())) + '</b><div class="mute">' + cheer(n) + '</div>' +
-    (miss.length ? '<div class="note">Complète ton profil (' + miss.join(', ') + ') pour des calories justes et un accueil à ton nom. <button id="wprof" class="pri">Compléter</button></div>' : '');
+    (miss.length ? '<div class="note">Complète ton profil (' + miss.join(', ') + ') pour des calories justes. <button id="wprof" class="pri">Compléter</button></div>' : '');
   $('welcome').onclick = e => { if (e.target.id === 'wprof') $('bset').onclick(); };
 }

@@ -75,7 +75,7 @@ Si l'appli se ferme en pleine séance, elle te propose de la reprendre à la ré
 
 ### Parcours
 
-L'appli s'ouvre sur l'onglet **Parcours**, avec un accueil à ton prénom et des tuiles de choix : **Randonnée sur carte** (mise en avant), **Générer une séance**, **Créer mon parcours**, **Plan d'entraînement**. Les parcours importés d'un GPX portent le badge « Carte ». Onglet **Parcours** :
+L'appli s'ouvre sur l'onglet **Parcours**, avec un accueil et des tuiles de choix : **Randonnée sur carte** (mise en avant), **Générer une séance**, **Créer mon parcours**, **Plan d'entraînement**. Les parcours importés d'un GPX portent le badge « Carte ». Onglet **Parcours** :
 
 - **Parcours commentés** fournis : Sentier forestier, Montée au col, Balade sur la côte, Escaliers de la ville.
 - **Nouveau** : crée tes étapes (durée, vitesse, pente, commentaire du coach).
