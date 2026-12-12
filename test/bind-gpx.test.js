@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { fakeTiles } from './helpers/tiles.js';
 import { setup, tick, done, flush } from './helpers/setup.js';
 import { gpx } from './helpers/xml.js';
 import { mkProg } from './helpers/prog.js';
@@ -49,8 +50,8 @@ test('Modifier les étapes : ouvre l\'éditeur sur le parcours gardé ; Marcher 
   e.el('xrun').onclick(); assert.equal(e.el('psel').value, id); assert.equal(psel, 1); assert.equal(e.el('v-run').hidden, false); assert.equal(e.el('pgpx').hidden, true); done();
 });
 test('GPX sans altitudes : boutons grisés pendant la recherche du relief, puis parcours gardé ; hors ligne : rien de gardé', async () => {
-  const e = await init(); let go; globalThis.fetch = u => new Promise(r => { go = () => { const n = new URL(u).searchParams.get('latitude').split(',').length;
-    r({ok: true, json: async () => ({elevation: Array.from({length: n}, (_, k) => 100 + (k < n / 2 ? k : n - k) * 6)})}); }; });
+  const e = await init(); const {data} = fakeTiles(), wait = []; globalThis.fetch = () => new Promise(r => wait.push(r));
+  const go = () => wait.forEach(r => r({ok: true, blob: async () => data}));
   const flat = gpx(Array.from({length: 80}, (_, k) => [45 + k * 0.0005, 6, undefined])), p = load(e, flat); await flush();
   assert.equal(e.el('pgpx').hidden, false); assert.equal(e.el('xgo').disabled, true); assert.equal(e.el('xrun').disabled, true); assert.match(e.el('gpxinfo').textContent, /relief…/);
   go(); await p; assert.equal(e.el('xgo').disabled, false); assert.equal(e.el('xrun').disabled, false); assert.equal(ctx.progs[0].route.length, 80);

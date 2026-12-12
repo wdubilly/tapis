@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, tick, done, flush } from './helpers/setup.js';
-import { DEM, Mp, Pv, SAT, loadLib, mapStyle, progress } from '../src/mapview.js';
+import { Mp, Pv, SAT, loadLib, mapStyle, progress } from '../src/mapview.js';
+import { DEM } from '../src/terrain.js';
 import { Vd } from '../src/video.js';
 import { run } from '../src/runstate.js';
 

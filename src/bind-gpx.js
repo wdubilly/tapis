@@ -21,7 +21,7 @@ export function gpxKeep() {
   if (k >= 0) ctx.progs[k] = p; else ctx.progs.unshift(p);
   saveProgs(); fillSelect(); renderList(); return p;
 }
-// un GPX sans altitudes attend le relief en ligne : la fiche s'ouvre tout de suite, boutons grisés pendant la recherche
+// un GPX sans altitudes attend le relief (tuiles de terrain) : la fiche s'ouvre tout de suite, boutons grisés pendant la recherche
 async function importGpx(read, src) {
   ctx.gpxCur = null; Pv.hide(); $('xgo').disabled = $('xrun').disabled = true; $('gpxinfo').textContent = 'Lecture du tracé et du relief…'; $('pgpx').hidden = false; $('pgen').hidden = true;
   try { const g = await loadGpx(await read());

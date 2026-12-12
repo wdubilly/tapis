@@ -2,10 +2,10 @@
 // La bibliothèque MapLibre est chargée à la demande ; sans internet, l'illustration du parcours reste affichée.
 import { $ } from './dom.js';
 import { along, cumul } from './geo.js';
+import { DEM } from './terrain.js';
 
 const LIB = 'https://unpkg.com/maplibre-gl@5/dist/maplibre-gl';
 export const SAT = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-export const DEM = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const dem = {type:'raster-dem', tiles:[DEM], tileSize:256, maxzoom:14, encoding:'terrarium'};
 export const mapStyle = () => ({version:8,
   sources:{sat:{type:'raster', tiles:[SAT], tileSize:256, maxzoom:18, attribution:'Imagerie © Esri, Maxar, Earthstar Geographics'},

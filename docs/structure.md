@@ -82,8 +82,9 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `bind-editor` | boutons de l'éditeur, générateur, plans, suppression d'un parcours |
 | `bind-gpx` | import GPX (fichier ou exemple) : parcours gardé tout de suite, réglages, aperçu de carte |
 | `generator` | génère une séance |
-| `gpx` | lit un GPX (relief cherché en ligne s'il manque) et le convertit en parcours |
-| `geo` | distances, profil d'altitude, position sur le tracé, relief en ligne (Open-Meteo) |
+| `gpx` | lit un GPX (relief lu dans les tuiles de terrain s'il manque) et le convertit en parcours |
+| `geo` | distances, profil d'altitude, position sur le tracé |
+| `terrain` | relief d'un tracé sans altitudes, lu dans les tuiles de terrain AWS (format Terrarium, zoom 12, interpolation entre pixels) |
 | `plan` | plan d'entraînement en cours |
 | `plans` | définition des plans |
 | `history` | semaines, records, objectifs |

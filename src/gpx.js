@@ -1,6 +1,7 @@
 // Import GPX : une vraie randonnée rejouée par la pente du tapis (et affichée sur la carte).
 import { minutes, sn } from './format.js';
-import { profile, relief, thin } from './geo.js';
+import { profile, thin } from './geo.js';
+import { relief } from './terrain.js';
 import { clampI, clampS } from './program.js';
 
 // Lit un GPX : nom et points [lat, lon, altitude] (NaN si absente).
@@ -16,7 +17,7 @@ export function readGpx(text) {
   return {name, pts};
 }
 export const parseGpx = text => { const r = readGpx(text); return profile(r.pts, r.name); };
-// Comme parseGpx, mais un tracé sans altitudes (dessiné sur une carte) reçoit le vrai relief, demandé en ligne.
+// Comme parseGpx, mais un tracé sans altitudes (dessiné sur une carte) reçoit le vrai relief, lu dans les tuiles de terrain.
 export async function loadGpx(text) { const r = readGpx(text); return profile(r.pts.some(q => isFinite(q[2])) ? r.pts : await relief(thin(r.pts)), r.name); }
 export function gpxProg(g, base, maxMin, name) {
   if (g.dist < 300 || g.z.length < 3) throw new Error('tracé trop court');

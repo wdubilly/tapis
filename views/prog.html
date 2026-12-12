@@ -10,13 +10,13 @@
         <button class="go" id="tgpx">Importer un GPX</button>
         <details class="gpxex"><summary>Essayer un parcours d'exemple (7)</summary>
         <div class="samples" id="samples">
-          <button data-gx="vidauban-thoronet.gpx">Vidauban, boucle du Thoronet <i>3,1 km · D+ 10 m</i></button>
-          <button data-gx="vidauban-hauteurs.gpx">Vidauban, les hauteurs <i>3,5 km · D+ 16 m</i></button>
-          <button data-gx="vidauban-entraygues.gpx">Vidauban, boucle d'Entraygues <i>5,2 km · D+ 18 m</i></button>
-          <button data-gx="cannet-des-maures-escarce.gpx">Le Cannet-des-Maures, boucle d'Escarcé <i>7,0 km · D+ 52 m</i></button>
-          <button data-gx="vidauban-chateauneuf.gpx">Vidauban, colline de Châteauneuf <i>7,7 km · D+ 203 m</i></button>
-          <button data-gx="avelan-vidauban.gpx">De L'Avelan à Vidauban <i>11,7 km · D+ 81 m</i></button>
-          <button data-gx="cantal-jou-sous-monjou.gpx">Cantal, collines de Jou-sous-Monjou <i>11,8 km · D+ 311 m</i></button>
+          <button data-gx="vidauban-thoronet.gpx">Vidauban, boucle du Thoronet <i>3,1 km · D+ 7 m</i></button>
+          <button data-gx="vidauban-hauteurs.gpx">Vidauban, les hauteurs <i>3,5 km · D+ 3 m</i></button>
+          <button data-gx="vidauban-entraygues.gpx">Vidauban, boucle d'Entraygues <i>5,2 km · D+ 16 m</i></button>
+          <button data-gx="cannet-des-maures-escarce.gpx">Le Cannet-des-Maures, boucle d'Escarcé <i>7,0 km · D+ 49 m</i></button>
+          <button data-gx="vidauban-chateauneuf.gpx">Vidauban, colline de Châteauneuf <i>7,7 km · D+ 155 m</i></button>
+          <button data-gx="avelan-vidauban.gpx">De L'Avelan à Vidauban <i>11,7 km · D+ 73 m</i></button>
+          <button data-gx="cantal-jou-sous-monjou.gpx">Cantal, collines de Jou-sous-Monjou <i>11,8 km · D+ 237 m</i></button>
         </div>
         </details>
         <details class="gpxsrc"><summary>Où trouver ou dessiner un parcours GPX ?</summary>
@@ -53,7 +53,7 @@
         <div><label for="xspd">Vitesse de marche (km/h)</label><input id="xspd" type="number" min="2" max="8" step="0.1" value="4.5" inputmode="decimal"></div>
         <div><label for="xmax">Durée max (min, 0 = tout)</label><input id="xmax" type="number" min="0" max="300" step="5" value="0" inputmode="numeric"></div>
       </div>
-      <p class="mute">Le parcours est déjà gardé : changer le nom, la vitesse ou la durée max le met à jour. Les montées sont reproduites par la pente du tapis (limitée à ta pente max). Si le fichier n'a pas d'altitudes, le vrai relief est cherché en ligne (Open-Meteo). Les descentes deviennent du plat : le tapis ne descend pas. Avec une durée max, le parcours est raccourci en gardant le même profil.</p>
+      <p class="mute">Le parcours est déjà gardé : changer le nom, la vitesse ou la durée max le met à jour. Les montées sont reproduites par la pente du tapis (limitée à ta pente max). Si le fichier n'a pas d'altitudes, le vrai relief est retrouvé d'après une carte du terrain. Les descentes deviennent du plat : le tapis ne descend pas. Avec une durée max, le parcours est raccourci en gardant le même profil.</p>
       <div class="row gpxact"><button class="pri grow" id="xrun">Marcher ce parcours</button><button id="xgo">Modifier les étapes</button><button id="xno">Fermer</button></div>
     </div>
     <h2 class="tiles-h">Mes parcours</h2>

@@ -86,7 +86,7 @@ L'appli s'ouvre sur l'onglet **Parcours**, avec un accueil et des tuiles de choi
 - **Import GPX** : une vraie randonnée (exportée de Komoot, Visorando, Strava, AllTrails…) rejouée par la pente du tapis. Les descentes deviennent du plat. Option « Durée max » pour la raccourcir en gardant le même profil.
   - Le parcours est gardé dans « Mes parcours » dès que le fichier est lu (le même fichier rechargé met à jour son parcours, sans doublon). Nom, vitesse et durée max se règlent dans la fiche ; boutons **Marcher ce parcours** et **Modifier les étapes**. Un parcours importé se supprime depuis la liste (bouton **Supprimer**).
   - Aperçu immédiat : dès le fichier lu, la fiche d'import montre le tracé sur la carte en relief, avant de créer le parcours.
-  - Si le fichier n'a pas d'altitudes (tracé dessiné sur une carte), le vrai relief est cherché en ligne (Open-Meteo, modèle de terrain Copernicus).
+  - Si le fichier n'a pas d'altitudes (tracé dessiné sur une carte), le vrai relief est lu dans les tuiles de terrain libres d'AWS (les mêmes que la carte 3D), à quelques mètres près de l'altimétrie IGN.
   - **Parcours d'exemple** : 7 tracés de 3 à 12 km (dossier [`gpx/`](gpx/), altitudes incluses), proposés sous les tuiles : un clic les ouvre comme un fichier importé.
   - Le service de relief limite les demandes par minute : en cas de refus, l'appli patiente puis réessaie seule.
   - Où trouver des GPX : Visorando, IGN Rando, Wikiloc, Komoot, AllTrails. Pour dessiner le sien : gpx.studio (gratuit, sans compte) ou OpenRunner. Les liens sont sous les boutons de l'onglet.
