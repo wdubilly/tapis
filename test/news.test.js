@@ -14,10 +14,10 @@ test('quoi de neuf : rien à la toute première ouverture, la version est retenu
   renderNews(); assert.equal(e.el('news').hidden, true); assert.equal(set.seenV, APP_V); renderNews(); assert.equal(set.seenV, APP_V); done();
 });
 test('quoi de neuf : après une mise à jour, les nouveautés pas encore vues, jusqu\'à ce qu\'on ferme', async () => {
-  const e = await setup(); set.seenV = '1.0.0'; renderNews(); const h = e.el('news').innerHTML;
+  const e = await setup(); set.seenV = NEWS[1][0]; renderNews(); const h = e.el('news').innerHTML; const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   assert.equal(e.el('news').hidden, false); assert.match(h, new RegExp('Quoi de neuf dans la version ' + APP_V.replaceAll('.', '\\.')));
-  assert.match(h, /Mentions légales/); assert.doesNotMatch(h, /existe en anglais/);
-  e.el('news').onclick({target: {id: 'autre'}}); assert.equal(e.el('news').hidden, false); assert.equal(set.seenV, '1.0.0');
+  assert.match(h, new RegExp(esc(NEWS[0][1][0]))); assert.doesNotMatch(h, new RegExp(esc(NEWS[1][1][0])));   // seulement la version pas encore vue
+  e.el('news').onclick({target: {id: 'autre'}}); assert.equal(e.el('news').hidden, false); assert.equal(set.seenV, NEWS[1][0]);
   e.el('news').onclick({target: {id: 'newsok'}}); assert.equal(e.el('news').hidden, true); assert.equal(set.seenV, APP_V);
   renderNews(); assert.equal(e.el('news').hidden, true); done();
 });
