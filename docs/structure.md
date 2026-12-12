@@ -27,7 +27,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 |---|---|
 | Démarrage | `entry` (point d'entrée), `main` (`boot`, `start`), `views` (chargement des écrans), `nav` |
 | État partagé | `store` (réglages, `ctx`, sauvegardes), `runstate` (séance en cours), `live` (mesures du tapis), `config` |
-| Séance | `session` (démarrer, pause, arrêt), `tick` (boucle et coach), `control`, `zone` (zone cardio), `energy` (calories), `snapshot` (reprise après plantage), `record` |
+| Séance | `session` (démarrer, pause, arrêt), `tick` (boucle et coach), `control`, `zone` (zone cardio), `energy` (calories), `snapshot` (reprise après plantage), `resume`, `record` |
 | Parcours | `program`, `courses`, `editor`, `generator`, `gpx`, `geo`, `plan`, `plans`, `bind-editor` |
 | Appareils | `connection`, `ftms`, `proprio`, `sim`, `hrsensor`, `bind-device` |
 | Voix et sons | `voice`, `sound`, `music`, `bpm`, `video`, `mediadb`, `mediaview`, `bind-media`, `bind-voice` |
@@ -65,6 +65,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `zone` | zone cardio et régulation |
 | `energy` | calories, pas, repos |
 | `snapshot` | sauvegarde et reprise après plantage |
+| `resume` | reprise d'un long parcours GPX là où on l'avait arrêté |
 | `record` | enregistre la séance terminée |
 | `connection` | connexion, perte, reconnexion, simulateur |
 | `ftms` | protocole standard FTMS |

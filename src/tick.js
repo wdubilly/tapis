@@ -33,7 +33,7 @@ export function tick() {
     const hr = heart()?.v || 0;
     if (sp > .3) { run.kcal += kcalPerSec(sp, inc, hr) * dt; run.steps += sp / 3.6 * dt / stepLen(sp); }
     if (hr) { run.hrSum += hr * dt; run.hrT += dt; run.hrMax = Math.max(run.hrMax, hr); }
-    if (t >= run.nextSample) { run.samples.push([Math.round(t), Math.round(sp * 10) / 10, Math.round(inc * 10) / 10, hr]); run.nextSample = t + 10; } }
+    if (t >= run.nextSample) { run.samples.push([Math.round(t - run.off), Math.round(sp * 10) / 10, Math.round(inc * 10) / 10, hr]); run.nextSample = t + 10; } }
   if (k === -1) { stopRun(true); return; }
   if (k !== run.idx) {
     run.idx = k; const st = p.steps[k]; applyTarget(...tgtOf(p, k));

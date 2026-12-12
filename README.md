@@ -75,7 +75,7 @@ Si l'appli se ferme en pleine séance, elle te propose de la reprendre à la ré
 
 ### Parcours
 
-Onglet **Parcours** :
+L'appli s'ouvre sur l'onglet **Parcours**, avec un accueil à ton prénom. Onglet **Parcours** :
 
 - **Parcours commentés** fournis : Sentier forestier, Montée au col, Balade sur la côte, Escaliers de la ville.
 - **Nouveau** : crée tes étapes (durée, vitesse, pente, commentaire du coach).
@@ -85,6 +85,7 @@ Onglet **Parcours** :
   - Si le fichier n'a pas d'altitudes (tracé dessiné sur une carte), le vrai relief est cherché en ligne (Open-Meteo, modèle de terrain Copernicus).
   - Parcours d'exemple prêts à importer dans le dossier [`gpx/`](gpx/) (7 tracés du Var et du Cantal, de 3 à 12 km).
   - Où trouver des GPX : Visorando, IGN Rando, Wikiloc, Komoot, AllTrails. Pour dessiner le sien : gpx.studio (gratuit, sans compte) ou OpenRunner. Les liens sont sous les boutons de l'onglet.
+- **Reprise d'un long parcours** : un parcours GPX arrêté en route (après l'échauffement) garde l'endroit atteint. Au démarrage suivant, l'appli propose de reprendre là, sans refaire l'échauffement, ou de recommencer depuis le départ. L'historique ne compte que la marche du jour. L'endroit est oublié une fois le parcours terminé.
 - **Parcours sur carte** : un parcours importé d'un GPX se déroule sur une vraie carte en relief (photos satellite, terrain 3D, ciel). Un point avance au fil des étapes, la caméra suit le chemin ; en plein écran au démarrage, avec les mêmes commandes que la vidéo. On peut faire glisser la carte pour regarder ailleurs : le suivi reprend 8 s plus tard. Sans internet, l'illustration du parcours remplace la carte. Si une vidéo est choisie pour le parcours, elle passe avant la carte.
 
 ### Plans d'entraînement
