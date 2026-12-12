@@ -18,7 +18,7 @@ Avant de rendre un travail : `npm run coverage && npm run lines` doivent passer.
 
 1. **200 lignes maximum par fichier** (code, tests, docs). Seul `package-lock.json` est exclu. Trop long : découper.
 2. **Couverture 100 %** (lignes, branches, fonctions, instructions) sur `src/` et `sw.js`. Pas de `c8 ignore` : si une branche est inatteignable, simplifier le code.
-3. **Nouveau fichier dans `src/` ou `views/`** : l'ajouter à `SHELL` dans `sw.js` (un test le vérifie), et changer le nom du cache (`tapis-vN`) si l'appli change.
+3. **Nouveau fichier dans `src/` ou `views/`** : l'ajouter à `SHELL` dans `sw.js` (un test le vérifie), et, si l'appli change, passer au numéro de version suivant : `APP_V` et `APP_DATE` dans `src/config.js`, repris dans le nom du cache de `sw.js` (`tapis-v1.0.1`…).
 4. Ne jamais remplacer la référence d'un objet partagé (`ctx`, `set`, `run`, `live`) : modifier ses champs.
 5. Travailler sur une branche, jamais directement sur `main`. Demander avant de fusionner dans `main` (déploiement).
 6. Sécurité : le tapis ne redémarre jamais tout seul après une coupure (voir `src/connection.js`).

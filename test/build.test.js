@@ -20,7 +20,7 @@ test('assemblage : le service worker ne garde hors ligne que des fichiers prése
   const sw = read('sw.js'), files = [...sw.matchAll(/^ {2}'(\.\/[^']+)',$/gm)].map(m => m[1]).filter(f => f !== './');
   for (const f of files) assert.ok(existsSync(join(out, f)), f + ' absent de la version en ligne');
   for (const f of ['./src/entry.js', './css/bundle.css', './app.html', './index.html', './fonts/inter.woff2']) assert.ok(files.includes(f), f);
-  assert.match(sw, /const C = 'tapis-v\d+'/);
+  assert.match(sw, /const C = 'tapis-v\d+\.\d+\.\d+'/);
 });
 test('assemblage : présentation, parcours d\'exemple, manifeste et référencement présents', () => {
   for (const f of ['index.html', 'en/index.html', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'og.png', 'gpx/vidauban-chateauneuf.gpx', 'music/sluv.mp3', 'views/run.html', 'img/ecran-carte.jpg'])

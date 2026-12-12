@@ -19,7 +19,7 @@ test('apparence : appliquée avant le chargement des écrans (pas encore de bout
   const e = await setup(); e.doc.getElementById = () => null; set.ui = 'nature'; applyUi(); assert.equal(e.doc.documentElement.dataset.ui, 'nature'); done();
 });
 test('langue : choix affiché, enregistré, puis page rechargée pour refaire tous les textes', async () => {
-  const e = await setup(); set.lang = undefined; bindAppearance(); assert.equal(e.el('llang').value, ''); assert.match(e.el('appver').textContent, /^Treadtrek version \d+ du \d+ \S+ 20\d\d$/);
+  const e = await setup(); set.lang = undefined; bindAppearance(); assert.equal(e.el('llang').value, ''); assert.match(e.el('appver').textContent, /^Treadtrek version \d+\.\d+\.\d+ du \d+ \S+ 20\d\d$/);
   e.el('llang').onchange({target: {value: 'en'}}); assert.equal(set.lang, 'en'); assert.equal(location.reloads, 1); bindAppearance(); assert.equal(e.el('llang').value, 'en'); set.lang = ''; done();
 });
 test('unités : choix affiché, enregistré, puis page rechargée en km ou en miles ; la langue change aussi la voix', async () => {
