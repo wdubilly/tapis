@@ -1,5 +1,6 @@
 # Netlify : la version en ligne est assemblée (npm run build → dist/ : modules et feuilles regroupés, voir tools/build.mjs)
-# …seulement si les vérifications passent : failles des dépendances, tests et couverture 100 %, 200 lignes par fichier.
+# …seulement si les vérifications passent : failles des dépendances, tests et couverture 100 %, 200 lignes par fichier,
+# et nouveau numéro de version si l'appli a changé depuis la dernière publication (CACHED_COMMIT_REF, voir tools/check-version.mjs).
 # Une seule qui échoue et rien n'est publié : le site reste sur la version précédente (quel que soit l'agent ou la personne qui pousse).
 [build]
   publish = "dist"
