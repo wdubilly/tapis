@@ -73,6 +73,7 @@ details.gpxsrc{margin:0 0 14px;font-size:14px}details.gpxsrc summary{cursor:poin
 .samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}.samples span{flex-basis:100%}
 .samples button{min-height:36px;padding:0 12px;border-radius:99px;font-size:14px}.samples i{font-style:normal;color:var(--mute);font-weight:500}
 /* dans la tuile « Randonnée sur carte » : exemples et liens, lisibles sur le fond sombre */
-.tile.big .samples,.tile.big details{position:relative;width:100%;margin:4px 0 0;color:#ffffffd9}
+.tile.big details{position:relative;width:100%;margin:2px 0 0;font-size:14px;color:#ffffffd9}.tile.big details summary{cursor:pointer}
+.tile.big .samples{margin:8px 0 4px;color:#ffffffd9}
 .tile.big .samples button{background:#ffffff1f;border-color:#ffffff33;color:#fff}.tile.big .samples i{color:#ffffffb3}
 .tile.big .samples button:hover{background:#ffffff33}.tile.big details summary{color:#ffffffd9}.tile.big details a{color:#ffd23f}
