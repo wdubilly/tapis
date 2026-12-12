@@ -23,3 +23,9 @@ test('boot : la page actualisée rouvre l\'onglet de l\'adresse, sans entrée d\
   const e = await setup({hash: '#historique'}); page(e); sw(); await boot(); assert.equal(e.el('v-hist').hidden, false); assert.equal(e.el('v-prog').hidden, true);
   assert.equal(e.hist.calls.filter(c => c[0] === 'push').length, 0); assert.equal(location.hash, '#historique'); done();
 });
+test('boot : randonnées d\'avant converties (échauffement sur le sentier) et enregistrées, endroit de reprise oublié', async () => {
+  const e = await setup(); page(e); sw(); const old = {id: 'r', name: 'R', theme: 'foret', route: [[0, 0], [1, 1]], steps: [{d: 180, s: 3.9, i: 0, say: ''}, {d: 300, s: 4.5, i: 3, say: ''}, {d: 180, s: 3.7, i: 0, say: ''}]};
+  localStorage.setItem('tapis.programs.v1', JSON.stringify([old])); localStorage.setItem('tapis.reprise.v1', JSON.stringify({r: 400}));
+  await boot(); const p = JSON.parse(localStorage.getItem('tapis.programs.v1'))[0]; assert.equal(p.wu, 1); assert.equal(p.steps[0].i, 2);
+  assert.deepEqual(JSON.parse(localStorage.getItem('tapis.reprise.v1')), {}); done();
+});

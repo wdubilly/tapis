@@ -28,11 +28,12 @@ export const loadLib = () => window.maplibregl ? Promise.resolve(window.maplibre
   document.head.append(s);
 }).finally(() => { lib = null; });
 
-// part du tracé parcourue au temps t : l'échauffement et le retour au calme (première et dernière étapes) se font sur place,
+// part du tracé parcourue au temps t : le retour au calme (dernière étape) se fait sur place, l'échauffement aussi pour les
+// randonnées d'avant (sans p.wu : 1re étape sur place) ; sinon il se fait sur le sentier,
 // chaque étape couvre une distance proportionnelle à sa durée × sa vitesse (comme à l'import)
 export function progress(p, t) {
-  const ends = p.steps.length > 2, st = ends ? p.steps.slice(1, -1) : p.steps;
-  let a = ends ? p.steps[0].d : 0, done = 0, all = 0;
+  const ends = p.steps.length > 2, a0 = ends && !p.wu ? 1 : 0, st = ends ? p.steps.slice(a0, -1) : p.steps;
+  let a = a0 ? p.steps[0].d : 0, done = 0, all = 0;
   for (const s of st) { const w = s.d * s.s; all += w; done += w * Math.min(1, Math.max(0, (t - a) / s.d)); a += s.d; }
   return all ? done / all : 0;
 }

@@ -73,10 +73,10 @@ export const EN_CONTENT = {
   // randonnées importées (GPX)
   'fichier GPX illisible': 'unreadable GPX file', 'aucun tracé trouvé dans ce fichier': 'no track found in this file', 'tracé trop court': 'track too short',
   'Randonnée importée': 'Imported hike', ', raccourcis à {d}': ', shortened to {d}',
-  'Départ de {nom}. {dist}{court}, et {m} mètres de dénivelé positif.': 'Starting {nom}. {dist}{court}, and {m} metres of climbing.',
+  'Départ de {nom}. {dist}{court}, et {m} mètres de dénivelé positif. Trois minutes en douceur pour t\'échauffer, puis le sentier donne le rythme.': 'Starting {nom}. {dist}{court}, and {m} metres of climbing. Three easy minutes to warm up, then the trail sets the pace.',
   'Le passage le plus raide du parcours : {i} pour cent. Petits pas, buste droit.': 'The steepest part of the route: {i} percent. Small steps, chest up.',
   'Tu as atteint le point le plus haut du parcours. Bravo !': 'You have reached the highest point of the route. Well done!',
   'Sur le vrai sentier, ça descend : le tapis reste à plat. Profites-en pour récupérer.': 'On the real trail it goes downhill: the treadmill stays flat. Use it to recover.',
-  'Dernière portion, l\'arrivée approche.': 'Last stretch, the finish is near.', 'Échauffement avant le départ de la randonnée.': 'Warm-up before the hike begins.',
+  'Dernière portion, l\'arrivée approche.': 'Last stretch, the finish is near.',
   'Arrivée ! Retour au calme, bravo pour cette randonnée.': 'Finish! Cool-down, well done on this hike.',
 };

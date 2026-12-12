@@ -23,13 +23,17 @@ import { bindShare } from './share.js';
 import { bindSnapshot, recover } from './snapshot.js';
 import { subOf, viewOf } from './router.js';
 import { reloadOnUpdate } from './update.js';
-import { ctx, initStore } from './store.js';
+import { ctx, initStore, saveProgs } from './store.js';
+import { modernize } from './gpx.js';
+import { forgetPlace } from './resume.js';
 import { pickUnits } from './units.js';
 import { loadViews, parkViews } from './views.js';
 import { initVoice } from './voice.js';
 
+// randonnées d'avant : échauffement converti pour se faire sur le sentier (une seule fois, enregistré)
+const upgrade = () => { const old = ctx.progs.filter(modernize); for (const p of old) forgetPlace(p.id); if (old.length) saveProgs(); };
 export async function boot() {
-  initStore(); pickLang(); relang(ctx.progs); pickUnits(); trShell(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
+  initStore(); pickLang(); relang(ctx.progs); upgrade(); pickUnits(); trShell(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
   bindNav(); bindAppearance(); bindShare(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot();
   checkBluetooth(); adaptPlatform(); setConn('', t('Non connecté'));
   fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday(); parkViews(); showView(viewOf(location.hash), true, subOf(location.hash));   // l'onglet de l'adresse (actualisation), sinon Parcours
