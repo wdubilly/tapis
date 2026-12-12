@@ -1,14 +1,16 @@
-// Partage de l'appli : feuille de partage du téléphone si elle existe, sinon copie du lien.
+// Partage de l'appli : feuille de partage du téléphone si elle existe, sinon (ou en cas d'échec) copie du lien.
 import { $ } from './dom.js';
 
+const copy = async url => {
+  try { await navigator.clipboard.writeText(url); return 'Lien copié : ' + url; } catch { return 'Copie impossible. Le lien : ' + url; }
+};
 export async function shareApp() {
   const url = location.origin + location.pathname;
   let msg = '';
-  if (navigator.share) {
-    try { await navigator.share({title: 'Mon tapis', text: 'Pilote ton tapis de marche en Bluetooth avec Mon tapis.', url}); } catch { /* partage annulé */ }
-  } else {
-    try { await navigator.clipboard.writeText(url); msg = 'Lien copié : ' + url; } catch { msg = 'Copie impossible. Le lien : ' + url; }
-  }
-  $('shmsg').textContent = msg;
+  try {
+    if (!navigator.share) throw new Error('partage non géré');
+    await navigator.share({title: 'Mon tapis', text: 'Pilote ton tapis de marche en Bluetooth avec Mon tapis.', url});
+  } catch (e) { if (e.name !== 'AbortError') msg = await copy(url); }
+  $('shappmsg').textContent = msg;
 }
-export const bindShare = () => { $('bshare').onclick = shareApp; };
+export const bindShare = () => { $('shareapp').onclick = shareApp; };
