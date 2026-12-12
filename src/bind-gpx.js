@@ -25,7 +25,7 @@ export function gpxKeep() {
 }
 // un GPX sans altitudes attend le relief (tuiles de terrain) : la fiche s'ouvre tout de suite, boutons grisés pendant la recherche
 async function importGpx(read, src) {
-  ctx.gpxCur = null; Pv.hide(); $('xgo').disabled = $('xrun').disabled = true; $('gpxinfo').textContent = t('Lecture du tracé et du relief…'); $('pgpx').hidden = false; $('pgen').hidden = true;
+  ctx.gpxCur = null; Pv.hide(); $('xgo').disabled = $('xrun').disabled = true; $('gpxinfo').textContent = t('Lecture du tracé et du relief…'); $('pgpx').hidden = false; $('pgen').hidden = $('pmapc').hidden = true;
   try { const g = await loadGpx(await read());
     // un fichier déjà importé (même nom de fichier) met à jour son parcours au lieu d'en ajouter un second
     ctx.gpxCur = Object.assign(g, {src, id:ctx.progs.find(x => x.route && x.src === src)?.id || 'p' + Date.now()});
@@ -36,7 +36,10 @@ async function importGpx(read, src) {
 }
 const close = () => { $('pgpx').hidden = true; Pv.hide(); };
 export function bindGpx() {
-  $('tgpx').onclick = () => $('gpxf').click();   // tuile « Randonnée sur carte » : choix du fichier GPX
+  // tuile « Randonnée sur carte » : ouvre la carte d'import (bouton GPX, exemples, où trouver des tracés)
+  $('pmap').onclick = () => { $('pmapc').hidden = false; $('pgen').hidden = true; close(); $('pmapc').scrollIntoView({block:'nearest'}); };
+  $('pmapno').onclick = () => { $('pmapc').hidden = true; };
+  $('tgpx').onclick = () => $('gpxf').click();
   $('gpxf').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) return importGpx(() => f.text(), f.name); };
   // parcours d'exemple livrés avec l'appli (dossier gpx/), ouverts comme un fichier importé
   $('samples').onclick = e => { const b = e.target.closest('button[data-gx]'); if (!b) return;

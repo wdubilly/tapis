@@ -3,13 +3,17 @@
     <div class="card welcome" id="welcome"></div>
     <h2 class="tiles-h">Que veux-tu faire ?</h2>
     <div class="tiles">
-      <div class="tile big">
-        <svg class="relief" viewBox="0 0 320 120" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0,120L60,70L95,92L150,30L200,80L235,55L320,105V120Z" fill="#ffffff14"/><path d="M0,120L40,96L90,104L140,74L190,98L250,80L320,112V120Z" fill="#ffffff1f"/><path d="M18,112C70,100 90,80 128,84S180,52 214,60 262,40 300,28" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="300" cy="28" r="6" fill="#e8251a" stroke="#fff" stroke-width="2"/></svg>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
-        <b>Randonnée sur carte</b>
-        <span>Importe une vraie randonnée (GPX) : tu marches sur une carte en relief, la pente du tapis suit le terrain.</span>
-        <button class="go" id="tgpx">Importer un GPX</button>
-        <details class="gpxex"><summary>Essayer un parcours d'exemple (7)</summary>
+      <input type="file" id="gpxf" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+      <button class="tile" id="pmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><b>Randonnée sur carte</b><span>Une vraie randonnée (GPX) : la pente du tapis suit le terrain.</span></button>
+      <button class="tile" id="pgenb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><b>Générer une séance</b><span>Durée et difficulté : la séance est prête.</span></button>
+      <button class="tile" id="pnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg><b>Créer mon parcours</b><span>Tes étapes : vitesse, pente, commentaires.</span></button>
+      <button class="tile" id="tplan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Plan d'entraînement</b><span>Plusieurs semaines guidées, séance après séance.</span></button>
+    </div>
+    <div class="card" id="pmapc" hidden>
+      <h2>Randonnée sur carte</h2>
+      <p class="mute" style="margin-top:0">Importe une vraie randonnée (GPX) : tu marches sur une carte en relief, la pente du tapis suit le terrain.</p>
+      <div class="row" style="margin-bottom:10px"><button class="pri grow" id="tgpx">Importer un GPX</button><button id="pmapno">Fermer</button></div>
+      <details class="gpxex"><summary>Essayer un parcours d'exemple (7)</summary>
         <div class="samples" id="samples">
           <button data-gx="vidauban-thoronet.gpx">Vidauban, boucle du Thoronet <i>3,1 km · D+ 7 m</i></button>
           <button data-gx="vidauban-hauteurs.gpx">Vidauban, les hauteurs <i>3,5 km · D+ 3 m</i></button>
@@ -29,11 +33,6 @@
           <a href="https://www.alltrails.com/fr" target="_blank" rel="noopener">AllTrails</a>.
           Pour dessiner le tien : <a href="https://gpx.studio/fr" target="_blank" rel="noopener">gpx.studio</a> (gratuit, sans compte) ou
           <a href="https://www.openrunner.com/" target="_blank" rel="noopener">OpenRunner</a>, puis « Exporter en GPX ».</p></details>
-      </div>
-      <input type="file" id="gpxf" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
-      <button class="tile" id="pgenb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><b>Générer une séance</b><span>Durée et difficulté : la séance est prête.</span></button>
-      <button class="tile" id="pnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg><b>Créer mon parcours</b><span>Tes étapes : vitesse, pente, commentaires.</span></button>
-      <button class="tile" id="tplan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Plan d'entraînement</b><span>Plusieurs semaines guidées, séance après séance.</span></button>
     </div>
     <div class="card" id="plan" hidden></div>
     <div class="card" id="pgen" hidden>

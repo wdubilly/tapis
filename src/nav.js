@@ -22,7 +22,7 @@ export const showView = (v, replace, sub) => {
   for (const x of ['run', 'prog', 'media', 'hist', 'dev', 'reg']) $('v-' + x).hidden = x !== v;
   if (v === 'media') renderMedia();
   if (v === 'hist') renderHist();
-  if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = true; Pv.hide(); $('plan').hidden = !ctx.plan; renderWelcome(); renderNews(); renderPlan(); renderList(); if (sub) reopenEdit(sub); }
+  if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = $('pmapc').hidden = true; Pv.hide(); $('plan').hidden = !ctx.plan; renderWelcome(); renderNews(); renderPlan(); renderList(); if (sub) reopenEdit(sub); }
   if (v === 'run') ui();
   scrollTo(0, 0);
 };
