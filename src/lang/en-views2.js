@@ -1,7 +1,7 @@
 // Anglais : textes des écrans Réglages et Séance. Clé = texte français, espaces regroupés.
 export const EN_VIEWS2 = {
   // Réglages
-  'Apparence': 'Appearance', 'Sombre': 'Dark', 'Énergique': 'Energetic', 'Nature': 'Nature', 'Langue': 'Language', 'Unités': 'Units',
+  'Apparence': 'Appearance', 'Sombre': 'Dark', 'Énergique': 'Energetic', 'Nature': 'Nature', 'Langue': 'Language', 'Unités': 'Units', 'Langue et unités': 'Language and units',
   'Automatique (langue du téléphone)': 'Automatic (phone language)', 'Automatique (selon le pays)': 'Automatic (by country)',
   'Kilomètres (km/h)': 'Kilometres (km/h)', 'Miles (mph)': 'Miles (mph)',
   'Profil': 'Profile', 'Prénom': 'First name', 'Sexe': 'Sex', 'Non renseigné': 'Not specified', 'Homme': 'Male', 'Femme': 'Female', 'Âge': 'Age',
