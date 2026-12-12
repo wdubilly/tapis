@@ -75,7 +75,7 @@ test('sync YouTube : vitesse de lecture rapprochée de celles proposées', async
 });
 test('theater : sans vidéo rien ne change ; avec vidéo plein écran, puis sortie', async () => {
   const e = await setup(); init(); const w = e.el('vwrap'); Vd.theater(true); assert.equal(w.classList.contains('theater'), false); Vd.cur = media[0]; w.classList.add('idle'); Vd.theater(true);
-  assert.equal(w.classList.contains('theater'), true); assert.equal(w.classList.contains('idle'), false); assert.deepEqual(w.calls.at(-1), ['fs']); e.doc.fullscreenElement = w; Vd.theater(false); assert.equal(w.classList.contains('theater'), false);
+  assert.equal(w.classList.contains('theater'), true); assert.equal(w.classList.contains('idle'), false); assert.deepEqual(e.doc.documentElement.calls.at(-1), ['fs']); e.doc.fullscreenElement = w; Vd.theater(false); assert.equal(w.classList.contains('theater'), false);
   e.doc.fullscreenElement = null; Vd.theater(false); done();
 });
 test('hud : les infos secondaires sont repérées pour être masquées en plein écran', async () => {

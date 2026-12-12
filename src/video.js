@@ -61,11 +61,12 @@ export const Vd = {
         if (st === 0) this.yt.seekTo(0, true); else if (st !== 1 && st !== 3) this.yt.playVideo(); }
       else if (st === 1) this.yt.pauseVideo(); }
   },
-  // Mode plein écran : la vidéo prend tout l'écran, les infos et commandes se superposent.
+  // Mode plein écran : la vidéo (ou la carte) prend tout l'écran, les infos et commandes se superposent.
+  // C'est la page entière qui passe en plein écran : le lecteur de musique et sa liste restent visibles par-dessus.
   theater(on) {
     const w = $('vwrap'); if (on && !this.cur && !Mp.p) return;
     w.classList.toggle('theater', on); w.classList.remove('idle');
-    if (on) { if (!document.fullscreenElement) w.requestFullscreen?.().catch(() => {}); } else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (on) { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); } else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   },
   // Baisse le son de la vidéo pendant que le coach parle : descente rapide, remontée douce.
   duck(on) {

@@ -63,8 +63,8 @@ test('choix de la vidéo, volume, titre suivant', async () => {
   e.el('mvol').oninput({target: {value: '0.3'}}); assert.equal(M.vol, .3); assert.equal(set.mvol, .3); let n = 0; const sk = M.skip; M.skip = () => n++; e.el('mnext').onclick(); M.skip = sk; assert.equal(n, 1); done();
 });
 test('plein écran de la vidéo et de l\'appli', async () => {
-  const e = await init(); const w = e.el('vwrap'); e.el('vfull').onclick(); assert.equal(w.classList.contains('theater'), false); Vd.cur = {id: 'v'}; e.el('vfull').onclick(); assert.equal(w.classList.contains('theater'), true); assert.deepEqual(w.calls.at(-1), ['fs']);
-  e.doc.fullscreenElement = w; e.el('vfull').onclick(); assert.equal(w.classList.contains('theater'), false); e.doc.fullscreenElement = null; e.el('vfull').onclick(); w.requestFullscreen = undefined; e.doc.fullscreenElement = null; e.el('vfull').onclick();
+  const e = await init(); const w = e.el('vwrap'); e.el('vfull').onclick(); assert.equal(w.classList.contains('theater'), false); Vd.cur = {id: 'v'}; e.el('vfull').onclick(); assert.equal(w.classList.contains('theater'), true); assert.deepEqual(e.doc.documentElement.calls.at(-1), ['fs']);
+  e.doc.fullscreenElement = w; e.el('vfull').onclick(); assert.equal(w.classList.contains('theater'), false); e.doc.fullscreenElement = null; e.el('vfull').onclick(); e.doc.documentElement.requestFullscreen = undefined; e.doc.fullscreenElement = null; e.el('vfull').onclick();
   w.classList.add('theater'); e.doc.emit('fullscreenchange'); assert.equal(w.classList.contains('theater'), false); w.classList.add('theater'); e.doc.fullscreenElement = w; e.doc.emit('fullscreenchange'); assert.equal(w.classList.contains('theater'), true); Vd.cur = null; done();
 });
 test('plein écran de l\'appli : entrée avec verrouillage paysage, sortie, refus, absence de prise en charge', async () => {
