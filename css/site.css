@@ -29,8 +29,11 @@ figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;margin-bottom:10px;border-radius:50%;background:var(--gold);color:var(--on);font-weight:800}
 .split{display:grid;gap:32px;align-items:center;grid-template-columns:1fr}
 .split .shot img{max-width:min(380px,100%);margin:0 auto}
-.feat{padding-left:20px}
-.feat li{margin:6px 0}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.cards article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.cards h3{margin:0 0 8px;font-size:19px}
+.cards ul{margin:0;padding-left:18px;color:var(--mute)}
+.cards li{margin:6px 0}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
 .faq summary{cursor:pointer;font-weight:700}
 .faq p{margin:10px 0 0;color:var(--mute)}
