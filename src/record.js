@@ -1,5 +1,6 @@
 // Enregistrement d'une séance terminée : records, objectif de la semaine, plan.
 import { RECS, goalState, weekStart } from './history.js';
+import { t } from './i18n.js';
 import { planDone } from './plan.js';
 import { total } from './program.js';
 import { run } from './runstate.js';
@@ -21,5 +22,5 @@ export function recordSession(done) {
   ctx.hist.unshift(r); saveHist();
   const after = goalState(ctx.hist.filter(x => x.at >= wk));
   if (run.planKey && (done || run.acc >= .8 * total(p))) planDone(run.planKey);
-  V.say((recs.length ? 'Nouveau record de ' + recs.join(' et de ') + ' ! ' : '') + (after.ok && !before.ok ? 'Objectif de la semaine atteint, bravo !' : ''));
+  V.say((recs.length ? t('Nouveau record de {r} !', {r: recs.map(x => t(x)).join(' ' + t('et de') + ' ')}) + ' ' : '') + (after.ok && !before.ok ? t('Objectif de la semaine atteint, bravo !') : ''));
 }

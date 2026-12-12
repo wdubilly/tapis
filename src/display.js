@@ -3,6 +3,8 @@ import { $, PAUSE } from './dom.js';
 import { kcalMode } from './energy.js';
 import { esc, fmt, n0, n1, nf } from './format.js';
 import { FTMS } from './ftms.js';
+import { L, t as tr } from './i18n.js';   // t est le temps écoulé dans gaugeUi()
+import { dU, dst, sU, spd } from './units.js';
 import { heart, live } from './live.js';
 import { total } from './program.js';
 import { curProg, elapsed, run, stepEnd } from './runstate.js';
@@ -16,19 +18,19 @@ export function ui() {
   if (!p) return;
   const tot = total(p), t = Math.min(elapsed(), tot), k = run.on ? run.idx : -1;
   $('rem').textContent = fmt(tot - t); $('ela').textContent = fmt(t);
-  $('dist').textContent = (ctx.dev === FTMS && live.dist != null && run.on ? live.dist : run.dist).toLocaleString('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' km';
+  $('dist').textContent = dst(ctx.dev === FTMS && live.dist != null && run.on ? live.dist : run.dist).toLocaleString(L.loc, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' ' + dU();
   $('climb').textContent = Math.round(run.climb) + ' m';
   $('kcal').textContent = Math.round(run.kcal);
   $('steps').textContent = nf(run.steps || 0);
   const hb = heart(), zr = run.on && run.zr; $('kcalL').textContent = kcalMode();
   $('hr').textContent = hb ? hb.v + (zr ? (hb.v > zr[1] ? ' ▲' : hb.v < zr[0] ? ' ▼' : ' ✓') : '') : '–';
-  $('hrL').textContent = zr ? 'Cœur ' + zr[0] + '–' + zr[1] : 'Cœur';
+  $('hrL').textContent = tr('Cœur') + (zr ? ' ' + zr[0] + '–' + zr[1] : '');
   $('stp').textContent = (k >= 0 ? k + 1 : '–') + '/' + p.steps.length;
   gaugeUi(p, t, k);
-  $('spd').textContent = n1(live.speed ?? (run.on && !run.paused ? run.s : 0));
+  $('spd').textContent = n1(spd(live.speed ?? (run.on && !run.paused ? run.s : 0))); $('spdU').textContent = sU();
   $('inc').textContent = n0(live.incline ?? (run.on ? run.i : 0));
-  $('spdT').textContent = run.on ? 'cible ' + n1(run.s) + ' km/h' : 'cible –';
-  $('incT').textContent = run.on ? 'cible ' + n0(run.i) + ' %' : 'cible –';
+  $('spdT').textContent = run.on ? tr('cible {v}', {v: n1(spd(run.s)) + ' ' + sU()}) : tr('cible –');
+  $('incT').textContent = run.on ? tr('cible {v}', {v: n0(run.i) + ' %'}) : tr('cible –');
   if (!$('v-run').hidden) { scene($('scn'), p, run.on || run.acc ? t : null); caption($('scap'), p); }
   Vd.hud(p, t, tot, k); Mp.sync(p, run.on || run.acc ? t : null);
   if (run.on) {
@@ -40,7 +42,7 @@ export function ui() {
     }
   }
   if (!run.on) $('tcd').hidden = true;
-  $('go').textContent = !run.on ? 'Démarrer' : run.paused ? 'Reprendre' : 'Pause';
+  $('go').textContent = tr(!run.on ? 'Démarrer' : run.paused ? 'Reprendre' : 'Pause');
   $('vgo').innerHTML = run.on && !run.paused ? PAUSE : '▶'; $('halt').disabled = $('vstop').disabled = !run.on; $('psel').disabled = $('pload').disabled = $('zsel').disabled = run.on;
   document.body.classList.toggle('running', run.on);
   for (const b of ['sm', 'sp', 'im', 'ip']) $(b).disabled = !run.on || run.paused;
@@ -57,9 +59,9 @@ export function gaugeUi(p, t, k) {
   $('gf').style.strokeDashoffset = 326.73 * (1 - left / st.d);
   $('gt').textContent = fmt(left);
   $('gauge').classList.toggle('soon', run.on && !run.paused && left <= 10 && !!nx);
-  $('gi').innerHTML = '<span class="mute">' + (run.on ? 'Étape ' + (kk + 1) + ' / ' + p.steps.length : run.acc ? 'Parcours terminé' : 'Première étape') + '</span>' +
-    '<b>' + n1(st.s) + ' km/h · ' + n0(st.i) + ' %</b>' +
-    (nx ? '<span class="nx">Ensuite : ' + n1(nx.s) + ' km/h · ' + n0(nx.i) + ' %<br>pendant ' + fmt(nx.d) + '</span>' : '<span class="nx">' + (run.acc && !run.on ? 'Bravo !' : 'Dernière étape') + '</span>');
+  $('gi').innerHTML = '<span class="mute">' + (run.on ? tr('Étape {k} / {n}', {k: kk + 1, n: p.steps.length}) : tr(run.acc ? 'Parcours terminé' : 'Première étape')) + '</span>' +
+    '<b>' + n1(spd(st.s)) + ' ' + sU() + ' · ' + n0(st.i) + ' %</b>' +
+    (nx ? '<span class="nx">' + tr('Ensuite : {v}', {v: n1(spd(nx.s)) + ' ' + sU() + ' · ' + n0(nx.i) + ' %'}) + '<br>' + tr('pendant {d}', {d: fmt(nx.d)}) + '</span>' : '<span class="nx">' + tr(run.acc && !run.on ? 'Bravo !' : 'Dernière étape') + '</span>');
   $('tl').innerHTML = segs(p, t, true);
 }
 export function fillSelect() {

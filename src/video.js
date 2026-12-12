@@ -2,6 +2,8 @@
 import { segs } from './display.js';
 import { $ } from './dom.js';
 import { esc, fmt, n0, n1, nf } from './format.js';
+import { t as tr } from './i18n.js';   // t est déjà le temps écoulé dans hud()
+import { sU, spd } from './units.js';
 import { heart, live } from './live.js';
 import { Mp } from './mapview.js';
 import { DB } from './mediadb.js';
@@ -19,7 +21,7 @@ export const Vd = {
     $('vid').hidden = m?.type !== 'video'; $('ytbox').hidden = m?.type !== 'yt';
     $('vid').pause(); this.yt?.pauseVideo?.();
     if (!m) return;
-    if (m.type === 'video') DB.get(m.id).then(b => { if (!b) return this.msg('Fichier vidéo introuvable.'); if (this.cur !== m) return;
+    if (m.type === 'video') DB.get(m.id).then(b => { if (!b) return this.msg(tr('Fichier vidéo introuvable.')); if (this.cur !== m) return;
       if (this.url) URL.revokeObjectURL(this.url); this.url = URL.createObjectURL(b); $('vid').src = this.url; });
     else this.loadYt(m.yt);
   },
@@ -28,11 +30,11 @@ export const Vd = {
     window.onYouTubeIframeAPIReady = () => {
       this.yt = new YT.Player('ytp', {videoId:this.cur?.yt || id, playerVars:{playsinline:1, controls:0, rel:0, mute:1, disablekb:1, iv_load_policy:3},
         events:{onReady: () => { if (run.on) { this.unmute(); this.resume(); } this.sync(); },
-                onError:() => this.msg('Cette vidéo YouTube ne peut pas être lue ici : son auteur interdit la lecture intégrée. Essaie-en une autre.')}});
+                onError:() => this.msg(tr('Cette vidéo YouTube ne peut pas être lue ici : son auteur interdit la lecture intégrée. Essaie-en une autre.'))}});
     };
     if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
       const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
-      s.onerror = () => this.msg('Impossible de charger YouTube. Vérifie la connexion internet.'); document.head.append(s);
+      s.onerror = () => this.msg(tr('Impossible de charger YouTube. Vérifie la connexion internet.')); document.head.append(s);
     }
   },
   msg(t) { $('vmsg').textContent = t; $('vmsg').hidden = false; },
@@ -81,9 +83,9 @@ export const Vd = {
     if (!this.cur && !Mp.p) return;
     $('vsnd').hidden = !(run.on && this.cur && this.muted());
     const sp = live.speed ?? (run.on ? run.s : 0), inc = live.incline ?? (run.on ? run.i : 0), hb = heart(), st = run.on ? p.steps[k] : null;
-    $('hud').innerHTML = (st ? '<div class="x"><b>' + fmt(stepEnd(p, k) - t) + '</b><span>étape ' + (k + 1) + '/' + p.steps.length + '</span></div>' : '') +
-      '<div><b>' + fmt(tot - t) + '</b><span>restant</span></div><div><b>' + n1(sp) + '</b><span>km/h</span></div><div><b>' + n0(inc) + ' %</b><span>pente</span></div>' +
-      (hb ? '<div><b>' + hb.v + '</b><span>♥ bpm</span></div>' : '') + '<div class="x"><b>' + nf(run.steps || 0) + '</b><span>pas</span></div>' +
+    $('hud').innerHTML = (st ? '<div class="x"><b>' + fmt(stepEnd(p, k) - t) + '</b><span>' + tr('étape {k}/{n}', {k: k + 1, n: p.steps.length}) + '</span></div>' : '') +
+      '<div><b>' + fmt(tot - t) + '</b><span>' + tr('restant') + '</span></div><div><b>' + n1(spd(sp)) + '</b><span>' + sU() + '</span></div><div><b>' + n0(inc) + ' %</b><span>' + tr('pente') + '</span></div>' +
+      (hb ? '<div><b>' + hb.v + '</b><span>♥ bpm</span></div>' : '') + '<div class="x"><b>' + nf(run.steps || 0) + '</b><span>' + tr('pas') + '</span></div>' +
       (st?.say ? '<div class="x" style="flex-basis:100%;font-size:14px">' + esc(st.say) + '</div>' : '') +
       '<div class="bar">' + segs(p, t, false) + '</div>';
   },

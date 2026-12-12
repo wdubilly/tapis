@@ -4,6 +4,7 @@ import { ask } from './dialog.js';
 import { ui } from './display.js';
 import { $ } from './dom.js';
 import { newId } from './format.js';
+import { t } from './i18n.js';
 import { log } from './log.js';
 import { DB } from './mediadb.js';
 import { busy, renderMedia } from './mediaview.js';
@@ -11,6 +12,7 @@ import { LIB, M } from './music.js';
 import { curProg, run } from './runstate.js';
 import { ctx, saveMedia, saveProgs, saveSet, set } from './store.js';
 import { Vd } from './video.js';
+import { toKmh } from './units.js';
 
 // enregistre un morceau sur le téléphone puis analyse son tempo (lib : fichier d'une musique de Treadtrek)
 async function addAudio(blob, name, lib) {
@@ -31,7 +33,7 @@ export function bindMedia() {
     const todo = LIB.filter(([f]) => (b.dataset.mx === '*' || f === b.dataset.mx) && !busy.has(f) && !ctx.media.some(m => m.lib === f));
     todo.forEach(([f]) => busy.add(f)); renderMedia();
     for (const [f, n] of todo) {
-      try { const r = await fetch('music/' + f); if (!r.ok) throw new Error('erreur ' + r.status); await addAudio(await r.blob(), n, f); }
+      try { const r = await fetch('music/' + f); if (!r.ok) throw new Error(t('erreur {n}', {n: r.status})); await addAudio(await r.blob(), n, f); }
       catch (err) { log('Musique non téléchargée :', n, err.message); }
       busy.delete(f); renderMedia();
     }
@@ -40,18 +42,18 @@ export function bindMedia() {
     navigator.storage?.persist?.();
     const f = e.target.files[0]; if (!f) return;
     const m = {id:newId(), type:'video', name:f.name.replace(/\.[^.]+$/, ''), kmh:5, sync:false};
-    try { await DB.put(m.id, f); ctx.media.push(m); saveMedia(); renderMedia(); } catch (err) { ask('La vidéo n\'a pas pu être enregistrée : ' + err.message, 'OK', null); }
+    try { await DB.put(m.id, f); ctx.media.push(m); saveMedia(); renderMedia(); } catch (err) { ask(t('La vidéo n\'a pas pu être enregistrée :') + ' ' + err.message, 'OK', null); }
     e.target.value = '';
   };
   $('ytadd').onclick = () => {
     const u = $('yturl').value.trim(), id = (u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(u) ? u : '');
-    if (!id) { ask('Lien YouTube non reconnu. Copie le lien de partage de la vidéo (youtu.be/… ou youtube.com/watch?v=…).', 'OK', null); return; }
-    ctx.media.push({id:newId(), type:'yt', yt:id, name:$('ytname').value.trim() || 'Vidéo YouTube', kmh:Math.min(15, Math.max(1, +$('ytkmh').value || 5)), sync:$('ytsync').checked});
+    if (!id) { ask(t('Lien YouTube non reconnu. Copie le lien de partage de la vidéo (youtu.be/… ou youtube.com/watch?v=…).'), 'OK', null); return; }
+    ctx.media.push({id:newId(), type:'yt', yt:id, name:$('ytname').value.trim() || t('Vidéo YouTube'), kmh:Math.min(15, Math.max(1, toKmh(+$('ytkmh').value) || 5)), sync:$('ytsync').checked});
     saveMedia(); $('yturl').value = $('ytname').value = ''; renderMedia();
   };
   for (const el of [$('mlist'), $('vlist')]) {
     el.onchange = e => { const f = e.target.dataset.f; if (!f) return; const m = ctx.media.find(x => x.id === e.target.closest('.mrow').dataset.id); if (!m) return;
-      m[f] = f === 'bpm' ? Math.round(+e.target.value) || 0 : f === 'sync' ? e.target.checked : Math.min(15, Math.max(1, +e.target.value || 5)); saveMedia(); };
+      m[f] = f === 'bpm' ? Math.round(+e.target.value) || 0 : f === 'sync' ? e.target.checked : Math.min(15, Math.max(1, toKmh(+e.target.value) || 5)); saveMedia(); };
     el.onclick = async e => { const b = e.target.closest('button[data-rm]'); if (!b) return; const m = ctx.media.find(x => x.id === b.dataset.rm);
       if (!m || !await ask('Supprimer « ' + m.name + ' » ?', 'Supprimer')) return;
       ctx.media = ctx.media.filter(x => x !== m); saveMedia(); if (m.type !== 'yt') DB.del(m.id).catch(() => {});

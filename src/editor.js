@@ -1,14 +1,16 @@
 // Éditeur de parcours.
 import { $ } from './dom.js';
 import { esc } from './format.js';
+import { t } from './i18n.js';
 import { leaveSub, toUrl } from './router.js';
 import { caption, scene } from './scene.js';
 import { ctx, set } from './store.js';
+import { inSpd, sU } from './units.js';
 
 export function renderList() {
   $('plist').innerHTML = ctx.progs.map(p => '<div class="card pitem"><div class="scene sm"><svg data-p="' + esc(p.id) + '" aria-hidden="true"></svg><div class="cap"></div>' +
-    (p.route ? '<span class="badge">Carte</span>' : '') + '</div>' +
-    '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">Choisir</button><button data-e="' + esc(p.id) + '">Modifier</button>' + (p.route ? '<button data-d="' + esc(p.id) + '">Supprimer</button>' : '') + '</div></div>').join('');
+    (p.route ? '<span class="badge">' + t('Carte') + '</span>' : '') + '</div>' +
+    '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">' + t('Choisir') + '</button><button data-e="' + esc(p.id) + '">' + t('Modifier') + '</button>' + (p.route ? '<button data-d="' + esc(p.id) + '">' + t('Supprimer') + '</button>' : '') + '</div></div>').join('');
   drawList();
 }
 export function drawList() {
@@ -28,14 +30,14 @@ export function openEdit(p) {
 }
 export function renderSteps() {
   $('psteps').innerHTML = ctx.edit.steps.map((s, k) => '<div class="card step" data-k="' + k + '"><span class="n">' + (k + 1) + '</span>' +
-    '<div><label>Durée (min)</label><input type="number" step="0.5" min="0.5" inputmode="decimal" data-f="d" value="' + (s.d / 60) + '"></div>' +
-    '<div><label>Vitesse (km/h)</label><input type="number" step="0.1" min="' + set.smin + '" max="' + set.smax + '" inputmode="decimal" data-f="s" value="' + s.s + '"></div>' +
-    '<div><label>Pente (%)</label><input type="number" step="1" min="0" max="' + set.imax + '" inputmode="numeric" data-f="i" value="' + s.i + '"></div>' +
-    '<div class="act"><button data-a="up" aria-label="Monter">↑</button><button data-a="dn" aria-label="Descendre">↓</button><button data-a="dup" aria-label="Dupliquer">×2</button><button data-a="rm" aria-label="Supprimer">✕</button></div>' +
-    '<div class="say"><label>Commentaire du coach (facultatif)</label><input data-f="say" maxlength="200" placeholder="Ex. : la montée commence, garde le rythme" value="' + esc(s.say || '') + '"></div></div>').join('');
+    '<div><label>' + t('Durée (min)') + '</label><input type="number" step="0.5" min="0.5" inputmode="decimal" data-f="d" value="' + (s.d / 60) + '"></div>' +
+    '<div><label>' + t('Vitesse ({u})', {u: sU()}) + '</label><input type="number" step="0.1" min="' + inSpd(set.smin) + '" max="' + inSpd(set.smax) + '" inputmode="decimal" data-f="s" value="' + inSpd(s.s) + '"></div>' +
+    '<div><label>' + t('Pente (%)') + '</label><input type="number" step="1" min="0" max="' + set.imax + '" inputmode="numeric" data-f="i" value="' + s.i + '"></div>' +
+    '<div class="act"><button data-a="up" aria-label="' + t('Monter') + '">↑</button><button data-a="dn" aria-label="' + t('Descendre') + '">↓</button><button data-a="dup" aria-label="' + t('Dupliquer') + '">×2</button><button data-a="rm" aria-label="' + t('Supprimer') + '">✕</button></div>' +
+    '<div class="say"><label>' + t('Commentaire du coach (facultatif)') + '</label><input data-f="say" maxlength="200" placeholder="' + t('Ex. : la montée commence, garde le rythme') + '" value="' + esc(s.say || '') + '"></div></div>').join('');
   editSummary();
 }
-export function editSummary() { if (!ctx.edit) return; ctx.edit.name = $('pname').value || 'Sans nom'; scene($('pscn'), ctx.edit, null); caption($('pcap'), ctx.edit);
+export function editSummary() { if (!ctx.edit) return; ctx.edit.name = $('pname').value || t('Sans nom'); scene($('pscn'), ctx.edit, null); caption($('pcap'), ctx.edit);
   sess(s => s.setItem(DRAFT, JSON.stringify(ctx.edit))); }
 // adresse #parcours/modifier/<id> : brouillon de ce parcours s'il existe, sinon le parcours enregistré ; introuvable : la liste
 export function reopenEdit(sub) {

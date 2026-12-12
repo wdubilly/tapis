@@ -1,4 +1,5 @@
 // Géographie d'un tracé : distances, profil d'altitude, position le long du parcours (le relief manquant : terrain.js).
+import { t } from './i18n.js';
 const R = 6371000, rad = Math.PI / 180;
 
 // distance en mètres entre deux points [lat, lon]
@@ -27,7 +28,7 @@ export function along(pts, cum, m) {
 // profil d'altitude : un point tous les 50 m, lissé sur 250 m (l'altitude GPS est bruitée)
 export function profile(pts, name = '') {
   const fe = pts.find(q => isFinite(q[2]));
-  if (!fe) throw new Error('ce tracé n\'a pas d\'altitudes');
+  if (!fe) throw new Error(t('ce tracé n\'a pas d\'altitudes'));
   let last = fe[2]; const ps = pts.map(q => { if (isFinite(q[2])) last = q[2]; return [q[0], q[1], last]; });
   const c = cumul(ps), d = c.at(-1), N = Math.floor(d / 50), z = []; let j = 0;
   for (let k = 0; k <= N; k++) { const a = k * 50; while (j < ps.length - 2 && c[j + 1] < a) j++;

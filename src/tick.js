@@ -3,6 +3,7 @@ import { applyTarget } from './control.js';
 import { ui } from './display.js';
 import { kcalPerSec, stepLen } from './energy.js';
 import { minutes, phrase } from './format.js';
+import { t as tr } from './i18n.js';
 import { heart, live } from './live.js';
 import { M } from './music.js';
 import { total } from './program.js';
@@ -19,11 +20,11 @@ import { tgtOf, zoneCtl } from './zone.js';
 export function coach(p, k, t) {
   const tot = total(p), left = stepEnd(p, k) - t, nx = p.steps[k + 1];
   const once = (key, txt) => { if (!run.said.has(key)) { run.said.add(key); V.say(txt); } };
-  if (nx && left <= 10 && p.steps[k].d >= 30) once('pre' + k, 'Prochaine étape dans 10 secondes : ' + phrase(nx.s, nx.i) + ', pendant ' + minutes(nx.d) + '.');
-  if (tot >= 900 && t >= tot / 2 && left > 12) once('mid', 'Mi-parcours' + who() + '. Tu fais du bon travail, continue comme ça.');
-  if (tot >= 300 && tot - t <= 60 && left > 12) once('last', 'Plus qu\'une minute' + who() + ' !');
+  if (nx && left <= 10 && p.steps[k].d >= 30) once('pre' + k, tr('Prochaine étape dans 10 secondes : {etape}, pendant {duree}.', {etape: phrase(nx.s, nx.i), duree: minutes(nx.d)}));
+  if (tot >= 900 && t >= tot / 2 && left > 12) once('mid', tr('Mi-parcours{who}. Tu fais du bon travail, continue comme ça.', {who: who()}));
+  if (tot >= 300 && tot - t <= 60 && left > 12) once('last', tr('Plus qu\'une minute{who} !', {who: who()}));
   const hr = heart();   // fréquence annoncée toutes les 5 minutes, hors des moments où le coach parle déjà
-  if (hr && t >= run.nextHrSay && left > 15 && t - (stepEnd(p, k) - p.steps[k].d) > 15) { run.nextHrSay = t + 300; V.say('Cœur à ' + hr.v + '.'); }
+  if (hr && t >= run.nextHrSay && left > 15 && t - (stepEnd(p, k) - p.steps[k].d) > 15) { run.nextHrSay = t + 300; V.say(tr('Cœur à {v}.', {v: hr.v})); }
 }
 export function tick() {
   if (!run.on) return;
@@ -37,7 +38,7 @@ export function tick() {
   if (k === -1) { stopRun(true); return; }
   if (k !== run.idx) {
     run.idx = k; const st = p.steps[k]; applyTarget(...tgtOf(p, k));
-    V.say((st.say ? st.say + ' ' : k ? 'Étape ' + (k + 1) + '. ' : '') + phrase(run.s, run.i) + ', pendant ' + minutes(st.d) + '.', k > 0);
+    V.say((st.say ? st.say + ' ' : k ? tr('Étape {k}.', {k: k + 1}) + ' ' : '') + tr('{etape}, pendant {duree}.', {etape: phrase(run.s, run.i), duree: minutes(st.d)}), k > 0);
     if (k > 0) { beep(2); setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3000); }
   }
   if (!run.paused) { coach(p, k, t); if (run.zr) zoneCtl(p, k, t); if (Date.now() - run.snapAt > 5000) snap(); }

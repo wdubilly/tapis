@@ -3,6 +3,7 @@ import { ask } from './dialog.js';
 import { ui } from './display.js';
 import { $ } from './dom.js';
 import { fmt } from './format.js';
+import { t } from './i18n.js';
 import { showView } from './nav.js';
 import { elapsed, run, stepAt } from './runstate.js';
 import { stopRun } from './session.js';
@@ -18,10 +19,10 @@ export async function recover() {
   showView('run');
   Object.assign(run, Object.fromEntries(SNAP.map(k => [k, c[k]])), {on:true, paused:true, acc:c.acc, t0:Date.now(), lastT:Date.now(), said:new Set(c.said || []), idx:stepAt(c.prog, c.acc)}); run.off ||= 0;   // sauvegarde d'avant la reprise des parcours
   ui();
-  const go = await ask('Une séance interrompue a été retrouvée : « ' + c.prog.name + ' », ' + fmt(c.acc) + ' de marche. La reprendre ?', 'Reprendre', 'Enregistrer et terminer');
+  const go = await ask(t('Une séance interrompue a été retrouvée : « {nom} », {d} de marche. La reprendre ?', {nom: c.prog.name, d: fmt(c.acc)}), t('Reprendre'), t('Enregistrer et terminer'));
   if (!go) { stopRun(false); return; }
   ctx.lastStep = null; tick();
-  $('stepnow').innerHTML = '<b>Séance retrouvée, en pause.</b> Connecte le tapis (onglet Tapis) si besoin, puis appuie sur Reprendre.';
+  $('stepnow').innerHTML = '<b>' + t('Séance retrouvée, en pause.') + '</b> ' + t('Connecte le tapis (onglet Tapis) si besoin, puis appuie sur Reprendre.');
 }
 export function bindSnapshot() {
   addEventListener('pagehide', snap);

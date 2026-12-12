@@ -6,6 +6,7 @@ import { fillSelect } from './display.js';
 import { $ } from './dom.js';
 import { closeEdit, drawList, editSummary, openEdit, renderList, renderSteps } from './editor.js';
 import { genProg } from './generator.js';
+import { t } from './i18n.js';
 import { Pv } from './mapview.js';
 import { weekStart } from './history.js';
 import { showView } from './nav.js';
@@ -16,24 +17,25 @@ import { clampI, clampS } from './program.js';
 import { run } from './runstate.js';
 import { ctx, savePlan, saveProgs } from './store.js';
 import { THEMES } from './themes.js';
+import { toKmh } from './units.js';
 
 // supprime un parcours (avec son endroit de reprise) ; liste vide : les parcours fournis reviennent
 async function delProg(p) {
-  if (!await ask('Supprimer « ' + p.name + ' » ?', 'Supprimer')) return false;
+  if (!await ask(t('Supprimer « {nom} » ?', {nom: p.name}), t('Supprimer'))) return false;
   ctx.progs = ctx.progs.filter(x => x.id !== p.id); if (!ctx.progs.length) ctx.progs = [...PARCOURS(), ...BASIC()];
   forgetPlace(p.id); saveProgs(); fillSelect(); renderList(); return true;
 }
 export function bindEditor() {
   bindGpx();
-  $('ptheme').innerHTML = Object.entries(THEMES).map(([k, t]) => '<option value="' + k + '">' + t.n + '</option>').join('');
+  $('ptheme').innerHTML = Object.entries(THEMES).map(([k, th]) => '<option value="' + k + '">' + t(th.n) + '</option>').join('');
   $('plist').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.e) openEdit(ctx.progs.find(p => p.id === b.dataset.e));
     if (b.dataset.d) delProg(ctx.progs.find(p => p.id === b.dataset.d));   // parcours importé d'un GPX
     if (b.dataset.r && !run.on) { $('psel').value = b.dataset.r; $('psel').onchange(); showView('run'); } };
-  $('pnew').onclick = () => openEdit({id:'p' + Date.now(), theme:'foret', name:'Mon parcours', steps:[mkStep([5,3.5,0,'Échauffement, on démarre en douceur.']), mkStep([20,4.5,3]), mkStep([5,3.5,0,'Retour au calme.'])]});
+  $('pnew').onclick = () => openEdit({id:'p' + Date.now(), theme:'foret', name:t('Mon parcours'), steps:[mkStep([5,3.5,0,t('Échauffement, on démarre en douceur.')]), mkStep([20,4.5,3]), mkStep([5,3.5,0,t('Retour au calme.')])]});
   $('psteps').oninput = e => { const f = e.target.dataset.f; if (!f) return; const k = +e.target.closest('.step').dataset.k, v = e.target.value;
     if (f === 'd') ctx.edit.steps[k].d = Math.max(30, Math.round(+v * 60) || 30);
-    if (f === 's') ctx.edit.steps[k].s = Math.round(clampS(+v) * 10) / 10;
+    if (f === 's') ctx.edit.steps[k].s = Math.round(clampS(toKmh(+v)) * 10) / 10;
     if (f === 'i') ctx.edit.steps[k].i = Math.round(clampI(+v));
     if (f === 'say') ctx.edit.steps[k].say = v;
     editSummary(); };
@@ -47,11 +49,11 @@ export function bindEditor() {
   $('padd').onclick = () => { ctx.edit.steps.push({...(ctx.edit.steps.at(-1) || mkStep([5,4,0])), say:''}); renderSteps(); };
   $('pname').oninput = editSummary;
   $('ptheme').onchange = e => { ctx.edit.theme = e.target.value; editSummary(); };
-  $('psave').onclick = () => { ctx.edit.name = $('pname').value.trim() || 'Sans nom'; const k = ctx.progs.findIndex(p => p.id === ctx.edit.id);
+  $('psave').onclick = () => { ctx.edit.name = $('pname').value.trim() || t('Sans nom'); const k = ctx.progs.findIndex(p => p.id === ctx.edit.id);
     if (k >= 0) ctx.progs[k] = ctx.edit; else ctx.progs.push(ctx.edit); saveProgs(); fillSelect(); closeEdit(); renderList(); };
   // « Enregistrer comme copie » : les changements partent dans un nouveau parcours, l'original reste tel quel
-  $('pcopy').onclick = () => { const nm = $('pname').value.trim() || 'Sans nom', orig = ctx.progs.find(p => p.id === ctx.edit.id)?.name;
-    $('pname').value = (nm === orig ? nm + ' (copie)' : nm).slice(0, 60); ctx.edit.id = 'p' + Date.now(); delete ctx.edit.src; $('psave').onclick(); };
+  $('pcopy').onclick = () => { const nm = $('pname').value.trim() || t('Sans nom'), orig = ctx.progs.find(p => p.id === ctx.edit.id)?.name;
+    $('pname').value = (nm === orig ? nm + ' ' + t('(copie)') : nm).slice(0, 60); ctx.edit.id = 'p' + Date.now(); delete ctx.edit.src; $('psave').onclick(); };
   $('pcancel').onclick = () => { closeEdit(); drawList(); };
   $('pdel').onclick = async () => { if (await delProg(ctx.edit)) $('pcancel').onclick(); };
 
@@ -64,6 +66,6 @@ export function bindEditor() {
   $('plan').onclick = async e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.plgo) { const id = $('plsel').value; ctx.plan = {id, start:weekStart(Date.now()), load0:PLANS[id].lest ? Math.max(1, +$('plload').value || 5) : 0, done:[]}; savePlan(); renderPlan(); renderToday(); }
     if (b.dataset.prep) preparePlan();
-    if (b.dataset.plstop && (planNext()?.end || await ask('Arrêter le plan en cours ? Les séances déjà faites restent dans l\'historique.', 'Arrêter'))) { ctx.plan = null; savePlan(); renderPlan(); renderToday(); } };
+    if (b.dataset.plstop && (planNext()?.end || await ask(t('Arrêter le plan en cours ? Les séances déjà faites restent dans l\'historique.'), t('Arrêter')))) { ctx.plan = null; savePlan(); renderPlan(); renderToday(); } };
   $('today').onclick = e => { if (e.target.closest('button[data-prep]')) preparePlan(); };
 }

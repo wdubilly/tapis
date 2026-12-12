@@ -1,4 +1,5 @@
 // Coach vocal (synthèse vocale du navigateur).
+import { L } from './i18n.js';
 import { set } from './store.js';
 import { M } from './music.js';
 import { Vd } from './video.js';
@@ -6,11 +7,13 @@ import { Vd } from './video.js';
 export const V = {
   ok: false,
   voices() { return this.ok ? speechSynthesis.getVoices() : []; },
-  pick() { const vs = this.voices(); return vs.find(v => v.name === set.voiceName) || vs.find(v => /^fr[-_]FR/i.test(v.lang)) || vs.find(v => /^fr/i.test(v.lang)); },
+  // voix choisie, sinon une voix de la langue et du pays de l'appli, sinon de la langue
+  pick() { const vs = this.voices(), loc = L.loc.replace('_', '-').toLowerCase(), norm = v => v.lang.replace('_', '-').toLowerCase();
+    return vs.find(v => v.name === set.voiceName) || vs.find(v => norm(v) === loc) || vs.find(v => norm(v).startsWith(L.lang)); },
   say(txt, now) {
     if (!set.voice || !this.ok || !txt) return;
     if (now) speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(txt); u.lang = 'fr-FR'; u.rate = set.rate;
+    const u = new SpeechSynthesisUtterance(txt); u.lang = L.loc; u.rate = set.rate;
     const v = this.pick(); if (v) u.voice = v;
     const duck = on => { M.duck(on); Vd.duck(on); };   // comme un DJ : musique et vidéo baissent pendant que le coach parle
     u.onstart = () => duck(true); u.onend = u.onerror = () => duck(false);

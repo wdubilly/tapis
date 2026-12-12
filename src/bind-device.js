@@ -3,6 +3,7 @@ import { APP_V } from './config.js';
 import { connect, disconnect, startSim } from './connection.js';
 import { $ } from './dom.js';
 import { download } from './format.js';
+import { t } from './i18n.js';
 import { log, logEl } from './log.js';
 import { platform } from './platform.js';
 import { save, saveSet, set } from './store.js';
@@ -12,12 +13,12 @@ export function bindDevice() {
   $('bconn').onclick = connect; $('bsim').onclick = startSim; $('bdisc').onclick = disconnect;
   $('bshare').onclick = async () => {
     const f = new File([logText()], 'journal-tapis.txt', {type:'text/plain'});
-    if (navigator.canShare?.({files:[f]})) { try { await navigator.share({files:[f], title:'Journal du tapis'}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    if (navigator.canShare?.({files:[f]})) { try { await navigator.share({files:[f], title:t('Journal du tapis')}); return; } catch (e) { if (e.name === 'AbortError') return; } }
     download('journal-tapis.txt', logText(), 'text/plain');
   };
   $('bclr').onclick = () => { logEl().textContent = ''; save('tapis.log.v1', ''); };
   $('ldiag').checked = set.diag; $('ldiag').onchange = e => { set.diag = e.target.checked; saveSet(); log('Journal détaillé ' + (set.diag ? 'activé' : 'désactivé')); };
-  $('bcopy').onclick = async () => { try { await navigator.clipboard.writeText(logText()); $('bcopy').textContent = 'Copié'; } catch { $('bcopy').textContent = 'Échec'; }
+  $('bcopy').onclick = async () => { try { await navigator.clipboard.writeText(logText()); $('bcopy').textContent = t('Copié'); } catch { $('bcopy').textContent = t('Échec'); }
     setTimeout(() => $('bcopy').textContent = 'Copier', 1500); };
 }
 export function checkBluetooth() {
@@ -25,8 +26,8 @@ export function checkBluetooth() {
     $('nobt').hidden = false;
     const {ios, android} = platform();
     $('nobt').textContent = ios
-      ? 'Safari ne gère pas le Bluetooth web. Sur iPhone, ouvre cette page dans l\'appli gratuite Bluefy. Le simulateur fonctionne quand même.'
-      : android ? 'Sur Android, ouvre cette page dans Chrome (pas dans une appli intégrée ni un autre navigateur). Le simulateur fonctionne quand même.'
-      : 'Ce navigateur ne gère pas le Bluetooth web. Utilise Chrome ou Edge (Android, Windows, Mac), sur une adresse en https. Le simulateur fonctionne quand même.';
+      ? t('Safari ne gère pas le Bluetooth web. Sur iPhone, ouvre cette page dans l\'appli gratuite Bluefy. Le simulateur fonctionne quand même.')
+      : android ? t('Sur Android, ouvre cette page dans Chrome (pas dans une appli intégrée ni un autre navigateur). Le simulateur fonctionne quand même.')
+      : t('Ce navigateur ne gère pas le Bluetooth web. Utilise Chrome ou Edge (Android, Windows, Mac), sur une adresse en https. Le simulateur fonctionne quand même.');
   }
 }

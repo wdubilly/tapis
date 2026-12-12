@@ -5,6 +5,10 @@
       <button data-ui="energique" aria-pressed="false"><i><b style="background:#fff6ec"></b><b style="background:#ff5a36"></b><b style="background:#7c5cff"></b></i>Énergique</button>
       <button data-ui="nature" aria-pressed="false"><i><b style="background:#f4efe2"></b><b style="background:#2f6b4f"></b><b style="background:#f6d58a"></b></i>Nature</button>
     </div>
+    <div class="row" style="margin-top:12px">
+      <div class="grow"><label for="llang">Langue</label><select id="llang"><option value="">Automatique (langue du téléphone)</option><option value="fr">Français</option><option value="en">English</option></select></div>
+      <div class="grow"><label for="lunits">Unités</label><select id="lunits"><option value="">Automatique (selon le pays)</option><option value="km">Kilomètres (km/h)</option><option value="mi">Miles (mph)</option></select></div>
+    </div>
   </div>
   <div class="card">
     <h2>Profil</h2>
@@ -66,4 +70,5 @@
     <h2>Aide</h2>
     <p class="mute" style="margin-top:0">Ce que fait l'appli, les tapis et appareils compatibles, où trouver des randonnées, et les questions fréquentes.</p>
     <a class="btn lnk" href="./">Présentation et questions fréquentes</a>
+    <p class="mute" id="appver" style="margin-bottom:0"></p>
   </div>
