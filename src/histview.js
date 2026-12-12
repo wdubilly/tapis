@@ -9,6 +9,7 @@ import { THEMES } from './themes.js';
 
 export function renderHist() {
   renderGoals();
+  const stopped = ctx.hist.filter(r => !r.done).length; $('hclean').hidden = !stopped; $('hclean').textContent = 'Supprimer les séances arrêtées (' + stopped + ')';
   if (!ctx.hist.length) { $('hbody').innerHTML = '<div class="card"><b>Aucune séance pour l\'instant.</b><p class="mute" style="margin-bottom:0">Chaque séance de plus d\'une minute est enregistrée ici automatiquement, avec sa durée, sa distance, son dénivelé et ses calories.</p></div>'; return; }
   const wk = weekStart(Date.now()), cur = ctx.hist.filter(r => r.at >= wk);
   const weeks = Array.from({length:8}, (_, k) => { const d = new Date(wk); d.setDate(d.getDate() - 7 * (7 - k)); return d.getTime(); });
@@ -60,6 +61,9 @@ export function bindHistory() {
     const b = e.target.closest('button[data-del]'); if (!b) return;
     if (!await ask('Supprimer cette séance de l\'historique ?', 'Supprimer')) return;
     ctx.hist = ctx.hist.filter(r => r.id !== b.dataset.del); saveHist(); renderHist(); };
+  $('hclean').onclick = async () => { const n = ctx.hist.filter(r => !r.done).length;
+    if (!await ask('Supprimer ' + (n > 1 ? 'les ' + n + ' séances arrêtées' : 'la séance arrêtée') + ' de l\'historique ? Les séances terminées sont conservées.', 'Supprimer')) return;
+    ctx.hist = ctx.hist.filter(r => r.done); saveHist(); renderHist(); };
   $('hexp').onclick = () => {
     const rows = [['date', 'parcours', 'terminee', 'duree_s', 'distance_km', 'denivele_m', 'kcal', 'vitesse_moy_kmh', 'vitesse_max_kmh', 'pente_max_pct', 'lest_kg', 'fc_moy', 'fc_max', 'pas'],
       ...ctx.hist.map(r => [new Date(r.at).toLocaleString('sv-SE'), '"' + r.name.replace(/"/g, '""') + '"', r.done ? 1 : 0, r.dur, r.km, r.climb, r.kcal, r.avg, r.maxS, r.maxI, r.load || 0, r.hrAvg || '', r.hrMax || '', r.steps || ''])];

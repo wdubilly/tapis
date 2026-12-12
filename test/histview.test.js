@@ -60,3 +60,10 @@ test('export CSV : en-tête, guillemets doublés, valeurs vides, adresse libér�
 test('graphique : le tracé du cœur se poursuit sur les points consécutifs', async () => {
   await setup(); const svg = new El('', 'svg'); sessChart(svg, {samples: [[0, 3, 0, 100], [10, 4, 5, 105], [20, 4, 5, 0], [30, 4, 5, 110]]}); assert.match(svg.innerHTML, /stroke-dasharray/); assert.match(svg.innerHTML, /d="M[\d.,]+L[\d.,]+M[\d.,]+"/); done();
 });
+test('bouton « Supprimer les séances arrêtées » : visible seulement s\'il y en a, confirmation, séances terminées conservées', async () => {
+  const e = await setup(); bindHistory(); ctx.hist = [sess('a', 1000), sess('b', 2000, {done: false}), sess('c', 3000, {done: false})]; renderHist();
+  assert.equal(e.el('hclean').hidden, false); assert.equal(e.el('hclean').textContent, 'Supprimer les séances arrêtées (2)');
+  let p = e.el('hclean').onclick(); await flush(); assert.match(e.el('dlgt').textContent, /Supprimer les 2 séances arrêtées de/); e.el('dlgno').onclick(); await p; assert.equal(ctx.hist.length, 3);
+  p = e.el('hclean').onclick(); await flush(); e.el('dlgok').onclick(); await p; assert.deepEqual(ctx.hist.map(r => r.id), ['a']); assert.equal(e.el('hclean').hidden, true);
+  ctx.hist.push(sess('d', 4000, {done: false})); renderHist(); p = e.el('hclean').onclick(); await flush(); assert.match(e.el('dlgt').textContent, /Supprimer la séance arrêtée de/); e.el('dlgok').onclick(); await p; assert.equal(ctx.hist.length, 1); done();
+});
