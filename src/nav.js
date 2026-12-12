@@ -8,15 +8,15 @@ import { Pv } from './mapview.js';
 import { renderPlan } from './plan.js';
 import { renderWelcome } from './welcome.js';
 
-let last = 'run'; // écran affiché avant les réglages, pour y revenir
+let last = 'prog'; // écran affiché avant les réglages, pour y revenir (l'appli s'ouvre sur Parcours)
 export const showView = v => {
   if (v !== 'reg') last = v; $('bset').setAttribute('aria-pressed', v === 'reg');
   document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-current', x.dataset.v === v));
   for (const x of ['run', 'prog', 'media', 'hist', 'dev', 'reg']) $('v-' + x).hidden = x !== v;
   if (v === 'media') renderMedia();
   if (v === 'hist') renderHist();
-  if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = true; Pv.hide(); renderPlan(); renderList(); }
-  if (v === 'run') { renderWelcome(); ui(); }
+  if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = true; Pv.hide(); renderWelcome(); renderPlan(); renderList(); }
+  if (v === 'run') ui();
   scrollTo(0, 0);
 };
 export function bindNav() {

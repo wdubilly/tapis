@@ -3,6 +3,7 @@ import { ask } from './dialog.js';
 import { ui } from './display.js';
 import { $ } from './dom.js';
 import { fmt } from './format.js';
+import { showView } from './nav.js';
 import { elapsed, run, stepAt } from './runstate.js';
 import { stopRun } from './session.js';
 import { ctx, load, save } from './store.js';
@@ -14,6 +15,7 @@ export const snap = () => { if (!run.on) return; run.snapAt = Date.now();
 export async function recover() {
   const c = load('tapis.cur', null); if (!c?.prog?.steps?.length) return;
   if (Date.now() - c.at > 12 * 3600e3 || c.acc < 5 || stepAt(c.prog, c.acc) < 0) { localStorage.removeItem('tapis.cur'); return; }
+  showView('run');
   Object.assign(run, Object.fromEntries(SNAP.map(k => [k, c[k]])), {on:true, paused:true, acc:c.acc, t0:Date.now(), lastT:Date.now(), said:new Set(c.said || []), idx:stepAt(c.prog, c.acc)});
   ui();
   const go = await ask('Une séance interrompue a été retrouvée : « ' + c.prog.name + ' », ' + fmt(c.acc) + ' de marche. La reprendre ?', 'Reprendre', 'Enregistrer et terminer');

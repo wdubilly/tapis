@@ -15,11 +15,10 @@ import { bindHrSensor } from './hrsensor.js';
 import { initLog, log } from './log.js';
 import { fillMediaSelects } from './mediaview.js';
 import { initMusic } from './music.js';
-import { bindNav } from './nav.js';
+import { bindNav, showView } from './nav.js';
 import { adaptPlatform } from './platform.js';
 import { renderToday } from './plan.js';
 import { bindShare } from './share.js';
-import { renderWelcome } from './welcome.js';
 import { bindSnapshot, recover } from './snapshot.js';
 import { reloadOnUpdate } from './update.js';
 import { initStore } from './store.js';
@@ -30,7 +29,7 @@ export async function boot() {
   initStore(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
   bindNav(); bindAppearance(); bindShare(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot();
   checkBluetooth(); adaptPlatform(); setConn('', 'Non connecté');
-  fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday(); renderWelcome();
+  fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday(); showView('prog');   // accueil et liste des parcours d'abord
   navigator.storage?.persist?.();
   if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(e => log('Mode hors ligne indisponible :', e.message)); reloadOnUpdate(); }
   recover();

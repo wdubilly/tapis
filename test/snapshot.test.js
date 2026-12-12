@@ -18,7 +18,7 @@ test('recover : une séance trop ancienne, trop courte ou déjà finie est aband
   const e = await setup(); for (const o of [{at: Date.now() - 13 * 3600e3}, {acc: 2}, {acc: 500}]) { saved(e, o); await recover(); assert.equal(e.storage.getItem('tapis.cur'), null); assert.equal(run.on, false); } done();
 });
 test('recover : reprise acceptée, séance en pause', async () => {
-  const e = await setup(); saved(e); const p = recover(); await flush(); assert.match(e.el('dlgt').textContent, /« Test », 01:10 de marche/); e.el('dlgok').onclick(); await p;
+  const e = await setup(); e.el('v-run').hidden = true; saved(e); const p = recover(); await flush(); assert.equal(e.el('v-run').hidden, false); assert.match(e.el('dlgt').textContent, /« Test », 01:10 de marche/); e.el('dlgok').onclick(); await p;
   assert.equal(run.on, true); assert.equal(run.paused, true); assert.equal(run.idx, 1); assert.equal(run.acc, 70); assert.equal(run.said.has('mid'), true); assert.match(e.el('stepnow').innerHTML, /Séance retrouvée/); done();
 });
 test('recover : sans liste d\'annonces, et refus : la séance est enregistrée puis terminée', async () => {
