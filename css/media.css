@@ -11,6 +11,9 @@
 .vwrap.theater .hud b{font-size:clamp(28px,6vw,56px)}.vwrap.theater .hud span{font-size:15px}
 .mbar{display:flex;gap:10px;align-items:center;margin:-2px 0 12px;font-size:14px;color:var(--mute)}
 .mbar input{width:110px;padding:0;border:0;background:none;accent-color:var(--acc)}
+/* titre du morceau au-dessus des boutons (sauf sur la vidéo plein écran, où la barre reste sur une ligne) */
+.mbar{flex-wrap:wrap}.mbar #mnow{order:-1;flex:1 0 100%;min-width:0}
+.vwrap.theater+.mbar{flex-wrap:nowrap}.vwrap.theater+.mbar #mnow{order:0;flex:1 1 auto}
 .mbar button{min-width:44px;padding:0 10px}
 /* en plein écran, le lecteur flotte sous les commandes, lisible sur la carte comme sur la vidéo */
 .vwrap.theater+.mbar{position:fixed;z-index:51;top:60px;left:8px;right:8px;margin:0;padding:4px 6px 4px 4px;border-radius:99px;background:#000b;color:#fff;backdrop-filter:blur(4px);transition:opacity .6s}

@@ -51,7 +51,7 @@ export const M = {
     o.type = 'sawtooth'; o.frequency.value = b % 4 === 3 ? root * 1.5 : root; f.type = 'lowpass'; f.frequency.value = 400; o.connect(f); env(f, .25, spb * .8); o.start(t); o.stop(t + spb);
     if (b % 2 === 0) { const a = c.createOscillator(); a.type = 'triangle'; a.frequency.value = root * 4 * [1, 1.2, 1.5, 2][(b / 2) % 4]; env(a, .06, spb * 1.5); a.start(t); a.stop(t + spb * 1.6); }
   },
-  // morceaux : tempo ajusté à la cadence (×0,8 à ×1,25), hauteur du son conservée
+  // morceaux : vitesse normale ; tempo ajusté à la cadence (×0,8 à ×1,25, hauteur conservée) seulement si on l'a choisi (Médias)
   async playMine(fresh) {
     const ts = tracks(this.mode); if (!ts.length) return;
     if (fresh || !this.list.length) { this.list = ts.map(m => m.id).sort(() => Math.random() - .5); this.idx = 0; }
@@ -65,7 +65,7 @@ export const M = {
     if (this.playing && !run.paused && !this.held) a.play().catch(e => log('Musique :', e.message));
   },
   skip() { if (songs(this.mode) && this.playing) { this.idx++; this.playMine(false); } },
-  rate() { const bpm = this.cur?.bpm; if (!bpm) return 1; const c = cadence();
+  rate() { const bpm = this.cur?.bpm; if (!bpm || !set.mtempo) return 1; const c = cadence();
     // on cale le morceau sur la cadence, ou sur sa moitié / son double, en choisissant le facteur le plus proche de 1
     const best = [.5, 1, 2].map(k => c / (bpm * k)).reduce((a, r) => Math.abs(Math.log(r)) < Math.abs(Math.log(a)) ? r : a);
     return Math.min(1.25, Math.max(.8, best)); },
@@ -76,7 +76,7 @@ export const M = {
   barTick() { if (this.mode === 'off') { $('mnow').textContent = t('Pas de musique · touche ♪ pour en choisir'); return; } const c = t('{n} pas/min', {n: Math.round(cadence())});
     $('mnow').textContent = (this.mode === 'beat' ? '♪ ' + t('Rythme intégré') + ' · ' + c
       : this.mode === 'lib' && this.aud.error ? '♪ ' + t('Musiques de Treadtrek') + ' · ' + t('pas de réseau')
-      : this.cur && this.playing ? '♪ ' + this.cur.name + ' · ' + (this.cur.bpm ? this.cur.bpm + ' BPM ×' + this.aud.playbackRate.toLocaleString(L.loc, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' → ' + c : t('tempo inconnu'))
+      : this.cur && this.playing ? '♪ ' + this.cur.name + ' · ' + (!set.mtempo ? this.cur.bpm ? this.cur.bpm + ' BPM' : c : this.cur.bpm ? this.cur.bpm + ' BPM ×' + this.aud.playbackRate.toLocaleString(L.loc, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' → ' + c : t('tempo inconnu'))
       : '♪ ' + (this.mode === 'lib' ? t('Musiques de Treadtrek') : t('Mes musiques')) + ' · ' + c) + (this.held ? ' · ' + t('en pause') : ''); },
 };
 // musique jamais choisie : musiques de Treadtrek

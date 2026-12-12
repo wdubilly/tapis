@@ -19,8 +19,8 @@ export const EN_VIEWS = {
   'Copier': 'Copy', 'Effacer': 'Clear', 'Exporter (CSV)': 'Export (CSV)',
   // Médias
   'Balade en forêt': 'Forest walk', 'Mes musiques': 'My music',
-  'Ajoute des fichiers audio depuis ton téléphone. L\'appli détecte leur tempo et ajuste leur vitesse à ta cadence de pas, sans changer la hauteur du son. Les morceaux entre 90 et 130 BPM donnent le meilleur résultat.':
-    'Add audio files from your phone. The app detects their tempo and adjusts their speed to your step cadence, without changing the pitch. Tracks between 90 and 130 BPM work best.',
+  'Ajoute des fichiers audio depuis ton téléphone. Ils sont lus à leur vitesse normale.': 'Add audio files from your phone. They play at their normal speed.',
+  'Caler le tempo des morceaux sur ma cadence de pas (×0,8 à ×1,25 : le son peut être déformé)': 'Match the tracks\' tempo to my step cadence (×0.8 to ×1.25: the sound may be distorted)',
   'Ajouter des musiques': 'Add music', 'Musiques de Treadtrek (12)': 'Treadtrek music (12)',
   'Composées par Wilydoob. Un morceau n\'est téléchargé que si tu l\'ajoutes, puis il reste sur ce téléphone.': 'Composed by Wilydoob. A track is downloaded only when you add it, then it stays on this phone.',
   'Mes vidéos de parcours': 'My route videos',

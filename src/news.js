@@ -7,6 +7,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['1.1.3', ['Musiques lues à leur vitesse normale. Pour caler leur tempo sur tes pas : case à cocher dans Médias.', 'Titre du morceau au-dessus des boutons du lecteur.']],
   ['1.1.2', ['Écran de séance remis d\'aplomb : grand compte à rebours de l\'étape, boutons − et + plus larges, barre des étapes visible.']],
   ['1.1.1', ['Langue et unités dans leur propre carte, en haut des Réglages.', 'Le lien vers la présentation marche aussi depuis l\'appli installée.']],
   ['1.1.0', ['Cet encadré « Quoi de neuf » après chaque mise à jour.']],

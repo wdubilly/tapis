@@ -117,6 +117,8 @@ export const EN_APP = {
   'Langue et unités dans leur propre carte, en haut des Réglages.': 'Language and units in their own card, at the top of Settings.',
   'Le lien vers la présentation marche aussi depuis l\'appli installée.': 'The link to the overview page now also works from the installed app.',
   'Écran de séance remis d\'aplomb : grand compte à rebours de l\'étape, boutons − et + plus larges, barre des étapes visible.': 'Session screen fixed: large step countdown, wider − and + buttons, step bar visible again.',
+  'Musiques lues à leur vitesse normale. Pour caler leur tempo sur tes pas : case à cocher dans Médias.': 'Music plays at its normal speed. To match its tempo to your steps: checkbox in Media.',
+  'Titre du morceau au-dessus des boutons du lecteur.': 'Track title above the player buttons.',
   'Quoi de neuf dans la version {v}': 'What\'s new in version {v}', 'OK, compris': 'OK, got it',
   'Cet encadré « Quoi de neuf » après chaque mise à jour.': 'This “What\'s new” box after each update.',
   'Mentions légales, confidentialité et page de contact : Réglages, carte Aide.': 'Legal notice, privacy and contact page: Settings, Help card.',

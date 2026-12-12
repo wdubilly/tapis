@@ -53,7 +53,8 @@ test('suppression d\'un média : confirmation, parcours détachés, fichier effa
   ctx.media = [{id: 'b', type: 'audio', name: 'B'}]; const del = DB.del; DB.del = () => Promise.reject(new Error('x')); p = click(e.el('mlist'), 'b'); await flush(); e.el('dlgok').onclick(); await p; await flush(); DB.del = del; assert.equal(ctx.media.length, 0); done();
 });
 test('choix de la musique : hors séance, en séance, en pause', async () => {
-  const e = await init(); ctx.media = [{id: 'a', type: 'audio', name: 'A', bpm: 100}]; e.el('msel').onchange({target: {value: 'beat'}}); assert.equal(M.mode, 'beat'); assert.equal(set.music, 'beat'); assert.equal(M.playing, false);
+  const e = await init(); set.mtempo = false; assert.equal(e.el('mtempo').checked, false); e.el('mtempo').onchange({target: {checked: true}}); assert.equal(set.mtempo, true); set.mtempo = false;
+  ctx.media = [{id: 'a', type: 'audio', name: 'A', bpm: 100}]; e.el('msel').onchange({target: {value: 'beat'}}); assert.equal(M.mode, 'beat'); assert.equal(set.music, 'beat'); assert.equal(M.playing, false);
   useProg(e); await begin(e); e.el('msel').onchange({target: {value: 'beat'}}); assert.equal(M.playing, true); run.paused = true; e.el('msel').onchange({target: {value: 'beat'}}); assert.equal(M.timer, null); M.stop(); done();
 });
 test('choix de la vidéo, volume, titre suivant', async () => {
