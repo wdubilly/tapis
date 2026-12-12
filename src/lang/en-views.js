@@ -31,6 +31,7 @@ export const EN_VIEWS = {
   'Musiques et vidéos restent sur ce téléphone, dans le navigateur. Les vidéos YouTube sont lues avec le lecteur officiel ; certaines interdisent la lecture intégrée.':
     'Music and videos stay on this phone, in the browser. YouTube videos play in the official player; some do not allow embedded playback.',
   // Parcours
+  'Lancer un parcours': 'Start a route', '← Retour': '← Back',
   'Que veux-tu faire ?': 'What would you like to do?', 'Randonnée sur carte': 'Hike on a map',
   'Importe une vraie randonnée (GPX) : tu marches sur une carte en relief, la pente du tapis suit le terrain.': 'Import a real hike (GPX): you walk on a 3D map, and the treadmill incline follows the terrain.',
   'Importer un GPX': 'Import a GPX', 'Essayer un parcours d\'exemple (7)': 'Try a sample route (7)',

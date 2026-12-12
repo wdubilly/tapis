@@ -7,7 +7,11 @@ import { caption, scene } from './scene.js';
 import { ctx, set } from './store.js';
 import { inSpd, sU } from './units.js';
 
+// écran Parcours : l'accueil (tuiles) ou la liste « Mes parcours » (#parcours/mes-parcours)
+export const LIB = 'mes-parcours';
+export const showLib = on => { $('phome').hidden = on; $('plib').hidden = !on; };
 export function renderList() {
+  const n = ctx.progs.length; $('plibn').textContent = t(n === 1 ? '1 parcours enregistré : randonnées sur carte, séances générées et les tiens.' : '{n} parcours enregistrés : randonnées sur carte, séances générées et les tiens.', {n});
   $('plist').innerHTML = ctx.progs.map(p => '<div class="card pitem"><div class="scene sm"><svg data-p="' + esc(p.id) + '" aria-hidden="true"></svg><div class="cap"></div>' +
     (p.route ? '<span class="badge">' + t('Carte') + '</span>' : '') + '</div>' +
     '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">' + t('Choisir') + '</button><button data-e="' + esc(p.id) + '">' + t('Modifier') + '</button>' + (p.route ? '<button data-d="' + esc(p.id) + '">' + t('Supprimer') + '</button>' : '') + '</div></div>').join('');
@@ -41,6 +45,7 @@ export function editSummary() { if (!ctx.edit) return; ctx.edit.name = $('pname'
   sess(s => s.setItem(DRAFT, JSON.stringify(ctx.edit))); }
 // adresse #parcours/modifier/<id> : brouillon de ce parcours s'il existe, sinon le parcours enregistré ; introuvable : la liste
 export function reopenEdit(sub) {
+  if (sub === LIB) return showLib(true);
   const id = decodeURIComponent(sub.replace(/^modifier\//, '')), d = draft(), p = d?.id === id ? d : ctx.progs.find(x => x.id === id);
   if (p && sub.startsWith('modifier/')) openEdit(p); else toUrl('prog', true);
 }

@@ -4,7 +4,8 @@ import { bindGpx } from './bind-gpx.js';
 import { ask } from './dialog.js';
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
-import { closeEdit, drawList, editSummary, openEdit, renderList, renderSteps } from './editor.js';
+import { LIB, closeEdit, drawList, editSummary, openEdit, renderList, renderSteps, showLib } from './editor.js';
+import { leaveSub, toUrl } from './router.js';
 import { genProg } from './generator.js';
 import { t } from './i18n.js';
 import { Pv } from './mapview.js';
@@ -60,6 +61,9 @@ export function bindEditor() {
   // générateur, GPX, plan
   $('pgenb').onclick = () => { $('pgen').hidden = false; $('pgpx').hidden = $('pmapc').hidden = true; Pv.hide(); $('pgen').scrollIntoView({block:'nearest'}); };
   $('gno').onclick = () => $('pgen').hidden = true;
+  // tuile « Lancer un parcours » : la liste, avec sa propre adresse (le retour arrière du téléphone revient aux tuiles)
+  $('plibt').onclick = () => { toUrl('prog', false, LIB); showLib(true); scrollTo(0, 0); };
+  $('plibback').onclick = () => { showLib(false); leaveSub('prog'); };
   $('tplan').onclick = () => { $('plan').hidden = false; $('plan').scrollIntoView({block:'nearest'}); };
   $('ggo').onclick = () => { const m = Math.min(180, Math.max(10, Math.round(+$('gmin').value || 40))); $('pgen').hidden = true;
     openEdit(genProg(m, +$('glvl').value, $('gtype').value)); };
