@@ -23,7 +23,7 @@ test('assemblage : le service worker ne garde hors ligne que des fichiers prése
   assert.match(sw, /const C = 'tapis-v\d+\.\d+\.\d+'/);
 });
 test('assemblage : présentation, parcours d\'exemple, manifeste et référencement présents', () => {
-  for (const f of ['index.html', 'en/index.html', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'og.png', 'gpx/vidauban-chateauneuf.gpx', 'music/sluv.mp3', 'views/run.html', 'img/ecran-carte.jpg'])
+  for (const f of ['index.html', 'en/index.html', 'legal.html', 'en/legal.html', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'og.png', 'gpx/vidauban-chateauneuf.gpx', 'music/sluv.mp3', 'views/run.html', 'img/ecran-carte.jpg'])
     assert.ok(existsSync(join(out, f)), f);
   rmSync(join(out, '..'), {recursive: true, force: true});
 });

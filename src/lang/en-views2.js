@@ -28,6 +28,8 @@ export const EN_VIEWS2 = {
   'Aide': 'Help',
   'Ce que fait l\'appli, les tapis et appareils compatibles, où trouver des randonnées, et les questions fréquentes.':
     'What the app does, compatible treadmills and devices, where to find hikes, and frequently asked questions.',
+  'Mentions légales et confidentialité': 'Legal notice and privacy',
+  'Les vidéos YouTube sont lues en mode sans cookie (youtube-nocookie.com) ; YouTube reçoit l\'adresse IP de l\'appareil.': 'YouTube videos play in privacy-enhanced mode (youtube-nocookie.com); YouTube receives the device\'s IP address.',
   'Présentation et questions fréquentes': 'Overview and FAQ',
   // Séance
   'Moins vite': 'Slower', 'Plus vite': 'Faster', 'Moins de pente': 'Less incline', 'Plus de pente': 'More incline', 'Démarrer ou pause': 'Start or pause', 'Stop': 'Stop',
