@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
-import { renderMedia, fillMediaSelects, LIB, busy } from '../src/mediaview.js';
+import { renderMedia, fillMediaSelects, busy } from '../src/mediaview.js';
+import { LIB } from '../src/music.js';
 import { M } from '../src/music.js';
 import { Vd } from '../src/video.js';
 import { ctx, set } from '../src/store.js';
@@ -20,7 +21,7 @@ test('renderMedia : listes vides', async () => {
 });
 test('fillMediaSelects : choix de musique et de vidéo, mode « mes musiques » sans titre repasse à off', async () => {
   const e = await setup(); init(); M.mode = 'mine'; ctx.progs = [{...mkProg(), video: 'v1'}]; set.prog = 't'; fillMediaSelects();
-  assert.match(e.el('msel').innerHTML, /Mes musiques \(3\)/); assert.doesNotMatch(e.el('msel').innerHTML, /disabled/); assert.equal(e.el('msel').value, 'mine'); assert.equal(e.el('vsel').value, 'v1'); assert.match(e.el('vsel').innerHTML, /Relief illustré/);
+  assert.match(e.el('msel').innerHTML, /Mes musiques \(3\)/); assert.match(e.el('msel').innerHTML, /<option value="lib">Musiques de Treadtrek/); assert.doesNotMatch(e.el('msel').innerHTML, /disabled/); assert.equal(e.el('msel').value, 'mine'); assert.equal(e.el('vsel').value, 'v1'); assert.match(e.el('vsel').innerHTML, /Relief illustré/);
   ctx.media = []; ctx.progs = [{...mkProg(), video: 'zz'}]; fillMediaSelects(); assert.equal(M.mode, 'off'); assert.match(e.el('msel').innerHTML, /disabled/); assert.equal(e.el('vsel').value, ''); done();
 });
 test('musiques de Treadtrek : ajoutées cochées, en cours « téléchargement… », « Tout ajouter » tant qu\'il en manque', async () => {

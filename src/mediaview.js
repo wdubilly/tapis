@@ -1,16 +1,11 @@
 // Onglet Médias : listes de musiques et de vidéos.
 import { $ } from './dom.js';
 import { esc } from './format.js';
-import { M } from './music.js';
+import { LIB, M } from './music.js';
 import { curProg } from './runstate.js';
 import { ctx } from './store.js';
 import { Vd } from './video.js';
 
-// musiques de Treadtrek (dossier music/) : fichier, titre, durée ; busy = en cours de téléchargement
-export const LIB = [['sluv.mp3', 'Sluv', '7:38'], ['this-is-not-live.mp3', 'This Is Not Live', '1:55'], ['bot-rock.mp3', 'Bot Rock', '3:16'],
-  ['wilydoob-it-1.mp3', 'Wilydoob It, partie 1', '2:59'], ['wilydoob-it-2.mp3', 'Wilydoob It, partie 2', '3:36'], ['i-say-good.mp3', 'I Say Good', '3:49'],
-  ['is-soloves.mp3', 'ISSoloves', '4:08'], ['tav-light.mp3', 'Tav Light', '3:37'], ['was-summer.mp3', 'Was Summer', '5:15'],
-  ['4-tweetsa.mp3', '4 Tweetsa', '4:47'], ['like-crooking.mp3', 'Like Crooking', '4:50'], ['image-piano.mp3', 'Image Piano', '10:28']];
 export const busy = new Set();
 const has = f => ctx.media.some(m => m.lib === f);
 function renderLib() {
@@ -32,7 +27,7 @@ export function renderMedia() {
 export function fillMediaSelects() {
   const n = ctx.media.filter(m => m.type === 'audio').length;
   if (M.mode === 'mine' && !n) M.mode = 'off';
-  $('msel').innerHTML = '<option value="off">Aucune</option><option value="beat">Rythme intégré (suit tes pas)</option><option value="mine"' + (n ? '' : ' disabled') + '>Mes musiques (' + n + ')</option>';
+  $('msel').innerHTML = '<option value="off">Aucune</option><option value="lib">Musiques de Treadtrek</option><option value="beat">Rythme intégré (suit tes pas)</option><option value="mine"' + (n ? '' : ' disabled') + '>Mes musiques (' + n + ')</option>';
   $('msel').value = M.mode;
   const p = curProg(), vs = ctx.media.filter(m => m.type !== 'audio');
   $('vsel').innerHTML = '<option value="">Relief illustré</option>' + vs.map(m => '<option value="' + esc(m.id) + '">' + esc(m.name) + '</option>').join('');

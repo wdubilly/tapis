@@ -6,8 +6,8 @@ import { $ } from './dom.js';
 import { newId } from './format.js';
 import { log } from './log.js';
 import { DB } from './mediadb.js';
-import { LIB, busy, renderMedia } from './mediaview.js';
-import { M } from './music.js';
+import { busy, renderMedia } from './mediaview.js';
+import { LIB, M } from './music.js';
 import { curProg, run } from './runstate.js';
 import { ctx, saveMedia, saveProgs, saveSet, set } from './store.js';
 import { Vd } from './video.js';
@@ -59,8 +59,8 @@ export function bindMedia() {
   }
   const mode = v => { M.mode = v; set.music = v; saveSet(); $('msel').value = v; if (run.on) { M.prime(); M.start(); if (run.paused) M.pause(); } else M.bar(); };
   $('msel').onchange = e => mode(e.target.value);
-  // ♪ du lecteur : aucune → rythme intégré → mes musiques (s'il y en a) → aucune
-  $('mmode').onclick = () => { const mine = ctx.media.some(m => m.type === 'audio'); mode({off:'beat', beat:mine ? 'mine' : 'off'}[M.mode] || 'off'); };
+  // ♪ du lecteur : aucune → musiques de Treadtrek → rythme intégré → mes musiques (s'il y en a) → aucune
+  $('mmode').onclick = () => { const mine = ctx.media.some(m => m.type === 'audio'); mode({off:'lib', lib:'beat', beat:mine ? 'mine' : 'off'}[M.mode] || 'off'); };
   $('mplay').onclick = () => M.hold();
   $('vsel').onchange = e => { const p = curProg(); if (!p) return; if (e.target.value) p.video = e.target.value; else delete p.video; saveProgs(); Vd.load(p); ui(); };
   $('mvol').oninput = e => { M.vol = +e.target.value; set.mvol = M.vol; saveSet(); M.apply(); };

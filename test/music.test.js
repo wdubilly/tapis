@@ -2,7 +2,7 @@ import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, tick, done, flush } from './helpers/setup.js';
 import { useProg, begin } from './helpers/prog.js';
-import { M, cadence, initMusic } from '../src/music.js';
+import { M, LIB, cadence, initMusic } from '../src/music.js';
 import { PAUSE } from '../src/dom.js';
 import { DB } from '../src/mediadb.js';
 import { ctx, set } from '../src/store.js';
@@ -17,7 +17,7 @@ test('cadence : consigne de la séance, vitesse mesurée, parcours prévu, valeu
   useProg(e); await begin(e); run.s = 4; const c1 = cadence(); live.speed = 6; const c2 = cadence(); assert.ok(c2 > c1); run.paused = true; assert.ok(Math.abs(cadence() - c1) < 1); done();
 });
 test('initMusic : volume et mode enregistrés, ou valeurs par défaut', async () => {
-  await setup(); reset(); set.mvol = undefined; set.music = undefined; initMusic(); assert.equal(M.vol, .7); assert.equal(M.mode, 'off'); set.mvol = .2; set.music = 'beat'; initMusic(); assert.equal(M.vol, .2); assert.equal(M.mode, 'beat'); done();
+  await setup(); reset(); set.mvol = undefined; set.music = undefined; initMusic(); assert.equal(M.vol, .7); assert.equal(M.mode, 'lib'); set.mvol = .2; set.music = 'beat'; initMusic(); assert.equal(M.vol, .2); assert.equal(M.mode, 'beat'); done();
 });
 test('prime : crée le contexte audio une seule fois ; une erreur est journalisée', async () => {
   await setup(); reset(); M.prime(); const c = M.ctx; M.prime(); assert.equal(M.ctx, c); assert.ok(c.resumed); assert.ok(M.gain && M.src);
@@ -71,4 +71,12 @@ test('fin de morceau : passe au suivant', async () => {
 });
 test('prime : contexte audio « webkit » si AudioContext est absent', async () => {
   await setup(); reset(); const A = globalThis.AudioContext; globalThis.webkitAudioContext = A; globalThis.AudioContext = undefined; M.prime(); assert.ok(M.ctx); globalThis.AudioContext = A; delete globalThis.webkitAudioContext; done();
+});
+test('musiques de Treadtrek : lues depuis le site, tempo connu d\'avance, suivant, pas de réseau', async () => {
+  const e = await setup(); reset(); ctx.media = []; M.mode = 'lib'; run.paused = false; M.start(); await flush();
+  assert.match(M.aud.src, /^music\/.+\.mp3$/); assert.ok(M.cur.bpm > 0); assert.equal(M.list.length, LIB.length); assert.equal(e.el('mnext').hidden, false);
+  assert.match(e.el('mnow').textContent, new RegExp('♪ ' + M.cur.name.replace(/[,]/g, '.') + ' · ' + M.cur.bpm + ' BPM'));
+  const first = M.cur; M.skip(); await flush(); assert.notEqual(M.cur, first);
+  M.aud.error = {code: 2}; M.barTick(); assert.equal(e.el('mnow').textContent, '♪ Musiques de Treadtrek · pas de réseau'); M.aud.error = null;
+  M.cur = null; M.barTick(); assert.match(e.el('mnow').textContent, /^♪ Musiques de Treadtrek · \d+ pas\/min$/); M.stop(); done();
 });
