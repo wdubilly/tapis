@@ -1,12 +1,17 @@
-  <div class="card rmenu" id="rmenu">
+  <div id="rmenu">
+  <div class="card rmenu">
     <button data-rp="profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span><b>Profil</b><small id="rs-profil"></small></span><i aria-hidden="true">›</i></button>
     <button data-rp="coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span><b>Coach et séance</b><small id="rs-coach"></small></span><i aria-hidden="true">›</i></button>
     <button data-rp="tapis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span><b>Tapis et sécurité</b><small id="rs-tapis"></small></span><i aria-hidden="true">›</i></button>
     <button data-rp="affichage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span><b>Langue et apparence</b><small id="rs-affichage"></small></span><i aria-hidden="true">›</i></button>
     <button data-rp="donnees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span><b>Mes données</b><small id="rs-donnees"></small></span><i aria-hidden="true">›</i></button>
-    <button data-rp="aide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span><b>Aide et à propos</b><small id="rs-aide"></small></span><i aria-hidden="true">›</i></button>
   </div>
-  <p class="mute rver" id="appver"></p>
+  <div class="card rmenu">
+    <button id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span><b>Partager Treadtrek</b><small id="shappmsg">Envoie le lien à un proche : rien à installer</small></span></button>
+    <button data-rp="aide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span><b>Aide</b><small id="rs-aide"></small></span><i aria-hidden="true">›</i></button>
+    <button data-rp="apropos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span><b>À propos</b><small id="rs-apropos"></small></span><i aria-hidden="true">›</i></button>
+  </div>
+  </div>
   <div class="rpage" id="rp-profil" hidden>
     <div class="libh"><button data-rback>← Réglages</button><h2>Profil</h2></div>
   <div class="card">
@@ -84,18 +89,18 @@
   </div>
   </div>
   <div class="rpage" id="rp-aide" hidden>
-    <div class="libh"><button data-rback>← Réglages</button><h2>Aide et à propos</h2></div>
+    <div class="libh"><button data-rback>← Réglages</button><h2>Aide</h2></div>
   <div class="card">
-    <h3>Aide</h3>
     <p class="mute" style="margin-top:0">Ce que fait l'appli, les tapis et appareils compatibles, où trouver des randonnées, et les questions fréquentes.</p>
     <a class="btn lnk" id="lkpres" href="./?site">Présentation et questions fréquentes</a>
     <a class="btn lnk" id="lkcontact" href="contact.html">Contact et collaboration</a>
-    <a class="btn lnk" id="lklegal" href="legal.html">Mentions légales et confidentialité</a>
   </div>
+  </div>
+  <div class="rpage" id="rp-apropos" hidden>
+    <div class="libh"><button data-rback>← Réglages</button><h2>À propos</h2></div>
   <div class="card">
-    <h3>Partager l'appli</h3>
-    <p class="mute">Envoie le lien de l'appli à un proche : il l'ouvre dans son navigateur, sans rien installer.</p>
-    <button class="pri" id="shareapp">Partager l'appli</button>
-    <p class="mute" id="shappmsg"></p>
+    <p style="margin-top:0" id="appver"></p>
+    <p class="mute">Gratuit, sans publicité et sans compte : tes séances, parcours et réglages restent sur ton téléphone.</p>
+    <a class="btn lnk" id="lklegal" href="legal.html">Mentions légales et confidentialité</a>
   </div>
   </div>

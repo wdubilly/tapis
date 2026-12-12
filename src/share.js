@@ -12,6 +12,6 @@ export async function shareApp() {
     if (!navigator.share) throw new Error('partage non géré');
     await navigator.share({title: 'Treadtrek', text: t('De vraies randonnées sur ton tapis de marche, piloté en Bluetooth : Treadtrek.'), url});
   } catch (e) { if (e.name !== 'AbortError') msg = await copy(url); }
-  $('shappmsg').textContent = msg;
+  if (msg) $('shappmsg').textContent = msg;   // sinon (partagé, ou annulé) la ligne du menu garde son texte
 }
 export const bindShare = () => { $('shareapp').onclick = shareApp; };
