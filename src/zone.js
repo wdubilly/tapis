@@ -12,8 +12,8 @@ export const hrMax = () => set.hrmax > 0 ? +set.hrmax : set.age > 0 ? Math.round
 export const ZONES = {z1:[.5, .6, 'Zone 1 · récupération'], z2:[.6, .7, 'Zone 2 · endurance'], z3:[.7, .8, 'Zone 3 · tempo']};
 export const zoneRange = z => z === 'perso' ? (set.zlo > 0 && +set.zhi > +set.zlo ? [+set.zlo, +set.zhi] : null)
   : ZONES[z] && hrMax() ? [Math.round(hrMax() * ZONES[z][0]), Math.round(hrMax() * ZONES[z][1])] : null;
-// l'échauffement (1re étape) et le retour au calme (dernière) ne sont pas régulés
-export const regulated = (p, k) => !!run.zr && (p.steps.length < 3 || (k > 0 && k < p.steps.length - 1));
+// l'échauffement (1re étape, ou les p.wu premières d'une randonnée) et le retour au calme (dernière) ne sont pas régulés
+export const regulated = (p, k) => !!run.zr && (p.steps.length < 3 || (k >= (p.wu || 1) && k < p.steps.length - 1));
 export const tgtOf = (p, k) => { const st = p.steps[k]; return regulated(p, k) ? [st.s + run.zs, st.i + run.zi] : [st.s, st.i]; };
 export function zoneCtl(p, k, t) {
   if (!regulated(p, k) || t < run.nextZ) return;

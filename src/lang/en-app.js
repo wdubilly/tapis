@@ -125,6 +125,7 @@ export const EN_APP = {
   '1 parcours enregistré : randonnées sur carte, séances générées et les tiens.': '1 saved route: map hikes, generated sessions and your own.',
   '{n} parcours enregistrés : randonnées sur carte, séances générées et les tiens.': '{n} saved routes: map hikes, generated sessions and your own.',
   'Écran Parcours allégé : tes parcours enregistrés s\'ouvrent avec la tuile « Lancer un parcours ».': 'Simpler Routes screen: your saved routes open from the “Start a route” tile.',
+  'Randonnées sur carte : départ immédiat sur le sentier, les 3 premières minutes en douceur pour s\'échauffer. Tes randonnées enregistrées sont converties.': 'Map hikes: you set off on the trail right away, with the first 3 minutes easy to warm up. Your saved hikes are converted.',
   'Quoi de neuf dans la version {v}': 'What\'s new in version {v}', 'OK, compris': 'OK, got it',
   'Cet encadré « Quoi de neuf » après chaque mise à jour.': 'This “What\'s new” box after each update.',
   'Mentions légales, confidentialité et page de contact : Réglages, carte Aide.': 'Legal notice, privacy and contact page: Settings, Help card.',

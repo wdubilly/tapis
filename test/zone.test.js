@@ -20,7 +20,8 @@ test('zones : pourcentages de la FC max, ou zone perso valide', async () => {
 });
 test('regulated : ni échauffement ni retour au calme', async () => {
   await setup(); assert.equal(regulated(prog, 1), false); arm();
-  assert.equal(regulated(prog, 0), false); assert.equal(regulated(prog, 1), true); assert.equal(regulated(prog, 3), false); assert.equal(regulated({steps: [{}, {}]}, 0), true); done();
+  assert.equal(regulated(prog, 0), false); assert.equal(regulated(prog, 1), true); assert.equal(regulated(prog, 3), false); assert.equal(regulated({steps: [{}, {}]}, 0), true);
+  const w = {wu: 2, steps: [{}, {}, {}, {}]}; assert.equal(regulated(w, 1), false); assert.equal(regulated(w, 2), true); done();
 });
 test('tgtOf ajoute la correction seulement sur les étapes régulées', async () => {
   await setup(); arm(); run.zs = .4; run.zi = 2; assert.deepEqual(tgtOf(prog, 1), [4.4, 7]); assert.deepEqual(tgtOf(prog, 0), [3, 0]); done();

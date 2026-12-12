@@ -36,6 +36,7 @@ test('style : satellite, relief 3D, ombrage et ciel', () => {
 });
 test('progress : échauffement et retour au calme sur place, étapes pondérées par la vitesse', () => {
   const p = prog(); assert.equal(progress(p, 0), 0); assert.equal(progress(p, 60), 0); assert.equal(progress(p, 110), .25); assert.equal(progress(p, 160), .5); assert.equal(progress(p, 300), 1);
+  const w = {...p, wu: 1}; assert.equal(progress(w, 0), 0); assert.ok(progress(w, 60) > 0); assert.equal(progress(w, 300), 1);   // échauffement sur le sentier
   assert.equal(progress({steps: [{d: 100, s: 2}, {d: 100, s: 6}]}, 100), .25); assert.equal(progress({steps: [{d: 60, s: 0}]}, 30), 0);
 });
 test('load : carte créée une fois, ancienne carte retirée, pas de carte sans tracé', async () => {
