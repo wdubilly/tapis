@@ -7,7 +7,7 @@ import { M, songs, tracks } from './music.js';
 import { PL } from './playlists.js';
 import { ctx } from './store.js';
 
-const MODES = () => [['off', t('Aucune')], ...Object.entries(PL).map(([k, p]) => [k, p.name]), ['mine', t('Mes musiques')], ['beat', t('Rythme intégré')]];
+const MODES = () => [['off', t('Aucune')], ...Object.entries(PL).map(([k, p]) => [k, p.name]), ['mix', t('Aléatoire')], ['mine', t('Mes musiques')], ['beat', t('Rythme intégré')]];
 export function renderPanel() {
   if ($('mpanel').hidden) return;
   const mine = ctx.media.some(m => m.type === 'audio'), now = M.playing ? M.cur?.id : M.want;   // avant le départ : le morceau choisi pour commencer

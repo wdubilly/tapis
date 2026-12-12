@@ -7,7 +7,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
-  ['1.2.0', ['Nouvelle playlist Boom bap par Dr Wil et ses invités (16 morceaux), à côté de la Trip hop de Wilydoob.', 'Pendant la séance, la touche ♪ ouvre la liste de lecture : choisis la playlist et le morceau. Bouton « morceau précédent ».', 'Dans Médias, ajoute à ta playlist les morceaux de Treadtrek que tu préfères.']],
+  ['1.2.0', ['Nouvelle playlist Boom bap par Drwil (16 morceaux), à côté de la Trip hop de Masta YoYo & Drwil. Ou Aléatoire, qui pioche dans toutes les playlists et dans tes musiques.', 'Pendant la séance, la touche ♪ ouvre la liste de lecture : choisis la playlist et le morceau. Bouton « morceau précédent ».', 'Dans Médias, ajoute à ta playlist les morceaux de Treadtrek que tu préfères.']],
   ['1.1.12', ['Langue et apparence ont chacune leur rubrique dans les réglages.']],
   ['1.1.11', ['Présentation et contact ont chacun leur entrée dans les réglages.']],
   ['1.1.10', ['Le partage et l\'aide ont leur propre entrée dans les réglages ; la version et les mentions légales sont dans « À propos ».']],

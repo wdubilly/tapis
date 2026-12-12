@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done, flush } from './helpers/setup.js';
-import { M } from '../src/music.js';
+import { M, songs, tracks } from '../src/music.js';
 import { bindPanel, renderPanel } from '../src/musicpanel.js';
 import { PL } from '../src/playlists.js';
 import { DB } from '../src/mediadb.js';
@@ -42,4 +42,11 @@ test('prev : morceau précédent, en boucle ; sans effet hors lecture', async ()
   await setup(); reset(); M.mode = 'lib'; M.prev(); assert.equal(M.cur, null); M.start(); await flush(); const n = PL.lib.tracks.length, first = M.cur.id;
   M.prev(); await flush(); assert.equal(M.idx, n - 1); assert.notEqual(M.cur.id, first); M.skip(); await flush(); assert.equal(M.cur.id, first);
   assert.equal(M.list.length, n); M.stop(); done();
+});
+test('aléatoire : pioche dans toutes les playlists et mes musiques, sans doublon des morceaux de Treadtrek', async () => {
+  const e = await setup(); reset(); await DB.put('p', new Blob(['x']));
+  ctx.media = [{id: 'p', type: 'audio', name: 'Perso', bpm: 90}, {id: 'c', type: 'audio', name: 'Sluv', bpm: 104, lib: 'sluv.mp3'}, {id: 'v', type: 'video', name: 'Film'}];
+  const all = tracks('mix'); assert.equal(all.length, PL.lib.tracks.length + PL.boom.tracks.length + 1); assert.ok(all.some(m => m.id === 'p')); assert.ok(!all.some(m => m.id === 'c'));
+  assert.equal(songs('mix'), true); M.mode = 'mix'; M.start(); await flush(); assert.equal(M.list.length, all.length); M.cur = null; M.barTick(); assert.match(e.el('mnow').textContent, /^♪ Aléatoire · /);
+  e.el('mpanel').hidden = false; renderPanel(); assert.match(e.el('mpchips').innerHTML, /data-pm="mix" aria-pressed="true">Aléatoire/); assert.match(e.el('mptracks').innerHTML, /Ace feat. Drw/); M.stop(); done();
 });

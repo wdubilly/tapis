@@ -133,7 +133,7 @@ export const EN_APP = {
   'Réglages rangés par rubrique : profil, coach et séance, tapis, langue et apparence, données, aide. Nouvelle icône d\'engrenage.': 'Settings organised by topic: profile, coach and session, treadmill, language and appearance, data, help. New gear icon.',
   'Présentation et contact ont chacun leur entrée dans les réglages.': 'Presentation and contact each have their own entry in Settings.',
   'Langue et apparence ont chacune leur rubrique dans les réglages.': 'Language and appearance each have their own section in Settings.',
-  'Nouvelle playlist Boom bap par Dr Wil et ses invités (16 morceaux), à côté de la Trip hop de Wilydoob.': 'New Boom bap playlist by Dr Wil and friends (16 tracks), alongside Wilydoob\'s Trip hop.',
+  'Nouvelle playlist Boom bap par Drwil (16 morceaux), à côté de la Trip hop de Masta YoYo & Drwil. Ou Aléatoire, qui pioche dans toutes les playlists et dans tes musiques.': 'New Boom bap playlist by Drwil (16 tracks), alongside the Trip hop by Masta YoYo & Drwil. Or Shuffle, which picks from every playlist and from your own music.', 'Aléatoire': 'Shuffle',
   'Pendant la séance, la touche ♪ ouvre la liste de lecture : choisis la playlist et le morceau. Bouton « morceau précédent ».': 'During a session, the ♪ button opens the play list: pick the playlist and the track. New “previous track” button.',
   'Dans Médias, ajoute à ta playlist les morceaux de Treadtrek que tu préfères.': 'In Media, add your favourite Treadtrek tracks to your playlist.',
   '{n} Mo': '{n} MB', 'Un temps par pas, calé sur ta cadence.': 'One beat per step, matched to your cadence.', 'Pas de musique pendant la séance.': 'No music during the session.',

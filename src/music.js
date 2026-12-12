@@ -10,9 +10,11 @@ import { curProg, run } from './runstate.js';
 import { ctx, set } from './store.js';
 
 // morceaux du mode choisi : playlist de Treadtrek lue depuis le site (rien à télécharger d'avance), « mine » depuis le téléphone
-export const tracks = mode => PL[mode] ? PL[mode].tracks.map(([f, name, d, bpm]) => ({id:'lib:' + f, name, d, bpm, url:'music/' + f})) : ctx.media.filter(m => m.type === 'audio');
-export const songs = mode => !!PL[mode] || mode === 'mine';
-const plName = mode => PL[mode]?.name || t('Mes musiques');
+const lib = k => PL[k].tracks.map(([f, name, d, bpm]) => ({id:'lib:' + f, name, d, bpm, url:'music/' + f})), mine = () => ctx.media.filter(m => m.type === 'audio');
+// « mix » (aléatoire) : toutes les playlists et mes musiques (sans les morceaux de Treadtrek déjà dans les playlists)
+export const tracks = mode => PL[mode] ? lib(mode) : mode === 'mix' ? [...Object.keys(PL).flatMap(lib), ...mine().filter(m => !m.lib)] : mine();
+export const songs = mode => !!PL[mode] || mode === 'mine' || mode === 'mix';
+const plName = mode => PL[mode]?.name || (mode === 'mix' ? t('Aléatoire') : t('Mes musiques'));
 // cadence de pas actuelle (pas/min), ou prévue si la séance n'est pas lancée
 export const cadence = () => { const sp = run.on && !run.paused ? (live.speed > .5 ? live.speed : run.s) : (run.s || curProg()?.steps[0]?.s || 4.5);
   return sp / 3.6 / stepLen(sp) * 60; };
@@ -78,7 +80,7 @@ export const M = {
     $('mplay').innerHTML = this.held ? '▶' : PAUSE; $('mplay').setAttribute('aria-label', t(this.held ? 'Reprendre la musique' : 'Mettre la musique en pause')); this.barTick(); },
   barTick() { if (this.mode === 'off') { $('mnow').textContent = t('Pas de musique · touche ♪ pour en choisir'); return; } const c = t('{n} pas/min', {n: Math.round(cadence())});
     $('mnow').textContent = (this.mode === 'beat' ? '♪ ' + t('Rythme intégré') + ' · ' + c
-      : PL[this.mode] && this.aud.error ? '♪ ' + plName(this.mode) + ' · ' + t('pas de réseau')
+      : this.cur?.url && this.aud.error ? '♪ ' + plName(this.mode) + ' · ' + t('pas de réseau')
       : this.cur && this.playing ? '♪ ' + this.cur.name + ' · ' + (!set.mtempo ? this.cur.bpm ? this.cur.bpm + ' BPM' : c : this.cur.bpm ? this.cur.bpm + ' BPM ×' + this.aud.playbackRate.toLocaleString(L.loc, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' → ' + c : t('tempo inconnu'))
       : '♪ ' + plName(this.mode) + ' · ' + c) + (this.held ? ' · ' + t('en pause') : ''); },
 };
