@@ -17,6 +17,7 @@ import { initLog, log } from './log.js';
 import { fillMediaSelects } from './mediaview.js';
 import { initMusic } from './music.js';
 import { bindNav, showView } from './nav.js';
+import { bindRegNav } from './regnav.js';
 import { adaptPlatform } from './platform.js';
 import { renderToday } from './plan.js';
 import { bindShare } from './share.js';
@@ -34,7 +35,7 @@ import { initVoice } from './voice.js';
 const upgrade = () => { const old = ctx.progs.filter(modernize); for (const p of old) forgetPlace(p.id); if (old.length) saveProgs(); };
 export async function boot() {
   initStore(); pickLang(); relang(ctx.progs); upgrade(); pickUnits(); trShell(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
-  bindNav(); bindAppearance(); bindShare(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot();
+  bindNav(); bindRegNav(); bindAppearance(); bindShare(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot();
   checkBluetooth(); adaptPlatform(); setConn('', t('Non connecté'));
   fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday(); parkViews(); showView(viewOf(location.hash), true, subOf(location.hash));   // l'onglet de l'adresse (actualisation), sinon Parcours
   navigator.storage?.persist?.();

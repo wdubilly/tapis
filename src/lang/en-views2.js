@@ -17,6 +17,8 @@ export const EN_VIEWS2 = {
   'Sur iPhone, le volume de la vidéo ne peut pas baisser tout seul quand le coach parle : règle-le avec les boutons du téléphone.':
     'On iPhone, the video volume cannot lower itself when the coach speaks: adjust it with the phone buttons.',
   'Sauvegarde': 'Backup',
+  'Coach et séance': 'Coach and session', 'Tapis et sécurité': 'Treadmill and safety', 'Langue et apparence': 'Language and appearance',
+  'Mes données': 'My data', 'Aide et à propos': 'Help and about', '← Réglages': '← Settings',
   'Tes séances, parcours, plan et réglages ne sont gardés que dans ce navigateur. Exporte-les de temps en temps dans un fichier (Drive, mail…) pour ne rien perdre. Les fichiers de musique et de vidéo ne sont pas inclus ; les liens YouTube le sont.':
     'Your sessions, routes, plan and settings are kept only in this browser. Export them to a file from time to time (Drive, email…) so you lose nothing. Music and video files are not included; YouTube links are.',
   'Exporter mes données': 'Export my data', 'Restaurer un fichier': 'Restore a file',
