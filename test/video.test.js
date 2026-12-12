@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setup, done, flush } from './helpers/setup.js';
+import { setup, tick, done, flush } from './helpers/setup.js';
 import { useProg, begin } from './helpers/prog.js';
 import { Vd } from '../src/video.js';
 import { DB } from '../src/mediadb.js';
@@ -77,4 +77,10 @@ test('hud : les infos secondaires sont repérées pour être masquées en plein 
 test('vidéo avec son : lue avec le son ; si le navigateur refuse, repli sans le son plutôt que pas d\'image', async () => {
   const e = await setup(); init(); useProg(e); await begin(e); Vd.cur = media[0]; live.speed = 5; const v = e.el('vid'); v.paused = true; Vd.sync(); assert.notEqual(v.muted, true);
   v.paused = true; v.playResult = Promise.reject(new Error('bloqué')); Vd.sync(); await flush(); assert.equal(v.muted, true); done();
+});
+test('duck : le son baisse vite, remonte doucement, une seule minuterie', async () => {
+  const e = await setup(); init(); const v = e.el('vid'); Vd.level = 1; Vd.goal = 1; Vd.yt = player(); const vols = []; Vd.yt.setVolume = x => vols.push(x);
+  Vd.duck(true); const iv = Vd.fade; Vd.duck(true); assert.equal(Vd.fade, iv); tick(40); assert.ok(v.volume < .7 && v.volume > .25); tick(400); assert.equal(v.volume, .25); assert.equal(vols.at(-1), 25); assert.equal(Vd.fade, null);
+  Vd.duck(false); tick(40); assert.ok(v.volume < .4); tick(120); assert.ok(v.volume < .9); tick(3000); assert.equal(v.volume, 1); assert.equal(vols.at(-1), 100); assert.equal(Vd.fade, null);
+  Vd.yt = {}; Vd.duck(true); tick(500); assert.equal(v.volume, .25); Vd.yt = null; Vd.duck(false); tick(3000); assert.equal(v.volume, 1); done();
 });

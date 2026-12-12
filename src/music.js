@@ -18,7 +18,7 @@ export const M = {
     if (!this.gain) { this.gain = this.ctx.createGain(); this.gain.connect(this.ctx.destination); }
     if (!this.src) { this.src = this.ctx.createMediaElementSource(this.aud); this.src.connect(this.gain); }
     this.apply(); } catch (e) { log('Audio :', e.message); } },
-  apply() { if (this.gain) this.gain.gain.setTargetAtTime(this.vol * (this.ducked ? .3 : 1), this.ctx.currentTime, .1); },
+  apply() { if (this.gain) this.gain.gain.setTargetAtTime(this.vol * (this.ducked ? .3 : 1), this.ctx.currentTime, this.ducked ? .08 : .35); },
   duck(on) { this.ducked = on; this.apply(); },
   start() { this.stop(); if (this.mode === 'off') return; this.prime(); this.playing = true;
     if (this.mode === 'beat') this.beatStart(); else this.playMine(true); this.bar(); },

@@ -1,6 +1,7 @@
 // Coach vocal (synthèse vocale du navigateur).
 import { set } from './store.js';
 import { M } from './music.js';
+import { Vd } from './video.js';
 
 export const V = {
   ok: false,
@@ -11,7 +12,8 @@ export const V = {
     if (now) speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(txt); u.lang = 'fr-FR'; u.rate = set.rate;
     const v = this.pick(); if (v) u.voice = v;
-    u.onstart = () => M.duck(true); u.onend = u.onerror = () => M.duck(false);   // baisse la musique pendant que le coach parle
+    const duck = on => { M.duck(on); Vd.duck(on); };   // comme un DJ : musique et vidéo baissent pendant que le coach parle
+    u.onstart = () => duck(true); u.onend = u.onerror = () => duck(false);
     speechSynthesis.speak(u);
   },
   // iOS n'autorise la voix qu'après un geste : on "réveille" la synthèse au premier appui

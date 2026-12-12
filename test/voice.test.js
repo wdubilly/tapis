@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
 import { V, initVoice } from '../src/voice.js';
 import { M } from '../src/music.js';
+import { Vd } from '../src/video.js';
 import { set } from '../src/store.js';
 
 const voices = [{name: 'Anglais', lang: 'en-US'}, {name: 'Canada', lang: 'fr-CA'}, {name: 'France', lang: 'fr-FR'}];
@@ -22,10 +23,10 @@ test('say ne parle pas si la voix est coupée, absente ou le texte vide', async 
   set.voice = false; V.say('a'); set.voice = true; V.say(''); V.ok = false; V.say('a'); assert.equal(e.speech.spoken.length, 0); done();
 });
 test('say parle en français, interrompt si demandé et baisse la musique', async () => {
-  const e = await setup({voices}); initVoice(); set.rate = 1.2; const ducks = []; const d = M.duck; M.duck = on => ducks.push(on);
+  const e = await setup({voices}); initVoice(); set.rate = 1.2; const ducks = [], vducks = []; const d = M.duck, vd = Vd.duck; M.duck = on => ducks.push(on); Vd.duck = on => vducks.push(on);
   V.say('Bonjour'); V.say('Encore', true);
   const [u1, u2] = e.speech.spoken; assert.equal(u1.lang, 'fr-FR'); assert.equal(u1.rate, 1.2); assert.equal(u1.voice.name, 'France'); assert.equal(e.speech.cancels, 1);
-  u1.onstart(); u1.onend(); u2.onerror(); assert.deepEqual(ducks, [true, false, false]); M.duck = d; done();
+  u1.onstart(); u1.onend(); u2.onerror(); assert.deepEqual(ducks, [true, false, false]); assert.deepEqual(vducks, [true, false, false]); M.duck = d; Vd.duck = vd; done();
 });
 test('say sans voix française disponible garde la voix par défaut', async () => {
   const e = await setup({voices: [voices[0]]}); initVoice(); V.say('x'); assert.equal(e.speech.spoken[0].voice, undefined); done();

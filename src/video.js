@@ -8,7 +8,7 @@ import { run, stepEnd } from './runstate.js';
 import { ctx } from './store.js';
 
 export const Vd = {
-  cur:null, yt:null, url:null,
+  cur:null, yt:null, url:null, level:1, goal:1, fade:null,
   load(p) {
     const m = ctx.media.find(x => x.id === p?.video) || null;
     if (m === this.cur) return;
@@ -53,6 +53,15 @@ export const Vd = {
     const w = $('vwrap'); if (on && !this.cur) return;
     w.classList.toggle('theater', on); w.classList.remove('idle');
     if (on) { if (!document.fullscreenElement) w.requestFullscreen?.().catch(() => {}); } else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  },
+  // Baisse le son de la vidéo pendant que le coach parle : descente rapide, remontée douce.
+  duck(on) {
+    this.goal = on ? .25 : 1; if (this.fade) return;
+    this.fade = setInterval(() => {
+      const d = this.goal - this.level; this.level = Math.abs(d) < .02 ? this.goal : this.level + d * (d < 0 ? .5 : .12);
+      $('vid').volume = this.level; this.yt?.setVolume?.(Math.round(this.level * 100));
+      if (this.level === this.goal) { clearInterval(this.fade); this.fade = null; }
+    }, 40);
   },
   hud(p, t, tot, k) {
     if (!this.cur) return;
