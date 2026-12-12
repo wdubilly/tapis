@@ -37,7 +37,13 @@ figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
 .cards h3{margin:0 0 8px;font-size:19px}
 .cards ul{margin:0;padding-left:18px;color:var(--mute)}
 .cards li{margin:6px 0}
-.cards p{margin:0;color:var(--mute)}.modes{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cards p{margin:0;color:var(--mute)}
+/* « Léger et sobre » : chiffres en grand, puis la liste des choix */
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:20px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.stats b{display:block;font-size:30px;line-height:1.1;color:var(--acc)}.stats span{color:var(--mute);font-size:15px}
+.checks{list-style:none;padding:0;margin:0}.checks li{padding-left:28px;position:relative;margin:8px 0}
+.checks li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}.modes{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
 .faq summary{cursor:pointer;font-weight:700}
 .faq p{margin:10px 0 0;color:var(--mute)}
