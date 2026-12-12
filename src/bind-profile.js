@@ -17,10 +17,11 @@ export function fillZones() {
   $('zsel').value = set.zone;
 }
 export function bindProfile() {
-  $('lsmin').value = set.smin; $('lsmax').value = set.smax; $('limax').value = set.imax; $('lbeep').checked = set.beep;
+  $('lsmin').value = set.smin; $('lsmax').value = set.smax; $('limax').value = set.imax; $('lbeep').checked = set.beep; $('lcd').value = set.cd;
   $('lsmin').onchange = e => { set.smin = Math.max(0.5, +e.target.value || 1); e.target.value = set.smin; saveSet(); };
   $('lsmax').onchange = e => { set.smax = Math.max(set.smin, +e.target.value || 12); e.target.value = set.smax; saveSet(); };
   $('limax').onchange = e => { set.imax = Math.max(0, +e.target.value || 0); e.target.value = set.imax; saveSet(); };
+  $('lcd').onchange = e => { set.cd = Math.min(10, Math.max(0, Math.round(+e.target.value) || 0)); e.target.value = set.cd; saveSet(); };
   $('lbeep').onchange = e => { set.beep = e.target.checked; saveSet(); };
   $('pload').value = set.load || '';
   $('pload').placeholder = '0';

@@ -22,7 +22,7 @@ test('valeurs initiales reprises des réglages', async () => {
 });
 test('limites de vitesse et de pente : bornées et corrigées dans le champ', async () => {
   const e = await setup(); bindProfile(); check(e, 'lsmin', '2', 'smin', 2); check(e, 'lsmin', '0', 'smin', 1); check(e, 'lsmin', '0.1', 'smin', .5); check(e, 'lsmax', '9', 'smax', 9); check(e, 'lsmax', '', 'smax', 12); set.smin = 3; check(e, 'lsmax', '2', 'smax', 3);
-  check(e, 'limax', '10', 'imax', 10); check(e, 'limax', '-4', 'imax', 0); check(e, 'limax', 'x', 'imax', 0); e.el('lbeep').onchange({target: {checked: false}}); assert.equal(set.beep, false); done();
+  check(e, 'lcd', '5', 'cd', 5); check(e, 'lcd', '99', 'cd', 10); check(e, 'lcd', '-2', 'cd', 0); check(e, 'lcd', 'x', 'cd', 0); check(e, 'limax', '10', 'imax', 10); check(e, 'limax', '-4', 'imax', 0); check(e, 'limax', 'x', 'imax', 0); e.el('lbeep').onchange({target: {checked: false}}); assert.equal(set.beep, false); done();
 });
 test('lest : arrondi au demi-kilo, virgule acceptée, borné de 0 à 60', async () => {
   const e = await setup(); bindProfile(); check(e, 'pload', '7,3', 'load', 7.5, 7.5); check(e, 'pload', '99', 'load', 60, 60); check(e, 'pload', '-5', 'load', 0, ''); check(e, 'pload', 'x', 'load', 0, ''); done();

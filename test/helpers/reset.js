@@ -1,5 +1,5 @@
 // Remet à zéro les objets partagés de l'appli entre deux tests.
-import { initStore, ctx } from '../../src/store.js';
+import { initStore, ctx, set } from '../../src/store.js';
 import { run } from '../../src/runstate.js';
 import { live } from '../../src/live.js';
 import { M } from '../../src/music.js';
@@ -10,7 +10,7 @@ import { FTMS } from '../../src/ftms.js';
 import { PROPRIO } from '../../src/proprio.js';
 
 export function resetAll() {
-  initStore();
+  initStore(); set.cd = 0; // pas de compte à rebours sauf test dédié
   Object.assign(ctx, {dev: null, btDevice: null, userDisc: false, reconnecting: false, hrDev: null, edit: null, gpxCur: null, lastStep: null});
   Object.assign(live, {speed: null, incline: null, dist: null, hrT: null, hrTAt: 0, hrS: null, hrSAt: 0});
   Object.assign(run, {on: false, paused: false, acc: 0, t0: 0, idx: -1, prog: null, dist: 0, climb: 0, kcal: 0, lastT: 0, s: 0, i: 0, wake: null,

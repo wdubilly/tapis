@@ -30,6 +30,8 @@ Testée en **mode simulateur** et sur un tapis réel, où elle fonctionne très 
 | iPhone / iPad | Appli gratuite **Bluefy** (Safari ne gère pas le Bluetooth web) |
 | Ordinateur | Chrome ou Edge |
 
+**Départ** : un compte à rebours de 3 secondes (réglable dans ⚙, 0 = aucun) avec bips précède le démarrage du tapis ; « Annuler » l'interrompt avant que le tapis ne bouge.
+
 **Partager** : ⚙ → Partager l'appli envoie le lien (ou le copie si le téléphone n'a pas de feuille de partage).
 
 **Apparence** : bouton ⚙ → Apparence, trois ambiances au choix (sombre par défaut, énergique, nature). Pendant une séance, les chiffres passent en premier et Démarrer / Pause / Stop restent collés au-dessus de la barre du bas.

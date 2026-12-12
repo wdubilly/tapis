@@ -13,7 +13,7 @@ test('save écrit en JSON et ignore un stockage plein', async () => {
 });
 test('premier démarrage : parcours fournis et réglages par défaut', async () => {
   const e = await setup();
-  assert.equal(ctx.progs.length, 6); assert.deepEqual(set, DEFAULTS); assert.deepEqual(ctx.hist, []); assert.equal(ctx.plan, null);
+  assert.equal(ctx.progs.length, 6); assert.deepEqual({...set, cd: DEFAULTS.cd}, DEFAULTS); assert.deepEqual(ctx.hist, []); assert.equal(ctx.plan, null);
   assert.equal(e.storage.getItem('tapis.parcours.v2'), 'true'); done();
 });
 test('parcours déjà enregistrés : les parcours commentés sont ajoutés une seule fois', async () => {

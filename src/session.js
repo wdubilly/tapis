@@ -11,6 +11,7 @@ import { recordSession } from './record.js';
 import { curProg, elapsed, run } from './runstate.js';
 import { snap } from './snapshot.js';
 import { beep } from './sound.js';
+import { countdown } from './countdown.js';
 import { ctx, set } from './store.js';
 import { tick } from './tick.js';
 import { Orient } from './orient.js';
@@ -24,8 +25,10 @@ export async function startRun() {
   else if (!await ask('Le tapis va démarrer. Pose les pieds sur les bords latéraux et vérifie que la clé de sécurité est attachée.', 'C\'est parti')) return;
   beep(1);
   V.say(p.name + '. ' + minutes(total(p)) + ', ' + sn(Math.round(km(p) * 10) / 10) + ' kilomètres' +
-    (set.load > 0 ? ', avec ' + sn(set.load) + ' kilos de lest' : '') + '. C\'est parti !', true);
+    (set.load > 0 ? ', avec ' + sn(set.load) + ' kilos de lest' : '') + '.', true);
   if (Vd.at() >= 1 && !await ask('Reprendre la vidéo à ' + fmt(Vd.at()) + ' ou la recommencer ?', 'Reprendre', 'Recommencer')) Vd.forget();
+  if (!await countdown()) return;
+  V.say('C\'est parti !');
   const zr = zoneRange(set.zone);
   Object.assign(run, {load:set.load,on:true, paused:false, acc:0, t0:Date.now(), idx:-1, prog:JSON.parse(JSON.stringify(p)), dist:0, climb:0, kcal:0, lastT:Date.now(), said:new Set(), samples:[], startAt:Date.now(), nextSample:0, hrSum:0, hrT:0, hrMax:0, nextHrSay:300, steps:0,
     zr, zone:zr ? set.zone : '', zs:0, zi:0, nextZ:p.steps.length >= 3 ? p.steps[0].d + 60 : 60, nextZSay:0, planKey:p.planKey || null, snapAt:0});

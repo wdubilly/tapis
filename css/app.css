@@ -50,3 +50,6 @@ nav button[aria-current=true]{background:var(--nav-act-bg);color:var(--nav-act-f
 .svc{font-size:14px;padding-left:20px}.svc li{margin:2px 0;overflow-wrap:anywhere}
 dialog{border:0;border-radius:var(--r);background:var(--panel);color:var(--ink);max-width:420px;width:calc(100% - 32px)}
 dialog::backdrop{background:#0008}
+#cd{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 97%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+#cdn{font-size:min(55vw,260px);color:var(--acc);line-height:1}
+#cd button{min-width:160px}
