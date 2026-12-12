@@ -13,12 +13,13 @@ import { beep } from './sound.js';
 import { Vd } from './video.js';
 import { V } from './voice.js';
 import { who } from './who.js';
+import { transition } from './transition.js';
 import { tgtOf, zoneCtl } from './zone.js';
 
 export function coach(p, k, t) {
   const tot = total(p), left = stepEnd(p, k) - t, nx = p.steps[k + 1];
   const once = (key, txt) => { if (!run.said.has(key)) { run.said.add(key); V.say(txt); } };
-  if (nx && left <= 10 && p.steps[k].d >= 30) once('pre' + k, 'Dans 10 secondes : ' + phrase(nx.s, nx.i) + '.');
+  if (nx && left <= 10 && p.steps[k].d >= 30) once('pre' + k, 'Prochaine étape dans 10 secondes : ' + phrase(nx.s, nx.i) + ', pendant ' + minutes(nx.d) + '.');
   if (tot >= 900 && t >= tot / 2 && left > 12) once('mid', 'Mi-parcours' + who() + '. Tu fais du bon travail, continue comme ça.');
   if (tot >= 300 && tot - t <= 60 && left > 12) once('last', 'Plus qu\'une minute' + who() + ' !');
   const hr = heart();   // fréquence annoncée toutes les 5 minutes, hors des moments où le coach parle déjà
@@ -40,7 +41,7 @@ export function tick() {
     if (k > 0) { beep(2); setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3000); }
   }
   if (!run.paused) { coach(p, k, t); if (run.zr) zoneCtl(p, k, t); if (Date.now() - run.snapAt > 5000) snap(); }
-  M.update(); Vd.sync();
+  transition(p, k, t); M.update(); Vd.sync();
   ui();
   run.timer = setTimeout(tick, 250);
 }

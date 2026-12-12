@@ -39,6 +39,7 @@ export function ui() {
       $('stepnow').innerHTML = (run.paused ? '<b>En pause</b>' : '') + (st.say ? '<q>' + esc(st.say) + '</q>' : '');
     }
   }
+  if (!run.on) $('tcd').hidden = true;
   $('go').textContent = !run.on ? 'Démarrer' : run.paused ? 'Reprendre' : 'Pause';
   $('vgo').textContent = run.on && !run.paused ? '⏸' : '▶'; $('halt').disabled = $('vstop').disabled = !run.on; $('psel').disabled = $('pload').disabled = $('zsel').disabled = run.on;
   document.body.classList.toggle('running', run.on);

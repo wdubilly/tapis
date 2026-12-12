@@ -40,13 +40,13 @@ test('tick : la séance est sauvegardée toutes les 5 secondes et la zone cardio
 const long = () => { const p = mkProg([{d: 600, s: 4, i: 0, say: ''}, {d: 600, s: 5, i: 3, say: ''}, {d: 600, s: 4, i: 0, say: ''}]); Object.assign(run, {said: new Set(), nextHrSay: 300}); return p; };
 test('coach : prévient 10 secondes avant un changement, une seule fois', async () => {
   const e = await setup(); initVoice(); const p = long(); coach(p, 0, 595); coach(p, 0, 596); coach(p, 0, 100);
-  assert.deepEqual(said(e), ['Dans 10 secondes : 5 kilomètres heure, pente 3 pour cent.']); coach(mkProg([{d: 20, s: 3, i: 0}, {d: 20, s: 3, i: 0}]), 0, 15); assert.equal(said(e).length, 1); done();
+  assert.deepEqual(said(e), ['Prochaine étape dans 10 secondes : 5 kilomètres heure, pente 3 pour cent, pendant 10 minutes.']); coach(mkProg([{d: 20, s: 3, i: 0}, {d: 20, s: 3, i: 0}]), 0, 15); assert.equal(said(e).length, 1); done();
 });
 test('coach : mi-parcours et dernière minute, sauf si un changement est imminent', async () => {
   const e = await setup(); initVoice(); const p = long(); coach(p, 1, 900); coach(p, 2, 1750); coach(p, 2, 1795);
   assert.deepEqual(said(e), ['Mi-parcours. Tu fais du bon travail, continue comme ça.', 'Plus qu\'une minute !']);
   run.said = new Set(); coach(p, 2, 1795); assert.equal(said(e).length, 2); coach(mkProg([{d: 200, s: 3, i: 0}]), 0, 150); assert.equal(said(e).length, 2);
-  coach(p, 1, 1195); assert.equal(said(e).length, 3); assert.match(said(e)[2], /^Dans 10 secondes/); done();
+  coach(p, 1, 1195); assert.equal(said(e).length, 3); assert.match(said(e)[2], /^Prochaine étape dans 10 secondes/); done();
 });
 test('coach : fréquence cardiaque annoncée toutes les 5 minutes, loin des changements', async () => {
   const e = await setup(); initVoice(); const p = long(); coach(p, 0, 400); assert.equal(said(e).length, 0);
