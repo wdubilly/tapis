@@ -51,6 +51,8 @@ export function bindEditor() {
   // générateur, GPX, plan
   $('pgenb').onclick = () => { $('pgen').hidden = false; $('pgpx').hidden = true; Pv.hide(); $('pgen').scrollIntoView({block:'nearest'}); };
   $('gno').onclick = () => $('pgen').hidden = true;
+  $('tgpx').onclick = () => $('gpxf').click();   // tuile « Randonnée sur carte » : choix du fichier GPX
+  $('tplan').onclick = () => { $('plan').hidden = false; $('plan').scrollIntoView({block:'nearest'}); };
   $('ggo').onclick = () => { const m = Math.min(180, Math.max(10, Math.round(+$('gmin').value || 40))); $('pgen').hidden = true;
     openEdit(genProg(m, +$('glvl').value, $('gtype').value)); };
   // un GPX sans altitudes attend le relief en ligne : la fiche s'ouvre tout de suite, bouton Créer grisé pendant la recherche

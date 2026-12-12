@@ -6,6 +6,7 @@ import { renderHist } from './histview.js';
 import { renderMedia } from './mediaview.js';
 import { Pv } from './mapview.js';
 import { renderPlan } from './plan.js';
+import { ctx } from './store.js';
 import { renderWelcome } from './welcome.js';
 
 let last = 'prog'; // écran affiché avant les réglages, pour y revenir (l'appli s'ouvre sur Parcours)
@@ -15,7 +16,7 @@ export const showView = v => {
   for (const x of ['run', 'prog', 'media', 'hist', 'dev', 'reg']) $('v-' + x).hidden = x !== v;
   if (v === 'media') renderMedia();
   if (v === 'hist') renderHist();
-  if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = true; Pv.hide(); renderWelcome(); renderPlan(); renderList(); }
+  if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = true; Pv.hide(); $('plan').hidden = !ctx.plan; renderWelcome(); renderPlan(); renderList(); }
   if (v === 'run') ui();
   scrollTo(0, 0);
 };

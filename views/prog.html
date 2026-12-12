@@ -1,19 +1,29 @@
   <div id="plistWrap">
     <div class="card welcome" id="welcome"></div>
-    <div class="card" id="plan"></div>
-    <div class="row" style="margin-bottom:12px"><h2 style="margin:0;flex-basis:100%">Parcours</h2>
-      <button id="pgenb" class="grow">Générer</button>
-      <label class="btn grow" for="gpxf" style="border:1px solid var(--line);background:var(--panel);justify-content:center;text-align:center">Import GPX</label><input type="file" id="gpxf" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
-      <button class="pri grow" id="pnew">Nouveau</button></div>
-    <p class="mute gpxsrc">Où trouver des parcours GPX ? Des milliers de vraies randonnées, à télécharger puis importer :
+    <h2 class="tiles-h">Que veux-tu faire ?</h2>
+    <div class="tiles">
+      <button class="tile big" id="tgpx">
+        <svg class="relief" viewBox="0 0 320 120" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0,120L60,70L95,92L150,30L200,80L235,55L320,105V120Z" fill="#ffffff14"/><path d="M0,120L40,96L90,104L140,74L190,98L250,80L320,112V120Z" fill="#ffffff1f"/><path d="M18,112C70,100 90,80 128,84S180,52 214,60 262,40 300,28" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="300" cy="28" r="6" fill="#e8251a" stroke="#fff" stroke-width="2"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+        <b>Randonnée sur carte</b>
+        <span>Importe une vraie randonnée (GPX) : tu marches sur une carte en relief, la pente du tapis suit le terrain.</span>
+        <span class="go">Importer un GPX</span>
+      </button>
+      <input type="file" id="gpxf" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+      <button class="tile" id="pgenb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><b>Générer une séance</b><span>Durée et difficulté : la séance est prête.</span></button>
+      <button class="tile" id="pnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg><b>Créer mon parcours</b><span>Tes étapes : vitesse, pente, commentaires.</span></button>
+      <button class="tile" id="tplan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Plan d'entraînement</b><span>Plusieurs semaines guidées, séance après séance.</span></button>
+    </div>
+    <details class="gpxsrc"><summary>Où trouver ou dessiner un parcours GPX ?</summary>
+      <p>Des milliers de vraies randonnées, à télécharger puis importer :
       <a href="https://www.visorando.com/" target="_blank" rel="noopener">Visorando</a> ·
       <a href="https://ignrando.fr/" target="_blank" rel="noopener">IGN Rando</a> ·
       <a href="https://fr.wikiloc.com/" target="_blank" rel="noopener">Wikiloc</a> ·
       <a href="https://www.komoot.com/fr-fr" target="_blank" rel="noopener">Komoot</a> ·
       <a href="https://www.alltrails.com/fr" target="_blank" rel="noopener">AllTrails</a>.
-      Pour dessiner le tien sur une carte : <a href="https://gpx.studio/fr" target="_blank" rel="noopener">gpx.studio</a> (gratuit, sans compte) ou
-      <a href="https://www.openrunner.com/" target="_blank" rel="noopener">OpenRunner</a>, puis « Exporter en GPX ».
-      La séance se déroule ensuite sur une carte en relief, avec la vraie pente.</p>
+      Pour dessiner le tien : <a href="https://gpx.studio/fr" target="_blank" rel="noopener">gpx.studio</a> (gratuit, sans compte) ou
+      <a href="https://www.openrunner.com/" target="_blank" rel="noopener">OpenRunner</a>, puis « Exporter en GPX ».</p></details>
+    <div class="card" id="plan" hidden></div>
     <div class="card" id="pgen" hidden>
       <h2>Générer une séance</h2>
       <div class="form">
@@ -35,6 +45,7 @@
       <p class="mute">Les montées sont reproduites par la pente du tapis (limitée à ta pente max). Si le fichier n'a pas d'altitudes, le vrai relief est cherché en ligne (Open-Meteo). Les descentes deviennent du plat : le tapis ne descend pas. Avec une durée max, le parcours est raccourci en gardant le même profil.</p>
       <div class="row"><button class="pri grow" id="xgo">Créer et modifier</button><button id="xno">Annuler</button></div>
     </div>
+    <h2 class="tiles-h">Mes parcours</h2>
     <div class="plist" id="plist"></div>
   </div>
   <div id="peditWrap" hidden>

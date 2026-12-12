@@ -55,3 +55,16 @@ dialog::backdrop{background:#0008}
 #cd button{min-width:160px}
 #tcd{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:40;pointer-events:none;text-align:center;background:color-mix(in srgb,var(--bg) 82%,transparent);border-radius:var(--r);padding:14px 26px}
 #tcdn{font-size:min(30vw,130px);color:var(--acc);line-height:1}#tcdt{font-size:18px;font-family:var(--font-d)}
+/* tuiles de choix de l'onglet Parcours ; la randonnée sur carte, mise en avant, prend toute la largeur */
+.tiles-h{margin:6px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;min-height:118px;border-radius:var(--r);color:var(--ink);font-weight:400}
+.tile>svg:not(.relief){width:26px;height:26px;color:var(--acc);margin-bottom:2px}
+.tile b{font:700 17px/1.2 var(--font-d)}.tile span{font-size:13px;color:var(--mute);line-height:1.35}
+.tile:hover{border-color:var(--acc)}
+.tile.big{grid-column:1/-1;min-height:170px;padding:18px;border:0;color:#fff;background:linear-gradient(135deg,#1f5a43,#123150 70%)}
+.tile.big>svg:not(.relief){color:#ffd23f}.tile.big b{font-size:23px}.tile.big span{color:#ffffffd9;max-width:30em;position:relative}
+.tile .relief{position:absolute;inset:auto 0 0 auto;width:min(100%,420px);height:100%;pointer-events:none}
+.tile .go{margin-top:auto;padding:8px 16px;border-radius:99px;background:#ffd23f;color:#1b1340!important;font-weight:700;font-size:14px}
+details.gpxsrc{margin:0 0 14px;font-size:14px}details.gpxsrc summary{cursor:pointer;color:var(--mute)}details.gpxsrc p{margin:8px 0 0;line-height:1.5}details.gpxsrc a{color:var(--acc)}
+.pitem .scene{position:relative}.badge{position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:99px;background:#123150e6;color:#ffd23f;font-size:12px;font-weight:700}

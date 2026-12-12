@@ -26,3 +26,7 @@ test('bouton ⚙ : ouvre les réglages sans toucher à la nav, un second appui r
   const e = await setup(); const bs = buttons(e); e.doc.one.main = new El('main'); bindNav(); bs[2].onclick(); e.el('bset').onclick(); assert.equal(e.el('v-reg').hidden, false); assert.equal(e.el('v-media').hidden, true); assert.equal(e.el('bset').attrs['aria-pressed'], true);
   assert.ok(bs.every(b => b.attrs['aria-current'] === false)); e.el('bset').onclick(); assert.equal(e.el('v-reg').hidden, true); assert.equal(e.el('v-media').hidden, false); assert.equal(e.el('bset').attrs['aria-pressed'], false); done();
 });
+test('onglet Parcours : le plan d\'entraînement ne s\'affiche que s\'il est en cours (sinon par sa tuile)', async () => {
+  const e = await setup(); buttons(e); ctx.plan = null; showView('prog'); assert.equal(e.el('plan').hidden, true);
+  ctx.plan = {id: 'rando', start: Date.now(), load0: 0, done: []}; showView('prog'); assert.equal(e.el('plan').hidden, false); ctx.plan = null; done();
+});

@@ -55,3 +55,7 @@ test('import d\'un GPX sans altitudes : fiche ouverte, relief cherché en ligne,
   globalThis.fetch = async () => { throw new Error('hors ligne'); }; await e.el('gpxf').onchange({target: {files: [file(flat)], value: ''}}); await flush();
   assert.equal(e.el('pgpx').hidden, true); assert.equal(e.el('xgo').disabled, false); assert.match(e.el('dlgt').textContent, /relief introuvable/); done();
 });
+test('tuiles : « Randonnée sur carte » ouvre le choix du fichier, « Plan d\'entraînement » affiche le plan', async () => {
+  const e = await init(); e.el('tgpx').onclick(); assert.deepEqual(e.el('gpxf').calls.at(-1), ['click']);
+  e.el('plan').hidden = true; e.el('tplan').onclick(); assert.equal(e.el('plan').hidden, false); assert.deepEqual(e.el('plan').calls.at(-1), ['scrollIntoView', {block: 'nearest'}]); done();
+});

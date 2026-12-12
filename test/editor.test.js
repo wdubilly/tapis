@@ -29,3 +29,7 @@ test('renderSteps : un bloc par étape, commentaire échappé', async () => {
 test('editSummary sans édition en cours : aucun effet', async () => {
   const e = await setup(); ctx.edit = null; editSummary(); assert.equal(e.el('pcap').textContent, ''); done();
 });
+test('renderList : badge « Carte » sur les parcours importés d\'un GPX', async () => {
+  const e = await setup(); ctx.progs = [mkProg(), {...mkProg(), id: 'g', route: [[45, 6], [45.01, 6]]}]; renderList();
+  assert.equal(e.el('plist').innerHTML.match(/class="badge">Carte</g).length, 1); done();
+});

@@ -5,7 +5,8 @@ import { caption, scene } from './scene.js';
 import { ctx, set } from './store.js';
 
 export function renderList() {
-  $('plist').innerHTML = ctx.progs.map(p => '<div class="card pitem"><div class="scene sm"><svg data-p="' + esc(p.id) + '" aria-hidden="true"></svg><div class="cap"></div></div>' +
+  $('plist').innerHTML = ctx.progs.map(p => '<div class="card pitem"><div class="scene sm"><svg data-p="' + esc(p.id) + '" aria-hidden="true"></svg><div class="cap"></div>' +
+    (p.route ? '<span class="badge">Carte</span>' : '') + '</div>' +
     '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">Choisir</button><button data-e="' + esc(p.id) + '">Modifier</button><button data-c="' + esc(p.id) + '">Copier</button></div></div>').join('');
   drawList();
 }
