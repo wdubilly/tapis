@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treadtrek: contact and collaboration</title>
+<meta name="description" content="Suggest a collaboration, report a treadmill that is not recognised, or ask a question about Treadtrek.">
+<link rel="canonical" href="https://treadtrek.netlify.app/en/contact.html">
+<link rel="alternate" hreflang="fr" href="https://treadtrek.netlify.app/contact.html">
+<link rel="alternate" hreflang="en" href="https://treadtrek.netlify.app/en/contact.html">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="../icon-192.png" alt="" width="32" height="32">Treadtrek</a>
+  <a class="btn small" href="../app">Open the app</a>
+</header>
+
+<main>
+<section>
+  <h1>Contact and collaboration</h1>
+  <p class="lead">Treadmill maker, route creator, developer, translator, or just an idea: write here. You can also report a treadmill that is not recognised.</p>
+  <p class="ok" id="merci" hidden>Thank you, your message has been sent. A reply will come to the address you gave.</p>
+  <form class="contact" name="contact" method="POST" action="/en/contact.html?sent" data-netlify="true" netlify-honeypot="site-web">
+    <input type="hidden" name="form-name" value="contact">
+    <p class="hp"><label>Do not fill in <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+    <label>Subject
+      <select name="sujet">
+        <option value="Collaboration">Collaboration</option>
+        <option value="Tapis non reconnu">Treadmill not recognised</option>
+        <option value="Question ou idée">Question or idea</option>
+        <option value="Autre">Other</option>
+      </select></label>
+    <label>Name (optional) <input name="nom" maxlength="80" autocomplete="name"></label>
+    <label>Email, so we can reply <input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <label>Message <textarea name="message" required maxlength="5000"></textarea></label>
+    <p class="small" style="margin:0">Your message and email are used only to reply to you, and are deleted once the conversation is over. See the <a href="legal.html">legal notice and privacy</a>.</p>
+    <button class="btn" type="submit">Send</button>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p>Treadtrek · <a href="../app">The app</a> · <a href="./">Home</a> · <a href="../contact.html" hreflang="fr" lang="fr">Français</a></p>
+</footer>
+<script>if (location.search.includes('sent')) document.getElementById('merci').hidden = false;</script>
+</body>
+</html>
