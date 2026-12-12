@@ -20,7 +20,7 @@ const prog = (o = {}) => ({id: 'r', name: 'Rando', theme: 'foret', route, steps:
 
 test('loadLib : script et feuille de style chargés à la demande, nouvel essai après une erreur', async () => {
   const e = await setup(); delete globalThis.maplibregl; const a = loadLib(); assert.equal(loadLib(), a);
-  const [[, css], [, js]] = e.doc.head.calls; assert.equal(css.rel, 'stylesheet'); assert.match(css.href, /maplibre-gl@5\/dist\/maplibre-gl\.css$/); assert.match(js.src, /maplibre-gl\.js$/);
+  const [[, css], [, js]] = e.doc.head.calls; assert.equal(css.rel, 'stylesheet'); assert.match(css.href, /maplibre-gl@5\.\d+\.\d+\/dist\/maplibre-gl\.css$/); assert.match(css.integrity, /^sha384-/); assert.match(js.integrity, /^sha384-/); assert.equal(js.crossOrigin, 'anonymous'); assert.match(js.src, /maplibre-gl\.js$/);
   js.onerror(); await assert.rejects(a, /carte indisponible/); const b = loadLib(); assert.notEqual(b, a);
   globalThis.maplibregl = GL; e.doc.head.calls.at(-1)[1].onload(); assert.equal(await b, GL); assert.equal(await loadLib(), GL); done();
 });
