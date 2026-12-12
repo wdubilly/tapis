@@ -113,6 +113,13 @@ export const EN_APP = {
   'Une séance interrompue a été retrouvée : « {nom} », {d} de marche. La reprendre ?': 'An interrupted session was found: “{nom}”, {d} of walking. Resume it?',
   'Enregistrer et terminer': 'Save and finish', 'Séance retrouvée, en pause.': 'Session recovered, paused.',
   'Connecte le tapis (onglet Tapis) si besoin, puis appuie sur Reprendre.': 'Connect the treadmill (Treadmill tab) if needed, then press Resume.',
+  // Quoi de neuf
+  'Quoi de neuf dans la version {v}': 'What\'s new in version {v}', 'OK, compris': 'OK, got it',
+  'Cet encadré « Quoi de neuf » après chaque mise à jour.': 'This “What\'s new” box after each update.',
+  'Mentions légales, confidentialité et page de contact : Réglages, carte Aide.': 'Legal notice, privacy and contact page: Settings, Help card.',
+  'Vidéos YouTube lues en mode sans cookie.': 'YouTube videos play in cookie-free mode.', 'L\'appli existe en anglais.': 'The app is available in English.',
+  'Kilomètres ou miles, au choix dans Réglages, carte Apparence.': 'Kilometres or miles, to choose in Settings, Appearance card.',
+  'Numéro de version en bas des Réglages.': 'Version number at the bottom of Settings.',
   'Treadtrek version {v} du {d}': 'Treadtrek version {v}, {d}', 'erreur {n}': 'error {n}', 'Connexion…': 'Connecting…', 'Reconnexion… {n}/8': 'Reconnecting… {n}/8',
   'FTMS (standard)': 'FTMS (standard)', 'Propriétaire 0xFFF0 (expérimental)': 'Proprietary 0xFFF0 (experimental)', 'Simulateur': 'Simulator',
   'Automatique (français)': 'Automatic (English)', 'Ce navigateur ne propose pas de synthèse vocale.': 'This browser does not offer speech synthesis.',

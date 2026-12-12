@@ -11,6 +11,7 @@ import { ZONES } from '../src/zone.js';
 import { BASIC, PARCOURS } from '../src/courses.js';
 import { GEN_N, LVL_N, SAY } from '../src/generator.js';
 import { PLANS } from '../src/plans.js';
+import { NEWS } from '../src/news.js';
 
 const en = () => { L.lang = 'en'; }, fr = () => { L.lang = 'fr'; };
 test('langue : choix des Réglages, sinon celle du téléphone (français s\'il le parle, anglais sinon)', async () => {
@@ -56,7 +57,7 @@ test('dictionnaire anglais complet : chaque texte des écrans et chaque t(\'…\
   const html = [shell, ...readdirSync('views').map(f => readFileSync('views/' + f, 'utf8'))].flatMap(segments);
   const code = readdirSync('src', {recursive: true}).filter(f => f.endsWith('.js') && !f.startsWith('lang')).flatMap(f => keys(readFileSync('src/' + f, 'utf8')));
   const tables = [...RECS.flatMap(r => [r[1], r[3]]), 'FTMS (standard)', 'Propriétaire 0xFFF0 (expérimental)', 'Simulateur', ...[...PARCOURS(), ...BASIC()].flatMap(p => [p.name, ...p.steps.map(s => s.say).filter(Boolean)]),
-    ...Object.values(SAY).flat(), ...Object.values(GEN_N), ...LVL_N, ...Object.values(PLANS).flatMap(P => [P.n, P.d]), ...Object.values(THEMES).map(th => th.n), ...Object.values(ZONES).map(z => z[2])];   // traduits à l'affichage : t(l), t(th.n), t(z[2])
+    ...Object.values(SAY).flat(), ...Object.values(GEN_N), ...LVL_N, ...Object.values(PLANS).flatMap(P => [P.n, P.d]), ...NEWS.flatMap(n => n[1]), ...Object.values(THEMES).map(th => th.n), ...Object.values(ZONES).map(z => z[2])];   // traduits à l'affichage : t(l), t(th.n), t(z[2])
   const missing = [...new Set([...html, ...code, ...tables])].filter(k => !(k in EN));
   assert.deepEqual(missing, [], 'à traduire en anglais');
   for (const [k, v] of Object.entries(EN)) assert.deepEqual(v.match(/\{\w+\}/g)?.sort(), k.match(/\{\w+\}/g)?.sort(), 'valeurs {…} différentes : ' + k);
