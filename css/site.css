@@ -38,6 +38,7 @@ figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
 .faq summary{cursor:pointer;font-weight:700}
 .faq p{margin:10px 0 0;color:var(--mute)}
 .end{text-align:center}
+footer .small{font-size:13px;opacity:.8}
 footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--mute);font-size:15px}
 @media (min-width:800px){
   .split{grid-template-columns:2fr 3fr}

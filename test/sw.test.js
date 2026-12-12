@@ -7,7 +7,7 @@ const handlers = {}, store = new Map(), log = { skip: 0, claim: 0, added: null, 
 const cache = { addAll: async l => { log.added = l; }, put: async (r, v) => { store.set(r.url, v); } };
 globalThis.self = { addEventListener: (t, f) => { handlers[t] = f; }, skipWaiting: () => { log.skip++; }, clients: { claim: () => { log.claim++; } } };
 globalThis.location = { origin: 'https://wdubilly.github.io' };
-globalThis.caches = { open: async () => cache, keys: async () => ['tapis-v1', 'tapis-v32', 'autre'], delete: async k => { log.deleted.push(k); },
+globalThis.caches = { open: async () => cache, keys: async () => ['tapis-v2', 'tapis-v33', 'autre'], delete: async k => { log.deleted.push(k); },
   match: async r => store.get(r === './app.html' ? 'https://wdubilly.github.io/tapis/app.html' : r.url) };
 await import('../sw.js');
 const req = (url, method = 'GET') => ({ url, method });
@@ -24,7 +24,7 @@ test('la liste du cache contient tous les fichiers du dépôt qui servent à l\'
   assert.match(readFileSync('sw.js', 'utf8'), /const C = 'tapis-v\d+'/);
 });
 test('activation : anciens caches supprimés, pages reprises en main', async () => {
-  await fire('activate', {}).p; assert.deepEqual(log.deleted, ['tapis-v1', 'autre']); assert.equal(log.claim, 1);
+  await fire('activate', {}).p; assert.deepEqual(log.deleted, ['tapis-v2', 'autre']); assert.equal(log.claim, 1);
 });
 test('requêtes autres que GET ignorées, ainsi que les sites tiers', () => {
   assert.equal(fire('fetch', { request: req('https://wdubilly.github.io/tapis/', 'POST') }).p, undefined); assert.equal(fire('fetch', { request: req('https://www.youtube.com/x') }).p, undefined);

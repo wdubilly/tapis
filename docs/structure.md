@@ -18,6 +18,7 @@ Règle du dépôt : **200 lignes au maximum par fichier**, code comme documentat
 | `sw.js` | service worker : réseau d'abord pour l'appli, cache en secours ; polices en cache |
 | `manifest.webmanifest`, `icon-*.png` | appli installable |
 | `og.png`, `sitemap.xml`, `robots.txt` | référencement : image d'aperçu des liens partagés (1200 × 630), plan du site pour la Search Console ; titre, description et données structurées dans le `<head>` de `index.html` et `app.html` |
+| mesure d'audience | script Umami Cloud dans `index.html` et `app.html` (site partagé avec un autre projet : filtrer par *Hostname* `treadtrek.netlify.app`) ; `data-domains` : rien n'est compté en local ni ailleurs ; les onglets (`#…`) comptent comme des pages |
 | `fonts/`, `css/fonts.css` | polices hébergées avec l'appli (Inter, Space Grotesk, Bricolage Grotesque, Fraunces ; sous-ensemble latin ; licence `fonts/OFL.txt`) : aucune requête vers Google |
 | `index.html`, `css/site.css`, `img/` | page de présentation à la racine du site, statique (sans JavaScript, sauf le renvoi vers l'appli d'un ancien lien `#onglet` ou de l'appli installée) : fonctions, compatibilité, questions fréquentes (données structurées FAQPage), captures d'écran |
 | `netlify.toml` | hébergement Netlify (`treadtrek.netlify.app`) : publie `dist/` après `npm run build`, `/app` → `app.html`, en-têtes de cache et de sécurité |

@@ -19,6 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/site.css">
+<!-- mesure d'audience Umami : anonyme, sans cookie, seulement sur le site en ligne (pas en local) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="fff7e01a-a027-4da1-9e2a-b0737e26a5c9" data-domains="treadtrek.netlify.app"></script>
 <script>
 // appli installée (écran d'accueil) ou ancien lien vers un onglet (…/#historique) : directement dans l'appli
 if (location.hash || matchMedia('(display-mode: standalone)').matches) location.replace('app' + location.hash);
@@ -123,7 +125,7 @@ if (location.hash || matchMedia('(display-mode: standalone)').matches) location.
 <section class="faq">
   <h2>Questions fréquentes</h2>
   <details><summary>Mon tapis de marche est-il compatible ?</summary><p>Treadtrek fonctionne avec les tapis qui diffusent le service Bluetooth standard FTMS, c'est-à-dire la plupart des tapis connectés récents. Le mode simulateur permet de tout essayer sans tapis ; si ton tapis n'est pas reconnu, l'appli l'indique.</p></details>
-  <details><summary>Faut-il créer un compte ?</summary><p>Non. Treadtrek s'ouvre dans le navigateur, sans inscription. Tes parcours, ton profil et ton historique restent sur ton appareil.</p></details>
+  <details><summary>Faut-il créer un compte ?</summary><p>Non. Treadtrek s'ouvre dans le navigateur, sans inscription. Tes parcours, ton profil et ton historique restent sur ton appareil. Seule une mesure d'audience anonyme, sans cookie, compte les visites.</p></details>
   <details><summary>Est-ce gratuit ?</summary><p>Oui, gratuit et sans publicité.</p></details>
   <details><summary>Que se passe-t-il dans les descentes ?</summary><p>Un tapis de marche ne descend pas : les descentes deviennent du plat. Les montées sont reproduites par la pente du tapis, dans la limite de la pente maximale que tu as réglée.</p></details>
   <details><summary>Une randonnée de 15 km, c'est long sur un tapis…</summary><p>Tu peux la raccourcir en gardant le même profil (option « Durée max »), ou la marcher en plusieurs fois : Treadtrek garde l'endroit où tu t'es arrêté.</p></details>
@@ -137,6 +139,7 @@ if (location.hash || matchMedia('(display-mode: standalone)').matches) location.
 
 <footer>
   <p>Treadtrek · <a href="app">L'appli</a></p>
+  <p class="small">Mesure d'audience anonyme et sans cookie (Umami) : aucune donnée personnelle, aucun pistage d'un site à l'autre.</p>
 </footer>
 </body>
 </html>

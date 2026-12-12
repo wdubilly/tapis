@@ -14,7 +14,7 @@ test('assemblage : un seul fichier de code, sans import restant ; une seule feui
   const js = read('src/entry.js'); assert.doesNotMatch(js, /from ?["']\.\//); assert.ok(js.length > 20000);
   assert.deepEqual(readdirSync(join(out, 'src')), ['entry.js']);
   const app = read('app.html'); assert.deepEqual([...app.matchAll(/rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]), ['css/bundle.css']);
-  assert.match(app, /<script type="module" src="src\/entry.js">/); assert.match(read('css/bundle.css'), /url\(\.\.\/fonts\/inter\.woff2\)/);
+  assert.match(app, /<script type="module" src="src\/entry.js">/); for (const p of [app, read('index.html')]) assert.match(p, /cloud\.umami\.is\/script\.js" data-website-id="[0-9a-f-]{36}" data-domains="treadtrek\.netlify\.app"/); assert.match(read('css/bundle.css'), /url\(\.\.\/fonts\/inter\.woff2\)/);
 });
 test('assemblage : le service worker ne garde hors ligne que des fichiers présents, dont le code et la feuille regroupés', () => {
   const sw = read('sw.js'), files = [...sw.matchAll(/^ {2}'(\.\/[^']+)',$/gm)].map(m => m[1]).filter(f => f !== './');
