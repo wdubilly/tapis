@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, tick, done, flush } from './helpers/setup.js';
-import { DEM, Mp, SAT, loadLib, mapStyle, progress } from '../src/mapview.js';
+import { DEM, Mp, Pv, SAT, loadLib, mapStyle, progress } from '../src/mapview.js';
 import { Vd } from '../src/video.js';
 import { run } from '../src/runstate.js';
 
@@ -63,4 +63,14 @@ test('cadre vidéo : la carte remplace l\'illustration, plein écran et infos en
   Vd.theater(true); assert.equal(e.el('vwrap').classList.contains('theater'), true); run.on = true; Vd.hud(p, 70, 320, 1); assert.match(e.el('hud').innerHTML, /étape 2\/4/); assert.equal(e.el('vsnd').hidden, true); run.on = false;
   e.doc.fullscreenElement = e.el('vwrap'); Vd.theater(false); Vd.load({...p, video: 'absente'}); assert.equal(Mp.p.video, 'absente');   // vidéo introuvable : la carte reste
   Vd.cur = null; Vd.load({id: 'n', steps: p.steps}); assert.equal(Mp.p, null); assert.equal(e.el('vwrap').hidden, true); done();
+});
+test('aperçu à l\'import : tracé en relief cadré, ancienne carte retirée, carte en retard ignorée', async () => {
+  const e = await setup(); globalThis.maplibregl = GL; Pv.show(route); assert.equal(e.el('gpxmap').hidden, false); await flush(); const m = FakeMap.last;
+  assert.equal(m.o.container, e.el('gpxmap')); assert.equal(m.o.pitch, 50); assert.deepEqual(m.o.attributionControl, {compact: true});
+  m.on_.load(); assert.deepEqual(m.calls.filter(c => c[0] === 'layer').map(c => c[1]), ['glow', 'trk', 'done']); assert.equal(m.calls.at(-1)[0], 'fit');
+  Pv.show(route); assert.equal(m.removed, true); Pv.hide(); await flush(); assert.equal(Pv.map, null); assert.equal(e.el('gpxmap').hidden, true); Pv.hide(); done();
+});
+test('aperçu hors ligne : la zone de carte disparaît, sauf si un autre aperçu a été demandé entre-temps', async () => {
+  const e = await setup(); delete globalThis.maplibregl; Pv.show(route); e.doc.head.calls.at(-1)[1].onerror(); await flush(); assert.equal(e.el('gpxmap').hidden, true);
+  Pv.show(route); Pv.n++; e.el('gpxmap').hidden = false; e.doc.head.calls.at(-1)[1].onerror(); await flush(); assert.equal(e.el('gpxmap').hidden, false); globalThis.maplibregl = GL; done();
 });

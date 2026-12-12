@@ -34,6 +34,17 @@ export function progress(p, t) {
 }
 const line = c => ({type:'Feature', properties:{}, geometry:{type:'LineString', coordinates:c}});
 const ll = q => [q[1], q[0]];
+// tracé sur la carte : halo blanc, chemin jaune, partie déjà parcourue en rouge
+function drawRoute(m, route) {
+  const lay = (id, src, paint) => m.addLayer({id, type:'line', source:src, layout:{'line-cap':'round', 'line-join':'round'}, paint});
+  m.addSource('trk', {type:'geojson', data:line(route.map(ll))});
+  m.addSource('done', {type:'geojson', data:line([ll(route[0]), ll(route[0])])});
+  lay('glow', 'trk', {'line-color':'#fff', 'line-width':10, 'line-opacity':.35, 'line-blur':4});
+  lay('trk', 'trk', {'line-color':'#ffd23f', 'line-width':4});
+  lay('done', 'done', {'line-color':'#e8251a', 'line-width':5});
+}
+const fit = (m, route) => { const la = route.map(q => q[0]), lo = route.map(q => q[1]);
+  m.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], {padding:40, duration:0}); };
 
 export const Mp = {
   p:null, map:null, pin:null, cum:null, ready:false, free:0, at:null,
@@ -55,20 +66,12 @@ export const Mp = {
     this.pin = new gl.Marker({element:el}).setLngLat(ll(p.route[0])).addTo(m);
     m.on('dragstart', () => { this.free = Date.now(); });   // on regarde ailleurs : la caméra reprend le suivi 8 s plus tard
     m.on('load', () => {
-      const lay = (id, src, paint) => m.addLayer({id, type:'line', source:src, layout:{'line-cap':'round', 'line-join':'round'}, paint});
-      m.addSource('trk', {type:'geojson', data:line(p.route.map(ll))});
-      m.addSource('done', {type:'geojson', data:line([ll(p.route[0]), ll(p.route[0])])});
-      lay('glow', 'trk', {'line-color':'#fff', 'line-width':10, 'line-opacity':.35, 'line-blur':4});
-      lay('trk', 'trk', {'line-color':'#ffd23f', 'line-width':4});
-      lay('done', 'done', {'line-color':'#e8251a', 'line-width':5});
+      drawRoute(m, p.route);
       this.ready = true; this.overview();
     });
   },
   // vue d'ensemble du parcours, avant le départ
-  overview() {
-    const la = this.p.route.map(q => q[0]), lo = this.p.route.map(q => q[1]);
-    this.map.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], {padding:40, duration:0});
-  },
+  overview() { fit(this.map, this.p.route); },
   // t : secondes écoulées dans la séance, ou null avant le départ (la séance travaille sur une copie du parcours : même id)
   sync(p, t) {
     if (!this.ready || p.id !== this.p.id) return;
@@ -79,4 +82,17 @@ export const Mp = {
     if (Date.now() - this.free < 8000) return;
     this.map.easeTo({center:here, bearing:g.brg, pitch:62, zoom:16, duration:1000, easing:x => x});
   },
+};
+
+// Aperçu du tracé dans la fiche d'import GPX, avant de créer le parcours (n : ignore une carte arrivée trop tard)
+export const Pv = {
+  map:null, n:0,
+  show(route) {
+    this.hide(); const n = this.n; $('gpxmap').hidden = false;
+    loadLib().then(gl => { if (n !== this.n) return;
+      const m = this.map = new gl.Map({container:$('gpxmap'), style:mapStyle(), center:ll(route[0]), zoom:12, pitch:50, maxPitch:80, attributionControl:{compact:true}});
+      m.on('load', () => { drawRoute(m, route); fit(m, route); });
+    }, () => { if (n === this.n) $('gpxmap').hidden = true; });
+  },
+  hide() { this.n++; this.map?.remove(); this.map = null; $('gpxmap').hidden = true; },
 };

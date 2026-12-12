@@ -4,6 +4,7 @@ import { $ } from './dom.js';
 import { drawList, editSummary, renderList } from './editor.js';
 import { renderHist } from './histview.js';
 import { renderMedia } from './mediaview.js';
+import { Pv } from './mapview.js';
 import { renderPlan } from './plan.js';
 
 let last = 'run'; // écran affiché avant les réglages, pour y revenir
@@ -13,7 +14,7 @@ export const showView = v => {
   for (const x of ['run', 'prog', 'media', 'hist', 'dev', 'reg']) $('v-' + x).hidden = x !== v;
   if (v === 'media') renderMedia();
   if (v === 'hist') renderHist();
-  if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = true; renderPlan(); renderList(); }
+  if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = true; Pv.hide(); renderPlan(); renderList(); }
   if (v === 'run') ui();
   scrollTo(0, 0);
 };

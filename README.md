@@ -80,6 +80,7 @@ Onglet **Parcours** :
 - **Nouveau** : crée tes étapes (durée, vitesse, pente, commentaire du coach).
 - **Générer** : durée + difficulté + type (plat varié, côtes, intervalles, montée progressive) → séance prête à modifier.
 - **Import GPX** : une vraie randonnée (exportée de Komoot, Visorando, Strava, AllTrails…) rejouée par la pente du tapis. Les descentes deviennent du plat. Option « Durée max » pour la raccourcir en gardant le même profil.
+  - Aperçu immédiat : dès le fichier lu, la fiche d'import montre le tracé sur la carte en relief, avant de créer le parcours.
   - Si le fichier n'a pas d'altitudes (tracé dessiné sur une carte), le vrai relief est cherché en ligne (Open-Meteo, modèle de terrain Copernicus).
   - Parcours d'exemple prêts à importer dans le dossier [`gpx/`](gpx/) (7 tracés du Var et du Cantal, de 3 à 12 km).
   - Où trouver des GPX : Visorando, IGN Rando, Wikiloc, Komoot, AllTrails. Pour dessiner le sien : gpx.studio (gratuit, sans compte) ou OpenRunner. Les liens sont sous les boutons de l'onglet.

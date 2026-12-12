@@ -97,7 +97,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `bind-device` | journal et connexion |
 | `display` | mise à jour de l'écran de séance |
 | `scene` | illustration du parcours |
-| `mapview` | carte en relief du parcours (MapLibre, satellite Esri, terrain AWS), caméra qui suit la séance |
+| `mapview` | carte en relief du parcours (MapLibre, satellite Esri, terrain AWS), caméra qui suit la séance ; aperçu à l'import GPX |
 | `themes` | thèmes graphiques |
 | `dialog` | boîte de dialogue `ask()` |
 | `log` | journal Bluetooth |

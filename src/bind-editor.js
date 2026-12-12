@@ -6,6 +6,7 @@ import { $ } from './dom.js';
 import { drawList, editSummary, openEdit, renderList, renderSteps } from './editor.js';
 import { hm, n1, nf } from './format.js';
 import { genProg } from './generator.js';
+import { Pv } from './mapview.js';
 import { gpxProg, loadGpx } from './gpx.js';
 import { weekStart } from './history.js';
 import { showView } from './nav.js';
@@ -48,19 +49,19 @@ export function bindEditor() {
     ctx.progs = ctx.progs.filter(p => p.id !== ctx.edit.id); if (!ctx.progs.length) ctx.progs = [...PARCOURS(), ...BASIC()]; saveProgs(); fillSelect(); $('pcancel').onclick(); renderList(); };
 
   // générateur, GPX, plan
-  $('pgenb').onclick = () => { $('pgen').hidden = false; $('pgpx').hidden = true; $('pgen').scrollIntoView({block:'nearest'}); };
+  $('pgenb').onclick = () => { $('pgen').hidden = false; $('pgpx').hidden = true; Pv.hide(); $('pgen').scrollIntoView({block:'nearest'}); };
   $('gno').onclick = () => $('pgen').hidden = true;
   $('ggo').onclick = () => { const m = Math.min(180, Math.max(10, Math.round(+$('gmin').value || 40))); $('pgen').hidden = true;
     openEdit(genProg(m, +$('glvl').value, $('gtype').value)); };
   // un GPX sans altitudes attend le relief en ligne : la fiche s'ouvre tout de suite, bouton Créer grisé pendant la recherche
   $('gpxf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    ctx.gpxCur = null; $('xgo').disabled = true; $('gpxinfo').textContent = 'Lecture du tracé et du relief…'; $('pgpx').hidden = false; $('pgen').hidden = true;
+    ctx.gpxCur = null; Pv.hide(); $('xgo').disabled = true; $('gpxinfo').textContent = 'Lecture du tracé et du relief…'; $('pgpx').hidden = false; $('pgen').hidden = true;
     try { ctx.gpxCur = await loadGpx(await f.text()); } catch (err) { $('pgpx').hidden = true; ask('Import impossible : ' + err.message + '.', 'OK', null); return; } finally { $('xgo').disabled = false; }
-    $('xname').value = (ctx.gpxCur.name || f.name.replace(/\.[^.]+$/, '')).slice(0, 60); gpxEst(); $('pgpx').scrollIntoView({block:'nearest'}); };
+    $('xname').value = (ctx.gpxCur.name || f.name.replace(/\.[^.]+$/, '')).slice(0, 60); gpxEst(); Pv.show(ctx.gpxCur.track); $('pgpx').scrollIntoView({block:'nearest'}); };
   $('xspd').oninput = gpxEst;
-  $('xno').onclick = () => $('pgpx').hidden = true;
+  $('xno').onclick = () => { $('pgpx').hidden = true; Pv.hide(); };
   $('xgo').onclick = () => { if (!ctx.gpxCur) return;
-    try { const p = gpxProg(ctx.gpxCur, Math.min(8, Math.max(2, +$('xspd').value || 4.5)), Math.max(0, +$('xmax').value || 0), $('xname').value.trim()); $('pgpx').hidden = true; openEdit(p); }
+    try { const p = gpxProg(ctx.gpxCur, Math.min(8, Math.max(2, +$('xspd').value || 4.5)), Math.max(0, +$('xmax').value || 0), $('xname').value.trim()); $('pgpx').hidden = true; Pv.hide(); openEdit(p); }
     catch (err) { ask('Import impossible : ' + err.message + '.', 'OK', null); } };
   $('plan').onclick = async e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.plgo) { const id = $('plsel').value; ctx.plan = {id, start:weekStart(Date.now()), load0:PLANS[id].lest ? Math.max(1, +$('plload').value || 5) : 0, done:[]}; savePlan(); renderPlan(); renderToday(); }

@@ -25,7 +25,7 @@ test('import GPX : fichier valide, nom proposé, estimation de durée', async ()
 });
 test('import GPX : nom du fichier sans nom de tracé, estimation sans fichier, fermeture', async () => {
   const e = await init(); gpxEst(); assert.equal(e.el('gpxinfo').textContent, ''); const noName = hill(40).replace(/<name>[^<]*<\/name>/g, '');
-  await e.el('gpxf').onchange({target: {files: [file(noName, 'Ma balade longue.gpx')], value: ''}}); assert.equal(e.el('xname').value, 'Ma balade longue'); e.el('xno').onclick(); assert.equal(e.el('pgpx').hidden, true); done();
+  await e.el('gpxf').onchange({target: {files: [file(noName, 'Ma balade longue.gpx')], value: ''}}); assert.equal(e.el('xname').value, 'Ma balade longue'); e.el('xno').onclick(); assert.equal(e.el('pgpx').hidden, true); assert.equal(e.el('gpxmap').hidden, true); done();
 });
 test('import GPX : fichier illisible', async () => {
   const e = await init(); ctx.gpxCur = {}; const p = e.el('gpxf').onchange({target: {files: [file('<gpx><trk>')], value: ''}}); await p; await flush(); assert.equal(ctx.gpxCur, null); assert.match(e.el('dlgt').textContent, /^Import impossible : fichier GPX illisible\.$/); done();
@@ -50,7 +50,8 @@ test('import d\'un GPX sans altitudes : fiche ouverte, relief cherché en ligne,
     r({ok: true, json: async () => ({elevation: Array.from({length: n}, (_, k) => 100 + (k < n / 2 ? k : n - k) * 6)})}); }; });
   const flat = gpx(Array.from({length: 80}, (_, k) => [45 + k * 0.0005, 6, undefined])), p = e.el('gpxf').onchange({target: {files: [file(flat)], value: ''}}); await flush();
   assert.equal(e.el('pgpx').hidden, false); assert.equal(e.el('xgo').disabled, true); assert.match(e.el('gpxinfo').textContent, /relief…/);
-  go(); await p; assert.equal(e.el('xgo').disabled, false); assert.match(e.el('gpxinfo').textContent, /D\+ \d+ m/); e.el('xgo').onclick(); assert.equal(ctx.edit.route.length, 80);
+  go(); await p; assert.equal(e.el('xgo').disabled, false); assert.match(e.el('gpxinfo').textContent, /D\+ \d+ m/); assert.equal(e.el('gpxmap').hidden, false);
+  e.el('xgo').onclick(); assert.equal(ctx.edit.route.length, 80); assert.equal(e.el('gpxmap').hidden, true);
   globalThis.fetch = async () => { throw new Error('hors ligne'); }; await e.el('gpxf').onchange({target: {files: [file(flat)], value: ''}}); await flush();
   assert.equal(e.el('pgpx').hidden, true); assert.equal(e.el('xgo').disabled, false); assert.match(e.el('dlgt').textContent, /relief introuvable/); done();
 });
