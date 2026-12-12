@@ -8,7 +8,9 @@ const handlers = {}, store = new Map(), log = { skip: 0, claim: 0, added: null, 
 const cache = { addAll: async l => { log.added = l; }, put: async (r, v) => { store.set(r.url, v); } };
 globalThis.self = { addEventListener: (t, f) => { handlers[t] = f; }, skipWaiting: () => { log.skip++; }, clients: { claim: () => { log.claim++; } } };
 globalThis.location = { origin: 'https://wdubilly.github.io' };
-globalThis.caches = { open: async () => cache, keys: async () => ['tapis-v2', 'tapis-v' + APP_V, 'autre'], delete: async k => { log.deleted.push(k); },
+// rangements gardés d'une version à l'autre (musiques, carte) : un faux par nom
+const named = {}, mk = () => { const m = new Map(); return { m, match: async u => m.get(u)?.clone(), put: async (u, v) => { m.set(u, v); }, keys: async () => [...m.keys()], delete: async k => m.delete(k) }; };
+globalThis.caches = { open: async n => n.startsWith('tapis-v') ? cache : (named[n] ||= mk()), keys: async () => ['tapis-v2', 'tapis-v' + APP_V, 'tapis-musique', 'tapis-carte', 'autre'], delete: async k => { log.deleted.push(k); },
   match: async r => store.get(r === './app.html' ? 'https://wdubilly.github.io/tapis/app.html' : r.url) };
 await import('../sw.js');
 const req = (url, method = 'GET') => ({ url, method });
@@ -29,7 +31,6 @@ test('activation : anciens caches supprimés, pages reprises en main', async () 
 });
 test('requêtes autres que GET ignorées, ainsi que les sites tiers', () => {
   assert.equal(fire('fetch', { request: req('https://wdubilly.github.io/tapis/', 'POST') }).p, undefined); assert.equal(fire('fetch', { request: req('https://www.youtube.com/x') }).p, undefined);
-  assert.equal(fire('fetch', { request: req('https://wdubilly.github.io/tapis/music/sluv.mp3') }).p, undefined);   // musiques : pas en double dans le cache
 });
 test('page de l\'appli : réseau d\'abord, copie en cache si la réponse est bonne ou opaque', async () => {
   const r = req('https://wdubilly.github.io/tapis/a.js'); let opt; globalThis.fetch = async (_, o) => { opt = o; return res(); }; await fire('fetch', { request: r }).p; await Promise.resolve(); assert.ok(store.has(r.url)); assert.deepEqual(opt, { cache: 'no-cache' });
@@ -39,4 +40,31 @@ test('page de l\'appli : réseau d\'abord, copie en cache si la réponse est bon
 test('hors ligne : copie en cache, ou l\'appli à défaut', async () => {
   globalThis.fetch = async () => { throw new Error('hors ligne'); }; const hit = await fire('fetch', { request: req('https://wdubilly.github.io/tapis/a.js') }).p; assert.ok(hit);
   store.set('https://wdubilly.github.io/tapis/app.html', 'accueil'); assert.equal(await fire('fetch', { request: req('https://wdubilly.github.io/tapis/inconnu.js') }).p, 'accueil');
+});
+
+// musiques de Treadtrek et carte : gardées, plus rien n'est téléchargé ensuite
+const R = (url, range) => new Request(url, range ? {headers: {range}} : {});
+const net = (body, o = {}) => { const calls = []; globalThis.fetch = async x => { calls.push(x); return new Response(body, o); }; return calls; };
+const txt = async p => (await p).text();
+test('musique : téléchargée une fois en entier puis gardée ; morceaux demandés (Range) découpés dans le fichier gardé', async () => {
+  const u = 'https://wdubilly.github.io/tapis/music/a.mp3'; let calls = net('abcdef', {headers: {'Content-Type': 'audio/x'}});
+  assert.equal(await txt(fire('fetch', { request: R(u) }).p), 'abcdef'); assert.ok(calls[0] instanceof Request); assert.ok(named['tapis-musique'].m.has(u));
+  calls = net('zz'); const p = await fire('fetch', { request: R(u, 'bytes=2-') }).p; assert.equal(calls.length, 0);
+  assert.equal(p.status, 206); assert.equal(await p.text(), 'cdef'); assert.equal(p.headers.get('Content-Range'), 'bytes 2-5/6'); assert.equal(p.headers.get('Content-Type'), 'audio/x');
+  assert.equal(await txt(fire('fetch', { request: R(u, 'bytes=1-2') }).p), 'bc'); assert.equal(await txt(fire('fetch', { request: R(u, 'bytes=0-99') }).p), 'abcdef');
+  assert.equal(await txt(fire('fetch', { request: R(u, 'items=1') }).p), 'abcdef');   // demande inconnue : fichier entier
+});
+test('musique pas encore gardée, demandée par morceau : fichier complet téléchargé (sans Range), type audio par défaut', async () => {
+  const u = 'https://wdubilly.github.io/tapis/music/b.mp3'; const calls = net(new Blob(['0123']));
+  const p = await fire('fetch', { request: R(u, 'bytes=1-') }).p; assert.equal(calls[0], u); assert.equal(p.status, 206); assert.equal(await p.text(), '123');
+  assert.match(p.headers.get('Content-Type'), /audio|octet/);
+});
+test('réponse en erreur : rendue telle quelle, pas gardée', async () => {
+  const u = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/1/1/1.png'; net('non', {status: 404});
+  assert.equal((await fire('fetch', { request: R(u) }).p).status, 404); assert.equal(named['tapis-carte']?.m.has(u) ?? false, false);
+});
+test('carte (relief, photos satellite, bibliothèque) : gardée, au plus 600 éléments, les plus anciens partent', async () => {
+  net('t'); for (let i = 0; i < 601; i++) await fire('fetch', { request: R('https://server.arcgisonline.com/tile/' + i) }).p;
+  const m = named['tapis-carte'].m; assert.equal(m.size, 600); assert.equal(m.has('https://server.arcgisonline.com/tile/0'), false); assert.ok(m.has('https://server.arcgisonline.com/tile/600'));
+  await fire('fetch', { request: R('https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js') }).p; assert.ok(m.has('https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js'));
 });

@@ -1,7 +1,7 @@
 // Mode hors ligne : l'appli est servie depuis le cache si le réseau manque.
 // Pages de l'appli : réseau d'abord, toujours revalidé (jamais de mélange ancien/nouveau avec le cache HTTP), cache en secours.
 // Polices Google : cache d'abord. YouTube et le reste : jamais mis en cache.
-const C = 'tapis-v1.1.5';   // = APP_V de src/config.js (vérifié par un test)
+const C = 'tapis-v1.1.6';   // = APP_V de src/config.js (vérifié par un test)
 const SHELL = [
   './',
   './index.html',
@@ -102,11 +102,24 @@ const SHELL = [
   './src/zone.js',
 ];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+// gardés d'une version à l'autre (sobriété) : musiques de Treadtrek, et carte des randonnées (relief, photos satellite, bibliothèque)
+const MUS = 'tapis-musique', MAP = 'tapis-carte', MAPMAX = 600, MAPHOSTS = ['s3.amazonaws.com', 'server.arcgisonline.com', 'unpkg.com'];
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![C, MUS, MAP].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+// lecture audio : le navigateur demande des morceaux du fichier (Range) ; on les découpe dans le fichier complet gardé
+const part = async (r, res) => { const m = /bytes=(\d+)-(\d*)/.exec(r.headers.get('range') || ''); if (!m) return res;
+  const b = await res.blob(), a = +m[1], z = m[2] ? Math.min(+m[2], b.size - 1) : b.size - 1;
+  return new Response(b.slice(a, z + 1), {status: 206, headers: {'Content-Type': res.headers.get('Content-Type') || 'audio/mpeg', 'Content-Range': `bytes ${a}-${z}/${b.size}`, 'Content-Length': String(z - a + 1), 'Accept-Ranges': 'bytes'}}); };
+// déjà gardé : rien n'est téléchargé ; sinon le fichier complet est téléchargé une fois puis gardé (carte : les plus anciens partent au-delà de MAPMAX)
+const keep = async (name, r, max = Infinity) => { const c = await caches.open(name), hit = await c.match(r.url); if (hit) return part(r, hit);
+  const res = await fetch(r.headers.get('range') ? r.url : r); if (!res.ok) return res;
+  await c.put(r.url, res.clone()); const ks = await c.keys(); await Promise.all(ks.slice(0, Math.max(0, ks.length - max)).map(k => c.delete(k)));
+  return part(r, res); };
 const put = (req, res) => { if (res.ok || res.type === 'opaque') { const cp = res.clone(); caches.open(C).then(c => c.put(req, cp)); } return res; };
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
-  if (u.origin === location.origin && !u.pathname.includes('/music/'))   // musiques : déjà gardées par l'appli, pas en double ici
+  if (u.origin === location.origin && u.pathname.includes('/music/')) e.respondWith(keep(MUS, r));
+  else if (MAPHOSTS.includes(u.host)) e.respondWith(keep(MAP, r, MAPMAX));
+  else if (u.origin === location.origin)
     e.respondWith(fetch(r, {cache:'no-cache'}).then(res => put(r, res)).catch(() => caches.match(r, {ignoreSearch:true}).then(m => m || caches.match('./app.html'))));
 });
