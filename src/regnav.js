@@ -1,4 +1,4 @@
-// Réglages : un menu de rubriques (2 cartes : réglages, puis partager / aide / à propos), chacune résumée d'une ligne, et une page par rubrique (#reglages/profil…) ;
+// Réglages : un menu de rubriques (2 cartes : réglages, puis partager / présentation / contact / à propos), chacune résumée d'une ligne, et une page par rubrique (#reglages/profil…) ;
 // « ← Réglages » ou le retour arrière du téléphone reviennent au menu.
 import { $ } from './dom.js';
 import { APP_V } from './config.js';
@@ -7,7 +7,7 @@ import { leaveSub, toUrl } from './router.js';
 import { set } from './store.js';
 import { inSpd, sU } from './units.js';
 
-export const PAGES = ['profil', 'coach', 'tapis', 'affichage', 'donnees', 'aide', 'apropos'];
+export const PAGES = ['profil', 'coach', 'tapis', 'affichage', 'donnees', 'apropos'];
 const UIN = {energique:'Énergique', nature:'Nature'};
 const num = n => n.toLocaleString(L.loc);
 const SUM = {
@@ -17,7 +17,6 @@ const SUM = {
   tapis: () => t('{a} à {b} {u} · pente {i} % max', {a: num(inSpd(set.smin)), b: num(inSpd(set.smax)), u: sU(), i: set.imax}),
   affichage: () => [L.lang === 'en' ? 'English' : 'Français', sU(), t(UIN[set.ui] || 'Sombre')].join(' · '),
   donnees: () => set.lastBackup ? t('Dernier export :') + ' ' + new Date(set.lastBackup).toLocaleDateString(L.loc) : t('Jamais exporté'),
-  aide: () => t('Questions fréquentes, contact'),
   apropos: () => t('Version {v} · mentions légales', {v: APP_V}),
 };
 // sub : rubrique de l'adresse ; vide ou inconnue → le menu, avec les résumés à jour

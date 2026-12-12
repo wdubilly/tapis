@@ -8,7 +8,8 @@
   </div>
   <div class="card rmenu">
     <button id="shareapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span><b>Partager Treadtrek</b><small id="shappmsg">Envoie le lien à un proche : rien à installer</small></span></button>
-    <button data-rp="aide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span><b>Aide</b><small id="rs-aide"></small></span><i aria-hidden="true">›</i></button>
+    <a id="lkpres" href="./?site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Présentation</b><small>Ce que fait l'appli, questions fréquentes</small></span><i aria-hidden="true">›</i></a>
+    <a id="lkcontact" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>Contact</b><small>Une question, une idée, une collaboration</small></span><i aria-hidden="true">›</i></a>
     <button data-rp="apropos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span><b>À propos</b><small id="rs-apropos"></small></span><i aria-hidden="true">›</i></button>
   </div>
   </div>
@@ -86,14 +87,6 @@
       <label class="btn" for="bkimpf" style="border:1px solid var(--line);background:var(--panel)">Restaurer un fichier</label><input type="file" id="bkimpf" accept=".json,application/json" hidden>
       <span class="mute" id="bkstat"></span>
     </div>
-  </div>
-  </div>
-  <div class="rpage" id="rp-aide" hidden>
-    <div class="libh"><button data-rback>← Réglages</button><h2>Aide</h2></div>
-  <div class="card">
-    <p class="mute" style="margin-top:0">Ce que fait l'appli, les tapis et appareils compatibles, où trouver des randonnées, et les questions fréquentes.</p>
-    <a class="btn lnk" id="lkpres" href="./?site">Présentation et questions fréquentes</a>
-    <a class="btn lnk" id="lkcontact" href="contact.html">Contact et collaboration</a>
   </div>
   </div>
   <div class="rpage" id="rp-apropos" hidden>
