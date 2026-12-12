@@ -32,5 +32,5 @@ export function initStore() {
   ctx.hist = load('tapis.history.v1', []);
   ctx.plan = load('tapis.plan.v1', null);   // {id, start (lundi de la 1re semaine), load0, done:['semaine-séance']}
   if (ctx.plan && !PLANS[ctx.plan.id]) ctx.plan = null;
-  ctx.media = load('tapis.media.v1', []);   // {id, type:'audio'|'video'|'yt', name, bpm, kmh, yt, lib (musique offerte)}
+  ctx.media = load('tapis.media.v1', []);   // {id, type:'audio'|'video'|'yt', name, bpm, kmh, yt, lib (musique de Treadtrek)}
 }

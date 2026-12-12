@@ -100,7 +100,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `bpm` | détection du tempo |
 | `video` | vidéo fichier ou YouTube |
 | `mediadb` | fichiers médias dans IndexedDB |
-| `mediaview` | listes de médias et musiques offertes (`LIB`, fichiers dans `music/`) |
+| `mediaview` | listes de médias et musiques de Treadtrek (`LIB`, fichiers dans `music/`) |
 | `bind-media` | boutons de l'onglet Médias |
 | `bind-voice` | réglages de voix |
 | `bind-profile` | profil, limites, zones |

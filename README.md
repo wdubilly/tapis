@@ -112,7 +112,7 @@ Onglet **Médias** :
 
 - **Rythme intégré** : un temps par pas, suit ta cadence.
 - **Mes musiques** : fichiers audio du téléphone ; le tempo est détecté puis ajusté à ta cadence (×0,8 à ×1,25) sans changer la hauteur du son. Idéal : morceaux de 90 à 130 BPM.
-- **Musiques offertes** : 12 morceaux composés par Wilydoob, à ajouter d'un geste dans Médias (un par un ou tous, 39 Mo) ; chacun n'est téléchargé que si tu l'ajoutes.
+- **Musiques de Treadtrek** : 12 morceaux composés par Wilydoob, à ajouter d'un geste dans Médias (un par un ou tous, 39 Mo) ; chacun n'est téléchargé que si tu l'ajoutes.
 - **Lecteur** : toujours visible, même en plein écran. ♪ passe d'aucune musique au rythme intégré puis à tes musiques ; pause de la musique seule (la séance continue), morceau suivant, volume.
 - **Vidéos** : fichier ou lien YouTube d'une balade filmée ; elle défile à la vitesse du tapis, avec son son (coupé seulement si le navigateur refuse de le lire). Comme un DJ, le son de la vidéo et la musique baissent quand le coach parle puis remontent doucement. Par défaut la vidéo est lue à vitesse normale. Coche **Suivre la vitesse du tapis** (et indique la vitesse de marche de la personne qui filmait) pour qu'elle défile comme le tapis ; le son est alors déformé. Si tu avais déjà regardé une partie de la vidéo, l'appli te propose au démarrage de **reprendre** là où tu t'étais arrêté ou de **recommencer**. Pendant la séance, la vidéo prend **tout l'écran** : temps restant, vitesse, pente et cœur s'affichent par-dessus, avec des boutons − / + / pause / stop ; ils s'estompent après 4 s, touche l'écran pour les faire revenir. Le bouton ⤢ quitte le plein écran.
 

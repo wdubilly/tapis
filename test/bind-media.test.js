@@ -77,7 +77,7 @@ test('plein écran : les infos s\'estompent après 4 s sans toucher, et revienne
 test('bouton « Son » : réactive le son de la vidéo', async () => {
   const e = await init(); e.el('vid').muted = true; e.el('vsnd').onclick(); assert.equal(e.el('vid').muted, false); done();
 });
-test('musiques offertes : une seule, puis toutes les autres ; échec réseau signalé ; déjà ajoutée ou en cours ignorée', async () => {
+test('musiques de Treadtrek : une seule, puis toutes les autres ; échec réseau signalé ; déjà ajoutée ou en cours ignorée', async () => {
   const e = await init(); const got = []; globalThis.fetch = async u => { got.push(u); return u.endsWith('bot-rock.mp3') ? {ok: false, status: 404} : {ok: true, blob: async () => file('m')}; };
   const click = mx => e.el('msamples').onclick({target: {closest: () => mx && {dataset: {mx}}}});
   await click(null); assert.equal(got.length, 0);

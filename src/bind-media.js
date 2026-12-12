@@ -12,7 +12,7 @@ import { curProg, run } from './runstate.js';
 import { ctx, saveMedia, saveProgs, saveSet, set } from './store.js';
 import { Vd } from './video.js';
 
-// enregistre un morceau sur le téléphone puis analyse son tempo (lib : fichier d'une musique offerte)
+// enregistre un morceau sur le téléphone puis analyse son tempo (lib : fichier d'une musique de Treadtrek)
 async function addAudio(blob, name, lib) {
   const m = {id:newId(), type:'audio', name, bpm:null, ...lib && {lib}};
   try { await DB.put(m.id, blob); } catch (err) { log('Stockage impossible :', err.message); return; }
@@ -25,7 +25,7 @@ export function bindMedia() {
     for (const f of [...e.target.files]) await addAudio(f, f.name.replace(/\.[^.]+$/, ''));
     e.target.value = '';
   };
-  // musiques offertes : téléchargées une à une (« * » = toutes celles pas encore ajoutées)
+  // musiques de Treadtrek : téléchargées une à une (« * » = toutes celles pas encore ajoutées)
   $('msamples').onclick = async e => {
     const b = e.target.closest('button[data-mx]'); if (!b) return; navigator.storage?.persist?.();
     const todo = LIB.filter(([f]) => (b.dataset.mx === '*' || f === b.dataset.mx) && !busy.has(f) && !ctx.media.some(m => m.lib === f));

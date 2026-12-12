@@ -6,7 +6,7 @@ import { curProg } from './runstate.js';
 import { ctx } from './store.js';
 import { Vd } from './video.js';
 
-// musiques offertes (dossier music/) : fichier, titre, durée ; busy = en cours de téléchargement
+// musiques de Treadtrek (dossier music/) : fichier, titre, durée ; busy = en cours de téléchargement
 export const LIB = [['sluv.mp3', 'Sluv', '7:38'], ['this-is-not-live.mp3', 'This Is Not Live', '1:55'], ['bot-rock.mp3', 'Bot Rock', '3:16'],
   ['wilydoob-it-1.mp3', 'Wilydoob It, partie 1', '2:59'], ['wilydoob-it-2.mp3', 'Wilydoob It, partie 2', '3:36'], ['i-say-good.mp3', 'I Say Good', '3:49'],
   ['is-soloves.mp3', 'ISSoloves', '4:08'], ['tav-light.mp3', 'Tav Light', '3:37'], ['was-summer.mp3', 'Was Summer', '5:15'],
