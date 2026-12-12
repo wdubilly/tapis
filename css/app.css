@@ -64,6 +64,9 @@ dialog::backdrop{background:#0008}
 .tiles .tile>svg:not(.relief){width:26px;height:26px;color:var(--acc);margin-bottom:2px}
 .tiles .tile b{font:700 17px/1.2 var(--font-d)}.tiles .tile span{font-size:13px;color:var(--mute);line-height:1.35}
 .tiles .tile:hover{border-color:var(--acc)}
+.tiles .tile.wide{grid-column:1/-1}
+/* liste « Mes parcours », ouverte par la tuile « Lancer un parcours » */
+.libh{display:flex;align-items:center;gap:12px;margin:6px 0 12px}.libh h2{margin:0}
 details.gpxsrc{margin:0 0 14px;font-size:14px}details.gpxsrc summary{cursor:pointer;color:var(--mute)}details.gpxsrc p{margin:8px 0 0;line-height:1.5}details.gpxsrc a{color:var(--acc)}
 .pitem .scene{position:relative}.badge{position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:99px;background:#123150e6;color:#ffd23f;font-size:12px;font-weight:700}
 .samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}.samples span{flex-basis:100%}

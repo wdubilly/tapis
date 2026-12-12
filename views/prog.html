@@ -1,9 +1,11 @@
   <div id="plistWrap">
+   <div id="phome">
     <div class="card news" id="news" hidden></div>
     <div class="card welcome" id="welcome"></div>
     <h2 class="tiles-h">Que veux-tu faire ?</h2>
     <div class="tiles">
       <input type="file" id="gpxf" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+      <button class="tile wide" id="plibt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg><b>Lancer un parcours</b><span id="plibn"></span></button>
       <button class="tile" id="pmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><b>Randonnée sur carte</b><span>Une vraie randonnée (GPX) : la pente du tapis suit le terrain.</span></button>
       <button class="tile" id="pgenb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><b>Générer une séance</b><span>Durée et difficulté : la séance est prête.</span></button>
       <button class="tile" id="pnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg><b>Créer mon parcours</b><span>Tes étapes : vitesse, pente, commentaires.</span></button>
@@ -56,8 +58,11 @@
       <p class="mute">Le parcours est déjà gardé : changer le nom, la vitesse ou la durée max le met à jour. Les montées sont reproduites par la pente du tapis (limitée à ta pente max). Si le fichier n'a pas d'altitudes, le vrai relief est retrouvé d'après une carte du terrain. Les descentes deviennent du plat : le tapis ne descend pas. Avec une durée max, le parcours est raccourci en gardant le même profil.</p>
       <div class="row gpxact"><button class="pri grow" id="xrun">Marcher ce parcours</button><button id="xgo">Modifier les étapes</button><button id="xno">Fermer</button></div>
     </div>
-    <h2 class="tiles-h">Mes parcours</h2>
+   </div>
+   <div id="plib" hidden>
+    <div class="libh"><button id="plibback">← Retour</button><h2>Mes parcours</h2></div>
     <div class="plist" id="plist"></div>
+   </div>
   </div>
   <div id="peditWrap" hidden>
     <div class="scene"><svg id="pscn" aria-hidden="true"></svg><div class="cap" id="pcap"></div></div>

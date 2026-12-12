@@ -7,6 +7,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['1.1.7', ['Écran Parcours allégé : tes parcours enregistrés s\'ouvrent avec la tuile « Lancer un parcours ».']],
   ['1.1.6', ['Plus sobre : les musiques de Treadtrek et la carte des randonnées déjà faites restent sur le téléphone, sans nouveau téléchargement.']],
   ['1.1.5', ['Sécurité : la bibliothèque de la carte 3D est vérifiée avant d\'être chargée.']],
   ['1.1.4', ['Écran Parcours : les quatre façons de marcher au même niveau. La randonnée sur carte ouvre l\'import GPX et les exemples.']],
