@@ -19,6 +19,7 @@ import { bindNav } from './nav.js';
 import { adaptPlatform } from './platform.js';
 import { renderToday } from './plan.js';
 import { bindSnapshot, recover } from './snapshot.js';
+import { reloadOnUpdate } from './update.js';
 import { initStore } from './store.js';
 import { loadViews } from './views.js';
 import { initVoice } from './voice.js';
@@ -29,7 +30,7 @@ export async function boot() {
   checkBluetooth(); adaptPlatform(); setConn('', 'Non connecté');
   fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday();
   navigator.storage?.persist?.();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(e => log('Mode hors ligne indisponible :', e.message));
+  if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(e => log('Mode hors ligne indisponible :', e.message)); reloadOnUpdate(); }
   recover();
 }
 // démarre l'appli ; en cas d'échec de chargement, affiche l'erreur

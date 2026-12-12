@@ -4,7 +4,7 @@ import { setup, done, flush } from './helpers/setup.js';
 import { El } from './helpers/dom.js';
 import { boot, start } from '../src/main.js';
 
-const sw = () => { const regs = []; navigator.serviceWorker = {regs, register: u => { regs.push(u); return navigator.serviceWorker.result ?? Promise.resolve(); }}; return navigator.serviceWorker; };
+const sw = () => { const regs = []; navigator.serviceWorker = {regs, addEventListener() {}, register: u => { regs.push(u); return navigator.serviceWorker.result ?? Promise.resolve(); }}; return navigator.serviceWorker; };
 const page = e => { e.doc.one.main = new El('main'); e.doc.all['nav button'] = []; };
 test('boot : écrans chargés, onglets branchés, service worker enregistré', async () => {
   const e = await setup(); page(e); const s = sw(); await boot(); assert.match(e.el('v-run').innerHTML, /views\/run\.html/); assert.deepEqual(s.regs, ['sw.js']); assert.equal(e.el('conn').textContent !== undefined, true); done();
