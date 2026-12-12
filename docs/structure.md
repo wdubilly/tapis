@@ -35,3 +35,59 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 - Les modules sont des modules ES natifs : aucun outil de build, les fichiers sont servis tels quels par GitHub Pages.
 - L'état partagé vit dans quelques objets (`ctx`, `set`, `run`, `live`) dont on ne remplace jamais la référence, seulement les champs.
 - Les écrans HTML sont vides au chargement de la page ; `bind*` branche les boutons une fois les écrans insérés.
+
+## Un module, une ligne
+
+| Module (`src/…js`) | Rôle |
+|---|---|
+| `entry` | point d'entrée : lance `start()` |
+| `main` | `boot()` : ordre de démarrage, service worker |
+| `views` | charge les cinq écrans `views/*.html` |
+| `nav` | changement d'écran, onglets |
+| `store` | réglages, `ctx`, sauvegardes `localStorage` |
+| `config` | version de l'appli |
+| `runstate` | `run` : état de la séance en cours |
+| `live` | mesures du tapis et du cœur |
+| `session` | démarrer, pause, arrêt de la séance |
+| `tick` | boucle seconde par seconde et annonces du coach |
+| `control` | envoi vitesse et pente au tapis |
+| `zone` | zone cardio et régulation |
+| `energy` | calories, pas, repos |
+| `snapshot` | sauvegarde et reprise après plantage |
+| `record` | enregistre la séance terminée |
+| `connection` | connexion, perte, reconnexion, simulateur |
+| `ftms` | protocole standard FTMS |
+| `proprio` | protocole propriétaire `0xFFF0` (expérimental) |
+| `sim` | simulateur de tapis |
+| `hrsensor` | ceinture ou montre cardio |
+| `program` | durée, distance, dénivelé d'un parcours |
+| `courses` | parcours fournis |
+| `editor` | liste et éditeur de parcours (affichage) |
+| `bind-editor` | boutons de l'éditeur, générateur, import GPX, plans |
+| `generator` | génère une séance |
+| `gpx` | lit un GPX et le convertit en parcours |
+| `plan` | plan d'entraînement en cours |
+| `plans` | définition des plans |
+| `history` | semaines, records, objectifs |
+| `histview` | affichage de l'historique, courbes, export CSV |
+| `tcx` | export TCX |
+| `backup` | export et import de sauvegarde |
+| `voice` | synthèse vocale du coach |
+| `sound` | bips |
+| `music` | rythme intégré et musiques |
+| `bpm` | détection du tempo |
+| `video` | vidéo fichier ou YouTube |
+| `mediadb` | fichiers médias dans IndexedDB |
+| `mediaview` | listes de médias |
+| `bind-media` | boutons de l'onglet Médias |
+| `bind-voice` | réglages de voix |
+| `bind-profile` | profil, limites, zones |
+| `bind-run` | boutons de l'onglet Séance |
+| `bind-device` | journal et connexion |
+| `display` | mise à jour de l'écran de séance |
+| `scene` | illustration du parcours |
+| `themes` | thèmes graphiques |
+| `dialog` | boîte de dialogue `ask()` |
+| `log` | journal Bluetooth |
+| `dom` | raccourci `$` |
+| `format` | formats, échappement, utilitaires |

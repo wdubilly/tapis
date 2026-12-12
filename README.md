@@ -123,6 +123,7 @@ Onglet Tapis → coche **Journal détaillé** → connecte-toi → lance une sé
 
 Application web statique : modules JavaScript natifs (aucun outil de build), hébergée sur GitHub Pages. Le Bluetooth web exige HTTPS.
 
+- [Index de la documentation](docs/index.md) et [guide pour agents](AGENTS.md).
 - [Structure du code](docs/structure.md) : un fichier par rôle, 200 lignes au maximum chacun.
 - [Protocoles, stockage et formules](docs/protocoles.md) : FTMS, protocole propriétaire, clés de stockage, calculs.
 - [Tests et couverture](docs/tests.md) : tests unitaires, couverture à 100 % et rapport lcov.

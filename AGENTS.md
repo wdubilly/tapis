@@ -1,0 +1,40 @@
+# Mon tapis — guide pour agents
+
+Appli web statique (modules ES natifs, aucun build) qui pilote un tapis de marche en Bluetooth. Publiée par GitHub Pages depuis `main`. Utilisateur francophone : réponses, messages d'interface et commits en français.
+
+## Commandes
+
+```
+npm install        # une fois (c8)
+npm test           # tests unitaires (node:test, sans navigateur)
+npm run coverage   # tests + 100 % obligatoire + coverage/lcov.info
+npm run lines      # 200 lignes maximum par fichier
+```
+
+Avant de rendre un travail : `npm run coverage && npm run lines` doivent passer.
+
+## Règles non négociables
+
+1. **200 lignes maximum par fichier** (code, tests, docs). Seul `package-lock.json` est exclu. Trop long : découper.
+2. **Couverture 100 %** (lignes, branches, fonctions, instructions) sur `src/` et `sw.js`. Pas de `c8 ignore` : si une branche est inatteignable, simplifier le code.
+3. **Nouveau fichier dans `src/` ou `views/`** : l'ajouter à `SHELL` dans `sw.js` (un test le vérifie), et changer le nom du cache (`tapis-vN`) si l'appli change.
+4. Ne jamais remplacer la référence d'un objet partagé (`ctx`, `set`, `run`, `live`) : modifier ses champs.
+5. Travailler sur une branche, jamais directement sur `main`. Demander avant de fusionner dans `main` (déploiement).
+6. Sécurité : le tapis ne redémarre jamais tout seul après une coupure (voir `src/connection.js`).
+
+## Où lire pour quelle tâche
+
+| Tâche | Lire |
+|---|---|
+| Comprendre l'organisation | [docs/structure.md](docs/structure.md) |
+| Protocole Bluetooth, clés de stockage, formules | [docs/protocoles.md](docs/protocoles.md) |
+| Écrire ou lancer des tests, faux navigateur | [docs/tests.md](docs/tests.md) |
+| Fonctionnalités vues par l'utilisateur | [README.md](README.md) |
+| Tous les documents | [docs/index.md](docs/index.md) |
+
+## Pièges connus
+
+- Les écrans HTML (`views/*.html`) sont chargés après le démarrage : tout `bind*` s'appelle après `loadViews()` (voir `src/main.js`).
+- `logEl()` est une fonction (l'élément n'existe pas au chargement du module).
+- Les tests simulent les minuteries : `tick(ms)` avance le temps, `await flush()` laisse passer les suites asynchrones.
+- Le protocole propriétaire `0xFFF0` est expérimental ; FTMS est prioritaire.
