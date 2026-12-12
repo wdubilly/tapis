@@ -61,6 +61,7 @@ export function bindMedia() {
   }
   const mode = v => { M.mode = v; set.music = v; saveSet(); $('msel').value = v; if (run.on) { M.prime(); M.start(); if (run.paused) M.pause(); } else M.bar(); };
   $('msel').onchange = e => mode(e.target.value);
+  $('mtempo').checked = set.mtempo; $('mtempo').onchange = e => { set.mtempo = e.target.checked; saveSet(); M.update(); };   // tempo calé sur la cadence : seulement sur demande
   // ♪ du lecteur : aucune → musiques de Treadtrek → rythme intégré → mes musiques (s'il y en a) → aucune
   $('mmode').onclick = () => { const mine = ctx.media.some(m => m.type === 'audio'); mode({off:'lib', lib:'beat', beat:mine ? 'mine' : 'off'}[M.mode] || 'off'); };
   $('mplay').onclick = () => M.hold();

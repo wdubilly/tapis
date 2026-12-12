@@ -56,15 +56,22 @@ test('mes musiques : séance en pause, pas de lecture ; aucun titre, titre intro
 test('lecture refusée par le navigateur : journalisée', async () => {
   const e = await setup(); reset(); await tracks(1); M.mode = 'mine'; M.playing = true; const p = M.aud.play; M.aud.play = () => Promise.reject(new Error('bloquée')); await M.playMine(true); await flush(); M.aud.play = p; assert.ok(e); done();
 });
-test('rate : tempo du morceau ramené à la cadence, borné de 0,8 à 1,25', async () => {
-  await setup(); reset(); M.cur = null; assert.equal(M.rate(), 1); const c = cadence();
-  M.cur = {bpm: c}; assert.ok(Math.abs(M.rate() - 1) < .01); M.cur = {bpm: c / 2}; assert.ok(Math.abs(M.rate() - 1) < .01); M.cur = {bpm: c * 2}; assert.ok(Math.abs(M.rate() - 1) < .01);
-  M.cur = {bpm: c * 1.1}; assert.ok(M.rate() < 1); M.cur = {bpm: c * .8}; assert.equal(M.rate(), 1.25); M.cur = {bpm: c * 5}; assert.equal(M.rate(), .8); done();
+test('rate : vitesse normale par défaut, même avec un tempo connu', async () => {
+  await setup(); reset(); set.mtempo = false; M.cur = {bpm: cadence() * 1.2}; assert.equal(M.rate(), 1); done();
 });
-test('update : ajuste la vitesse de lecture et le libellé de la barre', async () => {
-  const e = await setup(); reset(); M.mode = 'mine'; M.playing = true; M.cur = {name: 'Titre', bpm: Math.round(cadence() * 1.1)}; M.update(); assert.ok(M.aud.playbackRate < 1); assert.match(e.el('mnow').textContent, /Titre · \d+ BPM ×0,9\d → \d+ pas\/min/);
+test('rate (option tempo calé) : tempo du morceau ramené à la cadence, borné de 0,8 à 1,25', async () => {
+  await setup(); reset(); set.mtempo = true; M.cur = null; assert.equal(M.rate(), 1); const c = cadence();
+  M.cur = {bpm: c}; assert.ok(Math.abs(M.rate() - 1) < .01); M.cur = {bpm: c / 2}; assert.ok(Math.abs(M.rate() - 1) < .01); M.cur = {bpm: c * 2}; assert.ok(Math.abs(M.rate() - 1) < .01);
+  M.cur = {bpm: c * 1.1}; assert.ok(M.rate() < 1); M.cur = {bpm: c * .8}; assert.equal(M.rate(), 1.25); M.cur = {bpm: c * 5}; assert.equal(M.rate(), .8); set.mtempo = false; done();
+});
+test('update : vitesse normale par défaut, libellé sans facteur', async () => {
+  const e = await setup(); reset(); set.mtempo = false; M.mode = 'mine'; M.playing = true; M.cur = {name: 'Titre', bpm: 120}; M.update();
+  assert.equal(M.aud.playbackRate, 1); assert.match(e.el('mnow').textContent, /^♪ Titre · 120 BPM$/); M.cur = {name: 'Sans tempo'}; M.update(); assert.match(e.el('mnow').textContent, /Sans tempo · \d+ pas\/min/); done();
+});
+test('update (option tempo calé) : ajuste la vitesse de lecture et le libellé de la barre', async () => {
+  const e = await setup(); reset(); set.mtempo = true; M.mode = 'mine'; M.playing = true; M.cur = {name: 'Titre', bpm: Math.round(cadence() * 1.1)}; M.update(); assert.ok(M.aud.playbackRate < 1); assert.match(e.el('mnow').textContent, /Titre · \d+ BPM ×0,9\d → \d+ pas\/min/);
   M.update(); M.cur = {name: 'Sans tempo'}; M.update(); assert.match(e.el('mnow').textContent, /tempo inconnu/); M.cur = null; M.update(); assert.match(e.el('mnow').textContent, /Mes musiques/);
-  M.playing = false; M.cur = {name: 'x'}; M.update(); assert.match(e.el('mnow').textContent, /Mes musiques/); M.mode = 'beat'; M.update(); assert.match(e.el('mnow').textContent, /Rythme/); done();
+  M.playing = false; M.cur = {name: 'x'}; M.update(); assert.match(e.el('mnow').textContent, /Mes musiques/); M.mode = 'beat'; M.update(); assert.match(e.el('mnow').textContent, /Rythme/); set.mtempo = false; done();
 });
 test('fin de morceau : passe au suivant', async () => {
   await setup(); reset(); await tracks(); M.mode = 'mine'; initMusic(); M.mode = 'mine'; M.playing = true; await M.playMine(true); const id = M.cur.id; M.aud.onended(); await flush(); assert.notEqual(M.cur.id, id); done();
