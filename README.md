@@ -92,7 +92,7 @@ Onglet **Médias** :
 
 - **Rythme intégré** : un temps par pas, suit ta cadence.
 - **Mes musiques** : fichiers audio du téléphone ; le tempo est détecté puis ajusté à ta cadence (×0,8 à ×1,25) sans changer la hauteur du son. Idéal : morceaux de 90 à 130 BPM.
-- **Vidéos** : fichier ou lien YouTube d'une balade filmée ; elle défile à la vitesse du tapis. Indique la vitesse de marche de la personne qui filmait. Pendant la séance, la vidéo prend **tout l'écran** : temps restant, vitesse, pente et cœur s'affichent par-dessus, avec des boutons − / + / pause / stop ; ils s'estompent après 4 s, touche l'écran pour les faire revenir. Le bouton ⤢ quitte le plein écran.
+- **Vidéos** : fichier ou lien YouTube d'une balade filmée ; elle défile à la vitesse du tapis, avec son son (coupé automatiquement seulement si le navigateur refuse de le lire). Indique la vitesse de marche de la personne qui filmait. Pendant la séance, la vidéo prend **tout l'écran** : temps restant, vitesse, pente et cœur s'affichent par-dessus, avec des boutons − / + / pause / stop ; ils s'estompent après 4 s, touche l'écran pour les faire revenir. Le bouton ⤢ quitte le plein écran.
 
 ### Historique, objectifs, export
 

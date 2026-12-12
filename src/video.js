@@ -24,8 +24,8 @@ export const Vd = {
   loadYt(id) {
     if (this.yt?.cueVideoById) { this.yt.cueVideoById(id); return; }
     window.onYouTubeIframeAPIReady = () => {
-      this.yt = new YT.Player('ytp', {videoId:this.cur?.yt || id, playerVars:{playsinline:1, controls:0, rel:0, mute:1, disablekb:1, iv_load_policy:3},
-        events:{onReady:e => { e.target.mute(); this.sync(); },
+      this.yt = new YT.Player('ytp', {videoId:this.cur?.yt || id, playerVars:{playsinline:1, controls:0, rel:0, disablekb:1, iv_load_policy:3},
+        events:{onReady: () => this.sync(),
                 onError:() => this.msg('Cette vidéo YouTube ne peut pas être lue ici : son auteur interdit la lecture intégrée. Essaie-en une autre.')}});
     };
     if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
@@ -41,7 +41,7 @@ export const Vd = {
     const sp = live.speed ?? (run.on && !run.paused ? run.s : 0), go = run.on && !run.paused && sp > .5;
     let r = Math.min(2, Math.max(.25, sp / (m.kmh || 5)));
     if (m.type === 'video') { const v = $('vid');
-      if (go) { if (Math.abs(v.playbackRate - r) > .02) v.playbackRate = r; if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause(); }
+      if (go) { if (Math.abs(v.playbackRate - r) > .02) v.playbackRate = r; if (v.paused) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); } else if (!v.paused) v.pause(); }
     else if (this.yt?.getPlayerState) { const st = this.yt.getPlayerState();
       if (go) { const rates = this.yt.getAvailablePlaybackRates?.() || [1]; r = rates.reduce((a, b) => Math.abs(b - r) < Math.abs(a - r) ? b : a, 1);
         if (this.yt.getPlaybackRate() !== r) this.yt.setPlaybackRate(r);

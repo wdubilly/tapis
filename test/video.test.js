@@ -30,7 +30,7 @@ test('loadYt : script chargé une fois, erreur réseau signalée', async () => {
 });
 test('loadYt : lecteur créé, prêt (muet et synchronisé), erreur de lecture intégrée', async () => {
   const e = await setup(); init(); let opts; globalThis.YT = {Player: class { constructor(id, o) { opts = o; this.o = o; Object.assign(this, player()); } mute() { this.muted = true; } }};
-  Vd.load({video: 'y'}); window.onYouTubeIframeAPIReady(); assert.equal(opts.videoId, 'abc'); assert.equal(opts.playerVars.mute, 1); const t = {mute() { this.m = 1; }}; run.on = false; opts.events.onReady({target: t}); assert.equal(t.m, 1);
+  Vd.load({video: 'y'}); window.onYouTubeIframeAPIReady(); assert.equal(opts.videoId, 'abc'); assert.equal(opts.playerVars.mute, undefined); let n = 0; const sy = Vd.sync; Vd.sync = () => { n++; }; opts.events.onReady({target: {}}); assert.equal(n, 1); Vd.sync = sy;
   opts.events.onError(); assert.match(e.el('vmsg').textContent, /auteur interdit/); Vd.cur = null; Vd.yt = null; window.onYouTubeIframeAPIReady(); assert.equal(opts.videoId, 'abc'); delete globalThis.YT; done();
 });
 test('loadYt : lecteur existant, on change de vidéo', async () => {
@@ -73,4 +73,8 @@ test('theater : sans vidéo rien ne change ; avec vidéo plein écran, puis sort
 test('hud : les infos secondaires sont repérées pour être masquées en plein écran', async () => {
   const e = await setup(); init(); const p = useProg(e); await begin(e); Vd.cur = media[0]; p.steps[0].say = 'Allez'; Vd.hud(p, 5, 100, 0); const h = e.el('hud').innerHTML;
   assert.equal((h.match(/class="x"/g) || []).length, 3); assert.match(h, /<div><b>[^<]*<\/b><span>restant/); done();
+});
+test('vidéo avec son : lue avec le son ; si le navigateur refuse, repli sans le son plutôt que pas d\'image', async () => {
+  const e = await setup(); init(); useProg(e); await begin(e); Vd.cur = media[0]; live.speed = 5; const v = e.el('vid'); v.paused = true; Vd.sync(); assert.notEqual(v.muted, true);
+  v.paused = true; v.playResult = Promise.reject(new Error('bloqué')); Vd.sync(); await flush(); assert.equal(v.muted, true); done();
 });
