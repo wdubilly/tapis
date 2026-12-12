@@ -18,6 +18,7 @@ import { initMusic } from './music.js';
 import { bindNav } from './nav.js';
 import { adaptPlatform } from './platform.js';
 import { renderToday } from './plan.js';
+import { bindShare } from './share.js';
 import { bindSnapshot, recover } from './snapshot.js';
 import { reloadOnUpdate } from './update.js';
 import { initStore } from './store.js';
@@ -26,7 +27,7 @@ import { initVoice } from './voice.js';
 
 export async function boot() {
   initStore(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
-  bindNav(); bindAppearance(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot();
+  bindNav(); bindAppearance(); bindShare(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot();
   checkBluetooth(); adaptPlatform(); setConn('', 'Non connecté');
   fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday();
   navigator.storage?.persist?.();
