@@ -31,6 +31,7 @@ Testée en **mode simulateur** et sur un tapis réel, où elle fonctionne très 
 | Ordinateur | Chrome ou Edge |
 
 **Départ** : un compte à rebours de 3 secondes (réglable dans ⚙, 0 = aucun) avec bips précède le démarrage du tapis ; « Annuler » l'interrompt avant que le tapis ne bouge.
+**Changement d'étape** : 10 secondes avant, la voix annonce la prochaine étape (vitesse, pente, durée) ; pendant les 3 dernières secondes, un grand 3, 2, 1 avec un bip par seconde s'affiche avec la suite.
 
 **Partager** : ⚙ → Partager l'appli envoie le lien (ou le copie si le téléphone n'a pas de feuille de partage).
 
