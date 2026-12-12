@@ -1,8 +1,9 @@
-// Vidéo de parcours : fichier ou YouTube, lue à la vitesse du tapis.
+// Vidéo de parcours : fichier ou YouTube, lue à la vitesse du tapis. Même cadre, mêmes commandes pour la carte du parcours.
 import { segs } from './display.js';
 import { $ } from './dom.js';
 import { esc, fmt, n0, n1, nf } from './format.js';
 import { heart, live } from './live.js';
+import { Mp } from './mapview.js';
 import { DB } from './mediadb.js';
 import { run, stepEnd } from './runstate.js';
 import { ctx, load, save } from './store.js';
@@ -11,9 +12,10 @@ export const Vd = {
   cur:null, yt:null, url:null, level:1, goal:1, fade:null, saved:0,
   load(p) {
     const m = ctx.media.find(x => x.id === p?.video) || null;
+    Mp.load(m ? null : p);   // pas de vidéo mais un tracé : la carte en relief prend la place de l'illustration
+    $('vwrap').hidden = !m && !Mp.p; $('scnWrap').hidden = !$('vwrap').hidden;
     if (m === this.cur) return;
     this.cur = m; this.saved = 0; $('vmsg').hidden = true;
-    $('vwrap').hidden = !m; $('scnWrap').hidden = !!m;
     $('vid').hidden = m?.type !== 'video'; $('ytbox').hidden = m?.type !== 'yt';
     $('vid').pause(); this.yt?.pauseVideo?.();
     if (!m) return;
@@ -59,7 +61,7 @@ export const Vd = {
   },
   // Mode plein écran : la vidéo prend tout l'écran, les infos et commandes se superposent.
   theater(on) {
-    const w = $('vwrap'); if (on && !this.cur) return;
+    const w = $('vwrap'); if (on && !this.cur && !Mp.p) return;
     w.classList.toggle('theater', on); w.classList.remove('idle');
     if (on) { if (!document.fullscreenElement) w.requestFullscreen?.().catch(() => {}); } else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   },
@@ -76,8 +78,8 @@ export const Vd = {
   unmute() { $('vid').muted = false; this.yt?.unMute?.(); this.yt?.setVolume?.(Math.round(this.level * 100)); },
   muted() { return this.cur.type === 'yt' ? !!this.yt?.isMuted?.() : $('vid').muted; },
   hud(p, t, tot, k) {
-    if (!this.cur) return;
-    $('vsnd').hidden = !(run.on && this.muted());
+    if (!this.cur && !Mp.p) return;
+    $('vsnd').hidden = !(run.on && this.cur && this.muted());
     const sp = live.speed ?? (run.on ? run.s : 0), inc = live.incline ?? (run.on ? run.i : 0), hb = heart(), st = run.on ? p.steps[k] : null;
     $('hud').innerHTML = (st ? '<div class="x"><b>' + fmt(stepEnd(p, k) - t) + '</b><span>étape ' + (k + 1) + '/' + p.steps.length + '</span></div>' : '') +
       '<div><b>' + fmt(tot - t) + '</b><span>restant</span></div><div><b>' + n1(sp) + '</b><span>km/h</span></div><div><b>' + n0(inc) + ' %</b><span>pente</span></div>' +

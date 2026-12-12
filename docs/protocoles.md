@@ -21,7 +21,7 @@ Retour : [README](../README.md) · [Structure du code](structure.md) · [Tests](
 
 | Clé | Contenu |
 |---|---|
-| `tapis.programs.v1` | parcours `{id, theme, name, steps:[{d (s), s (km/h), i (%), say}], video?, planKey?}` |
+| `tapis.programs.v1` | parcours `{id, theme, name, steps:[{d (s), s (km/h), i (%), say}], video?, planKey?, route?:[[lat, lon]] (tracé GPX, 400 points au plus, pour la carte)}` |
 | `tapis.settings.v1` | réglages et profil |
 | `tapis.history.v1` | séances, avec un point `[t, vitesse, pente, pouls]` toutes les 10 s |
 | `tapis.plan.v1` | plan en cours `{id, start, load0, done}` |

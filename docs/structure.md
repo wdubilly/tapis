@@ -28,11 +28,11 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | Démarrage | `entry` (point d'entrée), `main` (`boot`, `start`), `views` (chargement des écrans), `nav` |
 | État partagé | `store` (réglages, `ctx`, sauvegardes), `runstate` (séance en cours), `live` (mesures du tapis), `config` |
 | Séance | `session` (démarrer, pause, arrêt), `tick` (boucle et coach), `control`, `zone` (zone cardio), `energy` (calories), `snapshot` (reprise après plantage), `record` |
-| Parcours | `program`, `courses`, `editor`, `generator`, `gpx`, `plan`, `plans`, `bind-editor` |
+| Parcours | `program`, `courses`, `editor`, `generator`, `gpx`, `geo`, `plan`, `plans`, `bind-editor` |
 | Appareils | `connection`, `ftms`, `proprio`, `sim`, `hrsensor`, `bind-device` |
 | Voix et sons | `voice`, `sound`, `music`, `bpm`, `video`, `mediadb`, `mediaview`, `bind-media`, `bind-voice` |
 | Historique | `history`, `histview`, `tcx`, `backup` |
-| Affichage | `display`, `scene`, `themes`, `dialog`, `log`, `dom`, `format`, `bind-run`, `bind-profile` |
+| Affichage | `display`, `scene`, `mapview`, `themes`, `dialog`, `log`, `dom`, `format`, `bind-run`, `bind-profile` |
 
 ## Principes
 
@@ -75,7 +75,8 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `editor` | liste et éditeur de parcours (affichage) |
 | `bind-editor` | boutons de l'éditeur, générateur, import GPX, plans |
 | `generator` | génère une séance |
-| `gpx` | lit un GPX et le convertit en parcours |
+| `gpx` | lit un GPX (relief cherché en ligne s'il manque) et le convertit en parcours |
+| `geo` | distances, profil d'altitude, position sur le tracé, relief en ligne (Open-Meteo) |
 | `plan` | plan d'entraînement en cours |
 | `plans` | définition des plans |
 | `history` | semaines, records, objectifs |
@@ -96,6 +97,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `bind-device` | journal et connexion |
 | `display` | mise à jour de l'écran de séance |
 | `scene` | illustration du parcours |
+| `mapview` | carte en relief du parcours (MapLibre, satellite Esri, terrain AWS), caméra qui suit la séance |
 | `themes` | thèmes graphiques |
 | `dialog` | boîte de dialogue `ask()` |
 | `log` | journal Bluetooth |

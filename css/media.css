@@ -28,3 +28,9 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 .vwrap.theater .hud,.vwrap.theater .vctl,.vwrap.theater .vfull{transition:opacity .6s}
 .vwrap.theater.idle .hud,.vwrap.theater.idle .vctl,.vwrap.theater.idle .vfull{opacity:.35}
 
+/* carte du parcours : relief 3D, point de marche qui pulse ; l'attribution des cartes reste lisible */
+.vwrap #mapbox{position:absolute;inset:0}
+.mpin{width:16px;height:16px;border-radius:50%;background:#e8251a;border:3px solid #fff;box-shadow:0 2px 6px #0009;animation:mpin 1.6s infinite}
+@keyframes mpin{0%{box-shadow:0 0 0 0 #e8251acc,0 2px 6px #0009}100%{box-shadow:0 0 0 16px #e8251a00,0 2px 6px #0009}}
+.vwrap .maplibregl-ctrl-top-right{top:52px}
+.gpxsrc{margin:-4px 0 14px;font-size:14px;line-height:1.5}.gpxsrc a{color:var(--acc)}

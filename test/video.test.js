@@ -14,7 +14,7 @@ const player = (o = {}) => ({state: 1, rate: 1, calls: [], pauseVideo() { this.c
   getPlayerState() { return this.state; }, getPlaybackRate() { return this.rate; }, setPlaybackRate(r) { this.rate = r; this.calls.push('rate' + r); }, cueVideoById(id) { this.calls.push('cue' + id); }, ...o});
 
 test('load : sans vidéo, relief illustré affiché', async () => {
-  const e = await setup(); init(); Vd.load({}); assert.equal(e.el('vwrap').hidden, false); Vd.cur = media[0]; Vd.load({}); assert.equal(e.el('vwrap').hidden, true); assert.equal(e.el('scnWrap').hidden, false); assert.equal(Vd.cur, null); Vd.load(null); assert.equal(Vd.cur, null); done();
+  const e = await setup(); init(); Vd.load({}); assert.equal(e.el('vwrap').hidden, true); assert.equal(e.el('scnWrap').hidden, false); Vd.cur = media[0]; Vd.load({}); assert.equal(e.el('vwrap').hidden, true); assert.equal(e.el('scnWrap').hidden, false); assert.equal(Vd.cur, null); Vd.load(null); assert.equal(Vd.cur, null); done();
 });
 test('load : fichier vidéo lu depuis la base, ancienne adresse libérée', async () => {
   const e = await setup(); init(); await DB.put('f', new Blob(['v'])); Vd.url = 'blob:old'; Vd.load({video: 'f'}); await flush(); assert.equal(e.el('vwrap').hidden, false); assert.equal(e.el('vid').hidden, false); assert.equal(e.el('ytbox').hidden, true);

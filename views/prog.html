@@ -4,6 +4,15 @@
       <button id="pgenb" class="grow">Générer</button>
       <label class="btn grow" for="gpxf" style="border:1px solid var(--line);background:var(--panel);justify-content:center;text-align:center">Import GPX</label><input type="file" id="gpxf" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
       <button class="pri grow" id="pnew">Nouveau</button></div>
+    <p class="mute gpxsrc">Où trouver des parcours GPX ? Des milliers de vraies randonnées, à télécharger puis importer :
+      <a href="https://www.visorando.com/" target="_blank" rel="noopener">Visorando</a> ·
+      <a href="https://ignrando.fr/" target="_blank" rel="noopener">IGN Rando</a> ·
+      <a href="https://fr.wikiloc.com/" target="_blank" rel="noopener">Wikiloc</a> ·
+      <a href="https://www.komoot.com/fr-fr" target="_blank" rel="noopener">Komoot</a> ·
+      <a href="https://www.alltrails.com/fr" target="_blank" rel="noopener">AllTrails</a>.
+      Pour dessiner le tien sur une carte : <a href="https://gpx.studio/fr" target="_blank" rel="noopener">gpx.studio</a> (gratuit, sans compte) ou
+      <a href="https://www.openrunner.com/" target="_blank" rel="noopener">OpenRunner</a>, puis « Exporter en GPX ».
+      La séance se déroule ensuite sur une carte en relief, avec la vraie pente.</p>
     <div class="card" id="pgen" hidden>
       <h2>Générer une séance</h2>
       <div class="form">
@@ -21,7 +30,7 @@
         <div><label for="xspd">Vitesse de marche (km/h)</label><input id="xspd" type="number" min="2" max="8" step="0.1" value="4.5" inputmode="decimal"></div>
         <div><label for="xmax">Durée max (min, 0 = tout)</label><input id="xmax" type="number" min="0" max="300" step="5" value="0" inputmode="numeric"></div>
       </div>
-      <p class="mute">Les montées sont reproduites par la pente du tapis (limitée à ta pente max). Les descentes deviennent du plat : le tapis ne descend pas. Avec une durée max, le parcours est raccourci en gardant le même profil.</p>
+      <p class="mute">Les montées sont reproduites par la pente du tapis (limitée à ta pente max). Si le fichier n'a pas d'altitudes, le vrai relief est cherché en ligne (Open-Meteo). Les descentes deviennent du plat : le tapis ne descend pas. Avec une durée max, le parcours est raccourci en gardant le même profil.</p>
       <div class="row"><button class="pri grow" id="xgo">Créer et modifier</button><button id="xno">Annuler</button></div>
     </div>
     <div class="plist" id="plist"></div>

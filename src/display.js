@@ -8,6 +8,7 @@ import { total } from './program.js';
 import { curProg, elapsed, run, stepEnd } from './runstate.js';
 import { caption, scene } from './scene.js';
 import { ctx, load } from './store.js';
+import { Mp } from './mapview.js';
 import { Vd } from './video.js';
 
 export function ui() {
@@ -29,7 +30,7 @@ export function ui() {
   $('spdT').textContent = run.on ? 'cible ' + n1(run.s) + ' km/h' : 'cible –';
   $('incT').textContent = run.on ? 'cible ' + n0(run.i) + ' %' : 'cible –';
   if (!$('v-run').hidden) { scene($('scn'), p, run.on || run.acc ? t : null); caption($('scap'), p); }
-  Vd.hud(p, t, tot, k);
+  Vd.hud(p, t, tot, k); Mp.sync(p, run.on || run.acc ? t : null);
   if (run.on) {
     // la jauge montre déjà l'étape : ici seulement la pause et le commentaire du coach
     const st = p.steps[k], key = k + ':' + run.paused;

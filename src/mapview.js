@@ -1,0 +1,82 @@
+// Mode carte : le parcours sur une vraie carte en relief (photos satellite, terrain 3D, ciel), la caméra suit la séance.
+// La bibliothèque MapLibre est chargée à la demande ; sans internet, l'illustration du parcours reste affichée.
+import { $ } from './dom.js';
+import { along, cumul } from './geo.js';
+
+const LIB = 'https://unpkg.com/maplibre-gl@5/dist/maplibre-gl';
+export const SAT = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+export const DEM = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+const dem = {type:'raster-dem', tiles:[DEM], tileSize:256, maxzoom:14, encoding:'terrarium'};
+export const mapStyle = () => ({version:8,
+  sources:{sat:{type:'raster', tiles:[SAT], tileSize:256, maxzoom:18, attribution:'Imagerie © Esri, Maxar, Earthstar Geographics'},
+    dem:{...dem, attribution:'Relief © Mapzen, AWS Terrain Tiles'}, hs:{...dem}},
+  layers:[{id:'sat', type:'raster', source:'sat', paint:{'raster-saturation':.15, 'raster-contrast':.08}},
+    {id:'hs', type:'hillshade', source:'hs', paint:{'hillshade-exaggeration':.3, 'hillshade-shadow-color':'#1c2b3a'}}],
+  terrain:{source:'dem', exaggeration:1.4},
+  sky:{'sky-color':'#6fa8dc', 'horizon-color':'#f3e7d3', 'fog-color':'#dfe8f0', 'sky-horizon-blend':.5, 'horizon-fog-blend':.7, 'fog-ground-blend':.3}});
+
+let lib = null;
+// une fois chargée, la bibliothèque est réutilisée ; en cas d'échec, un nouvel essai est possible
+export const loadLib = () => window.maplibregl ? Promise.resolve(window.maplibregl) : lib ||= new Promise((ok, ko) => {
+  const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = LIB + '.css'; document.head.append(c);
+  const s = document.createElement('script'); s.src = LIB + '.js';
+  s.onload = () => ok(window.maplibregl); s.onerror = () => ko(new Error('carte indisponible'));
+  document.head.append(s);
+}).finally(() => { lib = null; });
+
+// part du tracé parcourue au temps t : l'échauffement et le retour au calme (première et dernière étapes) se font sur place,
+// chaque étape couvre une distance proportionnelle à sa durée × sa vitesse (comme à l'import)
+export function progress(p, t) {
+  const ends = p.steps.length > 2, st = ends ? p.steps.slice(1, -1) : p.steps;
+  let a = ends ? p.steps[0].d : 0, done = 0, all = 0;
+  for (const s of st) { const w = s.d * s.s; all += w; done += w * Math.min(1, Math.max(0, (t - a) / s.d)); a += s.d; }
+  return all ? done / all : 0;
+}
+const line = c => ({type:'Feature', properties:{}, geometry:{type:'LineString', coordinates:c}});
+const ll = q => [q[1], q[0]];
+
+export const Mp = {
+  p:null, map:null, pin:null, cum:null, ready:false, free:0, at:null,
+  load(p) {
+    const r = p?.route?.length > 1 ? p : null;
+    if (r === this.p) return;
+    this.map?.remove(); Object.assign(this, {p:r, map:null, pin:null, ready:false, at:null});
+    $('mapbox').hidden = !r;
+    if (!r) return;
+    this.cum = cumul(r.route);
+    loadLib().then(gl => { if (this.p === r) this.make(gl, r); }, () => { if (this.p === r) this.fail(); });
+  },
+  // pas de carte (hors ligne) : retour à l'illustration
+  fail() { this.p = null; $('mapbox').hidden = true; if ($('vid').hidden && $('ytbox').hidden) { $('vwrap').hidden = true; $('scnWrap').hidden = false; } },
+  make(gl, p) {
+    const m = this.map = new gl.Map({container:$('mapbox'), style:mapStyle(), center:ll(p.route[0]), zoom:14, pitch:60, maxPitch:80, attributionControl:false});
+    m.addControl(new gl.AttributionControl({compact:true}), 'top-right');
+    const el = document.createElement('div'); el.className = 'mpin';
+    this.pin = new gl.Marker({element:el}).setLngLat(ll(p.route[0])).addTo(m);
+    m.on('dragstart', () => { this.free = Date.now(); });   // on regarde ailleurs : la caméra reprend le suivi 8 s plus tard
+    m.on('load', () => {
+      const lay = (id, src, paint) => m.addLayer({id, type:'line', source:src, layout:{'line-cap':'round', 'line-join':'round'}, paint});
+      m.addSource('trk', {type:'geojson', data:line(p.route.map(ll))});
+      m.addSource('done', {type:'geojson', data:line([ll(p.route[0]), ll(p.route[0])])});
+      lay('glow', 'trk', {'line-color':'#fff', 'line-width':10, 'line-opacity':.35, 'line-blur':4});
+      lay('trk', 'trk', {'line-color':'#ffd23f', 'line-width':4});
+      lay('done', 'done', {'line-color':'#e8251a', 'line-width':5});
+      this.ready = true; this.overview();
+    });
+  },
+  // vue d'ensemble du parcours, avant le départ
+  overview() {
+    const la = this.p.route.map(q => q[0]), lo = this.p.route.map(q => q[1]);
+    this.map.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], {padding:40, duration:0});
+  },
+  // t : secondes écoulées dans la séance, ou null avant le départ (la séance travaille sur une copie du parcours : même id)
+  sync(p, t) {
+    if (!this.ready || p.id !== this.p.id) return;
+    if (t == null) { if (this.at != null) { this.at = null; this.overview(); } return; }
+    const g = along(p.route, this.cum, progress(p, t) * this.cum.at(-1)), here = [g.lon, g.lat];
+    this.at = t; this.pin.setLngLat(here);
+    this.map.getSource('done').setData(line([...p.route.slice(0, g.k).map(ll), here]));
+    if (Date.now() - this.free < 8000) return;
+    this.map.easeTo({center:here, bearing:g.brg, pitch:62, zoom:16, duration:1000, easing:x => x});
+  },
+};

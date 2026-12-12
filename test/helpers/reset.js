@@ -4,6 +4,7 @@ import { run } from '../../src/runstate.js';
 import { live } from '../../src/live.js';
 import { M } from '../../src/music.js';
 import { Vd } from '../../src/video.js';
+import { Mp } from '../../src/mapview.js';
 import { V } from '../../src/voice.js';
 import { SIM } from '../../src/sim.js';
 import { FTMS } from '../../src/ftms.js';
@@ -18,6 +19,7 @@ export function resetAll() {
     zs: 0, zi: 0, nextZ: 0, nextZSay: 0, planKey: null, snapAt: 0, load: 0});
   Object.assign(M, {ctx: null, gain: null, src: null, vol: .7, ducked: false, mode: 'off', playing: false, list: [], idx: 0, url: null, cur: null, timer: null, next: 0, beat: 0, nb: null});
   Object.assign(Vd, {cur: null, yt: null, url: null});
+  Object.assign(Mp, {p: null, map: null, pin: null, cum: null, ready: false, free: 0, at: null});
   Object.assign(V, {ok: false});
   Object.assign(SIM, {tgt: {s: 0, i: 0}, run: false});
   FTMS.q = Promise.resolve(); PROPRIO.q = Promise.resolve(); PROPRIO.target = {s: 1, i: 0};

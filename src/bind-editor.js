@@ -6,7 +6,7 @@ import { $ } from './dom.js';
 import { drawList, editSummary, openEdit, renderList, renderSteps } from './editor.js';
 import { hm, n1, nf } from './format.js';
 import { genProg } from './generator.js';
-import { gpxProg, parseGpx } from './gpx.js';
+import { gpxProg, loadGpx } from './gpx.js';
 import { weekStart } from './history.js';
 import { showView } from './nav.js';
 import { planNext, preparePlan, renderPlan, renderToday } from './plan.js';
@@ -52,9 +52,11 @@ export function bindEditor() {
   $('gno').onclick = () => $('pgen').hidden = true;
   $('ggo').onclick = () => { const m = Math.min(180, Math.max(10, Math.round(+$('gmin').value || 40))); $('pgen').hidden = true;
     openEdit(genProg(m, +$('glvl').value, $('gtype').value)); };
+  // un GPX sans altitudes attend le relief en ligne : la fiche s'ouvre tout de suite, bouton Créer grisé pendant la recherche
   $('gpxf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    try { ctx.gpxCur = parseGpx(await f.text()); } catch (err) { ctx.gpxCur = null; ask('Import impossible : ' + err.message + '.', 'OK', null); return; }
-    $('xname').value = (ctx.gpxCur.name || f.name.replace(/\.[^.]+$/, '')).slice(0, 60); $('pgpx').hidden = false; $('pgen').hidden = true; gpxEst(); $('pgpx').scrollIntoView({block:'nearest'}); };
+    ctx.gpxCur = null; $('xgo').disabled = true; $('gpxinfo').textContent = 'Lecture du tracé et du relief…'; $('pgpx').hidden = false; $('pgen').hidden = true;
+    try { ctx.gpxCur = await loadGpx(await f.text()); } catch (err) { $('pgpx').hidden = true; ask('Import impossible : ' + err.message + '.', 'OK', null); return; } finally { $('xgo').disabled = false; }
+    $('xname').value = (ctx.gpxCur.name || f.name.replace(/\.[^.]+$/, '')).slice(0, 60); gpxEst(); $('pgpx').scrollIntoView({block:'nearest'}); };
   $('xspd').oninput = gpxEst;
   $('xno').onclick = () => $('pgpx').hidden = true;
   $('xgo').onclick = () => { if (!ctx.gpxCur) return;

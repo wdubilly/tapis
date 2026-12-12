@@ -45,3 +45,12 @@ test('plan : un plan sans lest, et un plan terminé s\'arrête sans confirmation
   const e = await init(); e.el('plsel').value = 'reprise'; await e.el('plan').onclick(btn({plgo: '1'})); assert.equal(ctx.plan.load0, 0); ctx.plan.start -= 9 * 6048e5; await e.el('plan').onclick(btn({plstop: '1'})); assert.equal(ctx.plan, null);
   e.el('plsel').value = 'lest'; e.el('plload').value = '12'; await e.el('plan').onclick(btn({plgo: '1'})); assert.equal(ctx.plan.load0, 12); done();
 });
+test('import d\'un GPX sans altitudes : fiche ouverte, relief cherché en ligne, parcours créé avec son tracé pour la carte', async () => {
+  const e = await init(); let go; globalThis.fetch = u => new Promise(r => { go = () => { const n = new URL(u).searchParams.get('latitude').split(',').length;
+    r({ok: true, json: async () => ({elevation: Array.from({length: n}, (_, k) => 100 + (k < n / 2 ? k : n - k) * 6)})}); }; });
+  const flat = gpx(Array.from({length: 80}, (_, k) => [45 + k * 0.0005, 6, undefined])), p = e.el('gpxf').onchange({target: {files: [file(flat)], value: ''}}); await flush();
+  assert.equal(e.el('pgpx').hidden, false); assert.equal(e.el('xgo').disabled, true); assert.match(e.el('gpxinfo').textContent, /relief…/);
+  go(); await p; assert.equal(e.el('xgo').disabled, false); assert.match(e.el('gpxinfo').textContent, /D\+ \d+ m/); e.el('xgo').onclick(); assert.equal(ctx.edit.route.length, 80);
+  globalThis.fetch = async () => { throw new Error('hors ligne'); }; await e.el('gpxf').onchange({target: {files: [file(flat)], value: ''}}); await flush();
+  assert.equal(e.el('pgpx').hidden, true); assert.equal(e.el('xgo').disabled, false); assert.match(e.el('dlgt').textContent, /relief introuvable/); done();
+});
