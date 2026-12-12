@@ -22,3 +22,8 @@ test('langue : choix affiché, enregistré, puis page rechargée pour refaire to
   const e = await setup(); set.lang = undefined; bindAppearance(); assert.equal(e.el('llang').value, '');
   e.el('llang').onchange({target: {value: 'en'}}); assert.equal(set.lang, 'en'); assert.equal(location.reloads, 1); bindAppearance(); assert.equal(e.el('llang').value, 'en'); set.lang = ''; done();
 });
+test('unités : choix affiché, enregistré, puis page rechargée en km ou en miles ; la langue change aussi la voix', async () => {
+  const e = await setup(); set.units = undefined; set.voiceName = 'Amélie'; bindAppearance(); assert.equal(e.el('lunits').value, '');
+  e.el('lunits').onchange({target: {value: 'mi'}}); assert.equal(set.units, 'mi'); assert.equal(location.reloads, 1); bindAppearance(); assert.equal(e.el('lunits').value, 'mi');
+  e.el('llang').onchange({target: {value: 'fr'}}); assert.equal(set.voiceName, ''); set.units = set.lang = ''; done();
+});

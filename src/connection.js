@@ -40,7 +40,7 @@ export async function attach(first) {
   const d = ids.some(u => u.startsWith('00001826')) ? FTMS : ids.some(u => u.startsWith('0000fff0')) ? PROPRIO : null;
   if (!d) { $('proto').innerHTML = '<div class="note">' + t('Aucun protocole connu trouvé. Envoie-moi le journal (bouton plus bas).') + '</div>'; ctx.userDisc = true; ctx.btDevice.gatt.disconnect(); return; }
   await d.init(server); ctx.dev = d;
-  $('proto').innerHTML = '<div class="note">' + t('Protocole détecté :') + ' <b>' + esc(ctx.dev.name) + '</b></div>';
+  $('proto').innerHTML = '<div class="note">' + t('Protocole détecté :') + ' <b>' + esc(t(ctx.dev.name)) + '</b></div>';
   setConn('on', ctx.btDevice.name || 'Tapis');
 }
 export function onLost() {

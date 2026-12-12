@@ -2,6 +2,7 @@
 import { nudge } from './control.js';
 import { ui } from './display.js';
 import { $ } from './dom.js';
+import { t } from './i18n.js';
 import { fillMediaSelects } from './mediaview.js';
 import { M } from './music.js';
 import { Orient } from './orient.js';
@@ -20,7 +21,7 @@ export function bindRun() {
   both(['sm', 'vsm'], () => nudge(-.5, 0)); both(['sp', 'vsp'], () => nudge(.5, 0));
   both(['im', 'vim'], () => nudge(0, -1)); both(['ip', 'vip'], () => nudge(0, 1));
   $('psel').onchange = () => { save('tapis.last', $('psel').value); fillMediaSelects(); run.acc = 0; run.dist = 0; run.climb = 0; run.kcal = 0; run.steps = 0; run.prog = null;
-    $('stepnow').textContent = 'Prêt. Appuie sur Démarrer.'; ui(); };
+    $('stepnow').textContent = t('Prêt. Appuie sur Démarrer.'); ui(); };
   document.addEventListener('visibilitychange', async () => {
     if (run.on && document.visibilityState === 'visible') try { run.wake = await navigator.wakeLock?.request('screen'); } catch {} });
 }

@@ -2,6 +2,7 @@
 // La bibliothèque MapLibre est chargée à la demande ; sans internet, l'illustration du parcours reste affichée.
 import { $ } from './dom.js';
 import { along, cumul } from './geo.js';
+import { t } from './i18n.js';
 import { DEM } from './terrain.js';
 
 const LIB = 'https://unpkg.com/maplibre-gl@5/dist/maplibre-gl';
@@ -20,7 +21,7 @@ let lib = null;
 export const loadLib = () => window.maplibregl ? Promise.resolve(window.maplibregl) : lib ||= new Promise((ok, ko) => {
   const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = LIB + '.css'; document.head.append(c);
   const s = document.createElement('script'); s.src = LIB + '.js';
-  s.onload = () => ok(window.maplibregl); s.onerror = () => ko(new Error('carte indisponible'));
+  s.onload = () => ok(window.maplibregl); s.onerror = () => ko(new Error(t('carte indisponible')));
   document.head.append(s);
 }).finally(() => { lib = null; });
 

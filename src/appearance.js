@@ -13,7 +13,9 @@ export function applyUi() {
 }
 export function bindAppearance() {
   $('llang').value = set.lang || '';
-  $('llang').onchange = e => { set.lang = e.target.value; saveSet(); location.reload(); };   // tous les textes affichés sont refaits
+  $('lunits').value = set.units || '';
+  $('lunits').onchange = e => { set.units = e.target.value; saveSet(); location.reload(); };   // vitesses et distances refaites en km ou en miles
+  $('llang').onchange = e => { set.lang = e.target.value; set.voiceName = ''; saveSet(); location.reload(); };   // tous les textes sont refaits ; voix de la nouvelle langue
   picks().forEach(b => { b.onclick = () => { set.ui = b.dataset.ui; saveSet(); applyUi(); }; });
   applyUi();
 }

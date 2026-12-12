@@ -102,4 +102,20 @@ export const EN_APP = {
   'Pente': 'Incline', 'Fichier pour Strava ou Garmin Connect': 'File for Strava or Garmin Connect', 'Supprimer cette séance de l\'historique ?': 'Delete this session from your history?',
   'Supprimer les {n} séances arrêtées de l\'historique ? Les séances terminées sont conservées.': 'Delete the {n} stopped sessions from your history? Completed sessions are kept.',
   'Supprimer la séance arrêtée de l\'historique ? Les séances terminées sont conservées.': 'Delete the stopped session from your history? Completed sessions are kept.',
+  // coach vocal : nombres et unités prononcés
+  '{v} miles': '{v} miles', '{v} kilomètres': '{v} kilometres', '{v} miles à l\'heure': '{v} miles per hour', '{v} kilomètres heure': '{v} kilometres per hour',
+  'pente {v} pour cent': 'incline {v} percent', 'sur le plat': 'on the flat', '{n} minutes': '{n} minutes', '{n} minute': '{n} minute', '{n} secondes': '{n} seconds',
+  'On repart. {etape}.': 'Off we go again. {etape}.',
+  // records, capteur, reprise, voix, erreurs
+  'Nouveau record de {r} !': 'New record for {r}!', 'et de': 'and', 'Objectif de la semaine atteint, bravo !': 'Weekly goal reached, well done!',
+  'distance': 'distance', 'dénivelé': 'climbing', 'durée': 'duration', 'lest': 'load',
+  'Capteur': 'Sensor', 'en attente…': 'waiting…', 'Pouls du tapis : {v} bpm': 'Treadmill pulse: {v} bpm',
+  'Une séance interrompue a été retrouvée : « {nom} », {d} de marche. La reprendre ?': 'An interrupted session was found: “{nom}”, {d} of walking. Resume it?',
+  'Enregistrer et terminer': 'Save and finish', 'Séance retrouvée, en pause.': 'Session recovered, paused.',
+  'Connecte le tapis (onglet Tapis) si besoin, puis appuie sur Reprendre.': 'Connect the treadmill (Treadmill tab) if needed, then press Resume.',
+  'FTMS (standard)': 'FTMS (standard)', 'Propriétaire 0xFFF0 (expérimental)': 'Proprietary 0xFFF0 (experimental)', 'Simulateur': 'Simulator',
+  'Automatique (français)': 'Automatic (English)', 'Ce navigateur ne propose pas de synthèse vocale.': 'This browser does not offer speech synthesis.',
+  'Bonjour ! Prêt pour la montée au col ? {etape}.': 'Hello! Ready for the climb to the pass? {etape}.',
+  'écran {v} introuvable': 'screen {v} not found', 'relief introuvable. Vérifie la connexion internet et réessaie': 'terrain not found. Check your internet connection and try again',
+  'carte indisponible': 'map unavailable', 'ce tracé n\'a pas d\'altitudes': 'this track has no elevation data', 'Prêt. Appuie sur Démarrer.': 'Ready. Press Start.',
 };

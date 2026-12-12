@@ -1,8 +1,9 @@
 // Relief d'un tracé sans altitudes, lu dans les tuiles de terrain libres d'AWS (format Terrarium, celles de la carte 3D) :
+import { t } from './i18n.js';
 // aucun service tiers, pas de limite de demandes, usage commercial permis. Comparé à l'altimétrie IGN : quelques mètres d'écart.
 export const DEM = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const Z = 12, N = 256;   // zoom 12 : un pixel ≈ 25 à 38 m, la finesse des données sources ; un parcours tient en quelques tuiles
-const NET = 'relief introuvable. Vérifie la connexion internet et réessaie';
+const net = () => t('relief introuvable. Vérifie la connexion internet et réessaie');
 
 // position du point en pixels du monde (projection Web Mercator) au zoom Z
 export function pixel(lat, lon) {
@@ -20,7 +21,7 @@ async function tile(x, y) {
     const c = new OffscreenCanvas(N, N).getContext('2d');
     c.drawImage(await createImageBitmap(await r.blob()), 0, 0);
     return c.getImageData(0, 0, N, N).data;
-  } catch { throw new Error(NET); }
+  } catch { throw new Error(net()); }
 }
 // altitude interpolée entre les 4 pixels voisins (repérés par leur centre), sans sortir de la tuile
 function sample(d, px, py) {

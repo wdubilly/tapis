@@ -1,11 +1,12 @@
 // Ceinture cardio ou montre : service Bluetooth standard Heart Rate (0x180D).
 import { $ } from './dom.js';
+import { t } from './i18n.js';
 import { heart, live, okHr } from './live.js';
 import { log } from './log.js';
 import { ctx } from './store.js';
 
 export const hrStat = () => { const hb = heart();
-  $('hstat').textContent = ctx.hrDev ? (ctx.hrDev.name || 'Capteur') + (live.hrS ? ' · ' + live.hrS + ' bpm' : ' · en attente…') : (hb ? 'Pouls du tapis : ' + hb.v + ' bpm' : '');
+  $('hstat').textContent = ctx.hrDev ? (ctx.hrDev.name || t('Capteur')) + (live.hrS ? ' · ' + live.hrS + ' bpm' : ' · ' + t('en attente…')) : (hb ? t('Pouls du tapis : {v} bpm', {v: hb.v}) : '');
   $('hconn').disabled = !!ctx.hrDev || !navigator.bluetooth; $('hdisc').disabled = !ctx.hrDev; };
 export function bindHrSensor() {
   $('hconn').onclick = async () => {

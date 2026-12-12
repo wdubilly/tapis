@@ -48,7 +48,7 @@ export async function pauseRun(silent) {
   if (!run.on) return;
   if (!run.paused) { run.acc = elapsed(); run.paused = true; M.pause(); snap(); if (!silent) { V.say('Pause.', true); if (ctx.dev) await ctx.dev.pause(); } }
   else { run.paused = false; run.t0 = Date.now(); run.lastT = Date.now(); $('lost').hidden = true; M.resume(); Orient.start(); Vd.theater(true); Vd.unmute();
-    V.say('On repart. ' + phrase(run.s, run.i) + '.', true);
+    V.say(t('On repart. {etape}.', {etape: phrase(run.s, run.i)}), true);
     if (ctx.dev) { await ctx.dev.start(); resend(); } }
   ui();
 }
