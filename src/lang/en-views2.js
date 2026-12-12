@@ -18,7 +18,8 @@ export const EN_VIEWS2 = {
     'On iPhone, the video volume cannot lower itself when the coach speaks: adjust it with the phone buttons.',
   'Sauvegarde': 'Backup',
   'Coach et séance': 'Coach and session', 'Tapis et sécurité': 'Treadmill and safety', 'Langue et apparence': 'Language and appearance',
-  'Mes données': 'My data', 'À propos': 'About', 'Partager Treadtrek': 'Share Treadtrek', 'Envoie le lien à un proche : rien à installer': 'Send the link to a friend: nothing to install',
+  'Mes données': 'My data', 'À propos': 'About', 'Partager Treadtrek': 'Share Treadtrek', 'Présentation': 'Presentation', 'Contact': 'Contact',
+  'Ce que fait l\'appli, questions fréquentes': 'What the app does, FAQ', 'Une question, une idée, une collaboration': 'A question, an idea, a collaboration', 'Envoie le lien à un proche : rien à installer': 'Send the link to a friend: nothing to install',
   'Gratuit, sans publicité et sans compte : tes séances, parcours et réglages restent sur ton téléphone.': 'Free, ad-free and account-free: your sessions, routes and settings stay on your phone.', '← Réglages': '← Settings',
   'Tes séances, parcours, plan et réglages ne sont gardés que dans ce navigateur. Exporte-les de temps en temps dans un fichier (Drive, mail…) pour ne rien perdre. Les fichiers de musique et de vidéo ne sont pas inclus ; les liens YouTube le sont.':
     'Your sessions, routes, plan and settings are kept only in this browser. Export them to a file from time to time (Drive, email…) so you lose nothing. Music and video files are not included; YouTube links are.',
