@@ -5,7 +5,10 @@ import { along, cumul } from './geo.js';
 import { t } from './i18n.js';
 import { DEM } from './terrain.js';
 
-const LIB = 'https://unpkg.com/maplibre-gl@5/dist/maplibre-gl';
+// version exacte + empreintes (SRI) : le navigateur refuse un fichier modifié. Pour changer de version, recalculer :
+// curl -sL <url> | openssl dgst -sha384 -binary | base64
+const LIB = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
+const SRI = {js:'sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL', css:'sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK'};
 export const SAT = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const dem = {type:'raster-dem', tiles:[DEM], tileSize:256, maxzoom:14, encoding:'terrarium'};
 export const mapStyle = () => ({version:8,
@@ -19,8 +22,8 @@ export const mapStyle = () => ({version:8,
 let lib = null;
 // une fois chargée, la bibliothèque est réutilisée ; en cas d'échec, un nouvel essai est possible
 export const loadLib = () => window.maplibregl ? Promise.resolve(window.maplibregl) : lib ||= new Promise((ok, ko) => {
-  const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = LIB + '.css'; document.head.append(c);
-  const s = document.createElement('script'); s.src = LIB + '.js';
+  const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = LIB + '.css'; c.integrity = SRI.css; c.crossOrigin = 'anonymous'; document.head.append(c);
+  const s = document.createElement('script'); s.src = LIB + '.js'; s.integrity = SRI.js; s.crossOrigin = 'anonymous';
   s.onload = () => ok(window.maplibregl); s.onerror = () => ko(new Error(t('carte indisponible')));
   document.head.append(s);
 }).finally(() => { lib = null; });

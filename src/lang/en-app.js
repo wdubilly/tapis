@@ -120,6 +120,7 @@ export const EN_APP = {
   'Musiques lues à leur vitesse normale. Pour caler leur tempo sur tes pas : case à cocher dans Médias.': 'Music plays at its normal speed. To match its tempo to your steps: checkbox in Media.',
   'Titre du morceau au-dessus des boutons du lecteur.': 'Track title above the player buttons.',
   'Écran Parcours : les quatre façons de marcher au même niveau. La randonnée sur carte ouvre l\'import GPX et les exemples.': 'Routes screen: the four ways to walk are now on the same level. Hike on a map opens the GPX import and the samples.',
+  'Sécurité : la bibliothèque de la carte 3D est vérifiée avant d\'être chargée.': 'Security: the 3D map library is verified before it loads.',
   'Quoi de neuf dans la version {v}': 'What\'s new in version {v}', 'OK, compris': 'OK, got it',
   'Cet encadré « Quoi de neuf » après chaque mise à jour.': 'This “What\'s new” box after each update.',
   'Mentions légales, confidentialité et page de contact : Réglages, carte Aide.': 'Legal notice, privacy and contact page: Settings, Help card.',

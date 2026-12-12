@@ -9,10 +9,13 @@ npm install        # une fois (c8)
 npm test           # tests unitaires (node:test, sans navigateur)
 npm run coverage   # tests + 100 % obligatoire + coverage/lcov.info
 npm run lines      # 200 lignes maximum par fichier
+npm run audit      # failles connues des dépendances (npm audit) : aucune tolérée
 npm run build      # version en ligne dans dist/ (modules et feuilles regroupés), comme sur Netlify
 ```
 
-Avant de rendre un travail : `npm run coverage && npm run lines` doivent passer.
+Avant de rendre un travail : `npm run coverage && npm run lines && npm run audit` doivent passer. Si une faille vient d'une sous-dépendance sans version saine de l'outil, la corriger par `overrides` dans `package.json`.
+
+Bibliothèques chargées depuis un CDN (MapLibre dans `src/mapview.js`) : version exacte et empreinte `integrity` (SRI), à recalculer à chaque changement de version.
 
 ## Règles non négociables
 
