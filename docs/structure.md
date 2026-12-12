@@ -48,7 +48,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `main` | `boot()` : ordre de démarrage, service worker |
 | `views` | charge les cinq écrans `views/*.html` |
 | `nav` | changement d'écran, onglets du bas et bouton ⚙ des réglages |
-| `router` | l'onglet dans l'adresse (`#seance`, `#parcours`, `#medias`, `#historique`, `#tapis`, `#reglages`) : Précédent / Suivant, actualisation |
+| `router` | l'onglet dans l'adresse (`#seance`, `#parcours`, `#medias`, `#historique`, `#tapis`, `#reglages`), et l'éditeur ouvert (`#parcours/modifier/<id>`) : Précédent / Suivant, actualisation |
 | `countdown` | compte à rebours 3, 2, 1 avant le départ (réglable, annulable) |
 | `transition` | compte à rebours 3, 2, 1 et annonce de la prochaine étape avant un changement |
 | `share` | bouton « Partager l'appli » (feuille de partage ou copie du lien) |

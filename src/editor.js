@@ -1,6 +1,7 @@
 // Éditeur de parcours.
 import { $ } from './dom.js';
 import { esc } from './format.js';
+import { leaveSub, toUrl } from './router.js';
 import { caption, scene } from './scene.js';
 import { ctx, set } from './store.js';
 
@@ -14,8 +15,13 @@ export function drawList() {
   for (const svg of $('plist').querySelectorAll('svg[data-p]')) { const p = ctx.progs.find(x => x.id === svg.dataset.p); if (!p) continue;
     scene(svg, p, null); caption(svg.nextElementSibling, p); }
 }
+// parcours en cours de modification, gardé pour l'actualisation de la page (le temps de l'onglet du navigateur)
+const DRAFT = 'tapis.brouillon';
+// stockage de l'onglet du navigateur : peut être refusé (navigation privée, quota), on fait alors sans
+const sess = f => { try { return f(sessionStorage); } catch { return null; } };
+const draft = () => sess(s => JSON.parse(s.getItem(DRAFT)));
 export function openEdit(p) {
-  ctx.edit = JSON.parse(JSON.stringify(p));
+  ctx.edit = JSON.parse(JSON.stringify(p)); toUrl('prog', false, 'modifier/' + encodeURIComponent(ctx.edit.id));
   $('plistWrap').hidden = true; $('peditWrap').hidden = false; $('pname').value = ctx.edit.name; $('ptheme').value = ctx.edit.theme;
   $('pdel').hidden = $('pcopy').hidden = !ctx.progs.some(x => x.id === ctx.edit.id);
   renderSteps(); scrollTo(0, 0);
@@ -29,4 +35,12 @@ export function renderSteps() {
     '<div class="say"><label>Commentaire du coach (facultatif)</label><input data-f="say" maxlength="200" placeholder="Ex. : la montée commence, garde le rythme" value="' + esc(s.say || '') + '"></div></div>').join('');
   editSummary();
 }
-export function editSummary() { if (!ctx.edit) return; ctx.edit.name = $('pname').value || 'Sans nom'; scene($('pscn'), ctx.edit, null); caption($('pcap'), ctx.edit); }
+export function editSummary() { if (!ctx.edit) return; ctx.edit.name = $('pname').value || 'Sans nom'; scene($('pscn'), ctx.edit, null); caption($('pcap'), ctx.edit);
+  sess(s => s.setItem(DRAFT, JSON.stringify(ctx.edit))); }
+// adresse #parcours/modifier/<id> : brouillon de ce parcours s'il existe, sinon le parcours enregistré ; introuvable : la liste
+export function reopenEdit(sub) {
+  const id = decodeURIComponent(sub.replace(/^modifier\//, '')), d = draft(), p = d?.id === id ? d : ctx.progs.find(x => x.id === id);
+  if (p && sub.startsWith('modifier/')) openEdit(p); else toUrl('prog', true);
+}
+// fermeture de l'éditeur (Enregistrer, Annuler, Supprimer) : brouillon oublié, retour à la liste dans l'adresse
+export function closeEdit() { sess(s => s.removeItem(DRAFT)); $('plistWrap').hidden = false; $('peditWrap').hidden = true; leaveSub('prog'); }

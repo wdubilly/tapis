@@ -4,7 +4,7 @@ import { bindGpx } from './bind-gpx.js';
 import { ask } from './dialog.js';
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
-import { drawList, editSummary, openEdit, renderList, renderSteps } from './editor.js';
+import { closeEdit, drawList, editSummary, openEdit, renderList, renderSteps } from './editor.js';
 import { genProg } from './generator.js';
 import { Pv } from './mapview.js';
 import { weekStart } from './history.js';
@@ -48,11 +48,11 @@ export function bindEditor() {
   $('pname').oninput = editSummary;
   $('ptheme').onchange = e => { ctx.edit.theme = e.target.value; editSummary(); };
   $('psave').onclick = () => { ctx.edit.name = $('pname').value.trim() || 'Sans nom'; const k = ctx.progs.findIndex(p => p.id === ctx.edit.id);
-    if (k >= 0) ctx.progs[k] = ctx.edit; else ctx.progs.push(ctx.edit); saveProgs(); fillSelect(); $('plistWrap').hidden = false; $('peditWrap').hidden = true; renderList(); };
+    if (k >= 0) ctx.progs[k] = ctx.edit; else ctx.progs.push(ctx.edit); saveProgs(); fillSelect(); closeEdit(); renderList(); };
   // « Enregistrer comme copie » : les changements partent dans un nouveau parcours, l'original reste tel quel
   $('pcopy').onclick = () => { const nm = $('pname').value.trim() || 'Sans nom', orig = ctx.progs.find(p => p.id === ctx.edit.id)?.name;
     $('pname').value = (nm === orig ? nm + ' (copie)' : nm).slice(0, 60); ctx.edit.id = 'p' + Date.now(); delete ctx.edit.src; $('psave').onclick(); };
-  $('pcancel').onclick = () => { $('plistWrap').hidden = false; $('peditWrap').hidden = true; drawList(); };
+  $('pcancel').onclick = () => { closeEdit(); drawList(); };
   $('pdel').onclick = async () => { if (await delProg(ctx.edit)) $('pcancel').onclick(); };
 
   // générateur, GPX, plan
