@@ -33,7 +33,7 @@ export function bindMedia() {
     const todo = LIB.filter(([f]) => (b.dataset.mx === '*' || f === b.dataset.mx) && !busy.has(f) && !ctx.media.some(m => m.lib === f));
     todo.forEach(([f]) => busy.add(f)); renderMedia();
     for (const [f, n] of todo) {
-      try { const r = await fetch('music/' + f); if (!r.ok) throw new Error('erreur ' + r.status); await addAudio(await r.blob(), n, f); }
+      try { const r = await fetch('music/' + f); if (!r.ok) throw new Error(t('erreur {n}', {n: r.status})); await addAudio(await r.blob(), n, f); }
       catch (err) { log('Musique non téléchargée :', n, err.message); }
       busy.delete(f); renderMedia();
     }
