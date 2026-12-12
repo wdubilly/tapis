@@ -42,6 +42,7 @@
 .ctl{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:6;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:12px 0 0;padding:10px 0 4px;background:var(--bg)}
 .ctl button{min-height:60px;font-size:20px;border-radius:calc(var(--r) * .9)}
 /* accueil */
+.news{border:1px solid var(--acc)}.news ul{margin:8px 0 12px;padding-left:20px}
 .welcome{display:flex;flex-direction:column;gap:4px}.welcome .big{font-size:26px}.welcome .note{margin-top:8px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 /* en séance (portrait) : les chiffres d'abord, les réglages de départ disparaissent */
 @media (orientation:portrait){

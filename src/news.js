@@ -1,0 +1,25 @@
+// « Quoi de neuf » : après une mise à jour, un encadré sur l'écran Parcours liste les nouveautés, jusqu'à ce qu'on le ferme.
+import { APP_V } from './config.js';
+import { $ } from './dom.js';
+import { t } from './i18n.js';
+import { ctx, saveSet, set } from './store.js';
+
+// nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
+// À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
+export const NEWS = [
+  ['1.1.0', ['Cet encadré « Quoi de neuf » après chaque mise à jour.']],
+  ['1.0.1', ['Mentions légales, confidentialité et page de contact : Réglages, carte Aide.', 'Vidéos YouTube lues en mode sans cookie.']],
+  ['1.0.0', ['L\'appli existe en anglais.', 'Kilomètres ou miles, au choix dans Réglages, carte Apparence.', 'Numéro de version en bas des Réglages.']],
+];
+const num = v => v.split('.').reduce((a, x) => a * 1000 + +x, 0);
+// nouveautés pas encore vues. Toute première ouverture (ni version vue, ni séance) : rien, tout est nouveau.
+export const unseen = () => !set.seenV && !ctx.hist.length ? [] : NEWS.filter(([v]) => num(v) > num(set.seenV || '0.0.0')).slice(0, 3);
+const seen = () => { if (set.seenV !== APP_V) { set.seenV = APP_V; saveSet(); } };
+
+export function renderNews() {
+  const list = unseen(), el = $('news'); el.hidden = !list.length;
+  if (!list.length) { seen(); return; }
+  el.innerHTML = '<b>' + t('Quoi de neuf dans la version {v}', {v: list[0][0]}) + '</b><ul>' +
+    list.flatMap(([, items]) => items).map(x => '<li>' + t(x) + '</li>').join('') + '</ul><button id="newsok">' + t('OK, compris') + '</button>';
+  el.onclick = e => { if (e.target.id === 'newsok') { seen(); el.hidden = true; } };
+}
