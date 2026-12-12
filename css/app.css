@@ -74,4 +74,9 @@ details.gpxsrc{margin:0 0 14px;font-size:14px}details.gpxsrc summary{cursor:poin
 /* fiche GPX : « Marcher ce parcours » sur toute la largeur, les deux autres boutons dessous */
 .gpxact button{flex:1 1 auto;white-space:nowrap}.gpxact #xrun{flex-basis:100%}
 /* liens en forme de bouton (Réglages → Aide) */
+/* Réglages : menu de rubriques (icône, titre, résumé, ›), puis une page par rubrique */
+.rmenu{padding:4px 0}.rmenu button{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;font-weight:400}
+.rmenu button:last-child{border-bottom:0}.rmenu svg{width:24px;height:24px;flex:none;color:var(--acc)}.rmenu span{flex:1;min-width:0}
+.rmenu b{display:block;font-size:17px}.rmenu small{display:block;color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rmenu i{font-style:normal;font-size:24px;color:var(--mute)}
+.rver{text-align:center;font-size:13px}.rpage h3{margin:0 0 12px}
 a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-weight:600;text-decoration:none}
