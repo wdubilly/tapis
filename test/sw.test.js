@@ -7,7 +7,7 @@ const handlers = {}, store = new Map(), log = { skip: 0, claim: 0, added: null, 
 const cache = { addAll: async l => { log.added = l; }, put: async (r, v) => { store.set(r.url, v); } };
 globalThis.self = { addEventListener: (t, f) => { handlers[t] = f; }, skipWaiting: () => { log.skip++; }, clients: { claim: () => { log.claim++; } } };
 globalThis.location = { origin: 'https://wdubilly.github.io' };
-globalThis.caches = { open: async () => cache, keys: async () => ['tapis-v1', 'tapis-v30', 'autre'], delete: async k => { log.deleted.push(k); },
+globalThis.caches = { open: async () => cache, keys: async () => ['tapis-v1', 'tapis-v32', 'autre'], delete: async k => { log.deleted.push(k); },
   match: async r => store.get(r === './app.html' ? 'https://wdubilly.github.io/tapis/app.html' : r.url) };
 await import('../sw.js');
 const req = (url, method = 'GET') => ({ url, method });
@@ -20,7 +20,7 @@ test('installation : tous les fichiers de l\'appli sont mis en cache, activation
 test('la liste du cache contient tous les fichiers du dépôt qui servent à l\'appli, et rien d\'inexistant', () => {
   for (const f of log.added.filter(x => x !== './')) assert.ok(existsSync(f), f + ' absent');
   const src = readdirSync('src').map(f => './src/' + f), views = readdirSync('views').map(f => './views/' + f);
-  for (const f of [...src, ...views, ...readdirSync('css').map(f => './css/' + f), './index.html', './app.html']) assert.ok(log.added.includes(f), f + ' manquant dans le cache');
+  for (const f of [...src, ...views, ...readdirSync('css').map(f => './css/' + f), './index.html', './app.html', ...readdirSync('fonts').filter(f => f.endsWith('.woff2')).map(f => './fonts/' + f)]) assert.ok(log.added.includes(f), f + ' manquant dans le cache');
   assert.match(readFileSync('sw.js', 'utf8'), /const C = 'tapis-v\d+'/);
 });
 test('activation : anciens caches supprimés, pages reprises en main', async () => {
@@ -37,8 +37,4 @@ test('page de l\'appli : réseau d\'abord, copie en cache si la réponse est bon
 test('hors ligne : copie en cache, ou l\'appli à défaut', async () => {
   globalThis.fetch = async () => { throw new Error('hors ligne'); }; const hit = await fire('fetch', { request: req('https://wdubilly.github.io/tapis/a.js') }).p; assert.ok(hit);
   store.set('https://wdubilly.github.io/tapis/app.html', 'accueil'); assert.equal(await fire('fetch', { request: req('https://wdubilly.github.io/tapis/inconnu.js') }).p, 'accueil');
-});
-test('polices Google : cache d\'abord, sinon réseau puis mise en cache', async () => {
-  const f = req('https://fonts.gstatic.com/x.woff2'); globalThis.fetch = async () => res(); await fire('fetch', { request: f }).p; await Promise.resolve(); assert.ok(store.has(f.url));
-  globalThis.fetch = async () => { throw new Error('ne doit pas être appelé'); }; assert.ok(await fire('fetch', { request: f }).p); assert.equal(fire('fetch', { request: req('https://fonts.example.com/x') }).p, undefined);
 });

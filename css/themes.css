@@ -1,6 +1,6 @@
 /* Trois ambiances au choix (Réglages > Apparence). Par défaut : sombre. */
 :root,:root[data-ui=sombre]{color-scheme:dark;
---bg:#0b0f14;--panel:#121a23;--ink:#e8eef5;--mute:#8a9aae;--line:#2a3441;--acc:#b6ff3b;--on:#0b0f14;--danger:#ff6b5b;
+--bg:#0b0f14;--panel:#121a23;--ink:#e8eef5;--mute:#8a9aae;--line:#2a3441;--acc:#b6ff3b;--on:#0b0f14;--danger:#ff6b5b;--warn-fg:#2a0905;
 --r:16px;--font-d:"Space Grotesk",Inter,system-ui,sans-serif;--nav-bg:#0f151c;--nav-fg:#8a9aae;--nav-act-bg:#1e2833;--nav-act-fg:#b6ff3b}
 :root[data-ui=energique]{color-scheme:light;
 --bg:#fff6ec;--panel:#fff;--ink:#1b1340;--mute:#625b8a;--line:#e9e2ff;--acc:#ff5a36;--on:#fff;--danger:#c4163f;

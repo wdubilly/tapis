@@ -25,7 +25,7 @@ label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .grow{flex:1}
 .mute{color:var(--mute);font-size:14px}
-.warn{background:var(--danger);color:#fff;padding:12px 16px;border-radius:var(--r);margin-bottom:14px;font-weight:600}
+.warn{background:var(--danger);color:var(--warn-fg,#fff);padding:12px 16px;border-radius:var(--r);margin-bottom:14px;font-weight:600}
 .note{border-left:4px solid var(--acc);padding:8px 12px;background:var(--bg);font-size:14px}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .pitem{margin:0;padding:0;overflow:hidden}
@@ -73,7 +73,7 @@ details.gpxsrc{margin:0 0 14px;font-size:14px}details.gpxsrc summary{cursor:poin
 .samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}.samples span{flex-basis:100%}
 .samples button{min-height:36px;padding:0 12px;border-radius:99px;font-size:14px}.samples i{font-style:normal;color:var(--mute);font-weight:500}
 /* dans la tuile « Randonnée sur carte » : exemples et liens, lisibles sur le fond sombre */
-.tile.big details{position:relative;width:100%;margin:2px 0 0;font-size:14px;color:#ffffffd9}.tile.big details summary{cursor:pointer}
+.tile.big details{position:relative;width:100%;margin:2px 0 0;font-size:14px;color:#ffffffd9}.tile.big details summary{cursor:pointer;padding:6px 0}
 .tile.big .samples{margin:8px 0 4px;color:#ffffffd9}
 .tile.big .samples button{background:#ffffff1f;border-color:#ffffff33;color:#fff}.tile.big .samples i{color:#ffffffb3}
 .tile.big .samples button:hover{background:#ffffff33}.tile.big details summary{color:#ffffffd9}.tile.big details a{color:#ffd23f}
