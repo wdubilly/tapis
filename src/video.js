@@ -28,7 +28,7 @@ export const Vd = {
   loadYt(id) {
     if (this.yt?.cueVideoById) { this.yt.cueVideoById(id); return; }
     window.onYouTubeIframeAPIReady = () => {
-      this.yt = new YT.Player('ytp', {videoId:this.cur?.yt || id, playerVars:{playsinline:1, controls:0, rel:0, mute:1, disablekb:1, iv_load_policy:3},
+      this.yt = new YT.Player('ytp', {host:'https://www.youtube-nocookie.com', videoId:this.cur?.yt || id, playerVars:{playsinline:1, controls:0, rel:0, mute:1, disablekb:1, iv_load_policy:3},
         events:{onReady: () => { if (run.on) { this.unmute(); this.resume(); } this.sync(); },
                 onError:() => this.msg(tr('Cette vidéo YouTube ne peut pas être lue ici : son auteur interdit la lecture intégrée. Essaie-en une autre.'))}});
     };
