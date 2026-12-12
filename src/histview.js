@@ -29,7 +29,7 @@ export function renderHist() {
       '<div class="chips"><span><b>' + fmt(r.dur) + '</b></span><span><b>' + n1(r.km) + '</b> km</span><span>D+ <b>' + r.climb + '</b> m</span><span><b>' + r.kcal + '</b> kcal</span>' + (r.steps ? '<span><b>' + nf(r.steps) + '</b> pas</span>' : '') + (r.load ? '<span>Lest <b>' + n0(r.load) + '</b> kg</span>' : '') + '</div></div></summary>' +
       '<div class="body"><div class="chips"><span>Vitesse moyenne <b>' + n1(r.avg) + '</b> km/h</span><span>Vitesse max <b>' + n1(r.maxS) + '</b> km/h</span><span>Pente max <b>' + n0(r.maxI) + '</b> %</span>' +
       (r.hrAvg ? '<span>Cœur moyen <b>' + r.hrAvg + '</b> bpm</span><span>Cœur max <b>' + r.hrMax + '</b> bpm</span>' : '') + '</div>' +
-      '<svg aria-label="Vitesse, pente et fréquence cardiaque pendant la séance"></svg><div class="row"><div class="legend grow"><span><i style="background:var(--red)"></i>Vitesse</span><span><i style="background:var(--mute)"></i>Pente</span>' +
+      '<svg aria-label="Vitesse, pente et fréquence cardiaque pendant la séance"></svg><div class="row"><div class="legend grow"><span><i style="background:var(--acc)"></i>Vitesse</span><span><i style="background:var(--mute)"></i>Pente</span>' +
       (r.hrAvg ? '<span><i style="background:var(--ink)"></i>Cœur</span>' : '') + '</div>' +
       '<button data-tcx="' + esc(r.id) + '" title="Fichier pour Strava ou Garmin Connect">TCX</button><button data-del="' + esc(r.id) + '">Supprimer</button></div></div></details>').join('');
 }
@@ -45,10 +45,10 @@ export function sessChart(svg, r) {
   let ph = '', pen = false;
   for (const x of s) { if (x[3] > 0) { ph += (pen ? 'L' : 'M') + X(x[0]).toFixed(1) + ',' + Yh(x[3]).toFixed(1); pen = true; } else pen = false; }
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svg.innerHTML = `<path d="${pi}L${X(T)},${h - 18}L${X(0)},${h - 18}Z" fill="var(--mute)" opacity=".25"/><path d="${ps}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/>` +
+  svg.innerHTML = `<path d="${pi}L${X(T)},${h - 18}L${X(0)},${h - 18}Z" fill="var(--mute)" opacity=".25"/><path d="${ps}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>` +
     (ph ? `<path d="${ph}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${w - 6}" y="${Yh(hmax - 5) - 4}" font-size="11" fill="var(--ink)" text-anchor="end">${hmax - 5} bpm</text>` : '') +
     `<line x1="34" x2="${w - 6}" y1="${h - 18}" y2="${h - 18}" stroke="var(--line)"/>` +
-    `<text x="0" y="${Ys(ms) + 4}" font-size="11" fill="var(--red)">${n1(ms)}</text><text x="0" y="${h - 14}" font-size="11" fill="var(--mute)">0</text>` +
+    `<text x="0" y="${Ys(ms) + 4}" font-size="11" fill="var(--acc)">${n1(ms)}</text><text x="0" y="${h - 14}" font-size="11" fill="var(--mute)">0</text>` +
     `<text x="${w - 6}" y="${h - 2}" font-size="11" fill="var(--mute)" text-anchor="end">${fmt(T)}</text>`;
 }
 export function bindHistory() {

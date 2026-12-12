@@ -1,4 +1,5 @@
 // Démarrage de l'appli.
+import { applyUi, bindAppearance } from './appearance.js';
 import { bindBackup, bkStat } from './backup.js';
 import { bindDevice, checkBluetooth } from './bind-device.js';
 import { bindEditor } from './bind-editor.js';
@@ -23,8 +24,8 @@ import { loadViews } from './views.js';
 import { initVoice } from './voice.js';
 
 export async function boot() {
-  initStore(); await loadViews(); initLog(); initVoice(); initMusic();
-  bindNav(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot();
+  initStore(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
+  bindNav(); bindAppearance(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot();
   checkBluetooth(); adaptPlatform(); setConn('', 'Non connecté');
   fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday();
   navigator.storage?.persist?.();

@@ -9,7 +9,11 @@ Règle du dépôt : **200 lignes au maximum par fichier**, code comme documentat
 | Fichier | Rôle |
 |---|---|
 | `index.html` | squelette de la page : en-tête, navigation, boîte de dialogue, `<script type="module" src="src/entry.js">` |
-| `css/app.css` | styles |
+| `css/themes.css` | les 3 ambiances (variables de couleur, forme, police) |
+| `css/app.css` | composants de base, en-tête, navigation |
+| `css/run.css` | écran Séance (portrait et paysage) |
+| `css/hist.css` | historique, objectifs, plan |
+| `css/media.css` | vidéo, plein écran, musique |
 | `views/*.html` | les cinq écrans (séance, parcours, médias, historique, tapis), chargés au démarrage |
 | `sw.js` | service worker : réseau d'abord pour l'appli, cache en secours ; polices en cache |
 | `manifest.webmanifest`, `icon-*.png` | appli installable |
@@ -44,6 +48,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `main` | `boot()` : ordre de démarrage, service worker |
 | `views` | charge les cinq écrans `views/*.html` |
 | `nav` | changement d'écran, onglets du bas et bouton ⚙ des réglages |
+| `appearance` | choix de l'ambiance (sombre, énergique, nature), mémorisé dans les réglages |
 | `platform` | iPhone / Android : messages adaptés (Bluetooth, volume de la vidéo) |
 | `orient` | paysage au démarrage d'une séance, bouton portrait/paysage |
 | `store` | réglages, `ctx`, sauvegardes `localStorage` |

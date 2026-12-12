@@ -30,6 +30,8 @@ Testée en **mode simulateur** et sur un tapis réel, où elle fonctionne très 
 | iPhone / iPad | Appli gratuite **Bluefy** (Safari ne gère pas le Bluetooth web) |
 | Ordinateur | Chrome ou Edge |
 
+**Apparence** : bouton ⚙ → Apparence, trois ambiances au choix (sombre par défaut, énergique, nature). Pendant une séance, les chiffres passent en premier et Démarrer / Pause / Stop restent collés au-dessus de la barre du bas.
+
 L'appli s'adapte à l'appareil : sur **iPhone**, elle indique d'utiliser Bluefy pour le Bluetooth et prévient que le volume de la vidéo ne baisse pas tout seul quand le coach parle ; sur **Android**, elle demande Chrome si le navigateur ne gère pas le Bluetooth ; le paysage verrouillé n'est proposé que là où le navigateur le permet.
 
 Sur Android, menu ⋮ → **Ajouter à l'écran d'accueil** : l'appli s'ouvre alors comme une vraie appli, avec son icône, et fonctionne sans internet (sauf YouTube).

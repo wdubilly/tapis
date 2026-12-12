@@ -1,4 +1,12 @@
   <div class="card">
+    <h2>Apparence</h2>
+    <div class="ui-pick" id="uipick">
+      <button data-ui="sombre" aria-pressed="false"><i><b style="background:#0b0f14"></b><b style="background:#b6ff3b"></b><b style="background:#1e2833"></b></i>Sombre</button>
+      <button data-ui="energique" aria-pressed="false"><i><b style="background:#fff6ec"></b><b style="background:#ff5a36"></b><b style="background:#7c5cff"></b></i>Énergique</button>
+      <button data-ui="nature" aria-pressed="false"><i><b style="background:#f4efe2"></b><b style="background:#2f6b4f"></b><b style="background:#f6d58a"></b></i>Nature</button>
+    </div>
+  </div>
+  <div class="card">
     <h2>Profil</h2>
     <div class="row">
       <div class="grow"><label for="lsex">Sexe</label><select id="lsex"><option value="">Non renseigné</option><option value="h">Homme</option><option value="f">Femme</option></select></div>
@@ -7,7 +15,7 @@
       <div class="grow"><label for="lweight">Poids (kg)</label><input id="lweight" type="number" min="30" max="250" step="1" inputmode="numeric"></div>
     </div>
     <div class="row" style="margin-top:12px">
-      <div class="grow" style="flex-basis:220px"><label for="lkcal">Calcul des calories</label><select id="lkcal">
+      <div class="grow" style="flex-basis:100%"><label for="lkcal">Calcul des calories</label><select id="lkcal">
         <option value="marche">Marche : vitesse, pente, poids + lest (recommandé)</option>
         <option value="cardio">Cardio : fréquence cardiaque (Keytel)</option></select></div>
       <div class="grow"><label for="lhrmax">FC max (bpm)</label><input id="lhrmax" type="number" min="120" max="230" step="1" inputmode="numeric"></div>

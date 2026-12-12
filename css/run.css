@@ -1,0 +1,80 @@
+.scene{position:relative;border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.scene svg{display:block;width:100%;height:200px}
+.scene.sm svg{height:110px}
+.scene .cap{position:absolute;left:14px;top:10px;right:14px;line-height:1.25;pointer-events:none}
+.scene .cap b{display:block;font:700 22px/1.1 var(--font-d)}
+.scene.sm .cap b{font-size:18px}
+.scene .cap span{font-size:13px;font-weight:600;opacity:.8}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.tile .big{font-size:clamp(40px,13vw,64px);font-variant-numeric:tabular-nums}
+.tile .u{font-size:15px;color:var(--mute);margin-left:4px;font-family:Inter,sans-serif;font-weight:500}
+.tile .t{font-size:13px;color:var(--mute)}
+.tile .tg{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.adj{display:flex;gap:8px;margin-top:8px}.adj button{flex:1;padding:0;font-size:22px}
+.clock{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+.clock .big{font-size:clamp(48px,17vw,88px)}
+/* frise de la séance : un segment par étape, hauteur selon la pente, rempli au fil du temps */
+.tl{flex-basis:100%;display:flex;align-items:flex-end;gap:2px;height:30px;margin-top:4px}
+.tl div{position:relative;background:var(--line);border-radius:2px;overflow:hidden;min-width:2px}
+.tl div i{position:absolute;inset:0 auto 0 0;background:var(--acc)}
+.tl div.cur{outline:2px solid var(--ink);outline-offset:1px}
+/* jauge de l'étape en cours */
+.gauge{grid-column:1/-1;display:flex;gap:16px;align-items:center}
+.gauge svg{width:clamp(120px,34vw,170px);flex:none}
+.gauge .gb{fill:none;stroke:var(--line);stroke-width:10}
+.gauge .gf{fill:none;stroke:var(--acc);stroke-width:10;stroke-linecap:round;stroke-dasharray:326.73;transition:stroke-dashoffset .25s linear}
+.gauge .gt{font:700 26px var(--font-d);fill:var(--ink);font-variant-numeric:tabular-nums}
+.gauge .gs{font-size:11px;fill:var(--mute)}
+.gauge .gi b{display:block;font:700 22px/1.15 var(--font-d)}
+.gauge .gi .nx{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.gauge.soon .gf{stroke:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.gauge.soon svg{animation:blink 1s steps(2) infinite}}
+@keyframes blink{50%{opacity:.45}}
+.hud .bar{display:flex;gap:2px;background:none}.hud .bar div{position:relative;background:#fff4;border-radius:2px;overflow:hidden}.hud .bar div i{position:absolute;inset:0 auto 0 0;background:var(--acc)}
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.stats b{display:block;font-size:20px;font-family:var(--font-d)}
+.stepnow{font-size:15px;min-height:46px;margin-top:12px}.stepnow b{font-family:var(--font-d)}
+.stepnow q{display:block;font-style:italic;margin:4px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;align-items:end}
+.opts .wide,.opts .today{grid-column:1/-1}
+/* Démarrer / Stop restent à portée de pouce, juste au-dessus de la barre du bas */
+.ctl{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:6;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:12px 0 0;padding:10px 0 4px;background:var(--bg)}
+.ctl button{min-height:60px;font-size:20px;border-radius:calc(var(--r) * .9)}
+/* en séance (portrait) : les chiffres d'abord, les réglages de départ disparaissent */
+@media (orientation:portrait){
+  body.running #v-run{display:flex;flex-direction:column}
+  body.running #v-run>.opts,body.running #v-run>p.mute{display:none}
+  body.running .now,body.running #stepnow{order:-1}
+  body.running #gauge{order:1}
+  body.running #nobt{display:none}
+}
+/* paysage (téléphone couché sur la console) : 3 colonnes, tout visible sans défiler */
+@media (orientation:landscape) and (max-height:620px) and (min-width:600px){
+  header{padding:6px 16px}h1{font-size:18px}
+  body{padding-bottom:50px}
+  nav button{min-height:46px}
+  main{max-width:none;padding:10px 12px}
+  #v-run{display:grid;gap:10px;align-items:start;
+    grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);
+    grid-template-areas:"sel sel sel" "vis clock spd" "mbar gauge inc" "say gauge inc" "ctl gauge inc"}
+  #v-run > .row:first-child{grid-area:sel;margin:0!important}
+  #scnWrap,#vwrap{grid-area:vis;margin:0}
+  #scnWrap svg{height:min(190px,40vh)}
+  #mbar{grid-area:mbar;margin:0}
+  #stepnow{grid-area:say;margin:0;min-height:0;font-size:14px}
+  .opts{grid-template-columns:repeat(5,minmax(0,1fr))}.opts .wide{grid-column:auto}
+  .ctl{grid-area:ctl;margin:0;padding:0;position:static;align-self:end}.ctl button{min-height:48px}
+  #v-run > p.mute{display:none}
+  .now{display:contents}
+  .clock{grid-area:clock}.gauge{grid-area:gauge}#tspd{grid-area:spd}#tinc{grid-area:inc}
+  .clock{gap:2px 10px}.clock .big{font-size:clamp(28px,9vh,52px)}
+  .stats{gap:2px 12px}.stats b{font-size:15px}.tile .t{font-size:12px}
+  .tl{height:18px}
+  .tile{padding:8px 12px}
+  .tile .big{font-size:clamp(30px,10vh,52px)}
+  .gauge{gap:12px}.gauge svg{width:min(118px,28vh)}.gauge .gi b{font-size:17px}.gauge .gi .nx{font-size:13px;margin-top:2px}
+  .adj{margin-top:4px}.adj button{min-height:44px}
+  body.running header,body.running nav,body.running #v-run > .row:first-child{display:none}
+  body.running{padding-bottom:0}body.running main{padding-top:8px;padding-bottom:8px}
+}

@@ -1,0 +1,33 @@
+/* historique */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.kpis div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.kpis.odd div:first-child{grid-column:1/-1}
+.kpis b{display:block;font:700 28px/1.1 var(--font-d);font-variant-numeric:tabular-nums}
+.kpis span{font-size:13px;color:var(--mute)}
+.weeks{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:20px}
+.weeks div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mute);gap:4px}
+.weeks i{display:block;width:100%;max-width:44px;background:var(--ink);border-radius:4px 4px 0 0;min-height:2px}
+.weeks div.cur i{background:var(--acc)}
+.weeks em{font-style:normal;font-weight:600;color:var(--ink)}
+.sess{margin:0 0 10px;padding:0;overflow:hidden}
+.sess summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 14px;min-height:44px}
+.sess summary::-webkit-details-marker{display:none}
+.sess .sw{width:10px;align-self:stretch;border-radius:4px;flex:none}
+.sess .chips{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sess .chips b{color:var(--ink)}
+.sess .body{padding:0 14px 14px}
+.sess svg{display:block;width:100%;height:140px;margin:6px 0}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+/* objectifs, records, plan */
+.goal{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:4px 0 12px}.goal i{display:block;height:100%;background:var(--acc)}
+.goal.ok i{background:#2f9e57}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 16px;font-size:13px;color:var(--mute)}
+.recs b{display:block;font:700 20px/1.2 var(--font-d);color:var(--ink);font-variant-numeric:tabular-nums}
+.today{flex-basis:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;background:var(--panel);font-size:14px}
+.today b{font-family:var(--font-d);font-size:16px}
+.plweek{list-style:none;padding:0;margin:8px 0}.plweek li{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.plweek li.ok{color:var(--mute)}.plweek li.ok::before{content:"✓";color:#2f9e57;font-weight:700}
+.plweek li.nx::before{content:"→";color:var(--acc);font-weight:700}
+.plweek li:not(.ok):not(.nx)::before{content:"·";color:var(--mute);font-weight:700}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end;margin-bottom:12px}
