@@ -7,6 +7,8 @@ import { initVoice } from '../src/voice.js';
 import { ctx, set } from '../src/store.js';
 import { run } from '../src/runstate.js';
 import { live } from '../src/live.js';
+import { Vd } from '../src/video.js';
+import { save } from '../src/store.js';
 
 const fakeDev = () => { const calls = []; const f = n => async (...a) => { calls.push([n, ...a]); }; return {calls, start: f('start'), stop: f('stop'), pause: f('pause'), setSpeed: f('s'), setIncline: f('i')}; };
 const said = e => e.speech.spoken.map(u => u.text);
@@ -62,4 +64,13 @@ test('stopRun : parcours terminé, verrou d\'écran qui échoue à se libérer',
 test('avec une vidéo, la séance passe en plein écran puis en sort à l\'arrêt', async () => {
   const e = await setup(); const { Vd } = await import('../src/video.js'); Vd.cur = {id: 'v', type: 'video'}; useProg(e); await begin(e); assert.equal(e.el('vwrap').classList.contains('theater'), true);
   await stopRun(false); assert.equal(e.el('vwrap').classList.contains('theater'), false); Vd.cur = null; done();
+});
+test('démarrage avec une vidéo déjà commencée : proposition de reprendre ou de recommencer', async () => {
+  const e = await setup(); useProg(e); const v = e.el('vid');
+  for (const reprendre of [true, false]) {
+    save('tapis.vpos.v1', {f: 90}); Object.assign(Vd, {cur: {id: 'f', type: 'video', name: 'Film'}}); v.currentTime = 0;
+    const p = startRun(); await flush(); e.el('dlgok').onclick(); await flush(); assert.match(e.el('dlgt').textContent, /Reprendre la vidéo à 01:30/); assert.equal(e.el('dlgok').textContent, 'Reprendre'); assert.equal(e.el('dlgno').textContent, 'Recommencer');
+    e.el(reprendre ? 'dlgok' : 'dlgno').onclick(); await p; await flush(); assert.equal(v.currentTime, reprendre ? 90 : 0); assert.equal(Vd.at(), reprendre ? 90 : 0); await stopRun(); await flush(); Vd.cur = null; Vd.forget();
+  }
+  done();
 });

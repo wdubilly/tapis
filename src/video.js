@@ -37,8 +37,10 @@ export const Vd = {
   // Position mémorisée par vidéo : au redémarrage on reprend là où on s'était arrêté (documentaire, match…).
   pos() { return this.cur.type === 'video' ? $('vid').currentTime : this.yt?.getCurrentTime?.() || 0; },
   save() { if (!this.cur) return; const t = this.pos(); if (t < 1) return; this.saved = t; save('tapis.vpos.v1', {...load('tapis.vpos.v1', {}), [this.cur.id]: t}); },
+  at() { return this.cur ? load('tapis.vpos.v1', {})[this.cur.id] || 0 : 0; },
+  forget() { if (!this.cur) return; this.saved = 0; const o = load('tapis.vpos.v1', {}); delete o[this.cur.id]; save('tapis.vpos.v1', o); },
   resume() {
-    if (!this.cur) return; const t = load('tapis.vpos.v1', {})[this.cur.id] || 0;
+    if (!this.cur) return; const t = this.at();
     if (this.cur.type === 'video') $('vid').currentTime = t; else this.yt?.seekTo?.(t, true);
   },
   // la vidéo défile à la vitesse du tapis (vitesse de lecture = vitesse du tapis / vitesse filmée), uniquement si l'option « Suivre la vitesse du tapis » du média est cochée (sinon lecture normale)
