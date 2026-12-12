@@ -78,6 +78,7 @@ Si l'appli se ferme en pleine séance, elle te propose de la reprendre à la ré
 L'appli s'ouvre sur l'onglet **Parcours**, avec un accueil et des tuiles de choix : **Randonnée sur carte** (mise en avant), **Générer une séance**, **Créer mon parcours**, **Plan d'entraînement**. Les parcours importés d'un GPX portent le badge « Carte ». Onglet **Parcours** :
 
 - **Parcours commentés** fournis : Sentier forestier, Montée au col, Balade sur la côte, Escaliers de la ville.
+- **Modifier** → **Enregistrer comme copie** : garde tes changements dans un nouveau parcours, l'original reste intact.
 - **Nouveau** : crée tes étapes (durée, vitesse, pente, commentaire du coach).
 - **Générer** : durée + difficulté + type (plat varié, côtes, intervalles, montée progressive) → séance prête à modifier.
 - **Import GPX** : une vraie randonnée (exportée de Komoot, Visorando, Strava, AllTrails…) rejouée par la pente du tapis. Les descentes deviennent du plat. Option « Durée max » pour la raccourcir en gardant le même profil.

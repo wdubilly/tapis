@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setup, done, flush } from './helpers/setup.js';
+import { setup, tick, done, flush } from './helpers/setup.js';
 import { useProg, begin, mkProg } from './helpers/prog.js';
 import { bindEditor } from '../src/bind-editor.js';
 import { ctx } from '../src/store.js';
@@ -12,9 +12,8 @@ const inp = (f, v, k = 0) => ({target: {dataset: {f}, value: v, closest: () => s
 const init = async () => { const e = await setup(); bindEditor(); ctx.progs = [mkProg()]; return e; };
 const edit = e => { e.el('plist').onclick(btn({e: 't'})); return ctx.edit; };
 
-test('liste : modifier, copier, choisir (pas pendant une séance), clic hors bouton', async () => {
+test('liste : modifier, choisir (pas pendant une séance), clic hors bouton', async () => {
   const e = await init(); e.el('plist').onclick({target: {closest: () => null}}); edit(e); assert.equal(ctx.edit.id, 't'); assert.equal(e.el('peditWrap').hidden, false);
-  e.el('plist').onclick(btn({c: 't'})); assert.equal(ctx.edit.name, 'Test (copie)'); assert.notEqual(ctx.edit.id, 't');
   let n = 0; e.el('psel').onchange = () => n++; e.el('plist').onclick(btn({r: 't'})); assert.equal(e.el('psel').value, 't'); assert.equal(n, 1); assert.equal(e.el('v-run').hidden, false);
   useProg(e); await begin(e); e.el('plist').onclick(btn({r: 't'})); assert.equal(n, 1); assert.equal(run.on, true); done();
 });
@@ -60,4 +59,10 @@ test('Mes parcours : un parcours importé se supprime depuis la liste (après co
   e.el('plist').onclick(del); await flush(); assert.match(e.el('dlgt').textContent, /Supprimer « Rando » \?/); e.el('dlgno').onclick(); await flush(); assert.equal(ctx.progs.length, 2);
   e.el('plist').onclick(del); await flush(); e.el('dlgok').onclick(); await flush(); assert.deepEqual(ctx.progs.map(x => x.id), ['t']);
   assert.deepEqual(JSON.parse(e.storage.getItem('tapis.reprise.v1')), {t: 90}); assert.doesNotMatch(e.storage.getItem('tapis.programs.v1'), /Rando/); done();
+});
+test('Enregistrer comme copie : nouveau parcours, original intact ; « (copie) » ajouté seulement si le nom n\'a pas changé', async () => {
+  const e = await init(); ctx.progs[0].src = 'a.gpx'; edit(e); assert.equal(e.el('pcopy').hidden, false); ctx.edit.steps[0].s = 7; e.el('pcopy').onclick();
+  assert.equal(ctx.progs.length, 2); assert.equal(ctx.progs[0].steps[0].s, 3); assert.equal(ctx.progs[1].name, 'Test (copie)'); assert.notEqual(ctx.progs[1].id, 't'); assert.equal('src' in ctx.progs[1], false); assert.equal(e.el('peditWrap').hidden, true);
+  tick(1000); edit(e); e.el('pname').value = 'Ma version'; e.el('pcopy').onclick(); assert.equal(ctx.progs.length, 3); assert.equal(ctx.progs.at(-1).name, 'Ma version');
+  tick(1000); e.el('pnew').onclick(); assert.equal(e.el('pcopy').hidden, true); e.el('pname').value = ''; e.el('pcopy').onclick(); assert.equal(ctx.progs.at(-1).name, 'Sans nom'); done();
 });

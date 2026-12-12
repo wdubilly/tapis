@@ -8,7 +8,7 @@ import { mkProg } from './helpers/prog.js';
 
 test('renderList : une carte par parcours, avec boutons', async () => {
   const e = await setup(); ctx.progs = [mkProg(), {...mkProg(), id: 'u2', name: 'Autre'}]; renderList();
-  const h = e.el('plist').innerHTML; assert.equal((h.match(/class="card pitem"/g) || []).length, 2); assert.match(h, /data-r="u2"/); assert.match(h, /data-e="t"/); assert.match(h, /data-c="t"/); done();
+  const h = e.el('plist').innerHTML; assert.equal((h.match(/class="card pitem"/g) || []).length, 2); assert.match(h, /data-r="u2"/); assert.match(h, /data-e="t"/); assert.doesNotMatch(h, /Copier/); done();
 });
 test('drawList : dessine chaque scène, ignore les parcours inconnus', async () => {
   const e = await setup(); ctx.progs = [mkProg()]; const ok = new El('', 'svg'), bad = new El('', 'svg'), cap = new El('', 'div');
@@ -33,7 +33,7 @@ test('renderList : badge « Carte » sur les parcours importés d\'un GPX', asyn
   const e = await setup(); ctx.progs = [mkProg(), {...mkProg(), id: 'g', route: [[45, 6], [45.01, 6]]}]; renderList();
   assert.equal(e.el('plist').innerHTML.match(/class="badge">Carte</g).length, 1); done();
 });
-test('renderList : « Supprimer » à la place de « Copier » pour un parcours importé d\'un GPX', async () => {
+test('renderList : « Supprimer » seulement pour un parcours importé d\'un GPX', async () => {
   const e = await setup(); ctx.progs = [mkProg(), {...mkProg(), id: 'g', route: [[45, 6], [45.01, 6]]}]; renderList(); const h = e.el('plist').innerHTML;
-  assert.match(h, /data-d="g">Supprimer/); assert.doesNotMatch(h, /data-c="g"/); assert.match(h, /data-c="t">Copier/); done();
+  assert.match(h, /data-d="g">Supprimer/); assert.equal((h.match(/>Supprimer</g) || []).length, 1); done();
 });

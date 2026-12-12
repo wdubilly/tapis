@@ -28,7 +28,6 @@ export function bindEditor() {
   $('ptheme').innerHTML = Object.entries(THEMES).map(([k, t]) => '<option value="' + k + '">' + t.n + '</option>').join('');
   $('plist').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.e) openEdit(ctx.progs.find(p => p.id === b.dataset.e));
-    if (b.dataset.c) { const p = ctx.progs.find(p => p.id === b.dataset.c); openEdit({...JSON.parse(JSON.stringify(p)), id:'p' + Date.now(), name:p.name + ' (copie)'}); }
     if (b.dataset.d) delProg(ctx.progs.find(p => p.id === b.dataset.d));   // parcours importé d'un GPX
     if (b.dataset.r && !run.on) { $('psel').value = b.dataset.r; $('psel').onchange(); showView('run'); } };
   $('pnew').onclick = () => openEdit({id:'p' + Date.now(), theme:'foret', name:'Mon parcours', steps:[mkStep([5,3.5,0,'Échauffement, on démarre en douceur.']), mkStep([20,4.5,3]), mkStep([5,3.5,0,'Retour au calme.'])]});
@@ -50,6 +49,9 @@ export function bindEditor() {
   $('ptheme').onchange = e => { ctx.edit.theme = e.target.value; editSummary(); };
   $('psave').onclick = () => { ctx.edit.name = $('pname').value.trim() || 'Sans nom'; const k = ctx.progs.findIndex(p => p.id === ctx.edit.id);
     if (k >= 0) ctx.progs[k] = ctx.edit; else ctx.progs.push(ctx.edit); saveProgs(); fillSelect(); $('plistWrap').hidden = false; $('peditWrap').hidden = true; renderList(); };
+  // « Enregistrer comme copie » : les changements partent dans un nouveau parcours, l'original reste tel quel
+  $('pcopy').onclick = () => { const nm = $('pname').value.trim() || 'Sans nom', orig = ctx.progs.find(p => p.id === ctx.edit.id)?.name;
+    $('pname').value = (nm === orig ? nm + ' (copie)' : nm).slice(0, 60); ctx.edit.id = 'p' + Date.now(); delete ctx.edit.src; $('psave').onclick(); };
   $('pcancel').onclick = () => { $('plistWrap').hidden = false; $('peditWrap').hidden = true; drawList(); };
   $('pdel').onclick = async () => { if (await delProg(ctx.edit)) $('pcancel').onclick(); };
 
