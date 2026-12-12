@@ -138,6 +138,8 @@ export const EN_APP = {
   'Dans Médias, ajoute à ta playlist les morceaux de Treadtrek que tu préfères.': 'In Media, add your favourite Treadtrek tracks to your playlist.',
   '{n} Mo': '{n} MB', 'Un temps par pas, calé sur ta cadence.': 'One beat per step, matched to your cadence.', 'Pas de musique pendant la séance.': 'No music during the session.',
   'En plein écran (vidéo ou carte), le lecteur de musique et sa liste de lecture restent visibles.': 'In full screen (video or map), the music player and its play list stay visible.',
+  '« Lancer un parcours » propose aussi les randonnées sur carte d\'exemple que tu n\'as pas encore essayées.': '“Start a route” also offers the sample map hikes you haven\'t tried yet.',
+  '{d} · D+ {m} m': '{d} · +{m} m climb',
   'Quoi de neuf dans la version {v}': 'What\'s new in version {v}', 'OK, compris': 'OK, got it',
   'Cet encadré « Quoi de neuf » après chaque mise à jour.': 'This “What\'s new” box after each update.',
   'Mentions légales, confidentialité et page de contact : Réglages, carte Aide.': 'Legal notice, privacy and contact page: Settings, Help card.',

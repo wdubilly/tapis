@@ -3,6 +3,7 @@ import { $ } from './dom.js';
 import { esc } from './format.js';
 import { t } from './i18n.js';
 import { leaveSub, toUrl } from './router.js';
+import { renderSamples } from './samples.js';
 import { caption, scene } from './scene.js';
 import { ctx, set } from './store.js';
 import { inSpd, sU } from './units.js';
@@ -15,7 +16,7 @@ export function renderList() {
   $('plist').innerHTML = ctx.progs.map(p => '<div class="card pitem"><div class="scene sm"><svg data-p="' + esc(p.id) + '" aria-hidden="true"></svg><div class="cap"></div>' +
     (p.route ? '<span class="badge">' + t('Carte') + '</span>' : '') + '</div>' +
     '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">' + t('Choisir') + '</button><button data-e="' + esc(p.id) + '">' + t('Modifier') + '</button>' + (p.route ? '<button data-d="' + esc(p.id) + '">' + t('Supprimer') + '</button>' : '') + '</div></div>').join('');
-  drawList();
+  drawList(); renderSamples();
 }
 export function drawList() {
   for (const svg of $('plist').querySelectorAll('svg[data-p]')) { const p = ctx.progs.find(x => x.id === svg.dataset.p); if (!p) continue;

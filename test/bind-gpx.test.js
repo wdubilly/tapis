@@ -7,6 +7,8 @@ import { mkProg } from './helpers/prog.js';
 import { bindEditor } from '../src/bind-editor.js';
 import { gpxEst } from '../src/bind-gpx.js';
 import { ctx } from '../src/store.js';
+import { renderList } from '../src/editor.js';
+import { SAMPLES } from '../src/samples.js';
 import { run } from '../src/runstate.js';
 
 let psel = 0;
@@ -72,4 +74,14 @@ test('tuile Randonnée sur carte : ouvre la carte d\'import (et ferme les autres
   const e = await init(); e.el('pmapc').hidden = true; e.el('pgen').hidden = false; e.el('pgpx').hidden = false;
   e.el('pmap').onclick(); assert.equal(e.el('pmapc').hidden, false); assert.equal(e.el('pgen').hidden, true); assert.equal(e.el('pgpx').hidden, true);
   e.el('pmapno').onclick(); assert.equal(e.el('pmapc').hidden, true); done();
+});
+test('exemples sous « Mes parcours » : seulement ceux pas encore ajoutés ; un appui revient à l\'accueil et ouvre la fiche', async () => {
+  const e = await init(); globalThis.fetch = async () => ({ok: true, text: async () => hill(80)}); renderList();
+  assert.match(e.el('samples').innerHTML, /data-gx="vidauban-thoronet.gpx">Vidauban, boucle du Thoronet <i>3,1 km · D\+ 7 m/); assert.equal(e.el('plibx').hidden, false);
+  const b = gx => ({target: {closest: s => s === 'button[data-gx]' ? {dataset: {gx}} : null}});
+  assert.equal(e.el('plibs').onclick({target: {closest: () => null}}), undefined);
+  e.el('plib').hidden = false; await e.el('plibs').onclick(b('vidauban-thoronet.gpx')); await flush();
+  assert.equal(e.el('plib').hidden, true); assert.equal(e.el('pgpx').hidden, false); assert.equal(ctx.progs[0].src, 'vidauban-thoronet.gpx');
+  assert.doesNotMatch(e.el('plibs').innerHTML, /thoronet/); assert.match(e.el('samples').innerHTML, /thoronet/);
+  for (const [f] of SAMPLES) ctx.progs.push({id: f, route: [], src: f, steps: []}); renderList(); assert.equal(e.el('plibx').hidden, true); done();
 });

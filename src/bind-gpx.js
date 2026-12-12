@@ -3,12 +3,13 @@
 import { ask } from './dialog.js';
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
-import { openEdit, renderList } from './editor.js';
+import { openEdit, renderList, showLib } from './editor.js';
 import { hm, n1, nf } from './format.js';
 import { gpxProg, loadGpx } from './gpx.js';
 import { t } from './i18n.js';
 import { Pv } from './mapview.js';
 import { showView } from './nav.js';
+import { leaveSub } from './router.js';
 import { run } from './runstate.js';
 import { ctx, saveProgs } from './store.js';
 import { dU, dst, sU, spd, toKmh } from './units.js';
@@ -42,6 +43,8 @@ export function bindGpx() {
   $('tgpx').onclick = () => $('gpxf').click();
   $('gpxf').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) return importGpx(() => f.text(), f.name); };
   // parcours d'exemple livrés avec l'appli (dossier gpx/), ouverts comme un fichier importé
+  // sous « Mes parcours » : on revient à l'accueil de l'écran, où s'ouvre la fiche de la randonnée
+  $('plibs').onclick = e => { if (e.target.closest('button[data-gx]')) { showLib(false); leaveSub('prog', () => $('samples').onclick(e)); } };
   $('samples').onclick = e => { const b = e.target.closest('button[data-gx]'); if (!b) return;
     return importGpx(async () => { const r = await fetch('gpx/' + encodeURIComponent(b.dataset.gx)); if (!r.ok) throw new Error(t('parcours d\'exemple introuvable')); return r.text(); }, b.dataset.gx); };
   $('xspd').oninput = gpxEst;
