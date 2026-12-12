@@ -1,12 +1,13 @@
 // Chargement des écrans (fichiers HTML du dossier views).
 import { $, parked } from './dom.js';
+import { trHtml } from './i18n.js';
 
 const VIEWS = ['run', 'prog', 'media', 'hist', 'dev', 'reg'];
 export async function loadViews() {
   await Promise.all(VIEWS.map(async v => {
     const res = await fetch('views/' + v + '.html');
     if (!res.ok) throw new Error('écran ' + v + ' introuvable');
-    $('v-' + v).innerHTML = await res.text();
+    $('v-' + v).innerHTML = trHtml(await res.text());   // écran traduit avant d'entrer dans la page
   }));
 }
 // Écrans non affichés retirés de la page (moins d'éléments à afficher et à mesurer), une fois tout branché ;

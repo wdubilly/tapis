@@ -1,0 +1,43 @@
+// Anglais : textes des écrans Réglages et Séance. Clé = texte français, espaces regroupés.
+export const EN_VIEWS2 = {
+  // Réglages
+  'Apparence': 'Appearance', 'Sombre': 'Dark', 'Énergique': 'Energetic', 'Nature': 'Nature', 'Langue': 'Language', 'Unités': 'Units',
+  'Automatique (langue du téléphone)': 'Automatic (phone language)', 'Automatique (selon le pays)': 'Automatic (by country)',
+  'Kilomètres (km/h)': 'Kilometres (km/h)', 'Miles (mph)': 'Miles (mph)',
+  'Profil': 'Profile', 'Prénom': 'First name', 'Sexe': 'Sex', 'Non renseigné': 'Not specified', 'Homme': 'Male', 'Femme': 'Female', 'Âge': 'Age',
+  'Taille (cm)': 'Height (cm)', 'Poids (kg)': 'Weight (kg)', 'Calcul des calories': 'Calorie calculation',
+  'Marche : vitesse, pente, poids + lest (recommandé)': 'Walking: speed, incline, weight + load (recommended)',
+  'Cardio : fréquence cardiaque (Keytel)': 'Cardio: heart rate (Keytel)', 'FC max (bpm)': 'Max HR (bpm)',
+  'Zone perso min': 'Custom zone min', 'Zone perso max': 'Custom zone max',
+  'Coach vocal': 'Voice coach', 'Commenter le parcours à voix haute': 'Comment on the route out loud', 'Voix': 'Voice', 'Débit': 'Rate', 'Tester': 'Test',
+  'Annonce chaque étape, prévient 10 secondes avant chaque changement et fait le bilan à l\'arrivée. Monte le son du téléphone ou mets des écouteurs.':
+    'Announces each step, warns 10 seconds before each change and sums up at the finish. Turn up the phone volume or use headphones.',
+  'Bip et vibration à chaque changement d\'étape': 'Beep and vibrate at each step change',
+  'Compte à rebours avant le départ (secondes, 0 = aucun)': 'Countdown before the start (seconds, 0 = none)',
+  'Sur iPhone, le volume de la vidéo ne peut pas baisser tout seul quand le coach parle : règle-le avec les boutons du téléphone.':
+    'On iPhone, the video volume cannot lower itself when the coach speaks: adjust it with the phone buttons.',
+  'Sauvegarde': 'Backup',
+  'Tes séances, parcours, plan et réglages ne sont gardés que dans ce navigateur. Exporte-les de temps en temps dans un fichier (Drive, mail…) pour ne rien perdre. Les fichiers de musique et de vidéo ne sont pas inclus ; les liens YouTube le sont.':
+    'Your sessions, routes, plan and settings are kept only in this browser. Export them to a file from time to time (Drive, email…) so you lose nothing. Music and video files are not included; YouTube links are.',
+  'Exporter mes données': 'Export my data', 'Restaurer un fichier': 'Restore a file',
+  'Limites de sécurité': 'Safety limits', 'Vitesse min (km/h)': 'Min speed (km/h)', 'Vitesse max (km/h)': 'Max speed (km/h)', 'Inclinaison max (%)': 'Max incline (%)',
+  'Toute commande hors de ces limites est ramenée dans la plage avant d\'être envoyée. Par défaut : 1 à 12 km/h, 0 à 15 % : règle-les selon ton tapis.':
+    'Any command outside these limits is brought back into range before it is sent. Default: 1 to 12 km/h (0.6 to 7.5 mph), 0 to 15%: set them to match your treadmill.',
+  'Partager l\'appli': 'Share the app',
+  'Envoie le lien de l\'appli à un proche : il l\'ouvre dans son navigateur, sans rien installer.': 'Send the app link to a friend: they open it in their browser, with nothing to install.',
+  'Aide': 'Help',
+  'Ce que fait l\'appli, les tapis et appareils compatibles, où trouver des randonnées, et les questions fréquentes.':
+    'What the app does, compatible treadmills and devices, where to find hikes, and frequently asked questions.',
+  'Présentation et questions fréquentes': 'Overview and FAQ',
+  // Séance
+  'Moins vite': 'Slower', 'Plus vite': 'Faster', 'Moins de pente': 'Less incline', 'Plus de pente': 'More incline', 'Démarrer ou pause': 'Start or pause', 'Stop': 'Stop',
+  'Changer de musique : aucune, musiques de Treadtrek, rythme intégré, mes musiques': 'Change music: none, Treadtrek music, built-in beat, my music',
+  'Mettre la musique en pause': 'Pause the music', 'Morceau suivant': 'Next track', 'Volume de la musique': 'Music volume',
+  'Lest (kg)': 'Load (kg)', 'Zone cardio': 'Heart rate zone', 'Musique': 'Music', 'Vidéo du parcours': 'Route video', '🔇 Son': '🔇 Sound',
+  'Temps restant': 'Time left', 'Écoulé': 'Elapsed', 'Distance': 'Distance', 'Dénivelé': 'Climb', 'Pas': 'Steps', 'Calories': 'Calories',
+  'Cœur': 'Heart', 'Étape': 'Step', 'Vitesse': 'Speed', 'cible –': 'target –', 'Inclinaison': 'Incline',
+  'Choisis un parcours puis appuie sur Démarrer.': 'Choose a route, then press Start.',
+  'Garde toujours la clé de sécurité du tapis attachée. Le bouton Stop de l\'appli ne remplace pas l\'arrêt d\'urgence physique.':
+    'Always keep the treadmill safety key attached. The app Stop button does not replace the physical emergency stop.',
+  'Démarrer': 'Start',
+};

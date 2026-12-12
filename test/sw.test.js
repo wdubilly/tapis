@@ -7,7 +7,7 @@ const handlers = {}, store = new Map(), log = { skip: 0, claim: 0, added: null, 
 const cache = { addAll: async l => { log.added = l; }, put: async (r, v) => { store.set(r.url, v); } };
 globalThis.self = { addEventListener: (t, f) => { handlers[t] = f; }, skipWaiting: () => { log.skip++; }, clients: { claim: () => { log.claim++; } } };
 globalThis.location = { origin: 'https://wdubilly.github.io' };
-globalThis.caches = { open: async () => cache, keys: async () => ['tapis-v2', 'tapis-v37', 'autre'], delete: async k => { log.deleted.push(k); },
+globalThis.caches = { open: async () => cache, keys: async () => ['tapis-v2', 'tapis-v38', 'autre'], delete: async k => { log.deleted.push(k); },
   match: async r => store.get(r === './app.html' ? 'https://wdubilly.github.io/tapis/app.html' : r.url) };
 await import('../sw.js');
 const req = (url, method = 'GET') => ({ url, method });
@@ -19,7 +19,7 @@ test('installation : tous les fichiers de l\'appli sont mis en cache, activation
 });
 test('la liste du cache contient tous les fichiers du dépôt qui servent à l\'appli, et rien d\'inexistant', () => {
   for (const f of log.added.filter(x => x !== './')) assert.ok(existsSync(f), f + ' absent');
-  const src = readdirSync('src').map(f => './src/' + f), views = readdirSync('views').map(f => './views/' + f);
+  const src = readdirSync('src', {recursive: true}).filter(f => f.endsWith('.js')).map(f => './src/' + f), views = readdirSync('views').map(f => './views/' + f);
   for (const f of [...src, ...views, ...readdirSync('css').map(f => './css/' + f), './index.html', './app.html', ...readdirSync('fonts').filter(f => f.endsWith('.woff2')).map(f => './fonts/' + f)]) assert.ok(log.added.includes(f), f + ' manquant dans le cache');
   assert.match(readFileSync('sw.js', 'utf8'), /const C = 'tapis-v\d+'/);
 });

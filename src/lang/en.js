@@ -1,0 +1,5 @@
+// Anglais : tous les dictionnaires partiels réunis (un fichier par groupe d'écrans, 200 lignes maximum chacun).
+import { EN_VIEWS } from './en-views.js';
+import { EN_VIEWS2 } from './en-views2.js';
+
+export const EN = {...EN_VIEWS, ...EN_VIEWS2};

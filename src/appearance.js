@@ -12,6 +12,8 @@ export function applyUi() {
   picks().forEach(b => b.setAttribute('aria-pressed', b.dataset.ui === ui));
 }
 export function bindAppearance() {
+  $('llang').value = set.lang || '';
+  $('llang').onchange = e => { set.lang = e.target.value; saveSet(); location.reload(); };   // tous les textes affichés sont refaits
   picks().forEach(b => { b.onclick = () => { set.ui = b.dataset.ui; saveSet(); applyUi(); }; });
   applyUi();
 }
