@@ -7,6 +7,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['1.1.12', ['Langue et apparence ont chacune leur rubrique dans les réglages.']],
   ['1.1.11', ['Présentation et contact ont chacun leur entrée dans les réglages.']],
   ['1.1.10', ['Le partage et l\'aide ont leur propre entrée dans les réglages ; la version et les mentions légales sont dans « À propos ».']],
   ['1.1.9', ['Réglages rangés par rubrique : profil, coach et séance, tapis, langue et apparence, données, aide. Nouvelle icône d\'engrenage.']],

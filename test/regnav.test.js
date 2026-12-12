@@ -11,11 +11,11 @@ test('réglages : menu avec un résumé par rubrique ; rubrique inconnue → le 
   const e = await setup(); Object.assign(set, {name: 'Léa', age: 41, weight: 62, sex: 'f', height: 168, voice: true, cd: 3, smin: 1, smax: 12, imax: 15, ui: 'nature', lastBackup: 0});
   showReg('inconnue'); assert.equal(e.el('rmenu').hidden, false); assert.equal(e.el('appver').hidden, false); for (const p of PAGES) assert.equal(e.el('rp-' + p).hidden, true);
   assert.equal(e.el('rs-profil').textContent, 'Léa · 41 ans · 62 kg'); assert.equal(e.el('rs-coach').textContent, 'Coach vocal activé · départ dans 3 s');
-  assert.equal(e.el('rs-tapis').textContent, '1 à 12 km/h · pente 15 % max'); assert.equal(e.el('rs-affichage').textContent, 'Français · km/h · Nature');
+  assert.equal(e.el('rs-tapis').textContent, '1 à 12 km/h · pente 15 % max'); assert.equal(e.el('rs-langue').textContent, 'Français · km/h'); assert.equal(e.el('rs-apparence').textContent, 'Nature');
   assert.equal(e.el('rs-donnees').textContent, 'Jamais exporté'); assert.match(e.el('rs-apropos').textContent, /^Version \d+\.\d+\.\d+ · mentions légales$/);
   Object.assign(set, {name: '', age: '', weight: 0, voice: false, cd: 0, ui: 'x', lastBackup: Date.UTC(2026, 11, 1)}); U.mi = true; L.lang = 'en'; showReg('');
   assert.equal(e.el('rs-profil').textContent, 'to complete'); assert.equal(e.el('rs-coach').textContent, 'Voice coach off · immediate start');
-  assert.match(e.el('rs-tapis').textContent, /^0.6 to 7.5 mph/); assert.equal(e.el('rs-affichage').textContent, 'English · mph · Dark'); assert.match(e.el('rs-donnees').textContent, /2026/);
+  assert.match(e.el('rs-tapis').textContent, /^0.6 to 7.5 mph/); assert.equal(e.el('rs-langue').textContent, 'English · mph'); assert.equal(e.el('rs-apparence').textContent, 'Dark'); assert.match(e.el('rs-donnees').textContent, /2026/);
   U.mi = false; L.lang = 'fr'; done();
 });
 test('réglages : une rubrique ouvre sa page (#reglages/<rubrique>), « ← Réglages » revient au menu', async () => {
