@@ -4,6 +4,7 @@ import { connect, disconnect, startSim } from './connection.js';
 import { $ } from './dom.js';
 import { download } from './format.js';
 import { log, logEl } from './log.js';
+import { platform } from './platform.js';
 import { save, saveSet, set } from './store.js';
 
 export const logText = () => 'Mon tapis · appli ' + APP_V + ' · ' + navigator.userAgent + '\n' + logEl().textContent;
@@ -22,8 +23,10 @@ export function bindDevice() {
 export function checkBluetooth() {
   if (!navigator.bluetooth) {
     $('nobt').hidden = false;
-    $('nobt').textContent = /iPhone|iPad/.test(navigator.userAgent)
+    const {ios, android} = platform();
+    $('nobt').textContent = ios
       ? 'Safari ne gère pas le Bluetooth web. Sur iPhone, ouvre cette page dans l\'appli gratuite Bluefy. Le simulateur fonctionne quand même.'
+      : android ? 'Sur Android, ouvre cette page dans Chrome (pas dans une appli intégrée ni un autre navigateur). Le simulateur fonctionne quand même.'
       : 'Ce navigateur ne gère pas le Bluetooth web. Utilise Chrome ou Edge (Android, Windows, Mac), sur une adresse en https. Le simulateur fonctionne quand même.';
   }
 }

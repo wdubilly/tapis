@@ -15,6 +15,7 @@ import { initLog, log } from './log.js';
 import { fillMediaSelects } from './mediaview.js';
 import { initMusic } from './music.js';
 import { bindNav } from './nav.js';
+import { adaptPlatform } from './platform.js';
 import { renderToday } from './plan.js';
 import { bindSnapshot, recover } from './snapshot.js';
 import { initStore } from './store.js';
@@ -24,7 +25,7 @@ import { initVoice } from './voice.js';
 export async function boot() {
   initStore(); await loadViews(); initLog(); initVoice(); initMusic();
   bindNav(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot();
-  checkBluetooth(); setConn('', 'Non connecté');
+  checkBluetooth(); adaptPlatform(); setConn('', 'Non connecté');
   fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday();
   navigator.storage?.persist?.();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(e => log('Mode hors ligne indisponible :', e.message));

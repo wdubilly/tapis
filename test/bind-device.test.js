@@ -32,7 +32,8 @@ test('copie du journal : réussite puis échec, libellé rétabli', async () => 
 });
 test('checkBluetooth : message adapté au navigateur, rien si disponible', async () => {
   const e = await setup({bluetooth: false}); checkBluetooth(); assert.equal(e.el('nobt').hidden, false); assert.match(e.el('nobt').textContent, /Utilise Chrome ou Edge/);
-  const f = await setup({bluetooth: false, ua: 'iPhone Safari'}); checkBluetooth(); assert.match(f.el('nobt').textContent, /Bluefy/); done();
+  const f = await setup({bluetooth: false, ua: 'iPhone Safari'}); checkBluetooth(); assert.match(f.el('nobt').textContent, /Bluefy/);
+  const g = await setup({bluetooth: false, ua: 'Linux; Android 14 Firefox'}); checkBluetooth(); assert.match(g.el('nobt').textContent, /Android, ouvre cette page dans Chrome/); done();
 });
 test('checkBluetooth : navigateur compatible', async () => {
   const e = await setup({bluetooth: {}}); checkBluetooth(); assert.equal(e.el('nobt').hidden, false); assert.equal(e.el('nobt').textContent, ''); done();
