@@ -1,15 +1,16 @@
 // Partage de l'appli : feuille de partage du téléphone si elle existe, sinon (ou en cas d'échec) copie du lien.
 import { $ } from './dom.js';
+import { t } from './i18n.js';
 
 const copy = async url => {
-  try { await navigator.clipboard.writeText(url); return 'Lien copié : ' + url; } catch { return 'Copie impossible. Le lien : ' + url; }
+  try { await navigator.clipboard.writeText(url); return t('Lien copié :') + ' ' + url; } catch { return t('Copie impossible. Le lien :') + ' ' + url; }
 };
 export async function shareApp() {
   const url = location.origin + location.pathname.replace(/[^/]*$/, '');   // la présentation (racine du site), pas l'appli
   let msg = '';
   try {
     if (!navigator.share) throw new Error('partage non géré');
-    await navigator.share({title: 'Treadtrek', text: 'De vraies randonnées sur ton tapis de marche, piloté en Bluetooth : Treadtrek.', url});
+    await navigator.share({title: 'Treadtrek', text: t('De vraies randonnées sur ton tapis de marche, piloté en Bluetooth : Treadtrek.'), url});
   } catch (e) { if (e.name !== 'AbortError') msg = await copy(url); }
   $('shappmsg').textContent = msg;
 }

@@ -1,6 +1,7 @@
 // Musique : morceaux de Treadtrek (par défaut), rythme intégré ou morceaux de l'utilisateur, calés sur la cadence.
 import { $, PAUSE } from './dom.js';
 import { stepLen } from './energy.js';
+import { L, t } from './i18n.js';
 import { live } from './live.js';
 import { log } from './log.js';
 import { DB } from './mediadb.js';
@@ -71,12 +72,12 @@ export const M = {
   update() { if (songs(this.mode) && this.playing) { const r = this.rate(); if (Math.abs(this.aud.playbackRate - r) > .01) this.aud.playbackRate = r; } this.barTick(); },
   // lecteur toujours visible (aussi en plein écran) : ♪ change de musique ; pause et volume seulement s'il y en a une
   bar() { const off = this.mode === 'off'; $('mnext').hidden = !songs(this.mode); $('mplay').hidden = $('mvol').hidden = off; $('mvol').value = this.vol;
-    $('mplay').innerHTML = this.held ? '▶' : PAUSE; $('mplay').setAttribute('aria-label', this.held ? 'Reprendre la musique' : 'Mettre la musique en pause'); this.barTick(); },
-  barTick() { if (this.mode === 'off') { $('mnow').textContent = 'Pas de musique · touche ♪ pour en choisir'; return; } const c = Math.round(cadence()) + ' pas/min';
-    $('mnow').textContent = (this.mode === 'beat' ? '♪ Rythme intégré · ' + c
-      : this.mode === 'lib' && this.aud.error ? '♪ Musiques de Treadtrek · pas de réseau'
-      : this.cur && this.playing ? '♪ ' + this.cur.name + ' · ' + (this.cur.bpm ? this.cur.bpm + ' BPM ×' + this.aud.playbackRate.toFixed(2).replace('.', ',') + ' → ' + c : 'tempo inconnu')
-      : (this.mode === 'lib' ? '♪ Musiques de Treadtrek · ' : '♪ Mes musiques · ') + c) + (this.held ? ' · en pause' : ''); },
+    $('mplay').innerHTML = this.held ? '▶' : PAUSE; $('mplay').setAttribute('aria-label', t(this.held ? 'Reprendre la musique' : 'Mettre la musique en pause')); this.barTick(); },
+  barTick() { if (this.mode === 'off') { $('mnow').textContent = t('Pas de musique · touche ♪ pour en choisir'); return; } const c = t('{n} pas/min', {n: Math.round(cadence())});
+    $('mnow').textContent = (this.mode === 'beat' ? '♪ ' + t('Rythme intégré') + ' · ' + c
+      : this.mode === 'lib' && this.aud.error ? '♪ ' + t('Musiques de Treadtrek') + ' · ' + t('pas de réseau')
+      : this.cur && this.playing ? '♪ ' + this.cur.name + ' · ' + (this.cur.bpm ? this.cur.bpm + ' BPM ×' + this.aud.playbackRate.toLocaleString(L.loc, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' → ' + c : t('tempo inconnu'))
+      : '♪ ' + (this.mode === 'lib' ? t('Musiques de Treadtrek') : t('Mes musiques')) + ' · ' + c) + (this.held ? ' · ' + t('en pause') : ''); },
 };
 // musique jamais choisie : musiques de Treadtrek
 export const initMusic = () => { M.vol = set.mvol ?? .7; M.mode = set.music || 'lib'; M.aud.onended = () => M.skip(); };

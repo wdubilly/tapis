@@ -4,6 +4,7 @@ import { $ } from './dom.js';
 import { esc } from './format.js';
 import { saveSet, set } from './store.js';
 import { ZONES, hrMax, zoneRange } from './zone.js';
+import { inSpd, toKmh } from './units.js';
 
 export const kcalNote = () => { $('kcalnote').textContent = (set.kcalM === 'cardio'
   ? 'Avec une fréquence cardiaque, formule de Keytel (sexe, âge, poids requis) ; sinon formule de marche. Elle surestime souvent la marche lente.'
@@ -18,9 +19,9 @@ export function fillZones() {
   $('zsel').value = set.zone;
 }
 export function bindProfile() {
-  $('lsmin').value = set.smin; $('lsmax').value = set.smax; $('limax').value = set.imax; $('lbeep').checked = set.beep; $('lcd').value = set.cd;
-  $('lsmin').onchange = e => { set.smin = Math.max(0.5, +e.target.value || 1); e.target.value = set.smin; saveSet(); };
-  $('lsmax').onchange = e => { set.smax = Math.max(set.smin, +e.target.value || 12); e.target.value = set.smax; saveSet(); };
+  $('lsmin').value = inSpd(set.smin); $('lsmax').value = inSpd(set.smax); $('limax').value = set.imax; $('lbeep').checked = set.beep; $('lcd').value = set.cd;
+  $('lsmin').onchange = e => { set.smin = Math.max(0.5, toKmh(+e.target.value) || 1); e.target.value = inSpd(set.smin); saveSet(); };
+  $('lsmax').onchange = e => { set.smax = Math.max(set.smin, toKmh(+e.target.value) || 12); e.target.value = inSpd(set.smax); saveSet(); };
   $('limax').onchange = e => { set.imax = Math.max(0, +e.target.value || 0); e.target.value = set.imax; saveSet(); };
   $('lcd').onchange = e => { set.cd = Math.min(10, Math.max(0, Math.round(+e.target.value) || 0)); e.target.value = set.cd; saveSet(); };
   $('lbeep').onchange = e => { set.beep = e.target.checked; saveSet(); };

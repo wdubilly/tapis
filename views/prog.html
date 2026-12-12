@@ -50,7 +50,7 @@
       <div class="gmap" id="gpxmap" hidden></div>
       <div class="form">
         <div><label for="xname">Nom</label><input id="xname" maxlength="60"></div>
-        <div><label for="xspd">Vitesse de marche (km/h)</label><input id="xspd" type="number" min="2" max="8" step="0.1" value="4.5" inputmode="decimal"></div>
+        <div><label for="xspd">Vitesse de marche (km/h)</label><input id="xspd" data-kmh type="number" min="2" max="8" step="0.1" value="4.5" inputmode="decimal"></div>
         <div><label for="xmax">Durée max (min, 0 = tout)</label><input id="xmax" type="number" min="0" max="300" step="5" value="0" inputmode="numeric"></div>
       </div>
       <p class="mute">Le parcours est déjà gardé : changer le nom, la vitesse ou la durée max le met à jour. Les montées sont reproduites par la pente du tapis (limitée à ta pente max). Si le fichier n'a pas d'altitudes, le vrai relief est retrouvé d'après une carte du terrain. Les descentes deviennent du plat : le tapis ne descend pas. Avec une durée max, le parcours est raccourci en gardant le même profil.</p>

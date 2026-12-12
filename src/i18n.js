@@ -4,10 +4,11 @@ import { EN } from './lang/en.js';
 import { set } from './store.js';
 
 const DICTS = {en: EN};
-export const L = {lang: 'fr'};
+export const L = {lang: 'fr', loc: 'fr-FR'};   // loc : format des nombres et des dates
 // langue choisie dans les Réglages, sinon celle du téléphone (français s'il le parle, anglais sinon)
 export function pickLang() {
   L.lang = DICTS[set.lang] || set.lang === 'fr' ? set.lang : /^fr\b/i.test(navigator.language || 'fr') ? 'fr' : 'en';
+  L.loc = L.lang === 'fr' ? 'fr-FR' : /^en\b/i.test(navigator.language) ? navigator.language : 'en-US';
   document.documentElement.lang = L.lang;
 }
 const norm = s => s.replace(/\s+/g, ' ');

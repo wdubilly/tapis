@@ -30,10 +30,25 @@ const SAME = /^(Treadtrek|OK|FTMS|0xFFF0|Visorando|IGN Rando|Wikiloc|Komoot|AllT
 const PLACES = /^(Vidauban|Le Cannet|De L'Avelan|Cantal)/;
 const segments = h => [...h.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '').matchAll(/(?:aria-label|placeholder|title|alt)="([^"]+)"|>([^<]+)</g)]
   .map(m => (m[1] ?? m[2]).trim().replace(/\s+/g, ' ')).filter(s => /[A-Za-zÀ-ÿ]/.test(s) && !SAME.test(s) && !PLACES.test(s));
+// textes écrits directement dans le 1er argument de t(…) ou tr(…), y compris les deux branches d'un « a ? 'x' : 'y' »
+// (pas ceux des valeurs {…} ni des appels imbriqués, vérifiés à leur propre t)
+function keys(src) {
+  const out = [];
+  for (const m of src.matchAll(/(?<![\w.$])tr?\(/g)) {
+    let i = m.index + m[0].length, par = 1, br = 0;
+    for (; i < src.length && par; i++) {
+      const c = src[i];
+      if (c === "'") { let j = i + 1, s = ''; for (; src[j] !== "'"; j++) s += src[j] === '\\' ? src[++j] : src[j]; if (par === 1 && !br) out.push(s); i = j; }
+      else if (c === '(') par++; else if (c === ')') par--; else if (c === '{') br++; else if (c === '}') br--;
+      else if (c === ',' && par === 1 && !br) break;
+    }
+  }
+  return out;
+}
 test('dictionnaire anglais complet : chaque texte des écrans et chaque t(\'…\') du code a sa traduction', () => {
   const app = readFileSync('app.html', 'utf8'), shell = app.match(/<title>[^<]*<\/title>/)[0] + app.replace(/^[\s\S]*?<body[^>]*>/, '');   // titre de l'onglet compris
   const html = [shell, ...readdirSync('views').map(f => readFileSync('views/' + f, 'utf8'))].flatMap(segments);
-  const code = readdirSync('src', {recursive: true}).filter(f => f.endsWith('.js')).flatMap(f => [...readFileSync('src/' + f, 'utf8').matchAll(/\bt\('((?:[^'\\]|\\.)*)'/g)].map(m => m[1].replace(/\\'/g, '\'')));
+  const code = readdirSync('src', {recursive: true}).filter(f => f.endsWith('.js') && !f.startsWith('lang')).flatMap(f => keys(readFileSync('src/' + f, 'utf8')));
   const missing = [...new Set([...html, ...code])].filter(k => !(k in EN));
   assert.deepEqual(missing, [], 'à traduire en anglais');
   for (const [k, v] of Object.entries(EN)) assert.deepEqual(v.match(/\{\w+\}/g)?.sort(), k.match(/\{\w+\}/g)?.sort(), 'valeurs {…} différentes : ' + k);

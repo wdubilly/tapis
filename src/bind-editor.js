@@ -16,6 +16,7 @@ import { clampI, clampS } from './program.js';
 import { run } from './runstate.js';
 import { ctx, savePlan, saveProgs } from './store.js';
 import { THEMES } from './themes.js';
+import { toKmh } from './units.js';
 
 // supprime un parcours (avec son endroit de reprise) ; liste vide : les parcours fournis reviennent
 async function delProg(p) {
@@ -33,7 +34,7 @@ export function bindEditor() {
   $('pnew').onclick = () => openEdit({id:'p' + Date.now(), theme:'foret', name:'Mon parcours', steps:[mkStep([5,3.5,0,'Échauffement, on démarre en douceur.']), mkStep([20,4.5,3]), mkStep([5,3.5,0,'Retour au calme.'])]});
   $('psteps').oninput = e => { const f = e.target.dataset.f; if (!f) return; const k = +e.target.closest('.step').dataset.k, v = e.target.value;
     if (f === 'd') ctx.edit.steps[k].d = Math.max(30, Math.round(+v * 60) || 30);
-    if (f === 's') ctx.edit.steps[k].s = Math.round(clampS(+v) * 10) / 10;
+    if (f === 's') ctx.edit.steps[k].s = Math.round(clampS(toKmh(+v)) * 10) / 10;
     if (f === 'i') ctx.edit.steps[k].i = Math.round(clampI(+v));
     if (f === 'say') ctx.edit.steps[k].say = v;
     editSummary(); };
