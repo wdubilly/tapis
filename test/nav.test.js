@@ -5,7 +5,7 @@ import { El } from './helpers/dom.js';
 import { showView, bindNav } from '../src/nav.js';
 import { ctx } from '../src/store.js';
 
-const buttons = e => { const bs = ['run', 'prog', 'media', 'hist', 'dev'].map(v => Object.assign(new El('', 'button'), {dataset: {v}})); e.doc.all['nav button'] = bs; e.el('plsel').value = 'rando'; return bs; };
+const buttons = e => { const bs = ['run', 'prog', 'media', 'hist', 'dev', 'reg'].map(v => Object.assign(new El('', 'button'), {dataset: {v}})); e.doc.all['nav button'] = bs; e.el('plsel').value = 'rando'; return bs; };
 test('showView : un seul écran visible, bouton courant marqué', async () => {
   const e = await setup(); const bs = buttons(e); showView('hist'); assert.equal(e.el('v-hist').hidden, false); assert.equal(e.el('v-run').hidden, true); assert.equal(bs[3].attrs['aria-current'], true); assert.equal(bs[0].attrs['aria-current'], false);
   assert.match(e.el('hbody').innerHTML, /Aucune séance/); done();
@@ -16,7 +16,7 @@ test('showView : médias, séance, parcours (listes, plan) et appareil', async (
   showView('run'); assert.equal(e.el('v-run').hidden, false); showView('dev'); assert.equal(e.el('v-dev').hidden, false); assert.equal(e.el('v-run').hidden, true); done();
 });
 test('bindNav : les boutons changent d\'écran', async () => {
-  const e = await setup(); const bs = buttons(e); e.doc.one.main = new El('main'); bindNav(); bs[4].onclick(); assert.equal(e.el('v-dev').hidden, false); bs[1].onclick(); assert.equal(e.el('v-prog').hidden, false); done();
+  const e = await setup(); const bs = buttons(e); e.doc.one.main = new El('main'); bindNav(); bs[4].onclick(); assert.equal(e.el('v-dev').hidden, false); bs[5].onclick(); assert.equal(e.el('v-reg').hidden, false); assert.equal(e.el('v-dev').hidden, true); bs[1].onclick(); assert.equal(e.el('v-prog').hidden, false); done();
 });
 test('redimensionnement : redessine la séance et les parcours ou l\'éditeur', async () => {
   const e = await setup(); buttons(e); e.doc.one.main = new El('main'); bindNav(); const f = ResizeObserver.last.f; e.el('v-prog').hidden = true; f();
