@@ -7,7 +7,7 @@ const handlers = {}, store = new Map(), log = { skip: 0, claim: 0, added: null, 
 const cache = { addAll: async l => { log.added = l; }, put: async (r, v) => { store.set(r.url, v); } };
 globalThis.self = { addEventListener: (t, f) => { handlers[t] = f; }, skipWaiting: () => { log.skip++; }, clients: { claim: () => { log.claim++; } } };
 globalThis.location = { origin: 'https://wdubilly.github.io' };
-globalThis.caches = { open: async () => cache, keys: async () => ['tapis-v1', 'tapis-v4', 'autre'], delete: async k => { log.deleted.push(k); },
+globalThis.caches = { open: async () => cache, keys: async () => ['tapis-v1', 'tapis-v5', 'autre'], delete: async k => { log.deleted.push(k); },
   match: async r => store.get(r === './' ? 'https://wdubilly.github.io/tapis/' : r.url) };
 await import('../sw.js');
 const req = (url, method = 'GET') => ({ url, method });
@@ -30,7 +30,7 @@ test('requêtes autres que GET ignorées, ainsi que les sites tiers', () => {
   assert.equal(fire('fetch', { request: req('https://wdubilly.github.io/tapis/', 'POST') }).p, undefined); assert.equal(fire('fetch', { request: req('https://www.youtube.com/x') }).p, undefined);
 });
 test('page de l\'appli : réseau d\'abord, copie en cache si la réponse est bonne ou opaque', async () => {
-  const r = req('https://wdubilly.github.io/tapis/a.js'); globalThis.fetch = async () => res(); await fire('fetch', { request: r }).p; await Promise.resolve(); assert.ok(store.has(r.url));
+  const r = req('https://wdubilly.github.io/tapis/a.js'); let opt; globalThis.fetch = async (_, o) => { opt = o; return res(); }; await fire('fetch', { request: r }).p; await Promise.resolve(); assert.ok(store.has(r.url)); assert.deepEqual(opt, { cache: 'no-cache' });
   const o = req('https://wdubilly.github.io/tapis/b.js'); globalThis.fetch = async () => res({ ok: false, type: 'opaque' }); await fire('fetch', { request: o }).p; await Promise.resolve(); assert.ok(store.has(o.url));
   const bad = req('https://wdubilly.github.io/tapis/c.js'); globalThis.fetch = async () => res({ ok: false }); await fire('fetch', { request: bad }).p; await Promise.resolve(); assert.equal(store.has(bad.url), false);
 });
