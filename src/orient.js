@@ -8,7 +8,7 @@ export const Orient = {
   async lock(mode) {
     try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); await screen.orientation.lock(mode); } catch {}
   },
-  async start() { if (!this.ok()) return; this.mode = 'landscape'; this.sync(); await this.lock('landscape'); },
+  async start() { if (!this.ok()) return; this.mode ||= 'landscape'; this.sync(); await this.lock(this.mode); },
   async toggle() { this.mode = this.mode === 'landscape' ? 'portrait' : 'landscape'; this.sync(); await this.lock(this.mode); },
   async stop() {
     if (!this.mode) return; this.mode = null; this.sync();

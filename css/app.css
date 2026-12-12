@@ -68,7 +68,7 @@ label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16
 .stats b{display:block;font-size:20px;font-family:"Inter Tight",sans-serif}
 .stepnow{font-size:15px;min-height:46px;margin-top:12px}.stepnow b{font-family:"Inter Tight",sans-serif}
 .stepnow q{display:block;font-style:italic;margin:4px 0}
-.ctl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.ctl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:0 0 12px}
 .ctl button{min-height:56px;font-size:18px}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .pitem{margin:0;padding:0;overflow:hidden}

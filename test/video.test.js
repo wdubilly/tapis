@@ -30,7 +30,7 @@ test('loadYt : script chargé une fois, erreur réseau signalée', async () => {
 });
 test('loadYt : lecteur créé, prêt (muet et synchronisé), erreur de lecture intégrée', async () => {
   const e = await setup(); init(); let opts; globalThis.YT = {Player: class { constructor(id, o) { opts = o; this.o = o; Object.assign(this, player()); } mute() { this.muted = true; } }};
-  Vd.load({video: 'y'}); window.onYouTubeIframeAPIReady(); assert.equal(opts.videoId, 'abc'); assert.equal(opts.playerVars.mute, undefined); let n = 0; const sy = Vd.sync; Vd.sync = () => { n++; }; opts.events.onReady({target: {}}); assert.equal(n, 1); Vd.sync = sy;
+  Vd.load({video: 'y'}); window.onYouTubeIframeAPIReady(); assert.equal(opts.videoId, 'abc'); assert.equal(opts.playerVars.mute, 1); run.on = false; let n = 0; const sy = Vd.sync; Vd.sync = () => { n++; }; opts.events.onReady({target: {}}); assert.equal(n, 1); const um = Vd.unmute; let u = 0; Vd.unmute = () => { u++; }; opts.events.onReady({target: {}}); assert.equal(u, 0); run.on = true; opts.events.onReady({target: {}}); assert.equal(u, 1); run.on = false; Vd.unmute = um; Vd.sync = sy;
   opts.events.onError(); assert.match(e.el('vmsg').textContent, /auteur interdit/); Vd.cur = null; Vd.yt = null; window.onYouTubeIframeAPIReady(); assert.equal(opts.videoId, 'abc'); delete globalThis.YT; done();
 });
 test('loadYt : lecteur existant, on change de vidéo', async () => {
@@ -83,4 +83,10 @@ test('duck : le son baisse vite, remonte doucement, une seule minuterie', async 
   Vd.duck(true); const iv = Vd.fade; Vd.duck(true); assert.equal(Vd.fade, iv); tick(40); assert.ok(v.volume < .7 && v.volume > .25); tick(400); assert.equal(v.volume, .25); assert.equal(vols.at(-1), 25); assert.equal(Vd.fade, null);
   Vd.duck(false); tick(40); assert.ok(v.volume < .4); tick(120); assert.ok(v.volume < .9); tick(3000); assert.equal(v.volume, 1); assert.equal(vols.at(-1), 100); assert.equal(Vd.fade, null);
   Vd.yt = {}; Vd.duck(true); tick(500); assert.equal(v.volume, .25); Vd.yt = null; Vd.duck(false); tick(3000); assert.equal(v.volume, 1); done();
+});
+test('son : unmute réactive le son (fichier et YouTube), le bouton « Son » apparaît tant que la vidéo est muette', async () => {
+  const e = await setup(); init(); const p = useProg(e); await begin(e); const v = e.el('vid'); Vd.cur = media[0]; v.muted = true; Vd.hud(p, 5, 100, 0); assert.equal(e.el('vsnd').hidden, false);
+  Vd.unmute(); assert.equal(v.muted, false); Vd.hud(p, 5, 100, 0); assert.equal(e.el('vsnd').hidden, true);
+  Vd.cur = media[1]; Vd.yt = {isMuted: () => true}; Vd.hud(p, 5, 100, 0); assert.equal(e.el('vsnd').hidden, false); const calls = []; Vd.level = .5; Vd.yt = {isMuted: () => false, unMute: () => calls.push('un'), setVolume: x => calls.push(x)};
+  Vd.unmute(); assert.deepEqual(calls, ['un', 50]); Vd.hud(p, 5, 100, 0); assert.equal(e.el('vsnd').hidden, true); Vd.yt = null; Vd.hud(p, 5, 100, 0); assert.equal(e.el('vsnd').hidden, true); Vd.unmute(); Vd.level = 1; run.on = false; Vd.hud(p, 5, 100, 0); assert.equal(e.el('vsnd').hidden, true); done();
 });

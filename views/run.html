@@ -6,6 +6,11 @@
     <div class="grow" style="flex-basis:150px"><label for="msel">Musique</label><select id="msel"></select></div>
     <div class="grow" style="flex-basis:150px"><label for="vsel">Vidéo du parcours</label><select id="vsel"></select></div>
   </div>
+  <div class="ctl">
+    <button class="pri" id="go">Démarrer</button>
+    <button class="stop" id="halt" disabled>Stop</button>
+    <button id="bori" hidden></button>
+  </div>
   <div class="scene" id="scnWrap"><svg id="scn" aria-hidden="true"></svg><div class="cap" id="scap"></div></div>
   <div class="vwrap" id="vwrap" hidden>
     <video id="vid" playsinline loop preload="auto"></video>
@@ -14,7 +19,7 @@
     <div class="vctl" id="vctl">
       <button id="vsm" aria-label="Moins vite">−</button><button id="vsp" aria-label="Plus vite">+</button>
       <button id="vim" aria-label="Moins de pente">↓</button><button id="vip" aria-label="Plus de pente">↑</button>
-      <button id="vgo" aria-label="Démarrer ou pause">▶</button><button id="vstop" aria-label="Stop" disabled>■</button><button id="vori" class="wide" hidden></button>
+      <button id="vgo" aria-label="Démarrer ou pause">▶</button><button id="vstop" aria-label="Stop" disabled>■</button><button id="vori" class="wide" hidden></button><button id="vsnd" class="wide" hidden>🔇 Son</button>
     </div>
     <button class="vfull" id="vfull" aria-label="Plein écran">⤢</button>
     <div class="vmsg" id="vmsg" hidden></div>
@@ -61,9 +66,4 @@
     </div>
   </div>
   <div class="stepnow" id="stepnow">Choisis un parcours puis appuie sur Démarrer.</div>
-  <div class="ctl">
-    <button class="pri" id="go">Démarrer</button>
-    <button class="stop" id="halt" disabled>Stop</button>
-    <button id="bori" hidden></button>
-  </div>
   <p class="mute">Garde toujours la clé de sécurité du tapis attachée. Le bouton Stop de l'appli ne remplace pas l'arrêt d'urgence physique.</p>

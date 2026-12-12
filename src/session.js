@@ -30,14 +30,14 @@ export async function startRun() {
     zr, zone:zr ? set.zone : '', zs:0, zi:0, nextZ:p.steps.length >= 3 ? p.steps[0].d + 60 : 60, nextZSay:0, planKey:p.planKey || null, snapAt:0});
   if (zr) V.say('Zone cardio : entre ' + zr[0] + ' et ' + zr[1] + ' battements. J\'ajuste la pente et la vitesse pour t\'y garder.');
   try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
-  M.start(); Vd.rewind(); Orient.start(); Vd.theater(true);
+  M.start(); Vd.rewind(); Orient.start(); Vd.theater(true); Vd.unmute();
   if (ctx.dev) { await ctx.dev.start(); resend(); }
   clearTimeout(run.timer); tick();
 }
 export async function pauseRun(silent) {
   if (!run.on) return;
   if (!run.paused) { run.acc = elapsed(); run.paused = true; M.pause(); snap(); if (!silent) { V.say('Pause.', true); if (ctx.dev) await ctx.dev.pause(); } }
-  else { run.paused = false; run.t0 = Date.now(); run.lastT = Date.now(); $('lost').hidden = true; M.resume();
+  else { run.paused = false; run.t0 = Date.now(); run.lastT = Date.now(); $('lost').hidden = true; M.resume(); Orient.start(); Vd.theater(true); Vd.unmute();
     V.say('On repart. ' + phrase(run.s, run.i) + '.', true);
     if (ctx.dev) { await ctx.dev.start(); resend(); } }
   ui();

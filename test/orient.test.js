@@ -33,3 +33,8 @@ test('séance : paysage au démarrage, bouton de la page et de la vidéo, libér
   const e = await setup({coarse: true}); reset(); useProg(e); bindRun(); await begin(e); await flush(); assert.equal(Orient.mode, 'landscape'); assert.deepEqual(e.orient.locked, ['landscape']);
   e.el('bori').onclick(); await flush(); assert.equal(Orient.mode, 'portrait'); e.el('vori').onclick(); await flush(); assert.equal(Orient.mode, 'landscape'); await stopRun(false); await flush(); assert.equal(Orient.mode, null); done();
 });
+test('reprise après pause : paysage et plein écran remis, choix « portrait » respecté', async () => {
+  const e = await setup({coarse: true}); reset(); const { Vd } = await import('../src/video.js'); const { pauseRun } = await import('../src/session.js'); Vd.cur = {id: 'v', type: 'video'}; useProg(e); await begin(e); await flush();
+  await pauseRun(); e.doc.fullscreenElement = null; e.el('vwrap').classList.remove('theater'); e.orient.locked.length = 0; await pauseRun(); await flush(); assert.equal(Orient.mode, 'landscape'); assert.deepEqual(e.orient.locked, ['landscape']); assert.equal(e.el('vwrap').classList.contains('theater'), true);
+  await Orient.toggle(); await pauseRun(); await pauseRun(); await flush(); assert.equal(Orient.mode, 'portrait'); await stopRun(false); Vd.cur = null; done();
+});

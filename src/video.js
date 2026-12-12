@@ -24,8 +24,8 @@ export const Vd = {
   loadYt(id) {
     if (this.yt?.cueVideoById) { this.yt.cueVideoById(id); return; }
     window.onYouTubeIframeAPIReady = () => {
-      this.yt = new YT.Player('ytp', {videoId:this.cur?.yt || id, playerVars:{playsinline:1, controls:0, rel:0, disablekb:1, iv_load_policy:3},
-        events:{onReady: () => this.sync(),
+      this.yt = new YT.Player('ytp', {videoId:this.cur?.yt || id, playerVars:{playsinline:1, controls:0, rel:0, mute:1, disablekb:1, iv_load_policy:3},
+        events:{onReady: () => { if (run.on) this.unmute(); this.sync(); },
                 onError:() => this.msg('Cette vidéo YouTube ne peut pas être lue ici : son auteur interdit la lecture intégrée. Essaie-en une autre.')}});
     };
     if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
@@ -63,8 +63,12 @@ export const Vd = {
       if (this.level === this.goal) { clearInterval(this.fade); this.fade = null; }
     }, 40);
   },
+  // Le navigateur n'autorise le son qu'après un geste : appelé au démarrage, à la reprise ou par le bouton « Son ».
+  unmute() { $('vid').muted = false; this.yt?.unMute?.(); this.yt?.setVolume?.(Math.round(this.level * 100)); },
+  muted() { return this.cur.type === 'yt' ? !!this.yt?.isMuted?.() : $('vid').muted; },
   hud(p, t, tot, k) {
     if (!this.cur) return;
+    $('vsnd').hidden = !(run.on && this.muted());
     const sp = live.speed ?? (run.on ? run.s : 0), inc = live.incline ?? (run.on ? run.i : 0), hb = heart(), st = run.on ? p.steps[k] : null;
     $('hud').innerHTML = (st ? '<div class="x"><b>' + fmt(stepEnd(p, k) - t) + '</b><span>étape ' + (k + 1) + '/' + p.steps.length + '</span></div>' : '') +
       '<div><b>' + fmt(tot - t) + '</b><span>restant</span></div><div><b>' + n1(sp) + '</b><span>km/h</span></div><div><b>' + n0(inc) + ' %</b><span>pente</span></div>' +

@@ -72,3 +72,6 @@ test('plein écran : les infos s\'estompent après 4 s sans toucher, et revienne
   const e = await init(); const w = e.el('vwrap'); w.emit('pointerdown'); assert.equal(w.classList.contains('idle'), false); tick(3900); assert.equal(w.classList.contains('idle'), false); tick(200); assert.equal(w.classList.contains('idle'), true);
   w.emit('pointerdown'); assert.equal(w.classList.contains('idle'), false); tick(3000); w.emit('pointerdown'); tick(3000); assert.equal(w.classList.contains('idle'), false); tick(1100); assert.equal(w.classList.contains('idle'), true); done();
 });
+test('bouton « Son » : réactive le son de la vidéo', async () => {
+  const e = await init(); e.el('vid').muted = true; e.el('vsnd').onclick(); assert.equal(e.el('vid').muted, false); done();
+});
