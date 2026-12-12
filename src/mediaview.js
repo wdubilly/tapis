@@ -2,7 +2,8 @@
 import { $ } from './dom.js';
 import { esc } from './format.js';
 import { t } from './i18n.js';
-import { LIB, M } from './music.js';
+import { M } from './music.js';
+import { PL } from './playlists.js';
 import { curProg } from './runstate.js';
 import { ctx } from './store.js';
 import { Vd } from './video.js';
@@ -11,8 +12,9 @@ import { inSpd, sU } from './units.js';
 export const busy = new Set();
 const has = f => ctx.media.some(m => m.lib === f);
 function renderLib() {
-  $('msamples').innerHTML = LIB.map(([f, n, d]) => '<button data-mx="' + f + '"' + (has(f) || busy.has(f) ? ' disabled' : '') + '>' + (has(f) && !busy.has(f) ? '✓ ' : '') + esc(n) +
-    ' <i>' + (busy.has(f) ? t(has(f) ? 'analyse du tempo…' : 'téléchargement…') : d) + '</i></button>').join('') + (LIB.some(([f]) => !has(f)) ? '<button data-mx="*">' + t('Tout ajouter') + ' <i>' + t('39 Mo') + '</i></button>' : '');
+  for (const [k, p] of Object.entries(PL)) $('msamples-' + k).innerHTML = p.tracks.map(([f, n, d]) => '<button data-mx="' + f + '"' + (has(f) || busy.has(f) ? ' disabled' : '') + '>' + (has(f) && !busy.has(f) ? '✓ ' : '') + esc(n) +
+    ' <i>' + (busy.has(f) ? t(has(f) ? 'analyse du tempo…' : 'téléchargement…') : d) + '</i></button>').join('') +
+    (p.tracks.some(([f]) => !has(f)) ? '<button data-mx="*">' + t('Tout ajouter') + ' <i>' + t('{n} Mo', {n: p.size}) + '</i></button>' : '');
 }
 export function renderMedia() {
   renderLib();
@@ -29,7 +31,7 @@ export function renderMedia() {
 export function fillMediaSelects() {
   const n = ctx.media.filter(m => m.type === 'audio').length;
   if (M.mode === 'mine' && !n) M.mode = 'off';
-  $('msel').innerHTML = '<option value="off">' + t('Aucune') + '</option><option value="lib">' + t('Musiques de Treadtrek') + '</option><option value="beat">' + t('Rythme intégré (suit tes pas)') + '</option><option value="mine"' + (n ? '' : ' disabled') + '>' + t('Mes musiques ({n})', {n}) + '</option>';
+  $('msel').innerHTML = '<option value="off">' + t('Aucune') + '</option>' + Object.entries(PL).map(([k, p]) => '<option value="' + k + '">' + p.name + '</option>').join('') + '<option value="beat">' + t('Rythme intégré (suit tes pas)') + '</option><option value="mine"' + (n ? '' : ' disabled') + '>' + t('Mes musiques ({n})', {n}) + '</option>';
   $('msel').value = M.mode;
   const p = curProg(), vs = ctx.media.filter(m => m.type !== 'audio');
   $('vsel').innerHTML = '<option value="">' + t('Relief illustré') + '</option>' + vs.map(m => '<option value="' + esc(m.id) + '">' + esc(m.name) + '</option>').join('');

@@ -106,11 +106,13 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `backup` | export et import de sauvegarde |
 | `voice` | synthèse vocale du coach |
 | `sound` | bips |
-| `music` | musiques de Treadtrek (`LIB`, mode `lib` par défaut, lues depuis `music/`), rythme intégré, mes musiques et lecteur (pause de la musique seule : `hold`) |
+| `music` | lecteur : playlists de Treadtrek (mode = clé de `PL`, `lib` par défaut, lues depuis `music/`), rythme intégré, mes musiques ; pause de la musique seule (`hold`), précédent / suivant, choix d'un morceau (`pick`) |
+| `playlists` | playlists fournies (`PL` : Trip hop `lib`, Boom bap `boom`) et `LIB`, tous leurs morceaux |
+| `musicpanel` | liste de lecture de la séance (touche ♪) : playlist puis morceau |
 | `bpm` | détection du tempo |
 | `video` | vidéo fichier ou YouTube |
 | `mediadb` | fichiers médias dans IndexedDB |
-| `mediaview` | listes de médias et boutons d'ajout des musiques de Treadtrek |
+| `mediaview` | listes de médias et boutons d'ajout des morceaux des playlists de Treadtrek |
 | `bind-media` | boutons de l'onglet Médias |
 | `bind-voice` | réglages de voix |
 | `bind-profile` | profil, limites, zones |

@@ -19,10 +19,10 @@ export const EN_VIEWS = {
   'Copier': 'Copy', 'Effacer': 'Clear', 'Exporter (CSV)': 'Export (CSV)',
   // Médias
   'Balade en forêt': 'Forest walk', 'Mes musiques': 'My music',
-  'Ajoute des fichiers audio depuis ton téléphone. Ils sont lus à leur vitesse normale.': 'Add audio files from your phone. They play at their normal speed.',
+  'Ta playlist personnelle : ajoute tes fichiers audio, et des morceaux de Treadtrek ci-dessous. Ils sont lus à leur vitesse normale.': 'Your own playlist: add your audio files, and Treadtrek tracks below. They play at normal speed.',
   'Caler le tempo des morceaux sur ma cadence de pas (×0,8 à ×1,25 : le son peut être déformé)': 'Match the tracks\' tempo to my step cadence (×0.8 to ×1.25: the sound may be distorted)',
-  'Ajouter des musiques': 'Add music', 'Musiques de Treadtrek (12)': 'Treadtrek music (12)',
-  'Composées par Wilydoob. Un morceau n\'est téléchargé que si tu l\'ajoutes, puis il reste sur ce téléphone.': 'Composed by Wilydoob. A track is downloaded only when you add it, then it stays on this phone.',
+  'Ajouter des musiques': 'Add music', 'Les playlists de Treadtrek : un morceau ajouté est téléchargé une fois, puis il reste sur ce téléphone.': 'Treadtrek playlists: an added track is downloaded once, then stays on this phone.',
+  'Trip hop · par Wilydoob (12)': 'Trip hop · by Wilydoob (12)', 'Boom bap · par Dr Wil et ses invités (16)': 'Boom bap · by Dr Wil and friends (16)',
   'Mes vidéos de parcours': 'My route videos',
   'Une balade filmée à la première personne défile à la vitesse du tapis. Indique la vitesse de marche de la personne qui filmait : environ 5 km/h pour une balade, 4 km/h en montée.':
     'A first-person walking video plays at the speed of the treadmill. Enter the walking speed of the person filming: about 5 km/h (3 mph) for a stroll, 4 km/h (2.5 mph) uphill.',

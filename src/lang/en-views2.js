@@ -37,7 +37,7 @@ export const EN_VIEWS2 = {
   'Présentation et questions fréquentes': 'Overview and FAQ',
   // Séance
   'Moins vite': 'Slower', 'Plus vite': 'Faster', 'Moins de pente': 'Less incline', 'Plus de pente': 'More incline', 'Démarrer ou pause': 'Start or pause', 'Stop': 'Stop',
-  'Changer de musique : aucune, musiques de Treadtrek, rythme intégré, mes musiques': 'Change music: none, Treadtrek music, built-in beat, my music',
+  'Choisir la playlist et le morceau': 'Choose the playlist and track', 'Morceau précédent': 'Previous track', 'Musique': 'Music',
   'Mettre la musique en pause': 'Pause the music', 'Morceau suivant': 'Next track', 'Volume de la musique': 'Music volume',
   'Lest (kg)': 'Load (kg)', 'Zone cardio': 'Heart rate zone', 'Musique': 'Music', 'Vidéo du parcours': 'Route video', '🔇 Son': '🔇 Sound',
   'Temps restant': 'Time left', 'Écoulé': 'Elapsed', 'Distance': 'Distance', 'Dénivelé': 'Climb', 'Pas': 'Steps', 'Calories': 'Calories',

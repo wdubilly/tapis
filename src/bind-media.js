@@ -8,7 +8,9 @@ import { t } from './i18n.js';
 import { log } from './log.js';
 import { DB } from './mediadb.js';
 import { busy, renderMedia } from './mediaview.js';
-import { LIB, M } from './music.js';
+import { M } from './music.js';
+import { PL } from './playlists.js';
+import { bindPanel } from './musicpanel.js';
 import { curProg, run } from './runstate.js';
 import { ctx, saveMedia, saveProgs, saveSet, set } from './store.js';
 import { Vd } from './video.js';
@@ -27,10 +29,10 @@ export function bindMedia() {
     for (const f of [...e.target.files]) await addAudio(f, f.name.replace(/\.[^.]+$/, ''));
     e.target.value = '';
   };
-  // musiques de Treadtrek : téléchargées une à une (« * » = toutes celles pas encore ajoutées)
-  $('msamples').onclick = async e => {
+  // playlists de Treadtrek : morceaux ajoutés un à un à « Mes musiques » (« * » = tous ceux de la playlist pas encore ajoutés)
+  for (const [k, p] of Object.entries(PL)) $('msamples-' + k).onclick = async e => {
     const b = e.target.closest('button[data-mx]'); if (!b) return; navigator.storage?.persist?.();
-    const todo = LIB.filter(([f]) => (b.dataset.mx === '*' || f === b.dataset.mx) && !busy.has(f) && !ctx.media.some(m => m.lib === f));
+    const todo = p.tracks.filter(([f]) => (b.dataset.mx === '*' || f === b.dataset.mx) && !busy.has(f) && !ctx.media.some(m => m.lib === f));
     todo.forEach(([f]) => busy.add(f)); renderMedia();
     for (const [f, n] of todo) {
       try { const r = await fetch('music/' + f); if (!r.ok) throw new Error(t('erreur {n}', {n: r.status})); await addAudio(await r.blob(), n, f); }
@@ -62,12 +64,12 @@ export function bindMedia() {
   const mode = v => { M.mode = v; set.music = v; saveSet(); $('msel').value = v; if (run.on) { M.prime(); M.start(); if (run.paused) M.pause(); } else M.bar(); };
   $('msel').onchange = e => mode(e.target.value);
   $('mtempo').checked = set.mtempo; $('mtempo').onchange = e => { set.mtempo = e.target.checked; saveSet(); M.update(); };   // tempo calé sur la cadence : seulement sur demande
-  // ♪ du lecteur : aucune → musiques de Treadtrek → rythme intégré → mes musiques (s'il y en a) → aucune
-  $('mmode').onclick = () => { const mine = ctx.media.some(m => m.type === 'audio'); mode({off:'lib', lib:'beat', beat:mine ? 'mine' : 'off'}[M.mode] || 'off'); };
+  // ♪ du lecteur : liste de lecture (playlist, puis morceau)
+  bindPanel(mode);
   $('mplay').onclick = () => M.hold();
   $('vsel').onchange = e => { const p = curProg(); if (!p) return; if (e.target.value) p.video = e.target.value; else delete p.video; saveProgs(); Vd.load(p); ui(); };
   $('mvol').oninput = e => { M.vol = +e.target.value; set.mvol = M.vol; saveSet(); M.apply(); };
-  $('mnext').onclick = () => M.skip();
+  $('mnext').onclick = () => M.skip(); $('mprev').onclick = () => M.prev();
   $('vsnd').onclick = () => Vd.unmute();
   $('vfull').onclick = () => Vd.theater(!$('vwrap').classList.contains('theater'));
   // en plein écran, les infos s'estompent après 4 s sans toucher l'écran
