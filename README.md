@@ -52,6 +52,8 @@ Les écouteurs Bluetooth fonctionnent en même temps que le tapis.
 
 Écrans pendant la séance : temps restant, frise de toutes les étapes, jauge de l'étape en cours, vitesse, pente, distance, dénivelé, pas, calories, cœur.
 
+Sur téléphone, la séance passe **automatiquement en paysage et plein écran** ; le bouton **↻ Portrait** (et **↻ Paysage**) permet de changer. Sur iPhone, tourne simplement le téléphone.
+
 En **paysage**, tout tient sur un écran. Le bouton ⤢ passe en plein écran (et verrouille le paysage sur Android).
 
 > Garde toujours la **clé de sécurité** du tapis attachée. Le bouton Stop de l'appli ne remplace pas l'arrêt d'urgence physique.
@@ -90,7 +92,7 @@ Onglet **Médias** :
 
 - **Rythme intégré** : un temps par pas, suit ta cadence.
 - **Mes musiques** : fichiers audio du téléphone ; le tempo est détecté puis ajusté à ta cadence (×0,8 à ×1,25) sans changer la hauteur du son. Idéal : morceaux de 90 à 130 BPM.
-- **Vidéos** : fichier ou lien YouTube d'une balade filmée ; elle défile à la vitesse du tapis. Indique la vitesse de marche de la personne qui filmait.
+- **Vidéos** : fichier ou lien YouTube d'une balade filmée ; elle défile à la vitesse du tapis. Indique la vitesse de marche de la personne qui filmait. Pendant la séance, la vidéo prend **tout l'écran** : temps restant, vitesse, pente et cœur s'affichent par-dessus, avec des boutons − / + / pause / stop ; ils s'estompent après 4 s, touche l'écran pour les faire revenir. Le bouton ⤢ quitte le plein écran.
 
 ### Historique, objectifs, export
 

@@ -59,3 +59,7 @@ test('stopRun : parcours terminé, verrou d\'écran qui échoue à se libérer',
   const e = await setup(); initVoice(); useProg(e); await begin(e); run.wake = {release: async () => { throw new Error('x'); }}; tick(181000); await flush();
   assert.equal(run.on, false); assert.equal(run.wake, null); assert.ok(said(e).some(t => /^Parcours terminé, bravo/.test(t))); assert.equal(ctx.hist[0].done, true); done();
 });
+test('avec une vidéo, la séance passe en plein écran puis en sort à l\'arrêt', async () => {
+  const e = await setup(); const { Vd } = await import('../src/video.js'); Vd.cur = {id: 'v', type: 'video'}; useProg(e); await begin(e); assert.equal(e.el('vwrap').classList.contains('theater'), true);
+  await stopRun(false); assert.equal(e.el('vwrap').classList.contains('theater'), false); Vd.cur = null; done();
+});

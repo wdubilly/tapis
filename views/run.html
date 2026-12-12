@@ -11,6 +11,11 @@
     <video id="vid" playsinline muted loop preload="auto"></video>
     <div id="ytbox"><div id="ytp"></div></div>
     <div class="hud" id="hud"></div>
+    <div class="vctl" id="vctl">
+      <button id="vsm" aria-label="Moins vite">−</button><button id="vsp" aria-label="Plus vite">+</button>
+      <button id="vim" aria-label="Moins de pente">↓</button><button id="vip" aria-label="Plus de pente">↑</button>
+      <button id="vgo" aria-label="Démarrer ou pause">▶</button><button id="vstop" aria-label="Stop" disabled>■</button><button id="vori" class="wide" hidden></button>
+    </div>
     <button class="vfull" id="vfull" aria-label="Plein écran">⤢</button>
     <div class="vmsg" id="vmsg" hidden></div>
   </div>
@@ -59,5 +64,6 @@
   <div class="ctl">
     <button class="pri" id="go">Démarrer</button>
     <button class="stop" id="halt" disabled>Stop</button>
+    <button id="bori" hidden></button>
   </div>
   <p class="mute">Garde toujours la clé de sécurité du tapis attachée. Le bouton Stop de l'appli ne remplace pas l'arrêt d'urgence physique.</p>

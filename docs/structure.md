@@ -44,6 +44,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `main` | `boot()` : ordre de démarrage, service worker |
 | `views` | charge les cinq écrans `views/*.html` |
 | `nav` | changement d'écran, onglets |
+| `orient` | paysage au démarrage d'une séance, bouton portrait/paysage |
 | `store` | réglages, `ctx`, sauvegardes `localStorage` |
 | `config` | version de l'appli |
 | `runstate` | `run` : état de la séance en cours |

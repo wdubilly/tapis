@@ -65,3 +65,12 @@ test('sync YouTube : lecteur sans liste de vitesses, vitesse normale', async () 
 test('sync YouTube : vitesse de lecture rapprochée de celles proposées', async () => {
   const e = await setup(); init(); useProg(e); await begin(e); Vd.cur = media[1]; live.speed = 7.6; Vd.yt = player({getAvailablePlaybackRates: () => [.5, 1, 1.5, 2]}); Vd.sync(); assert.equal(Vd.yt.rate, 2); done();
 });
+test('theater : sans vidéo rien ne change ; avec vidéo plein écran, puis sortie', async () => {
+  const e = await setup(); init(); const w = e.el('vwrap'); Vd.theater(true); assert.equal(w.classList.contains('theater'), false); Vd.cur = media[0]; w.classList.add('idle'); Vd.theater(true);
+  assert.equal(w.classList.contains('theater'), true); assert.equal(w.classList.contains('idle'), false); assert.deepEqual(w.calls.at(-1), ['fs']); e.doc.fullscreenElement = w; Vd.theater(false); assert.equal(w.classList.contains('theater'), false);
+  e.doc.fullscreenElement = null; Vd.theater(false); done();
+});
+test('hud : les infos secondaires sont repérées pour être masquées en plein écran', async () => {
+  const e = await setup(); init(); const p = useProg(e); await begin(e); Vd.cur = media[0]; p.steps[0].say = 'Allez'; Vd.hud(p, 5, 100, 0); const h = e.el('hud').innerHTML;
+  assert.equal((h.match(/class="x"/g) || []).length, 3); assert.match(h, /<div><b>[^<]*<\/b><span>restant/); done();
+});

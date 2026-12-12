@@ -13,6 +13,7 @@ import { snap } from './snapshot.js';
 import { beep } from './sound.js';
 import { ctx, set } from './store.js';
 import { tick } from './tick.js';
+import { Orient } from './orient.js';
 import { Vd } from './video.js';
 import { V } from './voice.js';
 import { zoneRange } from './zone.js';
@@ -29,7 +30,7 @@ export async function startRun() {
     zr, zone:zr ? set.zone : '', zs:0, zi:0, nextZ:p.steps.length >= 3 ? p.steps[0].d + 60 : 60, nextZSay:0, planKey:p.planKey || null, snapAt:0});
   if (zr) V.say('Zone cardio : entre ' + zr[0] + ' et ' + zr[1] + ' battements. J\'ajuste la pente et la vitesse pour t\'y garder.');
   try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
-  M.start(); Vd.rewind();
+  M.start(); Vd.rewind(); Orient.start(); Vd.theater(true);
   if (ctx.dev) { await ctx.dev.start(); resend(); }
   clearTimeout(run.timer); tick();
 }
@@ -43,7 +44,7 @@ export async function pauseRun(silent) {
 }
 export async function stopRun(done) {
   if (!run.on) return;
-  run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer); M.stop(); Vd.sync(); lostMsg('');
+  run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer); M.stop(); Vd.sync(); Vd.theater(false); Orient.stop(); lostMsg('');
   localStorage.removeItem('tapis.cur');
   try { await run.wake?.release(); } catch {} run.wake = null;
   if (ctx.dev) await ctx.dev.stop();

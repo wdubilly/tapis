@@ -17,9 +17,9 @@ export function installEnv(o = {}) {
   const idb = makeIdb(o.idb);
   AudioCtx.fail = false; FakeAudio.rejectPlay = false;
   const loc = {protocol: 'https:', reloads: 0, reload() { this.reloads++; }};
-  const orient = {locked: [], lock: async function (x) { orient.locked.push(x); }};
+  const orient = {locked: [], unlocked: 0, unlock() { orient.unlocked++; }, lock: async function (x) { orient.locked.push(x); }};
   def('window', globalThis); def('document', doc); def('localStorage', storage); def('navigator', nav); def('location', loc);
-  def('screen', {orientation: orient}); def('AudioContext', AudioCtx); def('Audio', FakeAudio); def('SpeechSynthesisUtterance', Utter);
+  def('screen', {orientation: orient}); def('matchMedia', o.coarse ? () => ({matches: true}) : undefined); def('AudioContext', AudioCtx); def('Audio', FakeAudio); def('SpeechSynthesisUtterance', Utter);
   if (o.speech !== false) def('speechSynthesis', speech); else delete globalThis.speechSynthesis;
   def('indexedDB', idb); def('scrollTo', () => {});
   def('addEventListener', (t, f) => (win[t] ||= []).push(f));

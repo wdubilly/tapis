@@ -48,8 +48,9 @@ export function bindMedia() {
   $('vsel').onchange = e => { const p = curProg(); if (!p) return; if (e.target.value) p.video = e.target.value; else delete p.video; saveProgs(); Vd.load(p); ui(); };
   $('mvol').oninput = e => { M.vol = +e.target.value; set.mvol = M.vol; saveSet(); M.apply(); };
   $('mnext').onclick = () => M.skip();
-  $('vfull').onclick = () => { const w = $('vwrap'), on = !w.classList.contains('theater'); w.classList.toggle('theater', on);
-    if (on) w.requestFullscreen?.().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
+  $('vfull').onclick = () => Vd.theater(!$('vwrap').classList.contains('theater'));
+  // en plein écran, les infos s'estompent après 4 s sans toucher l'écran
+  let idle; $('vwrap').addEventListener('pointerdown', () => { const w = $('vwrap'); w.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => w.classList.add('idle'), 4000); });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('vwrap').classList.remove('theater'); });
   // plein écran de toute l'appli + verrouillage en paysage (Android ; sur iPhone, tourner le téléphone suffit)
   if (!document.documentElement.requestFullscreen) $('bfull').hidden = true;

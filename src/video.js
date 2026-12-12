@@ -48,13 +48,19 @@ export const Vd = {
         if (st === 0) this.yt.seekTo(0, true); else if (st !== 1 && st !== 3) this.yt.playVideo(); }
       else if (st === 1) this.yt.pauseVideo(); }
   },
+  // Mode plein écran : la vidéo prend tout l'écran, les infos et commandes se superposent.
+  theater(on) {
+    const w = $('vwrap'); if (on && !this.cur) return;
+    w.classList.toggle('theater', on); w.classList.remove('idle');
+    if (on) { if (!document.fullscreenElement) w.requestFullscreen?.().catch(() => {}); } else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  },
   hud(p, t, tot, k) {
     if (!this.cur) return;
     const sp = live.speed ?? (run.on ? run.s : 0), inc = live.incline ?? (run.on ? run.i : 0), hb = heart(), st = run.on ? p.steps[k] : null;
-    $('hud').innerHTML = (st ? '<div><b>' + fmt(stepEnd(p, k) - t) + '</b><span>étape ' + (k + 1) + '/' + p.steps.length + '</span></div>' : '') +
+    $('hud').innerHTML = (st ? '<div class="x"><b>' + fmt(stepEnd(p, k) - t) + '</b><span>étape ' + (k + 1) + '/' + p.steps.length + '</span></div>' : '') +
       '<div><b>' + fmt(tot - t) + '</b><span>restant</span></div><div><b>' + n1(sp) + '</b><span>km/h</span></div><div><b>' + n0(inc) + ' %</b><span>pente</span></div>' +
-      (hb ? '<div><b>' + hb.v + '</b><span>♥ bpm</span></div>' : '') + '<div><b>' + nf(run.steps || 0) + '</b><span>pas</span></div>' +
-      (st?.say ? '<div style="flex-basis:100%;font-size:14px">' + esc(st.say) + '</div>' : '') +
+      (hb ? '<div><b>' + hb.v + '</b><span>♥ bpm</span></div>' : '') + '<div class="x"><b>' + nf(run.steps || 0) + '</b><span>pas</span></div>' +
+      (st?.say ? '<div class="x" style="flex-basis:100%;font-size:14px">' + esc(st.say) + '</div>' : '') +
       '<div class="bar">' + segs(p, t, false) + '</div>';
   },
 };

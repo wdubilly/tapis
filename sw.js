@@ -46,6 +46,7 @@ const SHELL = [
   './src/mediaview.js',
   './src/music.js',
   './src/nav.js',
+  './src/orient.js',
   './src/plan.js',
   './src/plans.js',
   './src/program.js',

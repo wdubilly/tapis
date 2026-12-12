@@ -39,7 +39,7 @@ export function ui() {
     }
   }
   $('go').textContent = !run.on ? 'Démarrer' : run.paused ? 'Reprendre' : 'Pause';
-  $('halt').disabled = !run.on; $('psel').disabled = $('pload').disabled = $('zsel').disabled = run.on;
+  $('vgo').textContent = run.on && !run.paused ? '⏸' : '▶'; $('halt').disabled = $('vstop').disabled = !run.on; $('psel').disabled = $('pload').disabled = $('zsel').disabled = run.on;
   document.body.classList.toggle('running', run.on);
   for (const b of ['sm', 'sp', 'im', 'ip']) $(b).disabled = !run.on || run.paused;
 }

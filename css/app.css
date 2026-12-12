@@ -167,3 +167,14 @@ nav button[aria-current=true]{opacity:1;box-shadow:inset 0 3px 0 var(--red)}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end;margin-bottom:12px}
 dialog{border:0;border-radius:12px;background:var(--panel);color:var(--ink);max-width:420px;width:calc(100% - 32px)}
 dialog::backdrop{background:#0008}
+/* plein écran de la vidéo : essentiel seulement, commandes discrètes en surimpression */
+.vctl{display:none}
+.vwrap.theater .vctl{display:flex;gap:6px;position:absolute;top:8px;left:8px}
+.vctl button{background:#0007;color:#fff;border:0;width:44px;min-height:44px;padding:0;font-size:20px;backdrop-filter:blur(4px)}
+.vctl button:disabled{opacity:.4}.vctl .wide{width:auto;padding:0 12px;font-size:15px}
+.vwrap.theater .hud .x{display:none}
+.vwrap.theater .hud{padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:22px;background:linear-gradient(transparent,#0009)}
+.vwrap.theater .hud b{font-size:clamp(24px,5vw,44px);text-shadow:0 1px 4px #000}
+.vwrap.theater .hud span{text-shadow:0 1px 3px #000}
+.vwrap.theater .hud,.vwrap.theater .vctl,.vwrap.theater .vfull{transition:opacity .6s}
+.vwrap.theater.idle .hud,.vwrap.theater.idle .vctl,.vwrap.theater.idle .vfull{opacity:.35}

@@ -28,3 +28,8 @@ test('retour de la page au premier plan : verrou d\'écran reposé, erreurs igno
   navigator.wakeLock = {request: async () => { throw new Error('non'); }}; e.doc.emit('visibilitychange'); await flush(); navigator.wakeLock = undefined; e.doc.emit('visibilitychange'); await flush();
   e.doc.visibilityState = 'hidden'; run.wake = null; e.doc.emit('visibilitychange'); await flush(); assert.equal(run.wake, null); run.on = false; e.doc.visibilityState = 'visible'; e.doc.emit('visibilitychange'); await flush(); done();
 });
+test('commandes en surimpression de la vidéo : mêmes actions que celles de la page', async () => {
+  const e = await setup(); useProg(e); bindRun(); const calls = []; ctx.dev = {setSpeed: v => calls.push(['s', v]), setIncline: v => calls.push(['i', v]), start: async () => {}, stop: async () => {}, pause: async () => {}};
+  e.el('vgo').onclick(); await flush(); e.el('dlgok').onclick(); await flush(); assert.equal(run.on, true); calls.length = 0; for (const b of ['vsp', 'vsm', 'vip', 'vim']) { e.el(b).onclick(); await flush(); } assert.ok(calls.some(c => c[0] === 's') && calls.some(c => c[0] === 'i')); e.el('vgo').onclick(); assert.equal(run.paused, true);
+  e.el('vstop').onclick(); await flush(); assert.equal(run.on, false); done();
+});
