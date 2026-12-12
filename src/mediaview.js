@@ -10,7 +10,7 @@ export function renderMedia() {
   const row = m => '<div class="mrow" data-id="' + esc(m.id) + '"><span class="nm">' + esc(m.name) + '</span>' +
     (m.type === 'audio'
       ? (m.bpm === null ? '<span class="mute">analyse du tempo…</span>' : '<input type="number" min="40" max="220" data-f="bpm" value="' + (m.bpm || '') + '" placeholder="BPM" aria-label="Tempo en BPM"><span class="mute">BPM</span>')
-      : '<input type="number" min="0" max="15" step="0.1" data-f="kmh" value="' + (m.kmh ?? 5) + '" aria-label="Vitesse filmée en km/h, 0 pour une lecture normale"><span class="mute">km/h (0 = normale) · ' + (m.type === 'yt' ? 'YouTube' : 'fichier') + '</span>') +
+      : '<input type="number" min="1" max="15" step="0.1" data-f="kmh" value="' + (m.kmh || 5) + '" aria-label="Vitesse filmée en km/h"><span class="mute">km/h · ' + (m.type === 'yt' ? 'YouTube' : 'fichier') + '</span><label class="mute"><input type="checkbox" data-f="sync"' + (m.sync ? ' checked' : '') + '> Suivre la vitesse du tapis</label>') +
     '<button data-rm="' + esc(m.id) + '" aria-label="Supprimer">✕</button></div>';
   const a = ctx.media.filter(m => m.type === 'audio'), v = ctx.media.filter(m => m.type !== 'audio');
   $('mlist').innerHTML = a.length ? a.map(row).join('') : '<p class="mute">Aucune musique pour l\'instant.</p>';

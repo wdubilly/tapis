@@ -23,22 +23,23 @@ test('ajout de musique : stockage impossible, navigateur sans stockage persistan
 });
 test('ajout d\'une vidéo : enregistrée, ignorée sans fichier, erreur affichée', async () => {
   const e = await init(); await e.el('vaddf').onchange({target: {files: [], value: 'x'}}); assert.equal(ctx.media.length, 0);
-  const t = {files: [file('Balade.mp4')], value: 'x'}; await e.el('vaddf').onchange({target: t}); assert.equal(ctx.media[0].type, 'video'); assert.equal(ctx.media[0].kmh, 5); assert.equal(t.value, '');
+  const t = {files: [file('Balade.mp4')], value: 'x'}; await e.el('vaddf').onchange({target: t}); assert.equal(ctx.media[0].type, 'video'); assert.equal(ctx.media[0].kmh, 5); assert.equal(ctx.media[0].sync, false); assert.equal(t.value, '');
   const put = DB.put; DB.put = async () => { throw new Error('plein'); }; await e.el('vaddf').onchange({target: {files: [file('B.mp4')], value: ''}}); DB.put = put; assert.equal(ctx.media.length, 1); assert.match(e.el('dlgt').textContent, /n'a pas pu être enregistrée : plein/); done();
 });
 test('ajout YouTube : liens reconnus de plusieurs formes, vitesse bornée, nom par défaut', async () => {
   const e = await init(); const id = 'dQw4w9WgXcQ';
   for (const u of ['https://youtu.be/' + id, 'https://www.youtube.com/watch?v=' + id + '&t=3', 'https://youtube.com/shorts/' + id, id]) { e.el('yturl').value = u; e.el('ytname').value = ''; e.el('ytkmh').value = '99'; e.el('ytadd').onclick(); }
   assert.equal(ctx.media.length, 4); assert.ok(ctx.media.every(m => m.yt === id && m.kmh === 15 && m.name === 'Vidéo YouTube')); assert.equal(e.el('yturl').value, '');
-  e.el('yturl').value = id; e.el('ytname').value = 'Ma vidéo'; e.el('ytkmh').value = ''; e.el('ytadd').onclick(); assert.equal(ctx.media[4].kmh, 5); assert.equal(ctx.media[4].name, 'Ma vidéo');
+  e.el('yturl').value = id; e.el('ytname').value = 'Ma vidéo'; e.el('ytkmh').value = ''; e.el('ytsync').checked = true; e.el('ytadd').onclick(); assert.equal(ctx.media[4].kmh, 5); assert.equal(ctx.media[4].sync, true); assert.equal(ctx.media[3].sync, false); assert.equal(ctx.media[4].name, 'Ma vidéo');
   e.el('yturl').value = 'n importe quoi'; e.el('ytadd').onclick(); assert.equal(ctx.media.length, 5); assert.match(e.el('dlgt').textContent, /Lien YouTube non reconnu/); done();
 });
 test('modification du tempo ou de la vitesse filmée', async () => {
   const e = await init(); ctx.media = [{id: 'a', type: 'audio', name: 'A', bpm: 100}, {id: 'v', type: 'video', name: 'V', kmh: 5}];
   e.el('mlist').onchange({target: {dataset: {f: 'bpm'}, value: '123.6', closest: () => ({dataset: {id: 'a'}})}}); assert.equal(ctx.media[0].bpm, 124);
   e.el('mlist').onchange({target: {dataset: {f: 'bpm'}, value: 'x', closest: () => ({dataset: {id: 'a'}})}}); assert.equal(ctx.media[0].bpm, 0);
-  const r = v => e.el('vlist').onchange({target: {dataset: {f: 'kmh'}, value: v, closest: () => ({dataset: {id: 'v'}})}}); r('50'); assert.equal(ctx.media[1].kmh, 15); r('0'); assert.equal(ctx.media[1].kmh, 0); r('0.2'); assert.equal(ctx.media[1].kmh, .2); r('abc'); assert.equal(ctx.media[1].kmh, 5); r('-3'); assert.equal(ctx.media[1].kmh, 0);
-  e.el('vlist').onchange({target: {dataset: {}, value: '1'}}); e.el('vlist').onchange({target: {dataset: {f: 'kmh'}, value: '7', closest: () => ({dataset: {id: 'zz'}})}}); assert.equal(ctx.media[1].kmh, 0); done();
+  const r = v => e.el('vlist').onchange({target: {dataset: {f: 'kmh'}, value: v, closest: () => ({dataset: {id: 'v'}})}}); r('50'); assert.equal(ctx.media[1].kmh, 15); r('0'); assert.equal(ctx.media[1].kmh, 5); r('0.2'); assert.equal(ctx.media[1].kmh, 1);
+  e.el('vlist').onchange({target: {dataset: {f: 'sync'}, checked: true, closest: () => ({dataset: {id: 'v'}})}}); assert.equal(ctx.media[1].sync, true);
+  e.el('vlist').onchange({target: {dataset: {}, value: '1'}}); e.el('vlist').onchange({target: {dataset: {f: 'kmh'}, value: '7', closest: () => ({dataset: {id: 'zz'}})}}); assert.equal(ctx.media[1].kmh, 1); done();
 });
 test('suppression d\'un média : confirmation, parcours détachés, fichier effacé ; refus, inconnu', async () => {
   const e = await init(); await DB.put('a', new Blob(['x'])); ctx.media = [{id: 'a', type: 'audio', name: 'A', bpm: 1}, {id: 'y', type: 'yt', name: 'Y', yt: 'x'}]; ctx.progs = [{id: 'p', name: 'P', steps: [], video: 'y'}, {id: 'q', name: 'Q', steps: []}];

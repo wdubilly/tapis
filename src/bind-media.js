@@ -12,8 +12,6 @@ import { curProg, run } from './runstate.js';
 import { ctx, saveMedia, saveProgs, saveSet, set } from './store.js';
 import { Vd } from './video.js';
 
-// vitesse filmée : 0 = lecture normale (documentaire, match), vide ou illisible = 5 km/h
-const kmhOf = v => { const n = parseFloat(v); return Number.isNaN(n) ? 5 : Math.min(15, Math.max(0, n)); };
 export function bindMedia() {
   $('maddf').onchange = async e => {
     navigator.storage?.persist?.();
@@ -28,19 +26,19 @@ export function bindMedia() {
   $('vaddf').onchange = async e => {
     navigator.storage?.persist?.();
     const f = e.target.files[0]; if (!f) return;
-    const m = {id:newId(), type:'video', name:f.name.replace(/\.[^.]+$/, ''), kmh:5};
+    const m = {id:newId(), type:'video', name:f.name.replace(/\.[^.]+$/, ''), kmh:5, sync:false};
     try { await DB.put(m.id, f); ctx.media.push(m); saveMedia(); renderMedia(); } catch (err) { ask('La vidéo n\'a pas pu être enregistrée : ' + err.message, 'OK', null); }
     e.target.value = '';
   };
   $('ytadd').onclick = () => {
     const u = $('yturl').value.trim(), id = (u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || [])[1] || (/^[\w-]{11}$/.test(u) ? u : '');
     if (!id) { ask('Lien YouTube non reconnu. Copie le lien de partage de la vidéo (youtu.be/… ou youtube.com/watch?v=…).', 'OK', null); return; }
-    ctx.media.push({id:newId(), type:'yt', yt:id, name:$('ytname').value.trim() || 'Vidéo YouTube', kmh:kmhOf($('ytkmh').value)});
+    ctx.media.push({id:newId(), type:'yt', yt:id, name:$('ytname').value.trim() || 'Vidéo YouTube', kmh:Math.min(15, Math.max(1, +$('ytkmh').value || 5)), sync:$('ytsync').checked});
     saveMedia(); $('yturl').value = $('ytname').value = ''; renderMedia();
   };
   for (const el of [$('mlist'), $('vlist')]) {
     el.onchange = e => { const f = e.target.dataset.f; if (!f) return; const m = ctx.media.find(x => x.id === e.target.closest('.mrow').dataset.id); if (!m) return;
-      m[f] = f === 'bpm' ? Math.round(+e.target.value) || 0 : kmhOf(e.target.value); saveMedia(); };
+      m[f] = f === 'bpm' ? Math.round(+e.target.value) || 0 : f === 'sync' ? e.target.checked : Math.min(15, Math.max(1, +e.target.value || 5)); saveMedia(); };
     el.onclick = async e => { const b = e.target.closest('button[data-rm]'); if (!b) return; const m = ctx.media.find(x => x.id === b.dataset.rm);
       if (!m || !await ask('Supprimer « ' + m.name + ' » ?', 'Supprimer')) return;
       ctx.media = ctx.media.filter(x => x !== m); saveMedia(); if (m.type !== 'yt') DB.del(m.id).catch(() => {});

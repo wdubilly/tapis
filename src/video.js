@@ -41,12 +41,12 @@ export const Vd = {
     if (!this.cur) return; const t = load('tapis.vpos.v1', {})[this.cur.id] || 0;
     if (this.cur.type === 'video') $('vid').currentTime = t; else this.yt?.seekTo?.(t, true);
   },
-  // la vidéo défile à la vitesse du tapis (vitesse de lecture = vitesse du tapis / vitesse filmée), sauf si « vitesse filmée » vaut 0 : lecture normale
+  // la vidéo défile à la vitesse du tapis (vitesse de lecture = vitesse du tapis / vitesse filmée), uniquement si l'option « Suivre la vitesse du tapis » du média est cochée (sinon lecture normale)
   sync() {
     const m = this.cur; if (!m) return;
     const sp = live.speed ?? (run.on && !run.paused ? run.s : 0), go = run.on && !run.paused && sp > .5;
     if (Math.abs(this.pos() - this.saved) >= 5) this.save();
-    let r = m.kmh === 0 ? 1 : Math.min(2, Math.max(.25, sp / (m.kmh ?? 5)));
+    let r = m.sync ? Math.min(2, Math.max(.25, sp / (m.kmh || 5))) : 1;
     if (m.type === 'video') { const v = $('vid');
       if (go) { if (Math.abs(v.playbackRate - r) > .02) v.playbackRate = r; if (v.paused) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); } else if (!v.paused) v.pause(); }
     else if (this.yt?.getPlayerState) { const st = this.yt.getPlayerState();
