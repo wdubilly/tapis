@@ -34,6 +34,7 @@ export const EN_VIEWS = {
   'Lancer un parcours': 'Start a route', '← Retour': '← Back',
   'Que veux-tu faire ?': 'What would you like to do?', 'Randonnée sur carte': 'Hike on a map',
   'Importe une vraie randonnée (GPX) : tu marches sur une carte en relief, la pente du tapis suit le terrain.': 'Import a real hike (GPX): you walk on a 3D map, and the treadmill incline follows the terrain.',
+  'Randonnées sur carte à essayer': 'Map hikes to try', 'De vraies randonnées prêtes à marcher : touches-en une pour l\'ajouter à tes parcours.': 'Real hikes ready to walk: tap one to add it to your routes.',
   'Importer un GPX': 'Import a GPX', 'Essayer un parcours d\'exemple (7)': 'Try a sample route (7)',
   'Où trouver ou dessiner un parcours GPX ?': 'Where to find or draw a GPX route?',
   'Des milliers de vraies randonnées, à télécharger puis importer :': 'Thousands of real hikes to download and import:',
@@ -51,8 +52,4 @@ export const EN_VIEWS = {
   'Marcher ce parcours': 'Walk this route', 'Modifier les étapes': 'Edit the steps', 'Fermer': 'Close', 'Mes parcours': 'My routes',
   'Nom du parcours': 'Route name', 'Décor': 'Scenery', 'Ajouter une étape': 'Add a step', 'Enregistrer': 'Save',
   'Enregistrer comme copie': 'Save as a copy', 'Supprimer': 'Delete',
-  // exemples : distance et dénivelé (D+ → montée cumulée)
-  '3,1 km · D+ 7 m': '3.1 km · +7 m climb', '3,5 km · D+ 3 m': '3.5 km · +3 m climb', '5,2 km · D+ 16 m': '5.2 km · +16 m climb',
-  '7,0 km · D+ 49 m': '7.0 km · +49 m climb', '7,7 km · D+ 155 m': '7.7 km · +155 m climb', '11,7 km · D+ 73 m': '11.7 km · +73 m climb',
-  '11,8 km · D+ 237 m': '11.8 km · +237 m climb',
 };

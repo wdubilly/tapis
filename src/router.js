@@ -16,6 +16,10 @@ export function toUrl(v, replace, sub = '') {
   if (location.hash !== h) history[replace ? 'replaceState' : 'pushState'](sub ? {sub:true} : null, '', h);
 }
 // referme la suite de l'adresse (#parcours/modifier/… → #parcours) : retour arrière si on l'avait ouverte, sinon remplacement
-export const leaveSub = v => { if (history.state?.sub) history.back(); else toUrl(v, true); };
+// then : suite à lancer une fois l'écran revenu (après le popstate du retour arrière, qui redessine l'écran)
+export const leaveSub = (v, then) => {
+  if (!history.state?.sub) { toUrl(v, true); then?.(); return; }
+  let once = !then; if (then) addEventListener('popstate', () => { if (!once) { once = true; then(); } }, {once:true});
+  history.back(); };
 // Précédent / Suivant, ou adresse modifiée à la main (popstate couvre les deux) : on affiche ce que dit l'adresse
 export const bindRouter = show => addEventListener('popstate', () => show(viewOf(location.hash), true, subOf(location.hash)));

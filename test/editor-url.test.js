@@ -20,7 +20,11 @@ test('subOf / toUrl / leaveSub : suite de l\'adresse, entrée marquée, fermetur
   const e = await setup(); assert.equal(subOf('#parcours/modifier/p1'), 'modifier/p1'); assert.equal(subOf('#parcours'), ''); assert.equal(subOf(''), '');
   toUrl('prog', false, 'modifier/a'); assert.equal(location.hash, '#parcours/modifier/a'); assert.deepEqual(history.state, {sub: true});
   leaveSub('prog'); assert.equal(location.hash, ''); assert.deepEqual(e.hist.calls.at(-1), ['back']);
-  location.hash = '#parcours/modifier/a'; leaveSub('prog'); assert.equal(location.hash, '#parcours'); assert.deepEqual(e.hist.calls.at(-1), ['replace', '#parcours']); done();
+  location.hash = '#parcours/modifier/a'; leaveSub('prog'); assert.equal(location.hash, '#parcours'); assert.deepEqual(e.hist.calls.at(-1), ['replace', '#parcours']);
+  let n = 0; leaveSub('prog', () => n++); assert.equal(n, 1);   // sans retour arrière : suite tout de suite
+  toUrl('prog', false, 'mes-parcours'); leaveSub('prog', () => n++); assert.equal(n, 2); assert.deepEqual(e.hist.calls.at(-1), ['back']);   // après le popstate
+  toUrl('prog', false, 'mes-parcours'); history.back(); assert.equal(n, 2);   // une seule fois
+  done();
 });
 test('éditeur : ouvert → adresse #parcours/modifier/<id> ; Annuler ou Enregistrer → retour arrière, brouillon oublié', async () => {
   const e = await init(); showView('prog'); open(e); assert.equal(location.hash, '#parcours/modifier/t'); assert.match(e.sess.getItem('tapis.brouillon'), /"id":"t"/);
