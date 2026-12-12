@@ -17,6 +17,7 @@ import { tick } from './tick.js';
 import { Orient } from './orient.js';
 import { Vd } from './video.js';
 import { V } from './voice.js';
+import { who } from './who.js';
 import { zoneRange } from './zone.js';
 
 export async function startRun() {
@@ -24,7 +25,7 @@ export async function startRun() {
   if (!ctx.dev) { if (!await ask('Aucun tapis connecté. Lancer quand même la séance en minuteur seul ?', 'Lancer')) return; }
   else if (!await ask('Le tapis va démarrer. Pose les pieds sur les bords latéraux et vérifie que la clé de sécurité est attachée.', 'C\'est parti')) return;
   beep(1);
-  V.say(p.name + '. ' + minutes(total(p)) + ', ' + sn(Math.round(km(p) * 10) / 10) + ' kilomètres' +
+  V.say('On y va' + who() + '. ' + p.name + '. ' + minutes(total(p)) + ', ' + sn(Math.round(km(p) * 10) / 10) + ' kilomètres' +
     (set.load > 0 ? ', avec ' + sn(set.load) + ' kilos de lest' : '') + '.', true);
   if (Vd.at() >= 1 && !await ask('Reprendre la vidéo à ' + fmt(Vd.at()) + ' ou la recommencer ?', 'Reprendre', 'Recommencer')) Vd.forget();
   if (!await countdown()) return;
@@ -53,7 +54,7 @@ export async function stopRun(done) {
   try { await run.wake?.release(); } catch {} run.wake = null;
   if (ctx.dev) await ctx.dev.stop();
   beep(done ? 3 : 1);
-  V.say((done ? 'Parcours terminé, bravo ! ' : 'Séance arrêtée. ') + minutes(run.acc) + ', ' + Math.round(run.steps) + ' pas, ' + sn(Math.round(run.dist * 10) / 10) + ' kilomètres' +
+  V.say((done ? 'Parcours terminé, bravo' + who() + ' ! ' : 'Séance arrêtée. ') + minutes(run.acc) + ', ' + Math.round(run.steps) + ' pas, ' + sn(Math.round(run.dist * 10) / 10) + ' kilomètres' +
     (run.climb >= 1 ? ' et ' + Math.round(run.climb) + ' mètres de dénivelé.' : '.') +
     (run.hrT > 30 ? ' Fréquence cardiaque moyenne : ' + Math.round(run.hrSum / run.hrT) + '.' : ''), true);
   ui();
