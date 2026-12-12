@@ -75,6 +75,8 @@ Si l'appli se ferme en pleine séance, elle te propose de la reprendre à la ré
 
 ### Parcours
 
+Chaque onglet a sa propre adresse (`…/tapis/#historique`, `#seance`, `#parcours`, `#medias`, `#tapis`, `#reglages`) : les boutons Précédent / Suivant du navigateur changent d'onglet, et actualiser la page garde l'onglet en cours.
+
 L'appli s'ouvre sur l'onglet **Parcours**, avec un accueil et des tuiles de choix : **Randonnée sur carte** (mise en avant), **Générer une séance**, **Créer mon parcours**, **Plan d'entraînement**. Les parcours importés d'un GPX portent le badge « Carte ». Onglet **Parcours** :
 
 - **Parcours commentés** fournis : Sentier forestier, Montée au col, Balade sur la côte, Escaliers de la ville.

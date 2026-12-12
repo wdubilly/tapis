@@ -19,3 +19,7 @@ test('start : erreur de chargement affichée à la place de l\'appli', async () 
 test('entry : lance l\'appli à l\'import', async () => {
   const e = await setup(); page(e); sw(); await import('../src/entry.js'); await flush(); await flush(); assert.match(e.el('v-dev').innerHTML, /views\/dev\.html/); done();
 });
+test('boot : la page actualisée rouvre l\'onglet de l\'adresse, sans entrée d\'historique en plus', async () => {
+  const e = await setup({hash: '#historique'}); page(e); sw(); await boot(); assert.equal(e.el('v-hist').hidden, false); assert.equal(e.el('v-prog').hidden, true);
+  assert.equal(e.hist.calls.filter(c => c[0] === 'push').length, 0); assert.equal(location.hash, '#historique'); done();
+});

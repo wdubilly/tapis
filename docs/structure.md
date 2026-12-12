@@ -25,7 +25,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 
 | Thème | Modules |
 |---|---|
-| Démarrage | `entry` (point d'entrée), `main` (`boot`, `start`), `views` (chargement des écrans), `nav` |
+| Démarrage | `entry` (point d'entrée), `main` (`boot`, `start`), `views` (chargement des écrans), `nav`, `router` |
 | État partagé | `store` (réglages, `ctx`, sauvegardes), `runstate` (séance en cours), `live` (mesures du tapis), `config` |
 | Séance | `session` (démarrer, pause, arrêt), `tick` (boucle et coach), `control`, `zone` (zone cardio), `energy` (calories), `snapshot` (reprise après plantage), `resume`, `record` |
 | Parcours | `program`, `courses`, `editor`, `generator`, `gpx`, `geo`, `plan`, `plans`, `bind-editor`, `bind-gpx` |
@@ -48,6 +48,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `main` | `boot()` : ordre de démarrage, service worker |
 | `views` | charge les cinq écrans `views/*.html` |
 | `nav` | changement d'écran, onglets du bas et bouton ⚙ des réglages |
+| `router` | l'onglet dans l'adresse (`#seance`, `#parcours`, `#medias`, `#historique`, `#tapis`, `#reglages`) : Précédent / Suivant, actualisation |
 | `countdown` | compte à rebours 3, 2, 1 avant le départ (réglable, annulable) |
 | `transition` | compte à rebours 3, 2, 1 et annonce de la prochaine étape avant un changement |
 | `share` | bouton « Partager l'appli » (feuille de partage ou copie du lien) |
