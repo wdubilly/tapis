@@ -6,7 +6,7 @@ import { PLANS } from './plans.js';
 export const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
 export const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-export const DEFAULTS = {ui:'sombre', cd:3, smin:1, smax:12, imax:15, beep:true, voice:true, voiceName:'', rate:1, weight:70, load:0, sex:'', age:'', height:'',
+export const DEFAULTS = {name:'', ui:'sombre', cd:3, smin:1, smax:12, imax:15, beep:true, voice:true, voiceName:'', rate:1, weight:70, load:0, sex:'', age:'', height:'',
   kcalM:'marche', diag:false, zone:'', hrmax:'', zlo:'', zhi:'', goalKm:'', goalDp:''};
 export const set = {};
 // état partagé entre les modules (les objets ne sont jamais remplacés, seulement leurs champs)

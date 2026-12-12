@@ -19,6 +19,7 @@ import { bindNav } from './nav.js';
 import { adaptPlatform } from './platform.js';
 import { renderToday } from './plan.js';
 import { bindShare } from './share.js';
+import { renderWelcome } from './welcome.js';
 import { bindSnapshot, recover } from './snapshot.js';
 import { reloadOnUpdate } from './update.js';
 import { initStore } from './store.js';
@@ -29,7 +30,7 @@ export async function boot() {
   initStore(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
   bindNav(); bindAppearance(); bindShare(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot();
   checkBluetooth(); adaptPlatform(); setConn('', 'Non connecté');
-  fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday();
+  fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday(); renderWelcome();
   navigator.storage?.persist?.();
   if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(e => log('Mode hors ligne indisponible :', e.message)); reloadOnUpdate(); }
   recover();

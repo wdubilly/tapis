@@ -6,6 +6,7 @@ import { renderHist } from './histview.js';
 import { renderMedia } from './mediaview.js';
 import { Pv } from './mapview.js';
 import { renderPlan } from './plan.js';
+import { renderWelcome } from './welcome.js';
 
 let last = 'run'; // écran affiché avant les réglages, pour y revenir
 export const showView = v => {
@@ -15,7 +16,7 @@ export const showView = v => {
   if (v === 'media') renderMedia();
   if (v === 'hist') renderHist();
   if (v === 'prog') { $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = true; Pv.hide(); renderPlan(); renderList(); }
-  if (v === 'run') ui();
+  if (v === 'run') { renderWelcome(); ui(); }
   scrollTo(0, 0);
 };
 export function bindNav() {
