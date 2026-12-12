@@ -1,6 +1,6 @@
 # Treadtrek (ex « Mon tapis ») — guide pour agents
 
-Appli web statique (modules ES natifs, aucun build) qui pilote un tapis de marche en Bluetooth. Publiée par GitHub Pages depuis `main`. Utilisateur francophone : réponses, messages d'interface et commits en français.
+Appli web statique (modules ES natifs, aucune compilation pour développer et tester) qui pilote un tapis de marche en Bluetooth. Publiée par Netlify depuis `main` : seule la version en ligne est assemblée (`npm run build` → `dist/`, voir `tools/build.mjs`). Utilisateur francophone : réponses, messages d'interface et commits en français.
 
 ## Commandes
 
@@ -9,6 +9,7 @@ npm install        # une fois (c8)
 npm test           # tests unitaires (node:test, sans navigateur)
 npm run coverage   # tests + 100 % obligatoire + coverage/lcov.info
 npm run lines      # 200 lignes maximum par fichier
+npm run build      # version en ligne dans dist/ (modules et feuilles regroupés), comme sur Netlify
 ```
 
 Avant de rendre un travail : `npm run coverage && npm run lines` doivent passer.

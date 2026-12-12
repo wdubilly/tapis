@@ -1,7 +1,9 @@
-# Netlify : site statique, aucun build. Le dossier publié est la racine du dépôt.
+# Netlify : la version en ligne est assemblée (npm run build → dist/ : modules et feuilles regroupés, voir tools/build.mjs)
 [build]
-  publish = "."
-  command = ""
+  publish = "dist"
+  command = "npm run build"
+[build.environment]
+  NODE_VERSION = "22"
 
 # Le service worker et la page doivent toujours être revérifiés, sinon la mise à jour de l'appli tarde
 [[headers]]

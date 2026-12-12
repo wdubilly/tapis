@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+// version en ligne (tools/build.mjs) : assemblée dans un dossier temporaire, puis contrôlée
+const out = join(mkdtempSync(join(tmpdir(), 'treadtrek-')), 'dist');
+execFileSync(process.execPath, ['tools/build.mjs', out]);
+const read = f => readFileSync(join(out, f), 'utf8');
+
+test('assemblage : un seul fichier de code, sans import restant ; une seule feuille de style pour l\'appli', () => {
+  const js = read('src/entry.js'); assert.doesNotMatch(js, /from ?["']\.\//); assert.ok(js.length > 20000);
+  assert.deepEqual(readdirSync(join(out, 'src')), ['entry.js']);
+  const app = read('app.html'); assert.deepEqual([...app.matchAll(/rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]), ['css/bundle.css']);
+  assert.match(app, /<script type="module" src="src\/entry.js">/); assert.match(read('css/bundle.css'), /url\(\.\.\/fonts\/inter\.woff2\)/);
+});
+test('assemblage : le service worker ne garde hors ligne que des fichiers présents, dont le code et la feuille regroupés', () => {
+  const sw = read('sw.js'), files = [...sw.matchAll(/^ {2}'(\.\/[^']+)',$/gm)].map(m => m[1]).filter(f => f !== './');
+  for (const f of files) assert.ok(existsSync(join(out, f)), f + ' absent de la version en ligne');
+  for (const f of ['./src/entry.js', './css/bundle.css', './app.html', './index.html', './fonts/inter.woff2']) assert.ok(files.includes(f), f);
+  assert.match(sw, /const C = 'tapis-v\d+'/);
+});
+test('assemblage : présentation, parcours d\'exemple, manifeste et référencement présents', () => {
+  for (const f of ['index.html', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'og.png', 'gpx/vidauban-chateauneuf.gpx', 'views/run.html', 'img/ecran-carte.jpg'])
+    assert.ok(existsSync(join(out, f)), f);
+  rmSync(join(out, '..'), {recursive: true, force: true});
+});

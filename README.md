@@ -155,4 +155,5 @@ npm install        # une seule fois (installe c8)
 npm test           # tests unitaires
 npm run coverage   # tests + couverture 100 % + coverage/lcov.info
 npm run lines      # vérifie les 200 lignes maximum par fichier
+npm run build      # version en ligne dans dist/ (code et feuilles regroupés), faite par Netlify à chaque mise en ligne
 ```
