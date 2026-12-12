@@ -14,8 +14,8 @@ export const LIB = [['sluv.mp3', 'Sluv', '7:38'], ['this-is-not-live.mp3', 'This
 export const busy = new Set();
 const has = f => ctx.media.some(m => m.lib === f);
 function renderLib() {
-  $('msamples').innerHTML = LIB.map(([f, n, d]) => '<button data-mx="' + f + '"' + (has(f) || busy.has(f) ? ' disabled' : '') + '>' + (has(f) ? '✓ ' : '') + esc(n) +
-    ' <i>' + (busy.has(f) ? 'téléchargement…' : d) + '</i></button>').join('') + (LIB.some(([f]) => !has(f)) ? '<button data-mx="*">Tout ajouter <i>39 Mo</i></button>' : '');
+  $('msamples').innerHTML = LIB.map(([f, n, d]) => '<button data-mx="' + f + '"' + (has(f) || busy.has(f) ? ' disabled' : '') + '>' + (has(f) && !busy.has(f) ? '✓ ' : '') + esc(n) +
+    ' <i>' + (busy.has(f) ? (has(f) ? 'analyse du tempo…' : 'téléchargement…') : d) + '</i></button>').join('') + (LIB.some(([f]) => !has(f)) ? '<button data-mx="*">Tout ajouter <i>39 Mo</i></button>' : '');
 }
 export function renderMedia() {
   renderLib();
