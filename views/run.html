@@ -21,10 +21,17 @@
     <div class="vmsg" id="vmsg" hidden></div>
   </div>
   <div class="mbar" id="mbar">
-    <button id="mmode" aria-label="Changer de musique : aucune, musiques de Treadtrek, rythme intégré, mes musiques">♪</button>
+    <button id="mmode" aria-label="Choisir la playlist et le morceau">♪</button>
     <span class="grow" id="mnow"></span>
-    <button id="mplay" aria-label="Mettre la musique en pause"></button><button id="mnext" aria-label="Morceau suivant"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 2l8 6-8 6zM11 2h3v12h-3z"/></svg></button>
+    <button id="mprev" aria-label="Morceau précédent"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M14 2l-8 6 8 6zM2 2h3v12H2z"/></svg></button><button id="mplay" aria-label="Mettre la musique en pause"></button><button id="mnext" aria-label="Morceau suivant"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 2l8 6-8 6zM11 2h3v12h-3z"/></svg></button>
     <input type="range" id="mvol" min="0" max="1" step="0.05" aria-label="Volume de la musique">
+  </div>
+  <div class="mpanel" id="mpanel" hidden>
+    <div class="msheet" role="dialog" aria-label="Musique">
+      <div class="mshead"><b>Musique</b><button id="mpx" aria-label="Fermer">✕</button></div>
+      <div class="mpchips" id="mpchips"></div>
+      <div class="mptracks" id="mptracks"></div>
+    </div>
   </div>
   <div class="now">
     <div class="tile clock">

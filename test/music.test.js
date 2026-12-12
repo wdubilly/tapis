@@ -2,7 +2,8 @@ import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, tick, done, flush } from './helpers/setup.js';
 import { useProg, begin } from './helpers/prog.js';
-import { M, LIB, cadence, initMusic } from '../src/music.js';
+import { M, cadence, initMusic } from '../src/music.js';
+import { PL } from '../src/playlists.js';
 import { PAUSE } from '../src/dom.js';
 import { DB } from '../src/mediadb.js';
 import { ctx, set } from '../src/store.js';
@@ -81,9 +82,9 @@ test('prime : contexte audio « webkit » si AudioContext est absent', async () 
 });
 test('musiques de Treadtrek : lues depuis le site, tempo connu d\'avance, suivant, pas de réseau', async () => {
   const e = await setup(); reset(); ctx.media = []; M.mode = 'lib'; run.paused = false; M.start(); await flush();
-  assert.match(M.aud.src, /^music\/.+\.mp3$/); assert.ok(M.cur.bpm > 0); assert.equal(M.list.length, LIB.length); assert.equal(e.el('mnext').hidden, false);
+  assert.match(M.aud.src, /^music\/.+\.mp3$/); assert.ok(M.cur.bpm > 0); assert.equal(M.list.length, PL.lib.tracks.length); assert.equal(e.el('mnext').hidden, false);
   assert.match(e.el('mnow').textContent, new RegExp('♪ ' + M.cur.name.replace(/[,]/g, '.') + ' · ' + M.cur.bpm + ' BPM'));
   const first = M.cur; M.skip(); await flush(); assert.notEqual(M.cur, first);
-  M.aud.error = {code: 2}; M.barTick(); assert.equal(e.el('mnow').textContent, '♪ Musiques de Treadtrek · pas de réseau'); M.aud.error = null;
-  M.cur = null; M.barTick(); assert.match(e.el('mnow').textContent, /^♪ Musiques de Treadtrek · \d+ pas\/min$/); M.stop(); done();
+  M.aud.error = {code: 2}; M.barTick(); assert.equal(e.el('mnow').textContent, '♪ Trip hop · pas de réseau'); M.aud.error = null;
+  M.cur = null; M.barTick(); assert.match(e.el('mnow').textContent, /^♪ Trip hop · \d+ pas\/min$/); M.stop(); done();
 });

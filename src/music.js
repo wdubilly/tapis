@@ -1,27 +1,26 @@
-// Musique : morceaux de Treadtrek (par défaut), rythme intégré ou morceaux de l'utilisateur, calés sur la cadence.
+// Musique : playlists de Treadtrek (Trip hop par défaut, Boom bap), rythme intégré ou « Mes musiques » de l'utilisateur.
 import { $, PAUSE } from './dom.js';
 import { stepLen } from './energy.js';
 import { L, t } from './i18n.js';
 import { live } from './live.js';
 import { log } from './log.js';
+import { PL } from './playlists.js';
 import { DB } from './mediadb.js';
 import { curProg, run } from './runstate.js';
 import { ctx, set } from './store.js';
 
-// musiques de Treadtrek (dossier music/) : fichier, titre, durée, tempo (calculé par detectBpm, comme pour « Mes musiques »)
-export const LIB = [['sluv.mp3', 'Sluv', '7:38', 104], ['this-is-not-live.mp3', 'This Is Not Live', '1:55', 100], ['bot-rock.mp3', 'Bot Rock', '3:16', 130],
-  ['wilydoob-it-1.mp3', 'Wilydoob It, partie 1', '2:59', 106], ['wilydoob-it-2.mp3', 'Wilydoob It, partie 2', '3:36', 108], ['i-say-good.mp3', 'I Say Good', '3:49', 126],
-  ['is-soloves.mp3', 'ISSoloves', '4:08', 84], ['tav-light.mp3', 'Tav Light', '3:37', 120], ['was-summer.mp3', 'Was Summer', '5:15', 120],
-  ['4-tweetsa.mp3', '4 Tweetsa', '4:47', 157], ['like-crooking.mp3', 'Like Crooking', '4:50', 120], ['image-piano.mp3', 'Image Piano', '10:28', 120]];
-// morceaux du mode choisi : « lib » lus directement depuis le site (rien à télécharger d'avance), « mine » depuis le téléphone
-const tracks = mode => mode === 'lib' ? LIB.map(([f, name, , bpm]) => ({id:'lib:' + f, name, bpm, url:'music/' + f})) : ctx.media.filter(m => m.type === 'audio');
-const songs = mode => mode === 'lib' || mode === 'mine';
+// morceaux du mode choisi : playlist de Treadtrek lue depuis le site (rien à télécharger d'avance), « mine » depuis le téléphone
+const lib = k => PL[k].tracks.map(([f, name, d, bpm]) => ({id:'lib:' + f, name, d, bpm, url:'music/' + f})), mine = () => ctx.media.filter(m => m.type === 'audio');
+// « mix » (aléatoire) : toutes les playlists et mes musiques (sans les morceaux de Treadtrek déjà dans les playlists)
+export const tracks = mode => PL[mode] ? lib(mode) : mode === 'mix' ? [...Object.keys(PL).flatMap(lib), ...mine().filter(m => !m.lib)] : mine();
+export const songs = mode => !!PL[mode] || mode === 'mine' || mode === 'mix';
+const plName = mode => PL[mode]?.name || (mode === 'mix' ? t('Aléatoire') : t('Mes musiques'));
 // cadence de pas actuelle (pas/min), ou prévue si la séance n'est pas lancée
 export const cadence = () => { const sp = run.on && !run.paused ? (live.speed > .5 ? live.speed : run.s) : (run.s || curProg()?.steps[0]?.s || 4.5);
   return sp / 3.6 / stepLen(sp) * 60; };
 export const M = {
   ctx:null, gain:null, src:null, aud:new Audio(), vol:.7, ducked:false, mode:'off', playing:false, held:false,   // held : musique mise en pause par l'utilisateur, séance en cours
-  list:[], idx:0, url:null, cur:null, timer:null, next:0, beat:0,
+  list:[], idx:0, url:null, cur:null, want:null, timer:null, next:0, beat:0,   // want : morceau choisi avant le départ, joué en premier
   prime() { try {
     this.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); this.ctx.resume();
     if (!this.gain) { this.gain = this.ctx.createGain(); this.gain.connect(this.ctx.destination); }
@@ -54,30 +53,36 @@ export const M = {
   // morceaux : vitesse normale ; tempo ajusté à la cadence (×0,8 à ×1,25, hauteur conservée) seulement si on l'a choisi (Médias)
   async playMine(fresh) {
     const ts = tracks(this.mode); if (!ts.length) return;
-    if (fresh || !this.list.length) { this.list = ts.map(m => m.id).sort(() => Math.random() - .5); this.idx = 0; }
+    if (fresh || !this.list.length) { this.list = ts.map(m => m.id).sort(() => Math.random() - .5); this.idx = 0;
+      if (this.list.includes(this.want)) this.list = [this.want, ...this.list.filter(x => x !== this.want)]; this.want = null; }
     const m = ts.find(x => x.id === this.list[this.idx % this.list.length]);
     let src = m?.url;
     if (!src) { const blob = m && await DB.get(m.id); if (!blob) { log('Musique introuvable :', m?.name); return; }
       if (this.url) URL.revokeObjectURL(this.url); src = this.url = URL.createObjectURL(blob); }
-    this.cur = m;
+    this.cur = m; this.onchange?.();   // liste de lecture ouverte : morceau en cours mis en avant
     const a = this.aud; a.src = src; a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = true;
     this.update();
     if (this.playing && !run.paused && !this.held) a.play().catch(e => log('Musique :', e.message));
   },
   skip() { if (songs(this.mode) && this.playing) { this.idx++; this.playMine(false); } },
+  prev() { const n = this.list.length; if (songs(this.mode) && this.playing && n) { this.idx = (this.idx % n + n - 1) % n; this.playMine(false); } },
+  // morceau choisi dans la liste : joué tout de suite pendant la séance (même mis en pause), sinon en premier au départ
+  pick(id) { if (!songs(this.mode)) return;
+    if (!this.playing) { this.want = id; this.list = []; return; }
+    const i = this.list.indexOf(id); if (i < 0) return; this.idx = i; this.held = false; this.playMine(false); this.bar(); },
   rate() { const bpm = this.cur?.bpm; if (!bpm || !set.mtempo) return 1; const c = cadence();
     // on cale le morceau sur la cadence, ou sur sa moitié / son double, en choisissant le facteur le plus proche de 1
     const best = [.5, 1, 2].map(k => c / (bpm * k)).reduce((a, r) => Math.abs(Math.log(r)) < Math.abs(Math.log(a)) ? r : a);
     return Math.min(1.25, Math.max(.8, best)); },
   update() { if (songs(this.mode) && this.playing) { const r = this.rate(); if (Math.abs(this.aud.playbackRate - r) > .01) this.aud.playbackRate = r; } this.barTick(); },
   // lecteur toujours visible (aussi en plein écran) : ♪ change de musique ; pause et volume seulement s'il y en a une
-  bar() { const off = this.mode === 'off'; $('mnext').hidden = !songs(this.mode); $('mplay').hidden = $('mvol').hidden = off; $('mvol').value = this.vol;
+  bar() { const off = this.mode === 'off'; $('mprev').hidden = $('mnext').hidden = !songs(this.mode); $('mplay').hidden = $('mvol').hidden = off; $('mvol').value = this.vol;
     $('mplay').innerHTML = this.held ? '▶' : PAUSE; $('mplay').setAttribute('aria-label', t(this.held ? 'Reprendre la musique' : 'Mettre la musique en pause')); this.barTick(); },
   barTick() { if (this.mode === 'off') { $('mnow').textContent = t('Pas de musique · touche ♪ pour en choisir'); return; } const c = t('{n} pas/min', {n: Math.round(cadence())});
     $('mnow').textContent = (this.mode === 'beat' ? '♪ ' + t('Rythme intégré') + ' · ' + c
-      : this.mode === 'lib' && this.aud.error ? '♪ ' + t('Musiques de Treadtrek') + ' · ' + t('pas de réseau')
+      : this.cur?.url && this.aud.error ? '♪ ' + plName(this.mode) + ' · ' + t('pas de réseau')
       : this.cur && this.playing ? '♪ ' + this.cur.name + ' · ' + (!set.mtempo ? this.cur.bpm ? this.cur.bpm + ' BPM' : c : this.cur.bpm ? this.cur.bpm + ' BPM ×' + this.aud.playbackRate.toLocaleString(L.loc, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' → ' + c : t('tempo inconnu'))
-      : '♪ ' + (this.mode === 'lib' ? t('Musiques de Treadtrek') : t('Mes musiques')) + ' · ' + c) + (this.held ? ' · ' + t('en pause') : ''); },
+      : '♪ ' + plName(this.mode) + ' · ' + c) + (this.held ? ' · ' + t('en pause') : ''); },
 };
-// musique jamais choisie : musiques de Treadtrek
+// musique jamais choisie : playlist Trip hop
 export const initMusic = () => { M.vol = set.mvol ?? .7; M.mode = set.music || 'lib'; M.aud.onended = () => M.skip(); };

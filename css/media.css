@@ -15,6 +15,15 @@
 .mbar{flex-wrap:wrap}.mbar #mnow{order:-1;flex:1 0 100%;min-width:0}
 .vwrap.theater+.mbar{flex-wrap:nowrap}.vwrap.theater+.mbar #mnow{order:0;flex:1 1 auto}
 .mbar button{min-width:44px;padding:0 10px}
+/* liste de lecture (touche ♪) : feuille en bas de l'écran, par-dessus tout (aussi la vidéo en plein écran) */
+.mpanel{position:fixed;inset:0;z-index:60;background:#0008;display:flex;align-items:flex-end;justify-content:center}.mpanel[hidden]{display:none}
+.msheet{width:100%;max-width:560px;max-height:75vh;overflow:auto;background:var(--panel);color:var(--ink);border-radius:var(--r) var(--r) 0 0;padding:12px 14px 20px;box-shadow:0 -10px 30px #0006}
+.mshead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.mshead b{font:700 18px var(--font-d)}
+.mpchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.mpchips button{min-height:38px;border-radius:99px;font-size:14px}
+.mpchips button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.mptracks button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;font-weight:500}
+.mptracks span{flex:1;min-width:0}.mptracks i{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.mptracks button[aria-current=true]{color:var(--acc);font-weight:700}.mptracks button[aria-current=true] span::before{content:"▶ "}
 /* en plein écran, le lecteur flotte sous les commandes, lisible sur la carte comme sur la vidéo */
 .vwrap.theater+.mbar{position:fixed;z-index:51;top:60px;left:8px;right:8px;margin:0;padding:4px 6px 4px 4px;border-radius:99px;background:#000b;color:#fff;backdrop-filter:blur(4px);transition:opacity .6s}
 .vwrap.theater+.mbar button{background:#fff2;color:#fff;border:0;min-height:40px}.vwrap.theater.idle+.mbar{opacity:.35}

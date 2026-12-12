@@ -6,7 +6,7 @@ import { bindMedia } from '../src/bind-media.js';
 import { DB } from '../src/mediadb.js';
 import { M } from '../src/music.js';
 import { busy } from '../src/mediaview.js';
-import { LIB } from '../src/music.js';
+import { PL } from '../src/playlists.js';
 import { Vd } from '../src/video.js';
 import { ctx, set } from '../src/store.js';
 import { run } from '../src/runstate.js';
@@ -81,16 +81,16 @@ test('bouton « Son » : réactive le son de la vidéo', async () => {
 });
 test('musiques de Treadtrek : une seule, puis toutes les autres ; échec réseau signalé ; déjà ajoutée ou en cours ignorée', async () => {
   const e = await init(); const got = []; globalThis.fetch = async u => { got.push(u); return u.endsWith('bot-rock.mp3') ? {ok: false, status: 404} : {ok: true, blob: async () => file('m')}; };
-  const click = mx => e.el('msamples').onclick({target: {closest: () => mx && {dataset: {mx}}}});
+  const click = mx => e.el('msamples-lib').onclick({target: {closest: () => mx && {dataset: {mx}}}});
   await click(null); assert.equal(got.length, 0);
   await click('sluv.mp3'); assert.deepEqual(got, ['music/sluv.mp3']); assert.equal(ctx.media[0].lib, 'sluv.mp3'); assert.equal(ctx.media[0].name, 'Sluv'); assert.equal(typeof ctx.media[0].bpm, 'number');
   await click('sluv.mp3'); assert.equal(got.length, 1);
-  busy.add('tav-light.mp3'); await click('*'); busy.clear(); assert.equal(got.length, LIB.length - 1); assert.equal(ctx.media.length, LIB.length - 2);
-  assert.ok(!ctx.media.some(m => m.lib === 'bot-rock.mp3')); assert.ok(busy.size === 0); assert.match(e.el('msamples').innerHTML, /data-mx="bot-rock.mp3">Bot Rock/); done();
+  busy.add('tav-light.mp3'); await click('*'); busy.clear(); const n = PL.lib.tracks.length; assert.equal(got.length, n - 1); assert.equal(ctx.media.length, n - 2);
+  assert.ok(!ctx.media.some(m => m.lib === 'bot-rock.mp3')); assert.ok(busy.size === 0); assert.match(e.el('msamples-lib').innerHTML, /data-mx="bot-rock.mp3">Bot Rock/);
+  await e.el('msamples-boom').onclick({target: {closest: () => ({dataset: {mx: 'ace.mp3'}})}}); assert.equal(got.at(-1), 'music/ace.mp3'); assert.equal(ctx.media.at(-1).name, 'Ace feat. Drw'); done();
 });
-test('♪ du lecteur : aucune → Treadtrek → rythme → mes musiques → aucune (sans musiques, rythme → aucune) ; bouton pause', async () => {
-  const e = await init(); const seq = () => { e.el('mmode').onclick(); return M.mode; };
-  assert.equal(seq(), 'lib'); assert.equal(e.el('msel').value, 'lib'); assert.equal(seq(), 'beat'); assert.equal(seq(), 'off');
-  ctx.media = [{id: 'a', type: 'audio', name: 'A', bpm: 100}]; seq(); seq(); assert.equal(seq(), 'mine'); assert.equal(set.music, 'mine'); assert.equal(seq(), 'off');
-  M.mode = 'bizarre'; assert.equal(seq(), 'off'); let h = 0; const hd = M.hold; M.hold = () => h++; e.el('mplay').onclick(); M.hold = hd; assert.equal(h, 1); done();
+test('♪ du lecteur : ouvre la liste de lecture ; précédent ; bouton pause', async () => {
+  const e = await init(); e.el('mpanel').hidden = true; e.el('mmode').onclick(); assert.equal(e.el('mpanel').hidden, false); assert.match(e.el('mpchips').innerHTML, /data-pm="boom"/);
+  let p = 0; const pv = M.prev; M.prev = () => p++; e.el('mprev').onclick(); M.prev = pv; assert.equal(p, 1);
+  let h = 0; const hd = M.hold; M.hold = () => h++; e.el('mplay').onclick(); M.hold = hd; assert.equal(h, 1); done();
 });
