@@ -113,7 +113,7 @@ export const EN_APP = {
   'Une séance interrompue a été retrouvée : « {nom} », {d} de marche. La reprendre ?': 'An interrupted session was found: “{nom}”, {d} of walking. Resume it?',
   'Enregistrer et terminer': 'Save and finish', 'Séance retrouvée, en pause.': 'Session recovered, paused.',
   'Connecte le tapis (onglet Tapis) si besoin, puis appuie sur Reprendre.': 'Connect the treadmill (Treadmill tab) if needed, then press Resume.',
-  'erreur {n}': 'error {n}', 'Connexion…': 'Connecting…', 'Reconnexion… {n}/8': 'Reconnecting… {n}/8',
+  'Treadtrek version {v} du {d}': 'Treadtrek version {v}, {d}', 'erreur {n}': 'error {n}', 'Connexion…': 'Connecting…', 'Reconnexion… {n}/8': 'Reconnecting… {n}/8',
   'FTMS (standard)': 'FTMS (standard)', 'Propriétaire 0xFFF0 (expérimental)': 'Proprietary 0xFFF0 (experimental)', 'Simulateur': 'Simulator',
   'Automatique (français)': 'Automatic (English)', 'Ce navigateur ne propose pas de synthèse vocale.': 'This browser does not offer speech synthesis.',
   'Bonjour ! Prêt pour la montée au col ? {etape}.': 'Hello! Ready for the climb to the pass? {etape}.',

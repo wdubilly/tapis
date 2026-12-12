@@ -1,5 +1,7 @@
 // Apparence : trois ambiances au choix (sombre par défaut), mémorisées dans les réglages.
 import { $ } from './dom.js';
+import { APP_DATE, APP_V } from './config.js';
+import { L, t } from './i18n.js';
 import { saveSet, set } from './store.js';
 
 export const UIS = {sombre:'#0b0f14', energique:'#fff6ec', nature:'#f4efe2'};
@@ -12,6 +14,7 @@ export function applyUi() {
   picks().forEach(b => b.setAttribute('aria-pressed', b.dataset.ui === ui));
 }
 export function bindAppearance() {
+  $('appver').textContent = t('Treadtrek version {v} du {d}', {v: APP_V, d: new Date(APP_DATE + 'T12:00').toLocaleDateString(L.loc, {day:'numeric', month:'long', year:'numeric'})});
   $('llang').value = set.lang || '';
   $('lunits').value = set.units || '';
   $('lunits').onchange = e => { set.units = e.target.value; saveSet(); location.reload(); };   // vitesses et distances refaites en km ou en miles

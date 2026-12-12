@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { APP_V } from '../src/config.js';
 import { readdirSync, existsSync, readFileSync } from 'node:fs';
 
 // service worker : exécuté dans un faux contexte de worker, une seule fois par processus
@@ -21,7 +22,7 @@ test('la liste du cache contient tous les fichiers du dépôt qui servent à l\'
   for (const f of log.added.filter(x => x !== './')) assert.ok(existsSync(f), f + ' absent');
   const src = readdirSync('src', {recursive: true}).filter(f => f.endsWith('.js')).map(f => './src/' + f), views = readdirSync('views').map(f => './views/' + f);
   for (const f of [...src, ...views, ...readdirSync('css').map(f => './css/' + f), './index.html', './app.html', ...readdirSync('fonts').filter(f => f.endsWith('.woff2')).map(f => './fonts/' + f)]) assert.ok(log.added.includes(f), f + ' manquant dans le cache');
-  assert.match(readFileSync('sw.js', 'utf8'), /const C = 'tapis-v\d+'/);
+  assert.match(readFileSync('sw.js', 'utf8'), new RegExp("const C = 'tapis-v" + APP_V + "'"));   // version affichée = version du cache
 });
 test('activation : anciens caches supprimés, pages reprises en main', async () => {
   await fire('activate', {}).p; assert.deepEqual(log.deleted, ['tapis-v2', 'autre']); assert.equal(log.claim, 1);
