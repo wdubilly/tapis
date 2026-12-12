@@ -66,6 +66,7 @@ export const Mp = {
     this.pin = new gl.Marker({element:el}).setLngLat(ll(p.route[0])).addTo(m);
     m.on('dragstart', () => { this.free = Date.now(); });   // on regarde ailleurs : la caméra reprend le suivi 8 s plus tard
     m.on('load', () => {
+      $('mapbox').querySelector('.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show');   // mention des sources repliée : elle cachait le haut de la carte
       drawRoute(m, p.route);
       this.ready = true; this.overview();
     });

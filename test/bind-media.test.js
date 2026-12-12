@@ -5,6 +5,7 @@ import { useProg, begin } from './helpers/prog.js';
 import { bindMedia } from '../src/bind-media.js';
 import { DB } from '../src/mediadb.js';
 import { M } from '../src/music.js';
+import { LIB, busy } from '../src/mediaview.js';
 import { Vd } from '../src/video.js';
 import { ctx, set } from '../src/store.js';
 import { run } from '../src/runstate.js';
@@ -75,4 +76,19 @@ test('plein écran : les infos s\'estompent après 4 s sans toucher, et revienne
 });
 test('bouton « Son » : réactive le son de la vidéo', async () => {
   const e = await init(); e.el('vid').muted = true; e.el('vsnd').onclick(); assert.equal(e.el('vid').muted, false); done();
+});
+test('musiques offertes : une seule, puis toutes les autres ; échec réseau signalé ; déjà ajoutée ou en cours ignorée', async () => {
+  const e = await init(); const got = []; globalThis.fetch = async u => { got.push(u); return u.endsWith('bot-rock.mp3') ? {ok: false, status: 404} : {ok: true, blob: async () => file('m')}; };
+  const click = mx => e.el('msamples').onclick({target: {closest: () => mx && {dataset: {mx}}}});
+  await click(null); assert.equal(got.length, 0);
+  await click('sluv.mp3'); assert.deepEqual(got, ['music/sluv.mp3']); assert.equal(ctx.media[0].lib, 'sluv.mp3'); assert.equal(ctx.media[0].name, 'Sluv'); assert.equal(typeof ctx.media[0].bpm, 'number');
+  await click('sluv.mp3'); assert.equal(got.length, 1);
+  busy.add('tav-light.mp3'); await click('*'); busy.clear(); assert.equal(got.length, LIB.length - 1); assert.equal(ctx.media.length, LIB.length - 2);
+  assert.ok(!ctx.media.some(m => m.lib === 'bot-rock.mp3')); assert.ok(busy.size === 0); assert.match(e.el('msamples').innerHTML, /data-mx="bot-rock.mp3">Bot Rock/); done();
+});
+test('♪ du lecteur : aucune → rythme → mes musiques → aucune (sans musiques, rythme → aucune) ; bouton pause', async () => {
+  const e = await init(); const seq = () => { e.el('mmode').onclick(); return M.mode; };
+  assert.equal(seq(), 'beat'); assert.equal(e.el('msel').value, 'beat'); assert.equal(seq(), 'off');
+  ctx.media = [{id: 'a', type: 'audio', name: 'A', bpm: 100}]; assert.equal(seq(), 'beat'); assert.equal(seq(), 'mine'); assert.equal(set.music, 'mine'); assert.equal(seq(), 'off');
+  M.mode = 'bizarre'; assert.equal(seq(), 'off'); let h = 0; const hd = M.hold; M.hold = () => h++; e.el('mplay').onclick(); M.hold = hd; assert.equal(h, 1); done();
 });

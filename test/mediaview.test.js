@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
-import { renderMedia, fillMediaSelects } from '../src/mediaview.js';
+import { renderMedia, fillMediaSelects, LIB, busy } from '../src/mediaview.js';
 import { M } from '../src/music.js';
 import { Vd } from '../src/video.js';
 import { ctx, set } from '../src/store.js';
@@ -22,4 +22,9 @@ test('fillMediaSelects : choix de musique et de vidéo, mode « mes musiques » 
   const e = await setup(); init(); M.mode = 'mine'; ctx.progs = [{...mkProg(), video: 'v1'}]; set.prog = 't'; fillMediaSelects();
   assert.match(e.el('msel').innerHTML, /Mes musiques \(3\)/); assert.doesNotMatch(e.el('msel').innerHTML, /disabled/); assert.equal(e.el('msel').value, 'mine'); assert.equal(e.el('vsel').value, 'v1'); assert.match(e.el('vsel').innerHTML, /Relief illustré/);
   ctx.media = []; ctx.progs = [{...mkProg(), video: 'zz'}]; fillMediaSelects(); assert.equal(M.mode, 'off'); assert.match(e.el('msel').innerHTML, /disabled/); assert.equal(e.el('vsel').value, ''); done();
+});
+test('musiques offertes : ajoutées cochées, en cours « téléchargement… », « Tout ajouter » tant qu\'il en manque', async () => {
+  const e = await setup(); init(); busy.add('bot-rock.mp3'); ctx.media.push({id: 'l1', type: 'audio', name: 'Sluv', bpm: 90, lib: 'sluv.mp3'}); renderMedia(); const h = e.el('msamples').innerHTML;
+  assert.match(h, /data-mx="sluv.mp3" disabled>✓ Sluv/); assert.match(h, /data-mx="bot-rock.mp3" disabled>Bot Rock <i>téléchargement…/); assert.match(h, /data-mx="tav-light.mp3">Tav Light <i>3:37/); assert.match(h, /Tout ajouter/);
+  busy.clear(); ctx.media = LIB.map(([f]) => ({id: f, type: 'audio', name: f, bpm: 100, lib: f})); renderMedia(); assert.doesNotMatch(e.el('msamples').innerHTML, /Tout ajouter/); done();
 });

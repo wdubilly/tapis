@@ -96,11 +96,11 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `backup` | export et import de sauvegarde |
 | `voice` | synthèse vocale du coach |
 | `sound` | bips |
-| `music` | rythme intégré et musiques |
+| `music` | rythme intégré, musiques et lecteur (pause de la musique seule : `hold`) |
 | `bpm` | détection du tempo |
 | `video` | vidéo fichier ou YouTube |
 | `mediadb` | fichiers médias dans IndexedDB |
-| `mediaview` | listes de médias |
+| `mediaview` | listes de médias et musiques offertes (`LIB`, fichiers dans `music/`) |
 | `bind-media` | boutons de l'onglet Médias |
 | `bind-voice` | réglages de voix |
 | `bind-profile` | profil, limites, zones |
@@ -112,5 +112,5 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `themes` | thèmes graphiques |
 | `dialog` | boîte de dialogue `ask()` |
 | `log` | journal Bluetooth |
-| `dom` | raccourci `$`, qui trouve aussi les éléments des écrans pas encore ouverts |
+| `dom` | raccourci `$`, qui trouve aussi les éléments des écrans pas encore ouverts ; icône `PAUSE` |
 | `format` | formats, échappement, utilitaires |

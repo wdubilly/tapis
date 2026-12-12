@@ -1,7 +1,7 @@
 // Mode hors ligne : l'appli est servie depuis le cache si le réseau manque.
 // Pages de l'appli : réseau d'abord, toujours revalidé (jamais de mélange ancien/nouveau avec le cache HTTP), cache en secours.
 // Polices Google : cache d'abord. YouTube et le reste : jamais mis en cache.
-const C = 'tapis-v34';
+const C = 'tapis-v35';
 const SHELL = [
   './',
   './index.html',
@@ -99,6 +99,6 @@ const put = (req, res) => { if (res.ok || res.type === 'opaque') { const cp = re
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
-  if (u.origin === location.origin)
+  if (u.origin === location.origin && !u.pathname.includes('/music/'))   // musiques : déjà gardées par l'appli, pas en double ici
     e.respondWith(fetch(r, {cache:'no-cache'}).then(res => put(r, res)).catch(() => caches.match(r, {ignoreSearch:true}).then(m => m || caches.match('./app.html'))));
 });

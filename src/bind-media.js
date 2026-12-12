@@ -6,22 +6,35 @@ import { $ } from './dom.js';
 import { newId } from './format.js';
 import { log } from './log.js';
 import { DB } from './mediadb.js';
-import { renderMedia } from './mediaview.js';
+import { LIB, busy, renderMedia } from './mediaview.js';
 import { M } from './music.js';
 import { curProg, run } from './runstate.js';
 import { ctx, saveMedia, saveProgs, saveSet, set } from './store.js';
 import { Vd } from './video.js';
 
+// enregistre un morceau sur le téléphone puis analyse son tempo (lib : fichier d'une musique offerte)
+async function addAudio(blob, name, lib) {
+  const m = {id:newId(), type:'audio', name, bpm:null, ...lib && {lib}};
+  try { await DB.put(m.id, blob); } catch (err) { log('Stockage impossible :', err.message); return; }
+  ctx.media.push(m); saveMedia(); renderMedia();
+  m.bpm = await detectBpm(blob); saveMedia(); renderMedia();
+}
 export function bindMedia() {
   $('maddf').onchange = async e => {
     navigator.storage?.persist?.();
-    for (const f of [...e.target.files]) {
-      const m = {id:newId(), type:'audio', name:f.name.replace(/\.[^.]+$/, ''), bpm:null};
-      try { await DB.put(m.id, f); } catch (err) { log('Stockage impossible :', err.message); continue; }
-      ctx.media.push(m); saveMedia(); renderMedia();
-      m.bpm = await detectBpm(f); saveMedia(); renderMedia();
-    }
+    for (const f of [...e.target.files]) await addAudio(f, f.name.replace(/\.[^.]+$/, ''));
     e.target.value = '';
+  };
+  // musiques offertes : téléchargées une à une (« * » = toutes celles pas encore ajoutées)
+  $('msamples').onclick = async e => {
+    const b = e.target.closest('button[data-mx]'); if (!b) return; navigator.storage?.persist?.();
+    const todo = LIB.filter(([f]) => (b.dataset.mx === '*' || f === b.dataset.mx) && !busy.has(f) && !ctx.media.some(m => m.lib === f));
+    todo.forEach(([f]) => busy.add(f)); renderMedia();
+    for (const [f, n] of todo) {
+      try { const r = await fetch('music/' + f); if (!r.ok) throw new Error('erreur ' + r.status); await addAudio(await r.blob(), n, f); }
+      catch (err) { log('Musique non téléchargée :', n, err.message); }
+      busy.delete(f); renderMedia();
+    }
   };
   $('vaddf').onchange = async e => {
     navigator.storage?.persist?.();
@@ -44,7 +57,11 @@ export function bindMedia() {
       ctx.media = ctx.media.filter(x => x !== m); saveMedia(); if (m.type !== 'yt') DB.del(m.id).catch(() => {});
       for (const p of ctx.progs) if (p.video === m.id) delete p.video; saveProgs(); renderMedia(); };
   }
-  $('msel').onchange = e => { M.mode = e.target.value; set.music = M.mode; saveSet(); if (run.on) { M.prime(); M.start(); if (run.paused) M.pause(); } else M.bar(); };
+  const mode = v => { M.mode = v; set.music = v; saveSet(); $('msel').value = v; if (run.on) { M.prime(); M.start(); if (run.paused) M.pause(); } else M.bar(); };
+  $('msel').onchange = e => mode(e.target.value);
+  // ♪ du lecteur : aucune → rythme intégré → mes musiques (s'il y en a) → aucune
+  $('mmode').onclick = () => { const mine = ctx.media.some(m => m.type === 'audio'); mode({off:'beat', beat:mine ? 'mine' : 'off'}[M.mode] || 'off'); };
+  $('mplay').onclick = () => M.hold();
   $('vsel').onchange = e => { const p = curProg(); if (!p) return; if (e.target.value) p.video = e.target.value; else delete p.video; saveProgs(); Vd.load(p); ui(); };
   $('mvol').oninput = e => { M.vol = +e.target.value; set.mvol = M.vol; saveSet(); M.apply(); };
   $('mnext').onclick = () => M.skip();

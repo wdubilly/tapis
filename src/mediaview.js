@@ -6,7 +6,19 @@ import { curProg } from './runstate.js';
 import { ctx } from './store.js';
 import { Vd } from './video.js';
 
+// musiques offertes (dossier music/) : fichier, titre, durée ; busy = en cours de téléchargement
+export const LIB = [['sluv.mp3', 'Sluv', '7:38'], ['this-is-not-live.mp3', 'This Is Not Live', '1:55'], ['bot-rock.mp3', 'Bot Rock', '3:16'],
+  ['wilydoob-it-1.mp3', 'Wilydoob It, partie 1', '2:59'], ['wilydoob-it-2.mp3', 'Wilydoob It, partie 2', '3:36'], ['i-say-good.mp3', 'I Say Good', '3:49'],
+  ['is-soloves.mp3', 'ISSoloves', '4:08'], ['tav-light.mp3', 'Tav Light', '3:37'], ['was-summer.mp3', 'Was Summer', '5:15'],
+  ['4-tweetsa.mp3', '4 Tweetsa', '4:47'], ['like-crooking.mp3', 'Like Crooking', '4:50'], ['image-piano.mp3', 'Image Piano', '10:28']];
+export const busy = new Set();
+const has = f => ctx.media.some(m => m.lib === f);
+function renderLib() {
+  $('msamples').innerHTML = LIB.map(([f, n, d]) => '<button data-mx="' + f + '"' + (has(f) || busy.has(f) ? ' disabled' : '') + '>' + (has(f) ? '✓ ' : '') + esc(n) +
+    ' <i>' + (busy.has(f) ? 'téléchargement…' : d) + '</i></button>').join('') + (LIB.some(([f]) => !has(f)) ? '<button data-mx="*">Tout ajouter <i>39 Mo</i></button>' : '');
+}
 export function renderMedia() {
+  renderLib();
   const row = m => '<div class="mrow" data-id="' + esc(m.id) + '"><span class="nm">' + esc(m.name) + '</span>' +
     (m.type === 'audio'
       ? (m.bpm === null ? '<span class="mute">analyse du tempo…</span>' : '<input type="number" min="40" max="220" data-f="bpm" value="' + (m.bpm || '') + '" placeholder="BPM" aria-label="Tempo en BPM"><span class="mute">BPM</span>')

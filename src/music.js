@@ -1,5 +1,5 @@
 // Musique : rythme intégré ou morceaux de l'utilisateur calés sur la cadence.
-import { $ } from './dom.js';
+import { $, PAUSE } from './dom.js';
 import { stepLen } from './energy.js';
 import { live } from './live.js';
 import { log } from './log.js';
@@ -11,7 +11,7 @@ import { ctx, set } from './store.js';
 export const cadence = () => { const sp = run.on && !run.paused ? (live.speed > .5 ? live.speed : run.s) : (run.s || curProg()?.steps[0]?.s || 4.5);
   return sp / 3.6 / stepLen(sp) * 60; };
 export const M = {
-  ctx:null, gain:null, src:null, aud:new Audio(), vol:.7, ducked:false, mode:'off', playing:false,
+  ctx:null, gain:null, src:null, aud:new Audio(), vol:.7, ducked:false, mode:'off', playing:false, held:false,   // held : musique mise en pause par l'utilisateur, séance en cours
   list:[], idx:0, url:null, cur:null, timer:null, next:0, beat:0,
   prime() { try {
     this.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); this.ctx.resume();
@@ -21,9 +21,12 @@ export const M = {
   apply() { if (this.gain) this.gain.gain.setTargetAtTime(this.vol * (this.ducked ? .3 : 1), this.ctx.currentTime, this.ducked ? .08 : .35); },
   duck(on) { this.ducked = on; this.apply(); },
   start() { this.stop(); if (this.mode === 'off') return; this.prime(); this.playing = true;
+    if (this.held) { this.cur = null; this.bar(); return; }
     if (this.mode === 'beat') this.beatStart(); else this.playMine(true); this.bar(); },
   pause() { if (!this.playing) return; this.aud.pause(); clearInterval(this.timer); this.timer = null; },
-  resume() { if (!this.playing) return; if (this.mode === 'beat') this.beatStart(); else this.aud.play().catch(() => {}); },
+  resume() { if (!this.playing || this.held) return; if (this.mode === 'beat') this.beatStart(); else if (!this.cur) this.playMine(true); else this.aud.play().catch(() => {}); },
+  // bouton pause / lecture du lecteur : ne touche pas à la séance
+  hold() { this.held = !this.held; if (this.held) this.pause(); else if (!run.paused) this.resume(); this.bar(); },
   stop() { this.playing = false; this.aud.pause(); clearInterval(this.timer); this.timer = null; this.bar(); },
   // rythme intégré : un temps = un pas
   beatStart() { clearInterval(this.timer); this.next = this.ctx.currentTime + .1; this.timer = setInterval(() => this.sched(), 50); },
@@ -49,7 +52,7 @@ export const M = {
     this.url = URL.createObjectURL(blob); this.cur = m;
     const a = this.aud; a.src = this.url; a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = true;
     this.update();
-    if (this.playing && !run.paused) a.play().catch(e => log('Musique :', e.message));
+    if (this.playing && !run.paused && !this.held) a.play().catch(e => log('Musique :', e.message));
   },
   skip() { if (this.mode === 'mine' && this.playing) { this.idx++; this.playMine(false); } },
   rate() { const bpm = this.cur?.bpm; if (!bpm) return 1; const c = cadence();
@@ -57,10 +60,12 @@ export const M = {
     const best = [.5, 1, 2].map(k => c / (bpm * k)).reduce((a, r) => Math.abs(Math.log(r)) < Math.abs(Math.log(a)) ? r : a);
     return Math.min(1.25, Math.max(.8, best)); },
   update() { if (this.mode === 'mine' && this.playing) { const r = this.rate(); if (Math.abs(this.aud.playbackRate - r) > .01) this.aud.playbackRate = r; } this.barTick(); },
-  bar() { $('mbar').hidden = this.mode === 'off'; $('mnext').hidden = this.mode !== 'mine'; $('mvol').value = this.vol; this.barTick(); },
-  barTick() { if (this.mode === 'off') return; const c = Math.round(cadence()) + ' pas/min';
-    $('mnow').textContent = this.mode === 'beat' ? '♪ Rythme intégré · ' + c
+  // lecteur toujours visible (aussi en plein écran) : ♪ change de musique ; pause et volume seulement s'il y en a une
+  bar() { const off = this.mode === 'off'; $('mnext').hidden = this.mode !== 'mine'; $('mplay').hidden = $('mvol').hidden = off; $('mvol').value = this.vol;
+    $('mplay').innerHTML = this.held ? '▶' : PAUSE; $('mplay').setAttribute('aria-label', this.held ? 'Reprendre la musique' : 'Mettre la musique en pause'); this.barTick(); },
+  barTick() { if (this.mode === 'off') { $('mnow').textContent = 'Pas de musique · touche ♪ pour en choisir'; return; } const c = Math.round(cadence()) + ' pas/min';
+    $('mnow').textContent = (this.mode === 'beat' ? '♪ Rythme intégré · ' + c
       : this.cur && this.playing ? '♪ ' + this.cur.name + ' · ' + (this.cur.bpm ? this.cur.bpm + ' BPM ×' + this.aud.playbackRate.toFixed(2).replace('.', ',') + ' → ' + c : 'tempo inconnu')
-      : '♪ Mes musiques · ' + c; },
+      : '♪ Mes musiques · ' + c) + (this.held ? ' · en pause' : ''); },
 };
 export const initMusic = () => { M.vol = set.mvol ?? .7; M.mode = set.music || 'off'; M.aud.onended = () => M.skip(); };

@@ -46,8 +46,9 @@ test('load : carte créée une fois, ancienne carte retirée, pas de carte sans 
   Mp.load(p); Mp.load(prog({id: 'autre'})); await flush(); assert.equal(Mp.p.id, 'autre'); assert.notEqual(FakeMap.last, m); done();
 });
 test('chargement de la carte : tracé, partie parcourue, vue d\'ensemble', async () => {
-  await setup(); globalThis.maplibregl = GL; Mp.load(prog()); await flush(); const m = FakeMap.last; Mp.sync(prog(), 100); assert.equal(m.calls.length, 1);
-  m.on_.load(); assert.equal(Mp.ready, true); assert.deepEqual(m.calls.filter(c => c[0] === 'layer').map(c => c[1]), ['glow', 'trk', 'done']);
+  const e = await setup(); globalThis.maplibregl = GL; Mp.load(prog()); await flush(); const m = FakeMap.last; Mp.sync(prog(), 100); assert.equal(m.calls.length, 1);
+  const at = {classList: {remove: c => { at.gone = c; }}}; e.el('mapbox').one['.maplibregl-compact-show'] = at;
+  m.on_.load(); assert.equal(at.gone, 'maplibregl-compact-show');   // mention des sources repliée assert.equal(Mp.ready, true); assert.deepEqual(m.calls.filter(c => c[0] === 'layer').map(c => c[1]), ['glow', 'trk', 'done']);
   assert.deepEqual(m.src.trk.data.geometry.coordinates[3], [6, 45.003]); assert.equal(m.src.done.data.geometry.coordinates.length, 2);
   assert.deepEqual(m.calls.at(-1), ['fit', [[6, 45], [6, 45.003]], {padding: 40, duration: 0}]); done();
 });

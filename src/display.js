@@ -1,5 +1,5 @@
 // Affichage de l'onglet Séance.
-import { $ } from './dom.js';
+import { $, PAUSE } from './dom.js';
 import { kcalMode } from './energy.js';
 import { esc, fmt, n0, n1, nf } from './format.js';
 import { FTMS } from './ftms.js';
@@ -41,7 +41,7 @@ export function ui() {
   }
   if (!run.on) $('tcd').hidden = true;
   $('go').textContent = !run.on ? 'Démarrer' : run.paused ? 'Reprendre' : 'Pause';
-  $('vgo').textContent = run.on && !run.paused ? '⏸' : '▶'; $('halt').disabled = $('vstop').disabled = !run.on; $('psel').disabled = $('pload').disabled = $('zsel').disabled = run.on;
+  $('vgo').innerHTML = run.on && !run.paused ? PAUSE : '▶'; $('halt').disabled = $('vstop').disabled = !run.on; $('psel').disabled = $('pload').disabled = $('zsel').disabled = run.on;
   document.body.classList.toggle('running', run.on);
   for (const b of ['sm', 'sp', 'im', 'ip']) $(b).disabled = !run.on || run.paused;
 }

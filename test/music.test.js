@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import { setup, tick, done, flush } from './helpers/setup.js';
 import { useProg, begin } from './helpers/prog.js';
 import { M, cadence, initMusic } from '../src/music.js';
+import { PAUSE } from '../src/dom.js';
 import { DB } from '../src/mediadb.js';
 import { ctx, set } from '../src/store.js';
 import { run } from '../src/runstate.js';
 import { live } from '../src/live.js';
 
-const reset = () => { Object.assign(M, {ctx: null, gain: null, src: null, mode: 'off', playing: false, list: [], idx: 0, url: null, cur: null, timer: null, nb: null, ducked: false}); M.aud.playbackRate = 1; M.aud.paused = true; DB.db = null; };
+const reset = () => { Object.assign(M, {ctx: null, gain: null, src: null, mode: 'off', playing: false, list: [], idx: 0, url: null, cur: null, timer: null, nb: null, ducked: false, held: false}); M.aud.playbackRate = 1; M.aud.paused = true; DB.db = null; };
 const tracks = async (n = 2, bpm = 100) => { ctx.media = []; for (let k = 0; k < n; k++) { const id = 'm' + k; await DB.put(id, new Blob(['x' + k])); ctx.media.push({id, type: 'audio', name: 'Titre ' + k, bpm}); } ctx.media.push({id: 'v', type: 'video', name: 'Film'}); };
 
 test('cadence : consigne de la séance, vitesse mesurée, parcours prévu, valeur par défaut', async () => {
@@ -25,8 +26,18 @@ test('prime : crée le contexte audio une seule fois ; une erreur est journalis�
 test('volume et atténuation pendant que le coach parle', async () => {
   await setup(); reset(); M.apply(); M.prime(); M.vol = .5; M.duck(true); assert.equal(M.gain.target, null ?? M.gain.target); M.duck(false); assert.equal(M.ducked, false); assert.equal(M.gain.target, .5); M.duck(true); assert.ok(Math.abs(M.gain.target - .15) < 1e-9); done();
 });
-test('mode off : rien ne démarre ; barre masquée', async () => {
-  const e = await setup(); reset(); M.start(); assert.equal(M.playing, false); assert.equal(e.el('mbar').hidden, true); M.barTick(); assert.equal(e.el('mnow').textContent, ''); done();
+test('mode off : rien ne démarre ; lecteur visible qui invite à choisir, sans pause ni volume', async () => {
+  const e = await setup(); reset(); M.start(); assert.equal(M.playing, false); assert.equal(e.el('mbar').hidden, false); assert.equal(e.el('mplay').hidden, true); assert.equal(e.el('mvol').hidden, true);
+  assert.match(e.el('mnow').textContent, /Pas de musique · touche ♪/); done();
+});
+test('pause de la musique seule : la séance continue ; reprise ; démarrage en pause ; reprise de séance sans relancer la musique', async () => {
+  const e = await setup(); reset(); await tracks(); M.mode = 'mine'; run.paused = false; M.start(); await flush(); const cur = M.cur;
+  M.hold(); assert.equal(M.held, true); assert.equal(e.el('mplay').innerHTML, '▶'); assert.equal(e.el('mplay').attrs['aria-label'] ?? e.el('mplay').getAttribute?.('aria-label'), 'Reprendre la musique'); assert.match(e.el('mnow').textContent, /en pause/);
+  M.resume(); assert.equal(M.cur, cur);   // reprise de séance : la musique reste en pause
+  M.hold(); assert.equal(M.held, false); assert.equal(e.el('mplay').innerHTML, PAUSE); assert.equal(M.cur, cur);
+  M.hold(); M.start(); assert.equal(M.cur, null); assert.equal(M.playing, true); M.hold(); await flush(); assert.ok(M.cur);   // démarrée en pause : premier morceau chargé à la reprise
+  run.paused = true; M.hold(); M.hold(); assert.equal(M.held, false); run.paused = false;
+  M.mode = 'beat'; M.prime(); M.start(); M.hold(); assert.equal(M.timer, null); M.hold(); assert.ok(M.timer); M.stop(); done();
 });
 test('rythme intégré : planification des temps, pause, reprise, arrêt', async () => {
   const e = await setup(); reset(); M.mode = 'beat'; M.start(); assert.equal(M.playing, true); assert.ok(M.timer); assert.equal(e.el('mbar').hidden, false); assert.equal(e.el('mnext').hidden, true);
