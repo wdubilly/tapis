@@ -4,6 +4,7 @@ import { setup, done } from './helpers/setup.js';
 import { El } from './helpers/dom.js';
 import { applyUi, bindAppearance, UIS } from '../src/appearance.js';
 import { set, load } from '../src/store.js';
+import { L } from '../src/i18n.js';
 
 const boutons = e => { const bs = Object.keys(UIS).map(ui => Object.assign(new El('', 'button'), {dataset: {ui}})); e.el('uipick').all.button = bs; return bs; };
 test('apparence : sombre par défaut, valeur inconnue ramenée à sombre', async () => {
@@ -20,6 +21,8 @@ test('apparence : appliquée avant le chargement des écrans (pas encore de bout
 });
 test('langue : choix affiché, enregistré, puis page rechargée pour refaire tous les textes', async () => {
   const e = await setup(); set.lang = undefined; bindAppearance(); assert.equal(e.el('llang').value, ''); assert.match(e.el('appver').textContent, /^Treadtrek version \d+\.\d+\.\d+ du \d+ \S+ 20\d\d$/);
+  assert.equal(e.el('lkpres').href, './?site'); assert.equal(e.el('lklegal').href, 'legal.html'); L.lang = 'en'; bindAppearance();
+  assert.equal(e.el('lkpres').href, 'en/?site'); assert.equal(e.el('lkcontact').href, 'en/contact.html'); L.lang = 'fr';
   e.el('llang').onchange({target: {value: 'en'}}); assert.equal(set.lang, 'en'); assert.equal(location.reloads, 1); bindAppearance(); assert.equal(e.el('llang').value, 'en'); set.lang = ''; done();
 });
 test('unités : choix affiché, enregistré, puis page rechargée en km ou en miles ; la langue change aussi la voix', async () => {

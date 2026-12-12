@@ -114,6 +114,8 @@ export const EN_APP = {
   'Enregistrer et terminer': 'Save and finish', 'Séance retrouvée, en pause.': 'Session recovered, paused.',
   'Connecte le tapis (onglet Tapis) si besoin, puis appuie sur Reprendre.': 'Connect the treadmill (Treadmill tab) if needed, then press Resume.',
   // Quoi de neuf
+  'Langue et unités dans leur propre carte, en haut des Réglages.': 'Language and units in their own card, at the top of Settings.',
+  'Le lien vers la présentation marche aussi depuis l\'appli installée.': 'The link to the overview page now also works from the installed app.',
   'Quoi de neuf dans la version {v}': 'What\'s new in version {v}', 'OK, compris': 'OK, got it',
   'Cet encadré « Quoi de neuf » après chaque mise à jour.': 'This “What\'s new” box after each update.',
   'Mentions légales, confidentialité et page de contact : Réglages, carte Aide.': 'Legal notice, privacy and contact page: Settings, Help card.',

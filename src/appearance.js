@@ -14,6 +14,8 @@ export function applyUi() {
   picks().forEach(b => b.setAttribute('aria-pressed', b.dataset.ui === ui));
 }
 export function bindAppearance() {
+  // liens de la carte Aide : pages du site dans la langue de l'appli
+  const en = L.lang === 'en' ? 'en/' : ''; $('lkpres').href = (en || './') + '?site'; $('lkcontact').href = en + 'contact.html'; $('lklegal').href = en + 'legal.html';
   $('appver').textContent = t('Treadtrek version {v} du {d}', {v: APP_V, d: new Date(APP_DATE + 'T12:00').toLocaleDateString(L.loc, {day:'numeric', month:'long', year:'numeric'})});
   $('llang').value = set.lang || '';
   $('lunits').value = set.units || '';
