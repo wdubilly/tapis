@@ -1,8 +1,10 @@
 // Apparence : trois ambiances au choix (sombre par défaut), mémorisées dans les réglages.
+import { $ } from './dom.js';
 import { saveSet, set } from './store.js';
 
 export const UIS = {sombre:'#0b0f14', energique:'#fff6ec', nature:'#f4efe2'};
-const picks = () => document.querySelectorAll('#uipick button');
+// boutons de l'écran Réglages : absents au tout début (ambiance appliquée avant le chargement des écrans), parfois hors de la page
+const picks = () => $('uipick')?.querySelectorAll('button') ?? [];
 export function applyUi() {
   const ui = UIS[set.ui] ? set.ui : 'sombre';
   document.documentElement.dataset.ui = ui;

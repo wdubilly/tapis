@@ -37,5 +37,6 @@ Avant de rendre un travail : `npm run coverage && npm run lines` doivent passer.
 
 - Les écrans HTML (`views/*.html`) sont chargés après le démarrage : tout `bind*` s'appelle après `loadViews()` (voir `src/main.js`).
 - `logEl()` est une fonction (l'élément n'existe pas au chargement du module).
+- Les écrans pas encore ouverts sont **hors de la page** (`parkViews`) : utiliser `$(id)`, jamais `document.querySelector` sur leur contenu. Le faux navigateur des tests ne le voit pas : vérifier dans un vrai navigateur.
 - Les tests simulent les minuteries : `tick(ms)` avance le temps, `await flush()` laisse passer les suites asynchrones.
 - Le protocole propriétaire `0xFFF0` est expérimental ; FTMS est prioritaire.

@@ -5,7 +5,7 @@ import { El } from './helpers/dom.js';
 import { applyUi, bindAppearance, UIS } from '../src/appearance.js';
 import { set, load } from '../src/store.js';
 
-const boutons = e => { const bs = Object.keys(UIS).map(ui => Object.assign(new El('', 'button'), {dataset: {ui}})); e.doc.all['#uipick button'] = bs; return bs; };
+const boutons = e => { const bs = Object.keys(UIS).map(ui => Object.assign(new El('', 'button'), {dataset: {ui}})); e.el('uipick').all.button = bs; return bs; };
 test('apparence : sombre par défaut, valeur inconnue ramenée à sombre', async () => {
   const e = await setup(); const bs = boutons(e); delete set.ui; applyUi(); assert.equal(e.doc.documentElement.dataset.ui, 'sombre'); assert.equal(bs[0].attrs['aria-pressed'], true); assert.equal(bs[1].attrs['aria-pressed'], false);
   set.ui = 'inconnu'; applyUi(); assert.equal(e.doc.documentElement.dataset.ui, 'sombre'); done();
@@ -14,4 +14,7 @@ test('apparence : choix mémorisé, couleur de la barre du navigateur suivie', a
   const e = await setup(); const bs = boutons(e); const meta = new El('', 'meta'); e.doc.one['meta[name=theme-color]'] = meta; bindAppearance();
   bs[2].onclick(); assert.equal(set.ui, 'nature'); assert.equal(e.doc.documentElement.dataset.ui, 'nature'); assert.equal(meta.attrs.content, '#f4efe2'); assert.equal(load('tapis.settings.v1', {}).ui, 'nature'); assert.equal(bs[2].attrs['aria-pressed'], true); assert.equal(bs[0].attrs['aria-pressed'], false);
   bs[1].onclick(); assert.equal(meta.attrs.content, '#fff6ec'); done();
+});
+test('apparence : appliquée avant le chargement des écrans (pas encore de boutons), sans erreur', async () => {
+  const e = await setup(); e.doc.getElementById = () => null; set.ui = 'nature'; applyUi(); assert.equal(e.doc.documentElement.dataset.ui, 'nature'); done();
 });

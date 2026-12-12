@@ -6,6 +6,7 @@ import { renderHist } from './histview.js';
 import { renderMedia } from './mediaview.js';
 import { Pv } from './mapview.js';
 import { renderPlan } from './plan.js';
+import { unparkView } from './views.js';
 import { bindRouter, toUrl } from './router.js';
 import { ctx } from './store.js';
 import { renderWelcome } from './welcome.js';
@@ -14,7 +15,7 @@ let last = 'prog'; // écran affiché avant les réglages, pour y revenir (l'app
 // replace : l'adresse est remplacée au lieu d'ajouter une entrée d'historique (démarrage, Précédent / Suivant)
 // sub : suite de l'adresse (éditeur ouvert : « modifier/<id> »)
 export const showView = (v, replace, sub) => {
-  toUrl(v, replace, sub);
+  unparkView(v); toUrl(v, replace, sub);
   if (v !== 'reg') last = v; $('bset').setAttribute('aria-pressed', v === 'reg');
   document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-current', x.dataset.v === v));
   for (const x of ['run', 'prog', 'media', 'hist', 'dev', 'reg']) $('v-' + x).hidden = x !== v;

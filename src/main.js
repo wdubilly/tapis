@@ -23,14 +23,14 @@ import { bindSnapshot, recover } from './snapshot.js';
 import { subOf, viewOf } from './router.js';
 import { reloadOnUpdate } from './update.js';
 import { initStore } from './store.js';
-import { loadViews } from './views.js';
+import { loadViews, parkViews } from './views.js';
 import { initVoice } from './voice.js';
 
 export async function boot() {
   initStore(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
   bindNav(); bindAppearance(); bindShare(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot();
   checkBluetooth(); adaptPlatform(); setConn('', 'Non connecté');
-  fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday(); showView(viewOf(location.hash), true, subOf(location.hash));   // l'onglet de l'adresse (actualisation), sinon Parcours
+  fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday(); parkViews(); showView(viewOf(location.hash), true, subOf(location.hash));   // l'onglet de l'adresse (actualisation), sinon Parcours
   navigator.storage?.persist?.();
   if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(e => log('Mode hors ligne indisponible :', e.message)); reloadOnUpdate(); }
   recover();

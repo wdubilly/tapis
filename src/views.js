@@ -1,5 +1,5 @@
 // Chargement des écrans (fichiers HTML du dossier views).
-import { $ } from './dom.js';
+import { $, parked } from './dom.js';
 
 const VIEWS = ['run', 'prog', 'media', 'hist', 'dev', 'reg'];
 export async function loadViews() {
@@ -9,3 +9,7 @@ export async function loadViews() {
     $('v-' + v).innerHTML = await res.text();
   }));
 }
+// Écrans non affichés retirés de la page (moins d'éléments à afficher et à mesurer), une fois tout branché ;
+// chacun y revient à sa première ouverture et y reste (une vidéo ou une musique retirée de la page s'arrêterait).
+export function parkViews() { for (const v of VIEWS) { const s = $('v-' + v); parked.add(s); s.remove(); } }
+export function unparkView(v) { const s = $('v-' + v); if (parked.delete(s)) document.querySelector('main').append(s); }

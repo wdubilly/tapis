@@ -52,7 +52,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 |---|---|
 | `entry` | point d'entrée : lance `start()` |
 | `main` | `boot()` : ordre de démarrage, service worker |
-| `views` | charge les cinq écrans `views/*.html` |
+| `views` | charge les six écrans `views/*.html` ; une fois tout branché, les garde hors de la page jusqu'à leur première ouverture (page plus légère : EcoIndex A), puis les y laisse |
 | `nav` | changement d'écran, onglets du bas et bouton ⚙ des réglages |
 | `router` | l'onglet dans l'adresse (`#seance`, `#parcours`, `#medias`, `#historique`, `#tapis`, `#reglages`), et l'éditeur ouvert (`#parcours/modifier/<id>`) : Précédent / Suivant, actualisation |
 | `countdown` | compte à rebours 3, 2, 1 avant le départ (réglable, annulable) |
@@ -112,5 +112,5 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `themes` | thèmes graphiques |
 | `dialog` | boîte de dialogue `ask()` |
 | `log` | journal Bluetooth |
-| `dom` | raccourci `$` |
+| `dom` | raccourci `$`, qui trouve aussi les éléments des écrans pas encore ouverts |
 | `format` | formats, échappement, utilitaires |
