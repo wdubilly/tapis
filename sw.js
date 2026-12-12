@@ -1,7 +1,7 @@
 // Mode hors ligne : l'appli est servie depuis le cache si le réseau manque.
 // Pages de l'appli : réseau d'abord, toujours revalidé (jamais de mélange ancien/nouveau avec le cache HTTP), cache en secours.
 // Polices Google : cache d'abord. YouTube et le reste : jamais mis en cache.
-const C = 'tapis-v19';
+const C = 'tapis-v20';
 const SHELL = [
   './',
   './index.html',
@@ -23,6 +23,7 @@ const SHELL = [
   './src/backup.js',
   './src/bind-device.js',
   './src/bind-editor.js',
+  './src/bind-gpx.js',
   './src/bind-media.js',
   './src/bind-profile.js',
   './src/bind-run.js',

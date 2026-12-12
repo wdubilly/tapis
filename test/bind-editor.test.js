@@ -54,3 +54,10 @@ test('supprimer : refus, suppression, dernier parcours remplacé par les parcour
   const e = await init(); ctx.progs.push({...mkProg(), id: 'u'}); edit(e); let p = e.el('pdel').onclick(); await flush(); e.el('dlgno').onclick(); await p; assert.equal(ctx.progs.length, 2);
   p = e.el('pdel').onclick(); await flush(); e.el('dlgok').onclick(); await p; assert.deepEqual(ctx.progs.map(x => x.id), ['u']); ctx.edit = {...ctx.progs[0]}; p = e.el('pdel').onclick(); await flush(); e.el('dlgok').onclick(); await p; assert.ok(ctx.progs.length >= 6); done();
 });
+test('Mes parcours : un parcours importé se supprime depuis la liste (après confirmation), avec son endroit de reprise', async () => {
+  const e = await init(); const g = {...mkProg(), id: 'g', name: 'Rando', route: [[45, 6], [45.01, 6]]}; ctx.progs.unshift(g);
+  e.storage.setItem('tapis.reprise.v1', JSON.stringify({g: 400, t: 90})); const del = {target: {closest: () => ({dataset: {d: 'g'}})}};
+  e.el('plist').onclick(del); await flush(); assert.match(e.el('dlgt').textContent, /Supprimer « Rando » \?/); e.el('dlgno').onclick(); await flush(); assert.equal(ctx.progs.length, 2);
+  e.el('plist').onclick(del); await flush(); e.el('dlgok').onclick(); await flush(); assert.deepEqual(ctx.progs.map(x => x.id), ['t']);
+  assert.deepEqual(JSON.parse(e.storage.getItem('tapis.reprise.v1')), {t: 90}); assert.doesNotMatch(e.storage.getItem('tapis.programs.v1'), /Rando/); done();
+});

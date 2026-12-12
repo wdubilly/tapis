@@ -1,0 +1,48 @@
+// Import GPX (fichier ou parcours d'exemple) : le parcours est gardé dans « Mes parcours » dès qu'il est lu ;
+// la fiche d'import (nom, vitesse, durée max) met ensuite à jour ce même parcours.
+import { ask } from './dialog.js';
+import { fillSelect } from './display.js';
+import { $ } from './dom.js';
+import { openEdit, renderList } from './editor.js';
+import { hm, n1, nf } from './format.js';
+import { gpxProg, loadGpx } from './gpx.js';
+import { Pv } from './mapview.js';
+import { showView } from './nav.js';
+import { run } from './runstate.js';
+import { ctx, saveProgs } from './store.js';
+
+const speed = () => Math.min(8, Math.max(2, +$('xspd').value || 4.5));
+const oops = err => ask('Import impossible : ' + err.message + '.', 'OK', null);
+export const gpxEst = () => { if (!ctx.gpxCur) return; const sp = speed();
+  $('gpxinfo').textContent = n1(ctx.gpxCur.dist / 1000) + ' km · D+ ' + nf(ctx.gpxCur.dp) + ' m · environ ' + hm(ctx.gpxCur.dist / (sp / 3.6) * 1.08) + ' à ' + n1(sp) + ' km/h sur le tapis.'; };
+// crée ou met à jour le parcours gardé (même id : pas de doublon), en tête de « Mes parcours »
+export function gpxKeep() {
+  const g = ctx.gpxCur, p = {...gpxProg(g, speed(), Math.max(0, +$('xmax').value || 0), $('xname').value.trim()), id:g.id, src:g.src}, k = ctx.progs.findIndex(x => x.id === p.id);
+  if (k >= 0) ctx.progs[k] = p; else ctx.progs.unshift(p);
+  saveProgs(); fillSelect(); renderList(); return p;
+}
+// un GPX sans altitudes attend le relief en ligne : la fiche s'ouvre tout de suite, boutons grisés pendant la recherche
+async function importGpx(read, src) {
+  ctx.gpxCur = null; Pv.hide(); $('xgo').disabled = $('xrun').disabled = true; $('gpxinfo').textContent = 'Lecture du tracé et du relief…'; $('pgpx').hidden = false; $('pgen').hidden = true;
+  try { const g = await loadGpx(await read());
+    // un fichier déjà importé (même nom de fichier) met à jour son parcours au lieu d'en ajouter un second
+    ctx.gpxCur = Object.assign(g, {src, id:ctx.progs.find(x => x.route && x.src === src)?.id || 'p' + Date.now()});
+    $('xname').value = (g.name || src.replace(/\.[^.]+$/, '')).slice(0, 60); gpxKeep(); }
+  catch (err) { ctx.gpxCur = null; $('pgpx').hidden = true; oops(err); return; }
+  finally { $('xgo').disabled = $('xrun').disabled = false; }
+  gpxEst(); Pv.show(ctx.gpxCur.track); $('pgpx').scrollIntoView({block:'nearest'});
+}
+const close = () => { $('pgpx').hidden = true; Pv.hide(); };
+export function bindGpx() {
+  $('tgpx').onclick = () => $('gpxf').click();   // tuile « Randonnée sur carte » : choix du fichier GPX
+  $('gpxf').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) return importGpx(() => f.text(), f.name); };
+  // parcours d'exemple livrés avec l'appli (dossier gpx/), ouverts comme un fichier importé
+  $('samples').onclick = e => { const b = e.target.closest('button[data-gx]'); if (!b) return;
+    return importGpx(async () => { const r = await fetch('gpx/' + encodeURIComponent(b.dataset.gx)); if (!r.ok) throw new Error('parcours d\'exemple introuvable'); return r.text(); }, b.dataset.gx); };
+  $('xspd').oninput = gpxEst;
+  // réglage modifié : le parcours gardé est recalculé
+  $('xspd').onchange = $('xmax').onchange = $('xname').onchange = () => { if (!ctx.gpxCur) return; try { gpxKeep(); } catch (err) { oops(err); } };
+  $('xno').onclick = close;
+  $('xgo').onclick = () => { if (!ctx.gpxCur) return; const p = ctx.progs.find(x => x.id === ctx.gpxCur.id); close(); openEdit(p); };
+  $('xrun').onclick = () => { if (!ctx.gpxCur || run.on) return; $('psel').value = ctx.gpxCur.id; close(); $('psel').onchange(); showView('run'); };
+}

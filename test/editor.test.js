@@ -33,3 +33,7 @@ test('renderList : badge « Carte » sur les parcours importés d\'un GPX', asyn
   const e = await setup(); ctx.progs = [mkProg(), {...mkProg(), id: 'g', route: [[45, 6], [45.01, 6]]}]; renderList();
   assert.equal(e.el('plist').innerHTML.match(/class="badge">Carte</g).length, 1); done();
 });
+test('renderList : « Supprimer » à la place de « Copier » pour un parcours importé d\'un GPX', async () => {
+  const e = await setup(); ctx.progs = [mkProg(), {...mkProg(), id: 'g', route: [[45, 6], [45.01, 6]]}]; renderList(); const h = e.el('plist').innerHTML;
+  assert.match(h, /data-d="g">Supprimer/); assert.doesNotMatch(h, /data-c="g"/); assert.match(h, /data-c="t">Copier/); done();
+});
