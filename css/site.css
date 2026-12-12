@@ -1,11 +1,14 @@
 /* Page de présentation (decouvrir.html) : statique, sans JavaScript, mêmes couleurs que l'appli */
-:root{--bg:#0b0f14;--card:#141b24;--line:#232d3a;--ink:#e8edf3;--mute:#9aa7b6;--acc:#b6ff3b;--on:#0b0f14;--gold:#ffd23f}
+:root{--bg:#0b0f14;--card:#141b24;--line:#232d3a;--ink:#e8edf3;--mute:#9aa7b6;--acc:#b6ff3b;--on:#0b0f14;--gold:#ffd23f;--top:#0b0f14e6;--shade:#0008}
+/* ambiance choisie dans l'appli (Réglages > Apparence), lue au chargement de la page */
+:root[data-ui=energique]{color-scheme:light;--bg:#fff6ec;--card:#fff;--line:#e9e2ff;--ink:#1b1340;--mute:#625b8a;--acc:#ff5a36;--on:#fff;--gold:#c8401f;--top:#fff6ece6;--shade:#1b134022}
+:root[data-ui=nature]{color-scheme:light;--bg:#f4efe2;--card:#fff;--line:#ddd5c0;--ink:#1f3d2f;--mute:#5a6859;--acc:#2f6b4f;--on:#fff;--gold:#2f6b4f;--top:#f4efe2e6;--shade:#1f3d2f22}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--gold)}
 img{max-width:100%;height:auto;display:block}
-.top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:#0b0f14e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:var(--top);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:20px;text-decoration:none}
 .brand img{border-radius:8px}
 main{max-width:1040px;margin:0 auto;padding:0 20px}
@@ -21,7 +24,7 @@ h3{font-size:18px;margin:22px 0 6px;color:var(--gold)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 34px}
 .cta span{color:var(--mute);font-size:15px}
 .shot{margin:0}
-.shot img{border-radius:18px;border:1px solid var(--line);box-shadow:0 20px 50px #0008}
+.shot img{border-radius:18px;border:1px solid var(--line);box-shadow:0 20px 50px var(--shade)}
 .shot.wide img{width:100%}
 figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
