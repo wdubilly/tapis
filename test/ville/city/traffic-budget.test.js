@@ -3,7 +3,9 @@ import { InstancedMesh, Mesh } from "three";
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { settingsOf, sceneOptionsOf } from "../../../ville/js/render/profiles.js";
 import { withCanvasContext } from "../doubles/canvas-double.js";
-import { cityFor } from "../../../ville/js/city/cities.js";
+import { cityFor, CATALOG, loadCity } from "../../../ville/js/city/cities.js";
+// les villes sont chargées à la demande : toutes ici, avant les tests
+await Promise.all(CATALOG.map((e) => loadCity(e.itinerary)));
 import { createSouqScene } from "../../../ville/js/city/souq.js";
 import { MAX_TRAFFIC_MODELS } from "../../../ville/js/city/traffic-pack.js";
 // Les budgets de rendu provisoires d'APP-006 : 150 appels de rendu et 500 000 triangles par image.

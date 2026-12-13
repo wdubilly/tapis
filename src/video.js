@@ -5,6 +5,7 @@ import { esc, fmt, n0, n1, nf } from './format.js';
 import { t as tr } from './i18n.js';   // t est déjà le temps écoulé dans hud()
 import { sU, spd } from './units.js';
 import { heart, live } from './live.js';
+import { Ct } from './cityview.js';
 import { Mp } from './mapview.js';
 import { DB } from './mediadb.js';
 import { run, stepEnd } from './runstate.js';
@@ -14,8 +15,8 @@ export const Vd = {
   cur:null, yt:null, url:null, level:1, goal:1, fade:null, saved:0,
   load(p) {
     const m = ctx.media.find(x => x.id === p?.video) || null;
-    Mp.load(m ? null : p);   // pas de vidéo mais un tracé : la carte en relief prend la place de l'illustration
-    $('vwrap').hidden = !m && !Mp.p; $('scnWrap').hidden = !$('vwrap').hidden;
+    Mp.load(m ? null : p); Ct.load(m ? null : p);   // pas de vidéo mais un tracé ou une ville : carte ou ville 3D à la place de l'illustration
+    $('vwrap').hidden = !m && !Mp.p && !Ct.p; $('scnWrap').hidden = !$('vwrap').hidden;
     if (m === this.cur) return;
     this.cur = m; this.saved = 0; $('vmsg').hidden = true;
     $('vid').hidden = m?.type !== 'video'; $('ytbox').hidden = m?.type !== 'yt';
@@ -64,7 +65,7 @@ export const Vd = {
   // Mode plein écran : la vidéo (ou la carte) prend tout l'écran, les infos et commandes se superposent.
   // C'est la page entière qui passe en plein écran : le lecteur de musique et sa liste restent visibles par-dessus.
   theater(on) {
-    const w = $('vwrap'); if (on && !this.cur && !Mp.p) return;
+    const w = $('vwrap'); if (on && !this.cur && !Mp.p && !Ct.p) return;
     w.classList.toggle('theater', on); w.classList.remove('idle');
     if (on) { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); } else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   },
@@ -81,7 +82,7 @@ export const Vd = {
   unmute() { $('vid').muted = false; this.yt?.unMute?.(); this.yt?.setVolume?.(Math.round(this.level * 100)); },
   muted() { return this.cur.type === 'yt' ? !!this.yt?.isMuted?.() : $('vid').muted; },
   hud(p, t, tot, k) {
-    if (!this.cur && !Mp.p) return;
+    if (!this.cur && !Mp.p && !Ct.p) return;
     $('vsnd').hidden = !(run.on && this.cur && this.muted());
     const sp = live.speed ?? (run.on ? run.s : 0), inc = live.incline ?? (run.on ? run.i : 0), hb = heart(), st = run.on ? p.steps[k] : null;
     $('hud').innerHTML = (st ? '<div class="x"><b>' + fmt(stepEnd(p, k) - t) + '</b><span>' + tr('étape {k}/{n}', {k: k + 1, n: p.steps.length}) + '</span></div>' : '') +

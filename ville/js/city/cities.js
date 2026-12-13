@@ -1,7 +1,6 @@
-// Les villes que le casque sait afficher, lues dans le catalogue `app/data/villes.json` (seule source, APP-003) : chacune est un
-// extrait OpenStreetMap et une boucle versionnés dans app/data/ (APP-002). Aucun import écrit par ville : la commande
-// `npm run city` en ajoute une, elle apparaît. Les fichiers sont chargés à l'évaluation du module (await de tête), car les tests
-// tournent sans la transformation de Vite : pas d'`import.meta.glob`.
+// Les villes connues, lues dans le catalogue `ville/data/villes.json` (seule source, APP-003) : chacune est un extrait
+// OpenStreetMap et une boucle (APP-002) dans ville/data/. Aucun import écrit par ville : la commande du générateur en ajoute une,
+// elle apparaît. Sur téléphone, seule la ville choisie est chargée (`loadCity`), pas tout le catalogue.
 import catalog from "../../data/villes.json" with { type: "json" };
 import { paletteOf } from "./region-palette.js";
 import { loadSouq } from "./souq-data.js";
@@ -16,11 +15,22 @@ async function read(entry) {
     const start = loop.default.geometry.coordinates[0];
     return () => loadSouq(extract.default, loop.default, paletteOf([start[0], start[1]]));
 }
-const CITIES = new Map(await Promise.all(CATALOG.map(async (entry) => [entry.itinerary, await read(entry)])));
-/** La ville et la boucle de l'itinéraire ; un identifiant sans ville dans le catalogue est une erreur, pas un repli muet (QUA-002). */
+const CITIES = new Map();
+const unknown = (id) => new Error(`Itinéraire « ${id} » : aucune ville dans le dépôt.`);
+/** Charge l'extrait et la boucle d'une ville (une seule fois), puis la rend comme `cityFor`. */
+export async function loadCity(itineraryId) {
+    if (!CITIES.has(itineraryId)) {
+        const entry = CATALOG.find((e) => e.itinerary === itineraryId);
+        if (!entry)
+            throw unknown(itineraryId);
+        CITIES.set(itineraryId, await read(entry));
+    }
+    return cityFor(itineraryId);
+}
+/** La ville et la boucle d'un itinéraire déjà chargé ; un identifiant inconnu ou pas chargé est une erreur, pas un repli muet (QUA-002). */
 export function cityFor(itineraryId) {
     const load = CITIES.get(itineraryId);
     if (!load)
-        throw new Error(`Itinéraire « ${itineraryId} » : aucune ville dans le dépôt.`);
+        throw CATALOG.some((e) => e.itinerary === itineraryId) ? new Error(`Ville « ${itineraryId} » pas encore chargée (loadCity).`) : unknown(itineraryId);
     return load();
 }

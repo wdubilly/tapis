@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setup, done, flush } from './helpers/setup.js';
+import { mkProg } from './helpers/prog.js';
+import { bindEditor } from '../src/bind-editor.js';
+import { renderList } from '../src/editor.js';
+import { run } from '../src/runstate.js';
+import { ctx } from '../src/store.js';
+import { VILLES, villeProg } from '../src/villes.js';
+
+let psel = 0;
+const init = async () => { const e = await setup(); bindEditor(); ctx.progs = [mkProg()]; psel = 0; e.el('psel').onchange = () => { psel++; }; return e; };
+const btn = city => ({target: {closest: s => s === 'button[data-city]' && city ? {dataset: {city}} : null}});
+
+test('villes en 3D sous « Mes parcours » : une carte par ville du moteur (ville/data/villes.json), avec la longueur de sa boucle', async () => {
+  const e = await init(); renderList(); const h = e.el('pvils').innerHTML;
+  assert.equal(h.match(/class="card pitem"/g).length, VILLES().length);
+  assert.match(h, /<b>Doha, souk Waqif<\/b><span>Ville en 3D · boucle de 1,5 km<\/span>/); assert.match(h, /data-city="rome">Choisir/);
+  const known = new Set(Object.values((await import('../ville/data/villes.json', {with: {type: 'json'}})).default).map(v => v.itinerary));
+  for (const [id] of VILLES()) assert.ok(known.has(id), id);
+  done();
+});
+test('choisir une ville : son parcours plat (créé une seule fois, supprimable) est choisi pour la séance', async () => {
+  const e = await init(); assert.equal(e.el('pvils').onclick(btn(null)), undefined);
+  run.on = true; e.el('pvils').onclick(btn('doha-souq-waqif')); assert.equal(ctx.progs.length, 1); run.on = false;
+  e.el('plib').hidden = false; e.el('pvils').onclick(btn('doha-souq-waqif')); await flush();
+  const p = ctx.progs[0]; assert.equal(p.city, 'doha-souq-waqif'); assert.equal(p.name, 'Doha, souk Waqif'); assert.equal(p.theme, 'ville');
+  assert.deepEqual(p.steps.map(s => [s.d, s.s, s.i]), [[300, 3.5, 0], [1500, 4.5, 0], [300, 3.5, 0]]);
+  assert.equal(e.el('plib').hidden, true); assert.equal(e.el('psel').value, p.id); assert.equal(psel, 1); assert.equal(e.el('v-run').hidden, false);
+  assert.match(e.el('psel').innerHTML, /Doha, souk Waqif/); assert.match(e.storage.getItem('tapis.programs.v1'), /"city":"doha-souq-waqif"/);
+  assert.match(e.el('plist').innerHTML, new RegExp('data-d="' + p.id + '">Supprimer'));
+  p.steps[1].d = 600; assert.equal(villeProg('doha-souq-waqif'), p); assert.equal(ctx.progs.length, 2); assert.equal(p.steps[1].d, 600);
+  done();
+});
+test('tuile « Ville en 3D » : la liste des parcours, à la rubrique des villes', async () => {
+  const e = await init(); e.el('pvil').onclick();
+  assert.equal(e.el('plib').hidden, false); assert.deepEqual(e.el('pvilx').calls.at(-1), ['scrollIntoView', {block: 'start'}]); done();
+});

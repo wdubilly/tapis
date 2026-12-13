@@ -1,6 +1,6 @@
-// Les textures KTX2 (Basis) des matériaux locaux : le transcodeur WebAssembly de three.js est servi avec la page (`vite.config.ts`,
-// dossier `basis/`), jamais par un réseau pendant la marche. Le chargeur choisit au démarrage le format que le GPU lit (ASTC sur
-// Quest 3) : la texture reste compressée en mémoire graphique (APP-012). Les JPEG gardent le chemin `documentTexture`.
+// Les textures KTX2 (Basis) des matériaux locaux : le transcodeur WebAssembly de three.js est servi avec la page (dossier
+// ville/basis/), jamais par un réseau pendant la marche. Le chargeur choisit au démarrage le format que le GPU lit (ASTC sur
+// téléphone) : la texture reste compressée en mémoire graphique (APP-012). Les JPEG gardent le chemin `documentTexture`.
 import { CompressedTexture, RGBA_ASTC_4x4_Format } from "three";
 import { KTX2Loader } from "three/examples/jsm/loaders/KTX2Loader.js";
 import { KTX2, documentTexture } from "./material-library.js";

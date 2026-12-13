@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setup, done, flush } from './helpers/setup.js';
+import { Ct } from '../src/cityview.js';
+import { Vd } from '../src/video.js';
+import { live } from '../src/live.js';
+import { run } from '../src/runstate.js';
+import { ctx } from '../src/store.js';
+import { FTMS } from '../src/ftms.js';
+import { ui } from '../src/display.js';
+
+// faux moteur 3D : enregistre les villes ouvertes, les distances et les arrêts
+const realOpen = Ct.open;
+const opened = [];
+const walker = city => { const w = {city, at: [], stopped: 0, walk: d => w.at.push(d), stop: () => { w.stopped++; }}; opened.push(w); return w; };
+const engine = {startWalk: async (box, city) => walker(city)};
+const prog = (o = {}) => ({id: 'v1', name: 'Souk', theme: 'ville', city: 'doha-souq-waqif', steps: [{d: 300, s: 3.5, i: 0, say: ''}, {d: 600, s: 4.5, i: 0, say: ''}], ...o});
+const init = async () => { const e = await setup(); opened.length = 0; Object.assign(Ct, {p: null, walk: null, open: async () => engine}); return e; };
+
+test('parcours de ville : la ville 3D prend le cadre de la séance, puis avance de la distance marchée', async () => {
+  const e = await init(); Vd.load(prog());
+  assert.equal(e.el('citybox').hidden, false); assert.equal(e.el('vwrap').hidden, false); assert.equal(e.el('scnWrap').hidden, true);
+  assert.equal(e.el('citymsg').hidden, false); assert.equal(e.el('citymsg').textContent, 'Chargement de la ville…');
+  Ct.sync(.5); await flush(); await flush();
+  assert.equal(opened.length, 1); assert.equal(opened[0].city, 'doha-souq-waqif'); assert.equal(e.el('citymsg').hidden, true);
+  Ct.sync(.25); assert.deepEqual(opened[0].at, [250]);
+  Vd.load(prog({id: 'copie'})); assert.equal(opened.length, 1);   // même ville (la séance travaille sur une copie) : rien n'est rechargé
+  Vd.load(prog({city: 'rome'})); await flush(); await flush(); assert.equal(opened[0].stopped, 1); assert.equal(opened[1].city, 'rome');
+  Vd.load({id: 'x', name: 'Plat', steps: [{d: 60, s: 4, i: 0}]}); assert.equal(opened[1].stopped, 1); assert.equal(Ct.p, null);
+  assert.equal(e.el('citybox').hidden, true); assert.equal(e.el('vwrap').hidden, true); done();
+});
+test('ville changée pendant le chargement : la ville arrivée trop tard est arrêtée aussitôt', async () => {
+  await init(); Ct.load(prog()); Ct.load(null); await flush(); await flush();
+  assert.equal(opened[0].stopped, 1); assert.equal(Ct.walk, null); done();
+});
+test('moteur 3D introuvable (hors ligne, WebGL absent) : retour à l\'illustration, sauf si autre chose occupe le cadre', async () => {
+  const e = await init(); Ct.open = async () => { throw new Error('hors ligne'); };
+  e.el('vid').hidden = e.el('ytbox').hidden = e.el('mapbox').hidden = true; Vd.load(prog()); await flush(); await flush();
+  assert.equal(Ct.p, null); assert.equal(e.el('citybox').hidden, true); assert.equal(e.el('vwrap').hidden, true); assert.equal(e.el('scnWrap').hidden, false);
+  e.el('vwrap').hidden = false; e.el('mapbox').hidden = false; Ct.fail(); assert.equal(e.el('vwrap').hidden, false);
+  Ct.load(prog()); Ct.load(null); await flush(); await flush(); assert.equal(e.el('vwrap').hidden, false); done();   // échec d'une ville déjà quittée : ignoré
+});
+test('affichage de la séance : la ville suit la distance du tapis (FTMS) ou celle calculée', async () => {
+  const e = await init(); ctx.progs = [prog()]; e.el('psel').value = 'v1'; Ct.load(prog()); await flush(); await flush();
+  run.dist = .3; ui(); assert.equal(opened[0].at.at(-1), 300);
+  ctx.dev = FTMS; live.dist = 1.2; run.on = true; ui(); assert.equal(opened[0].at.at(-1), 1200);
+  run.on = false; ctx.dev = null; live.dist = null; run.dist = 0; done();
+});
+test('le vrai moteur 3D (ville/js/walk.js) se charge à la demande et ouvre une ville', async () => {
+  assert.equal(typeof (await realOpen()).startWalk, 'function');
+});

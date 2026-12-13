@@ -46,4 +46,6 @@ export const EN_VIEWS2 = {
   'Garde toujours la clé de sécurité du tapis attachée. Le bouton Stop de l\'appli ne remplace pas l\'arrêt d\'urgence physique.':
     'Always keep the treadmill safety key attached. The app Stop button does not replace the physical emergency stop.',
   'Démarrer': 'Start',
+  'Ville en 3D': 'City in 3D', 'Une vraie ville en 3D : elle avance au rythme du tapis.': 'A real city in 3D: it moves at the treadmill\'s pace.',
+  'Promenades en ville 3D': '3D city walks', '© OpenStreetMap': '© OpenStreetMap',
 };

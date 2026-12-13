@@ -7,6 +7,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['1.3.0', ['Nouveau : marche dans une vraie ville en 3D (Doha, Pune, Rome). Elle avance au rythme du tapis ; glisse le doigt pour regarder autour, double appui pour revenir droit devant. Tuile « Ville en 3D ».']],
   ['1.2.3', ['Les randonnées sur carte ont leur aperçu : tracé, dénivelé, distance, durée. Aussi celles que tu importes. Pour les exemples, « Choisir » lance la randonnée, « Voir la carte » ouvre sa fiche.']],
   ['1.2.2', ['« Lancer un parcours » propose aussi les randonnées sur carte d\'exemple que tu n\'as pas encore essayées.']],
   ['1.2.1', ['En plein écran (vidéo ou carte), le lecteur de musique et sa liste de lecture restent visibles.']],

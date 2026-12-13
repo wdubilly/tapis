@@ -10,6 +10,7 @@ import { total } from './program.js';
 import { curProg, elapsed, run, stepEnd } from './runstate.js';
 import { caption, scene } from './scene.js';
 import { ctx, load } from './store.js';
+import { Ct } from './cityview.js';
 import { Mp } from './mapview.js';
 import { Vd } from './video.js';
 
@@ -18,7 +19,8 @@ export function ui() {
   if (!p) return;
   const tot = total(p), t = Math.min(elapsed(), tot), k = run.on ? run.idx : -1;
   $('rem').textContent = fmt(tot - t); $('ela').textContent = fmt(t);
-  $('dist').textContent = dst(ctx.dev === FTMS && live.dist != null && run.on ? live.dist : run.dist).toLocaleString(L.loc, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' ' + dU();
+  const km = ctx.dev === FTMS && live.dist != null && run.on ? live.dist : run.dist;
+  $('dist').textContent = dst(km).toLocaleString(L.loc, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' ' + dU();
   $('climb').textContent = Math.round(run.climb) + ' m';
   $('kcal').textContent = Math.round(run.kcal);
   $('steps').textContent = nf(run.steps || 0);
@@ -32,7 +34,7 @@ export function ui() {
   $('spdT').textContent = run.on ? tr('cible {v}', {v: n1(spd(run.s)) + ' ' + sU()}) : tr('cible –');
   $('incT').textContent = run.on ? tr('cible {v}', {v: n0(run.i) + ' %'}) : tr('cible –');
   if (!$('v-run').hidden) { scene($('scn'), p, run.on || run.acc ? t : null); caption($('scap'), p); }
-  Vd.hud(p, t, tot, k); Mp.sync(p, run.on || run.acc ? t : null);
+  Vd.hud(p, t, tot, k); Mp.sync(p, run.on || run.acc ? t : null); Ct.sync(km);
   if (run.on) {
     // la jauge montre déjà l'étape : ici seulement la pause et le commentaire du coach
     const st = p.steps[k], key = k + ':' + run.paused;

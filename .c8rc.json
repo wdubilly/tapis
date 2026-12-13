@@ -12,7 +12,8 @@
   ],
   "exclude": [
     "test/**",
-    "tools/**"
+    "tools/**",
+    "ville/js/walk.js"
   ],
   "reporter": [
     "text-summary",

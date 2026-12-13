@@ -1,7 +1,7 @@
 // Mode hors ligne : l'appli est servie depuis le cache si le réseau manque.
 // Pages de l'appli : réseau d'abord, toujours revalidé (jamais de mélange ancien/nouveau avec le cache HTTP), cache en secours.
 // Polices Google : cache d'abord. YouTube et le reste : jamais mis en cache.
-const C = 'tapis-v1.2.3';   // = APP_V de src/config.js (vérifié par un test)
+const C = 'tapis-v1.3.0';   // = APP_V de src/config.js (vérifié par un test)
 const SHELL = [
   './',
   './index.html',
@@ -36,6 +36,7 @@ const SHELL = [
   './src/bind-run.js',
   './src/bind-voice.js',
   './src/bpm.js',
+  './src/cityview.js',
   './src/config.js',
   './src/connection.js',
   './src/control.js',
@@ -102,6 +103,7 @@ const SHELL = [
   './src/update.js',
   './src/video.js',
   './src/views.js',
+  './src/villes.js',
   './src/voice.js',
   './src/welcome.js',
   './src/who.js',

@@ -1,6 +1,8 @@
 import { readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "../../helpers/vitest.js";
-import { cityFor } from "../../../ville/js/city/cities.js";
+import { cityFor, CATALOG, loadCity } from "../../../ville/js/city/cities.js";
+// les villes sont chargées à la demande : toutes ici, avant les tests
+await Promise.all(CATALOG.map((e) => loadCity(e.itinerary)));
 import { buildBuildingsGeometry } from "../../../ville/js/city/buildings.js";
 import { SHOP_KINDS, regionOf } from "../../../ville/js/city/facade-family.js";
 import { palettesOf } from "../../../ville/js/city/facade-palettes.js";

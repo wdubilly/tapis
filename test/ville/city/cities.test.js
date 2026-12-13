@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "../../helpers/vitest.js";
-import { cityFor } from "../../../ville/js/city/cities.js";
+import { cityFor, CATALOG, loadCity } from "../../../ville/js/city/cities.js";
+// les villes sont chargées à la demande : toutes ici, avant les tests
+await Promise.all(CATALOG.map((e) => loadCity(e.itinerary)));
 import { OSM_ATTRIBUTION } from "../../../ville/js/city/licence.js";
 const read = (name) => JSON.parse(readFileSync(new URL(`../../../ville/data/${name}`, import.meta.url), "utf8"));
 const extractFile = read("pune-vieille-ville.json");
@@ -80,5 +82,12 @@ describe("villes des itinéraires", () => {
     });
     it("QUA-002: un itinéraire sans ville dans le dépôt est une erreur dite, pas un repli muet", () => {
         expect(() => cityFor("inconnu")).toThrow("aucune ville dans le dépôt");
+    });
+    it("charge une ville à la demande, une seule fois ; une ville connue mais pas chargée est signalée", async () => {
+        const fresh = await import("../../../ville/js/city/cities.js?frais");
+        expect(() => fresh.cityFor("pune-fc-road")).toThrow("pas encore chargée");
+        await expect(fresh.loadCity("inconnu")).rejects.toThrow("aucune ville dans le dépôt");
+        expect((await fresh.loadCity("pune-fc-road")).buildings.length).toBeGreaterThan(0);
+        expect(fresh.cityFor("pune-fc-road").buildings.length).toBe((await fresh.loadCity("pune-fc-road")).buildings.length);
     });
 });

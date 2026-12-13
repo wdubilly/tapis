@@ -5,6 +5,7 @@ import { t } from './i18n.js';
 import { leaveSub, toUrl } from './router.js';
 import { info } from './program.js';
 import { mapScene, renderSamples } from './samples.js';
+import { renderVilles } from './villes.js';
 import { profD, stepsEl, traceD } from './shape.js';
 import { caption, scene } from './scene.js';
 import { ctx, set } from './store.js';
@@ -17,8 +18,8 @@ export function renderList() {
   const n = ctx.progs.length; $('plibn').textContent = t(n === 1 ? '1 parcours enregistré : randonnées sur carte, séances générées et les tiens.' : '{n} parcours enregistrés : randonnées sur carte, séances générées et les tiens.', {n});
   $('plist').innerHTML = ctx.progs.map(p => '<div class="card pitem">' + (p.route ? mapScene(esc(p.name), esc(info(p)), [traceD(p.route), profD(stepsEl(p))])
       : '<div class="scene sm"><svg data-p="' + esc(p.id) + '" aria-hidden="true"></svg><div class="cap"></div></div>') +
-    '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">' + t('Choisir') + '</button><button data-e="' + esc(p.id) + '">' + t('Modifier') + '</button>' + (p.route ? '<button data-d="' + esc(p.id) + '">' + t('Supprimer') + '</button>' : '') + '</div></div>').join('');
-  drawList(); renderSamples();
+    '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">' + t('Choisir') + '</button><button data-e="' + esc(p.id) + '">' + t('Modifier') + '</button>' + (p.route || p.city ? '<button data-d="' + esc(p.id) + '">' + t('Supprimer') + '</button>' : '') + '</div></div>').join('');
+  drawList(); renderSamples(); renderVilles();
 }
 export function drawList() {
   for (const svg of $('plist').querySelectorAll('svg[data-p]')) { const p = ctx.progs.find(x => x.id === svg.dataset.p); if (!p) continue;

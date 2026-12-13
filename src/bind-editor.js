@@ -19,6 +19,7 @@ import { run } from './runstate.js';
 import { ctx, savePlan, saveProgs } from './store.js';
 import { THEMES } from './themes.js';
 import { toKmh } from './units.js';
+import { villeProg } from './villes.js';
 
 // supprime un parcours (avec son endroit de reprise) ; liste vide : les parcours fournis reviennent
 async function delProg(p) {
@@ -63,6 +64,10 @@ export function bindEditor() {
   $('gno').onclick = () => $('pgen').hidden = true;
   // tuile « Lancer un parcours » : la liste, avec sa propre adresse (le retour arrière du téléphone revient aux tuiles)
   $('plibt').onclick = () => { toUrl('prog', false, LIB); showLib(true); scrollTo(0, 0); };
+  // tuile « Ville en 3D » : la liste, à la rubrique des villes ; une ville choisie crée son parcours (une fois) et ouvre la séance
+  $('pvil').onclick = () => { $('plibt').onclick(); $('pvilx').scrollIntoView({block:'start'}); };
+  $('pvils').onclick = e => { const b = e.target.closest('button[data-city]'); if (!b || run.on) return; const p = villeProg(b.dataset.city);
+    renderList(); showLib(false); leaveSub('prog', () => { $('psel').value = p.id; $('psel').onchange(); showView('run'); }); };
   $('plibback').onclick = () => { showLib(false); leaveSub('prog'); };
   $('tplan').onclick = () => { $('plan').hidden = false; $('plan').scrollIntoView({block:'nearest'}); };
   $('ggo').onclick = () => { const m = Math.min(180, Math.max(10, Math.round(+$('gmin').value || 40))); $('pgen').hidden = true;
