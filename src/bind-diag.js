@@ -11,7 +11,7 @@ import { ctx, saveSet, set } from './store.js';
 export function bindDiag() {
   $('bdiag').onclick = () => runDiag();
   $('bdiagsend').onclick = () => sendDiag();
-  // envoi automatique du rapport anonyme d'un nouveau tapis : actif sauf si décoché
+  // envoi automatique du rapport réduit d'un nouveau tapis : actif sauf si décoché
   $('ldiagauto').checked = set.diagauto !== false; $('ldiagauto').onchange = e => { set.diagauto = e.target.checked; saveSet(); };
 }
 /** Le diagnostic : connexion d'abord si aucun tapis n'est relié (choix de l'appareil, comme l'onglet Tapis), puis le bilan. */
@@ -31,7 +31,7 @@ export function showResult(c) {
   $('diagtech').textContent = ctx.diagReport; $('diagsent').textContent = '';
   $('diagres').hidden = false; $('bdiag').disabled = false; $('diagst').textContent = '';
 }
-/** L'envoi du rapport au formulaire Netlify ; l'e-mail n'y est que s'il a été saisi. Un rapport anonyme passé en argument part sans e-mail. */
+/** L'envoi du rapport au formulaire Netlify ; l'e-mail n'y est que s'il a été saisi. Un rapport réduit passé en argument part sans e-mail. */
 export async function sendDiag(post = fetch, anon) {
   const fields = {'form-name': 'diagnostic', rapport: anon || ctx.diagReport || '', email: anon ? '' : $('diagmail').value.trim()};
   $('bdiagsend').disabled = true; let ok = false;

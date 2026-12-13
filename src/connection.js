@@ -57,10 +57,10 @@ export async function firstCheck(dev, wait) {
   showResult(c);
   if (ctx.diagRun) return;   // test déjà lancé à la main : son propre bilan suffit
   const says = t(FIRST_SAYS[c.verdict], {n: dev.name || t('Tapis')}) + '\n\n';
-  // rapport anonyme (jour, navigateur, ce que sait faire le tapis) envoyé tout seul, sauf si décoché dans les réglages
+  // rapport réduit (jour, navigateur, ce que sait faire le tapis) envoyé tout seul, sauf si décoché dans les réglages
   if (set.diagauto !== false) {
     const ok = await sendDiag(undefined, report(c, new Date(), true));
-    await ask(says + t(ok ? 'Son rapport technique anonyme nous a été envoyé : merci, il aide à prendre en charge plus de tapis. (Désactivable dans Réglages › Tapis et sécurité.)' : 'Son rapport technique anonyme n\'a pas pu être envoyé (hors ligne ?).'), 'OK', '');
+    await ask(says + t(ok ? 'Son rapport technique (rien de ton profil) nous a été envoyé : merci, il aide à prendre en charge plus de tapis. (Désactivable dans Réglages › Tapis et sécurité.)' : 'Son rapport technique n\'a pas pu être envoyé (hors ligne ?).'), 'OK', '');
     return;
   }
   if (await ask(says + t('Nous envoyer son rapport technique nous aide à prendre en charge plus de tapis : version de l\'appli, navigateur et ce que sait faire le tapis, rien d\'autre.'), t('Envoyer le rapport'), t('Non merci'))) await sendDiag();

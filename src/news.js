@@ -18,7 +18,7 @@ export const NEWS = [
     'L\'onglet Tapis passe en haut de l\'écran : « Connecter le tapis » le connecte d\'un appui ; une fois connecté, la pastille affiche son nom et ouvre la page du tapis.',
     'Si le tapis est déjà connecté à un autre téléphone ou piloté par une autre appli, l\'onglet Tapis le dit.',
     'Tes tapis sont retenus (chez toi, à la salle…) : « Connecter le tapis » propose le dernier, ou « Autre tapis » pour en choisir un autre (Chrome).',
-    'À la première connexion d\'un tapis, son test de compatibilité se fait tout seul, sans le démarrer : le bilan s\'affiche aussitôt et un rapport anonyme nous aide à prendre en charge plus de tapis (désactivable).',
+    'À la première connexion d\'un tapis, son test de compatibilité se fait tout seul, sans le démarrer : le bilan s\'affiche aussitôt et un rapport technique (rien de ton profil) nous aide à prendre en charge plus de tapis (désactivable).',
     'À la connexion, Treadtrek reprend les limites de vitesse et de pente de ton tapis quand elles sont plus étroites que les siennes (jamais l\'inverse sans ton accord).']],
   ['1.2.3', ['Les randonnées sur carte ont leur aperçu : tracé, dénivelé, distance, durée. Aussi celles que tu importes. Pour les exemples, « Choisir » lance la randonnée, « Voir la carte » ouvre sa fiche.']],
   ['1.2.2', ['« Lancer un parcours » propose aussi les randonnées sur carte d\'exemple que tu n\'as pas encore essayées.']],

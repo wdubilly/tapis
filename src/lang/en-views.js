@@ -1,6 +1,6 @@
 // Anglais : textes des écrans (app.html, onglets Séance, Parcours, Médias, Tapis). Clé = texte français, espaces regroupés.
 export const EN_VIEWS = {
-  'Envoyer tout seul le rapport anonyme d\'un nouveau tapis (jour, navigateur, ce que sait faire le tapis)': 'Automatically send the anonymous report of a new treadmill (day, browser, what the treadmill can do)',
+  'Envoyer tout seul le rapport technique d\'un nouveau tapis (jour, navigateur, ce que sait faire le tapis ; rien de ton profil)': 'Automatically send the technical report of a new treadmill (day, browser, what the treadmill can do; nothing from your profile)',
   'De vraies villes en 3D : elles avancent au rythme du tapis.': 'Real 3D cities: they move at the pace of the treadmill.', 'Randonnées sur carte': 'Hikes on a map', 'De vraies randonnées : la pente du tapis suit le terrain.': 'Real hikes: the treadmill incline follows the terrain.', 'Parcours illustrés': 'Illustrated routes', 'Forêt, col, côte… et tes séances générées ou créées.': 'Forest, pass, coast… and your generated or own sessions.', '+ Importer un GPX': '+ Import a GPX', '+ Générer une séance': '+ Generate a session', '+ Créer le mien': '+ Create my own',
   'Marcher': 'Walk', '← Changer de mode': '← Change mode', '▶ Reprendre :': '▶ Resume:', '← Changer de parcours': '← Change route',
   'Options de la séance : parcours, lest, zone cardio, musique, vidéo': 'Session options: route, load, heart zone, music, video',

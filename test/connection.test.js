@@ -68,11 +68,11 @@ test('appareil au protocole inconnu : jamais retenu comme tapis connu', async ()
   const e = await setup(); const d = withBt(e, device('Autre', named('0000aaaa-0000-1000-8000-00805f9b34fb', 0xaaaa, {}))); d.id = 'q'; await connect();
   assert.equal(e.storage.getItem('tapis.known'), null); done();
 });
-test('premier contact : test de compatibilité en lecture seule, rapport anonyme envoyé tout seul (sans e-mail), bilan annoncé aussitôt', async () => {
+test('premier contact : test de compatibilité en lecture seule, rapport réduit envoyé tout seul (sans e-mail), bilan annoncé aussitôt', async () => {
   const e = await setup(); const d = withBt(e, device('KT', ftmsSvc())); d.id = 'abc'; await connect();
   e.storage.setItem('tapis.known', JSON.stringify([{id: 'abc', name: 'KT'}, {id: 'z', name: 'Autre'}]));
   let sent; globalThis.fetch = async (u, o) => { sent = o.body; return {ok: true}; }; e.el('diagmail').value = 'moi@exemple.fr';
-  let p = firstCheck(d, async () => {}); await flush(); assert.match(e.el('dlgt').textContent, /Le test de « KT » n'a reçu aucune donnée[\s\S]*anonyme nous a été envoyé/);
+  let p = firstCheck(d, async () => {}); await flush(); assert.match(e.el('dlgt').textContent, /Le test de « KT » n'a reçu aucune donnée[\s\S]*nous a été envoyé/);
   assert.match(sent, /form-name=diagnostic/); assert.match(sent, /email=$/); assert.doesNotMatch(sent, /T\d\d%3A|T\d\d:/);   // ni e-mail, ni heure
   e.el('dlgok').onclick(); await p; assert.equal(e.el('diagverdict').textContent, 'Diagnostic incomplet');
   const known = JSON.parse(e.storage.getItem('tapis.known')); assert.equal(known[0].bilan, 'incomplet'); assert.equal(known[1].bilan, undefined);
