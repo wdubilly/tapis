@@ -15,7 +15,7 @@ test('accueil : rappel tant que le profil est incomplet, bouton qui ouvre la pag
   const e = await setup(); Object.assign(set, {name: '', age: '', sex: '', height: ''}); ctx.hist = [];
   assert.deepEqual(missing(), ['prénom', 'âge', 'sexe', 'taille']); renderWelcome(new Date(2026, 11, 12, 9));
   const h = e.el('welcome').innerHTML; assert.match(h, /Bonjour/); assert.match(h, /Complète ton profil \(prénom, âge, sexe, taille\)/); assert.match(h, /Une petite marche/);
-  e.doc.all['nav button'] = []; e.el('welcome').onclick({target: {id: 'autre'}}); assert.equal(location.hash, '');
+  e.doc.all['nav button[data-v]'] = []; e.el('welcome').onclick({target: {id: 'autre'}}); assert.equal(location.hash, '');
   e.el('welcome').onclick({target: {id: 'wprof'}}); assert.equal(location.hash, '#reglages/profil'); assert.equal(e.el('v-reg').hidden, false); assert.equal(e.el('rp-profil').hidden, false); done();
 });
 test('accueil : profil complet, encouragement selon les séances de la semaine, prénom protégé', async () => {

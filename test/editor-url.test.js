@@ -10,7 +10,7 @@ import { leaveSub, subOf, toUrl } from '../src/router.js';
 import { ctx } from '../src/store.js';
 
 const init = async o => {
-  const e = await setup(o); e.doc.one.main = new El('main'); e.doc.all['nav button'] = []; e.el('plsel').value = 'rando';
+  const e = await setup(o); e.doc.one.main = new El('main'); e.doc.all['nav button[data-v]'] = []; e.el('plsel').value = 'rando';
   bindNav(); bindEditor(); ctx.progs = [mkProg()]; return e;
 };
 const open = e => e.el('plist').onclick({target: {closest: () => ({dataset: {e: 't'}})}});

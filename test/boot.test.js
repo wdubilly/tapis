@@ -5,7 +5,7 @@ import { El } from './helpers/dom.js';
 import { boot, start } from '../src/main.js';
 
 const sw = () => { const regs = []; navigator.serviceWorker = {regs, addEventListener() {}, register: u => { regs.push(u); return navigator.serviceWorker.result ?? Promise.resolve(); }}; return navigator.serviceWorker; };
-const page = e => { e.doc.one.main = new El('main'); e.doc.all['nav button'] = []; e.el('plsel').value = 'rando'; };   // le vrai navigateur choisit la 1re option
+const page = e => { e.doc.one.main = new El('main'); e.doc.all['nav button[data-v]'] = []; e.el('plsel').value = 'rando'; };   // le vrai navigateur choisit la 1re option
 test('boot : écrans chargés, onglets branchés, service worker enregistré', async () => {
   const e = await setup(); page(e); const s = sw(); await boot(); assert.match(e.el('v-run').innerHTML, /views\/run\.html/); assert.equal(e.el('v-prog').hidden, false); assert.equal(e.el('v-run').hidden, true); assert.match(e.el('welcome').innerHTML, /Complète ton profil/); assert.deepEqual(s.regs, ['sw.js']); assert.equal(e.el('conn').textContent !== undefined, true); done();
 });

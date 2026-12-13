@@ -1,5 +1,6 @@
-// Partage de l'appli : feuille de partage du téléphone si elle existe, sinon (ou en cas d'échec) copie du lien.
+// Partage de l'appli (bouton Partager de la barre du bas) : feuille de partage du téléphone si elle existe, sinon (ou en cas d'échec) copie du lien.
 import { $ } from './dom.js';
+import { ask } from './dialog.js';
 import { t } from './i18n.js';
 
 const copy = async url => {
@@ -12,6 +13,6 @@ export async function shareApp() {
     if (!navigator.share) throw new Error('partage non géré');
     await navigator.share({title: 'Treadtrek', text: t('De vraies randonnées sur ton tapis de marche, piloté en Bluetooth : Treadtrek.'), url});
   } catch (e) { if (e.name !== 'AbortError') msg = await copy(url); }
-  if (msg) $('shappmsg').textContent = msg;   // sinon (partagé, ou annulé) la ligne du menu garde son texte
+  if (msg) await ask(msg, 'OK', '');   // lien copié (ou à copier) : dit dans une fenêtre ; partagé ou annulé : rien
 }
 export const bindShare = () => { $('shareapp').onclick = shareApp; };

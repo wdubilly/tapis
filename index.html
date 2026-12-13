@@ -29,8 +29,8 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fff7e01a-a027-4da1-9e2a-b0737e26a5c9" data-domains="treadtrek.netlify.app"></script>
 <script>
 // appli installée (écran d'accueil) ou ancien lien vers un onglet (…/#historique) : directement dans l'appli
-// …sauf si on vient de l'appli exprès (Réglages → Aide : ?site)
-if (location.hash || (matchMedia('(display-mode: standalone)').matches && !location.search.includes('site'))) location.replace('app' + location.hash);
+// …sauf si on vient de l'appli exprès (Réglages → Présentation, L'auteur → « Léger et sobre » : ?site, même avec un #)
+if (!location.search.includes('site') && (location.hash || matchMedia('(display-mode: standalone)').matches)) location.replace('app' + location.hash);
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[

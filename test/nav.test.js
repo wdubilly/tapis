@@ -5,7 +5,7 @@ import { El } from './helpers/dom.js';
 import { showView, bindNav } from '../src/nav.js';
 import { ctx } from '../src/store.js';
 
-const buttons = e => { const bs = ['run', 'prog', 'media', 'hist', 'dev'].map(v => Object.assign(new El('', 'button'), {dataset: {v}})); e.doc.all['nav button'] = bs; e.el('plsel').value = 'rando'; return bs; };
+const buttons = e => { const bs = ['run', 'prog', 'media', 'hist', 'dev'].map(v => Object.assign(new El('', 'button'), {dataset: {v}})); e.doc.all['nav button[data-v]'] = bs; e.el('plsel').value = 'rando'; return bs; };
 test('showView : un seul écran visible, bouton courant marqué', async () => {
   const e = await setup(); const bs = buttons(e); showView('hist'); assert.equal(e.el('v-hist').hidden, false); assert.equal(e.el('v-run').hidden, true); assert.equal(bs[3].attrs['aria-current'], true); assert.equal(bs[0].attrs['aria-current'], false);
   assert.match(e.el('hbody').innerHTML, /Aucune séance/); done();

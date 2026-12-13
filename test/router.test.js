@@ -5,7 +5,7 @@ import { El } from './helpers/dom.js';
 import { ROUTES, toUrl, viewOf } from '../src/router.js';
 import { bindNav, showView } from '../src/nav.js';
 
-const page = e => { e.doc.one.main = new El('main'); e.doc.all['nav button'] = []; e.el('plsel').value = 'rando'; };
+const page = e => { e.doc.one.main = new El('main'); e.doc.all['nav button[data-v]'] = []; e.el('plsel').value = 'rando'; };
 const shown = e => Object.keys(ROUTES).filter(v => !e.el('v-' + v).hidden);
 
 test('viewOf : onglet lu dans l\'adresse, avec ou sans barre, en majuscules ; vide ou inconnu → Parcours', () => {
