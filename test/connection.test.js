@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setup, done } from './helpers/setup.js';
+import { setup, done, flush } from './helpers/setup.js';
 import { device, ftmsSvc, propSvc, infoSvc, withBt, named, U } from './helpers/devs.js';
-import { setConn, connect } from '../src/connection.js';
+import { setConn, connect, firstCheck } from '../src/connection.js';
 import { ctx } from '../src/store.js';
 import { FTMS } from '../src/ftms.js';
 import { PROPRIO } from '../src/proprio.js';
@@ -49,17 +49,29 @@ test('tapis déjà piloté ailleurs : le refus de « prendre la main » est affi
   e.el('proto').innerHTML = ''; await connect(); FTMS.init = init;
   assert.match(e.el('proto').innerHTML, /FTMS \(standard\).*déjà piloté/s); done();
 });
-test('tapis connu : retenu à la première connexion, rejoint ensuite sans liste ; absent, la liste revient', async () => {
+test('tapis connus (chez soi, ailleurs) : retenus, proposés à la connexion ; « Autre tapis » ouvre la liste ; absent, jamais d\'attente sans fin', async () => {
   const e = await setup(); const d = withBt(e, device('KT', ftmsSvc())); d.id = 'abc'; await connect();
-  assert.deepEqual(JSON.parse(e.storage.getItem('tapis.known')), {id: 'abc', name: 'KT'});
-  let asked = 0; e.nav.bluetooth.requestDevice = async () => { asked++; return d; }; e.nav.bluetooth.getDevices = async () => [d];
-  await connect(); assert.equal(asked, 0); assert.equal(ctx.btDevice, d);
-  d.failConnect = true; const other = device('KT2', ftmsSvc()); other.id = 'xyz'; e.nav.bluetooth.requestDevice = async () => { asked++; return other; };
-  await connect(); assert.equal(asked, 1); assert.equal(ctx.btDevice, other); assert.equal(JSON.parse(e.storage.getItem('tapis.known')).id, 'xyz');
-  e.nav.bluetooth.getDevices = async () => { throw new Error('non permis'); }; other.failConnect = false; await connect(); assert.equal(asked, 2);
-  e.storage.setItem('tapis.known', JSON.stringify({id: 'zzz'})); e.nav.bluetooth.getDevices = async () => [d]; await connect(); assert.equal(asked, 3); done();
+  assert.deepEqual(JSON.parse(e.storage.getItem('tapis.known')), [{id: 'abc', name: 'KT'}]);
+  let asked = 0; const salle = device('Salle', ftmsSvc()); salle.id = 'gym';
+  e.nav.bluetooth.requestDevice = async () => { asked++; return salle; }; e.nav.bluetooth.getDevices = async () => [d, salle];
+  const answer = async (ok) => { const p = connect(); await flush(); assert.match(e.el('dlgt').textContent, /Se connecter à « (KT|Salle) »/); e.el(ok ? 'dlgok' : 'dlgno').onclick(); await p; };
+  await answer(true); assert.equal(asked, 0); assert.equal(ctx.btDevice, d);
+  await answer(false); assert.equal(asked, 1); assert.equal(ctx.btDevice, salle);
+  assert.deepEqual(JSON.parse(e.storage.getItem('tapis.known')).map(k => k.id), ['gym', 'abc']);
+  // le tapis proposé ne répond pas : message, aucune attente au-delà du délai
+  salle.failConnect = true; await answer(true); assert.match(e.el('proto').innerHTML, /« Salle » ne répond pas/); assert.equal(e.el('cstat').textContent, 'Connecter le tapis');
+  // navigateur sans liste des appareils autorisés, ou refus : la liste de choix, directement
+  e.nav.bluetooth.getDevices = async () => { throw new Error('non permis'); }; salle.failConnect = false; await connect(); assert.equal(asked, 2);
+  e.storage.setItem('tapis.known', JSON.stringify({id: 'abc', name: 'KT'})); e.nav.bluetooth.getDevices = undefined; await connect(); assert.equal(asked, 3); done();
 });
 test('appareil au protocole inconnu : jamais retenu comme tapis connu', async () => {
   const e = await setup(); const d = withBt(e, device('Autre', named('0000aaaa-0000-1000-8000-00805f9b34fb', 0xaaaa, {}))); d.id = 'q'; await connect();
   assert.equal(e.storage.getItem('tapis.known'), null); done();
+});
+test('premier contact avec un tapis : son test de compatibilité, en lecture seule, affiché et retenu avec lui', async () => {
+  const e = await setup(); const d = withBt(e, device('KT', ftmsSvc())); d.id = 'abc'; await connect();
+  e.storage.setItem('tapis.known', JSON.stringify([{id: 'abc', name: 'KT'}, {id: 'z', name: 'Autre'}]));
+  await firstCheck(d, async () => {}); assert.equal(JSON.parse(e.storage.getItem('tapis.known'))[1].bilan, undefined); assert.match(e.el('proto').innerHTML, /Test de compatibilité de ce tapis : Diagnostic incomplet/);
+  assert.equal(JSON.parse(e.storage.getItem('tapis.known'))[0].bilan, 'incomplet');
+  await connect(); assert.equal(JSON.parse(e.storage.getItem('tapis.known'))[0].bilan, 'incomplet'); done();   // tapis déjà connu : pas de nouveau test, bilan gardé
 });

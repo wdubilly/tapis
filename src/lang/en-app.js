@@ -1,6 +1,9 @@
 // Anglais : messages du code (accueil, connexion, partage, sauvegarde). Clé = texte français ; {x} = valeur insérée.
 export const EN_APP = {
-  'Ton tapis est retenu à la première connexion : les fois suivantes, « Connecter le tapis » le rejoint sans nouvelle recherche (Chrome).': 'Your treadmill is remembered on first connection: next time, “Connect the treadmill” reaches it without a new search (Chrome).',
+  'Test de compatibilité de ce tapis : {v}. Détails : Réglages › Tapis et sécurité.': 'Compatibility test of this treadmill: {v}. Details: Settings › Treadmill and safety.',
+  'Se connecter à « {n} » ?': 'Connect to “{n}”?', 'Autre tapis': 'Other treadmill',
+  '« {n} » ne répond pas (éteint ou hors de portée ?). Appuie de nouveau sur « Connecter le tapis » et choisis « Autre tapis » pour en prendre un autre.': '“{n}” does not answer (off or out of range?). Tap “Connect the treadmill” again and choose “Other treadmill” to use another one.',
+  'Tes tapis sont retenus (chez toi, à la salle…) : « Connecter le tapis » propose le dernier, ou « Autre tapis » pour en choisir un autre (Chrome).': 'Your treadmills are remembered (home, gym…): “Connect the treadmill” offers the last one, or “Other treadmill” to pick another (Chrome).',
   'Navigation plus simple : l\'onglet « Marcher » remplace Parcours et Séance. Choisis un mode (ou reprends ton dernier parcours), précise-le, puis démarre.': 'Simpler navigation: the “Walk” tab replaces Routes and Session. Pick a mode (or resume your last route), refine it, then start.',
   'Limites de Treadtrek ajustées à ton tapis : vitesse de {a} à {b} {u}, pente jusqu\'à {i} %.': 'Treadtrek limits adjusted to your treadmill: speed from {a} to {b} {u}, incline up to {i}%.',
   'À la connexion, Treadtrek reprend les limites de vitesse et de pente de ton tapis quand elles sont plus étroites que les siennes (jamais l\'inverse sans ton accord).': 'On connection, Treadtrek takes your treadmill\'s speed and incline limits when they are narrower than its own (never the other way without your consent).',

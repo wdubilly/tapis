@@ -3,6 +3,8 @@ import { APP_V } from './config.js';
 import { ui } from './display.js';
 import { $ } from './dom.js';
 import { esc, sleep } from './format.js';
+import { ask } from './dialog.js';
+import { VERDICTS, diagnose } from './diag.js';
 import { FTMS } from './ftms.js';
 import { t } from './i18n.js';
 import { limitsNote, tighten } from './limits.js';
@@ -19,26 +21,45 @@ import { V } from './voice.js';
 export const setConn = (state, txt) => { $('cdot').className = 'dot ' + state; $('cstat').textContent = txt;
   $('cstat').title = t(state ? 'Voir le tapis' : 'Connecter le tapis');
   $('bdisc').disabled = !state; $('bconn').disabled = !!state || !navigator.bluetooth; $('bsim').disabled = !!state; };
-/** Le tapis connu (première connexion réussie), retrouvé parmi les appareils déjà autorisés ; null sinon ou si le navigateur ne sait pas. */
-export async function knownDevice() {
-  const k = load('tapis.known', null);
-  if (!k || !navigator.bluetooth.getDevices) return null;
-  try { return (await navigator.bluetooth.getDevices()).find(d => d.id === k.id) || null; } catch { return null; }
+/** Les tapis déjà connectés (5 au plus, le plus récent d'abord) retrouvés parmi les appareils autorisés ; vide si le navigateur ne sait pas. */
+export const knownList = () => [load('tapis.known', [])].flat().filter(k => k?.id);
+export async function knownDevices() {
+  if (!knownList().length || !navigator.bluetooth.getDevices) return [];
+  try { const all = await navigator.bluetooth.getDevices(); return knownList().map(k => all.find(d => d.id === k.id)).filter(Boolean); } catch { return []; }
 }
-async function open(dev) {
+/** Délai laissé à un tapis retenu pour répondre : chez soi ou ailleurs, on n'attend jamais sans fin. */
+export const KNOWN_WAIT_MS = 10000;
+const within = (p, ms) => Promise.race([p, sleep(ms).then(() => { throw new Error('délai dépassé'); })]);
+async function open(dev, ms) {
   ctx.btDevice = dev;
   log('Appareil :', dev.name || '(sans nom)', '· appli', APP_V, '·', navigator.userAgent);
   dev.addEventListener('gattserverdisconnected', onLost);
   setConn('', t('Connexion…'));
-  await attach(true);
-  if (ctx.dev) save('tapis.known', {id: dev.id, name: dev.name || ''});   // retenu (s'il est reconnu) : la prochaine fois, pas de nouvelle recherche
+  await (ms ? within(attach(true), ms) : attach(true));
+  // retenu s'il est reconnu, en tête de liste : la prochaine fois, proposé sans nouvelle recherche
+  if (!ctx.dev) return;
+  const first = !knownList().some(k => k.id === dev.id);
+  save('tapis.known', [{id: dev.id, name: dev.name || '', ...knownList().find(k => k.id === dev.id)}, ...knownList().filter(k => k.id !== dev.id)].slice(0, 5));
+  // premier contact avec ce tapis : son test de compatibilité (lecture seule, le tapis ne bouge pas), retenu avec lui
+  if (first) firstCheck(dev);
 }
+/** Le test de compatibilité d'un tapis rencontré pour la première fois : bilan affiché dans la page du tapis et gardé. */
+export async function firstCheck(dev, wait) {
+  const c = await diagnose(wait);
+  save('tapis.known', knownList().map(k => (k.id === dev.id ? {...k, bilan: c.verdict} : k)));
+  busyNote(t('Test de compatibilité de ce tapis : {v}. Détails : Réglages › Tapis et sécurité.', {v: t(VERDICTS[c.verdict])}));
+}
+const pick = () => navigator.bluetooth.requestDevice({acceptAllDevices: true, optionalServices: [0x1826, 0xfff0, 0x180a, 0x180d]});
 export async function connect() {
   try {
-    // le tapis déjà connu est rejoint sans repasser par la liste ; absent (éteint, hors de portée), on la rouvre
-    const known = await knownDevice();
-    try { if (!known) throw new Error('inconnu'); await open(known); }
-    catch { await open(await navigator.bluetooth.requestDevice({acceptAllDevices: true, optionalServices: [0x1826, 0xfff0, 0x180a, 0x180d]})); }
+    // un tapis déjà connu est proposé ; « Autre tapis » ouvre la liste (chez soi, à la salle : jamais bloqué sur le premier)
+    const [known] = await knownDevices();
+    const name = known?.name || t('Tapis');
+    if (known && await ask(t('Se connecter à « {n} » ?', {n: name}), name, t('Autre tapis'))) {
+      try { await open(known, KNOWN_WAIT_MS); return; }
+      catch { setConn('', t('Connecter le tapis')); $('proto').innerHTML = ''; busyNote(t('« {n} » ne répond pas (éteint ou hors de portée ?). Appuie de nouveau sur « Connecter le tapis » et choisis « Autre tapis » pour en prendre un autre.', {n: name})); return; }
+    }
+    await open(await pick());
   } catch (e) { log('Échec :', e.message); setConn('', t('Connecter le tapis'));
     // Annuler le choix de l'appareil n'est pas un échec ; sinon, le tapis est souvent occupé ailleurs (un seul lien à la fois).
     if (e.name !== 'NotFoundError') { $('proto').innerHTML = ''; busyNote(t('Connexion refusée. Le tapis est peut-être déjà connecté à un autre téléphone ou à une autre appli : déconnecte-le là-bas, puis réessaie.')); } }
