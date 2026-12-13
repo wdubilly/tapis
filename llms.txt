@@ -1,0 +1,41 @@
+# Treadtrek
+
+> Treadtrek is a free web app that turns a walking treadmill into real hikes and city walks. It drives the treadmill over Bluetooth from the browser: the incline follows the terrain of a real trail, or you walk through a 3D city at the pace of the belt. Free, no ads, no account; data stays on the user's phone. Available in French and English.
+
+## What it does
+
+- 3D city walks at the treadmill's pace: Doha (Souq Waqif, Corniche), Pune (old town, FC Road), Rome, Paris, Yerevan.
+- Hikes on a 3D terrain map: import a GPX file (or pick a sample hike); the treadmill incline follows the ground.
+- Illustrated routes (forest, mountain pass, coast…), generated sessions and multi-week training plans.
+- Voice coach, music composed for walking by the author (or the user's own tracks and videos), heart rate from a Bluetooth belt or watch.
+- Works offline once installed (progressive web app), except online maps and videos.
+
+## Compatible treadmills
+
+- Any treadmill broadcasting the standard Bluetooth FTMS service (Fitness Machine Service): most recent connected treadmills.
+- Brand protocols, being validated on real treadmills: Domyos (Decathlon), Kingsmith WalkingPad (A1, C2, R1, R2), FitShow-based treadmills, Sole and related (F80, F85, F63, TT8…), LifeSpan, Pafers.
+- Recognised but not yet controlled: ProForm and NordicTrack (iFit), Nautilus, Bowflex, Octane, True, Activio.
+- On first connection the app runs a read-only compatibility test (it never starts the belt) and says what the treadmill supports.
+
+## Devices
+
+- Android, Windows, macOS, ChromeOS: Chrome or Edge (Web Bluetooth).
+- iPhone and iPad: the free Bluefy browser (Safari has no Web Bluetooth).
+
+## Privacy and footprint
+
+- No account, no ads, no tracking cookies; cookie-less anonymous audience measurement.
+- Profile, history and routes are stored only in the browser. A technical compatibility report (treadmill model and features, browser) is sent to the publisher on first connection; it can be turned off.
+- Light: under 200 KB on first launch, nothing on later launches; a 3D city (1 to 1.5 MB) is downloaded only when chosen.
+
+## Links
+
+- [Presentation (French)](https://treadtrek.netlify.app/): features, compatibility, FAQ
+- [Presentation (English)](https://treadtrek.netlify.app/en/)
+- [Open the app](https://treadtrek.netlify.app/app)
+- [Contact](https://treadtrek.netlify.app/contact.html)
+- [Legal notice and privacy](https://treadtrek.netlify.app/legal.html)
+
+## En français
+
+Treadtrek transforme gratuitement un tapis de marche en vraies randonnées et promenades en ville 3D, piloté en Bluetooth depuis le navigateur. Tapis FTMS, Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan, Pafers. Sans compte, sans publicité, données gardées sur le téléphone.
