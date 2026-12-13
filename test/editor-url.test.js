@@ -47,11 +47,13 @@ test('brouillon illisible ou stockage refusé : on repart du parcours enregistr�
   let e = await init(); e.sess.setItem('tapis.brouillon', '{abîmé'); showView('prog', true, 'modifier/t'); assert.equal(ctx.edit.name, 'Test'); done();
   e = await init({quota: true}); showView('prog'); open(e); assert.equal(e.sess.getItem('tapis.brouillon'), null); assert.equal(location.hash, '#parcours/modifier/t'); done();
 });
-test('tuile « Lancer un parcours » : liste à part (#parcours/mes-parcours), Retour ou retour arrière → les tuiles', async () => {
+test('page d\'un mode : sa propre adresse (#parcours/mes-parcours/<mode>), « ← Changer de mode » ou retour arrière → les tuiles', async () => {
   const e = await init(); showView('prog'); assert.equal(e.el('phome').hidden, false); assert.equal(e.el('plib').hidden, true);
-  assert.match(e.el('plibn').textContent, /^1 parcours enregistré :/); ctx.progs = [mkProg(), mkProg(undefined, 'u')]; showView('prog'); assert.match(e.el('plibn').textContent, /^2 parcours enregistrés :/);
-  e.el('plibt').onclick(); assert.equal(location.hash, '#parcours/mes-parcours'); assert.equal(e.el('phome').hidden, true); assert.equal(e.el('plib').hidden, false);
+  ctx.progs = [mkProg(), mkProg(undefined, 'u')]; showView('prog'); e.el('pill').onclick(); assert.equal(location.hash, '#parcours/mes-parcours/illus'); assert.equal(e.el('phome').hidden, true); assert.equal(e.el('plib').hidden, false);
+  assert.match(e.el('plist').innerHTML, /data-k="illus"/);
   e.el('plibback').onclick(); assert.equal(e.el('phome').hidden, false); assert.equal(e.el('plib').hidden, true); assert.deepEqual(e.hist.calls.at(-1), ['back']);
+  location.hash = '#parcours/mes-parcours/rando'; pop(e); assert.equal(e.el('plib').dataset.mode, 'rando');
+  location.hash = '#parcours/mes-parcours/inconnu'; pop(e); assert.equal(e.el('plib').dataset.mode, 'illus');
   location.hash = '#parcours/mes-parcours'; pop(e); assert.equal(e.el('plib').hidden, false);   // adresse ouverte directement, ou retour depuis l'éditeur
   location.hash = '#parcours'; pop(e); assert.equal(e.el('plib').hidden, true); done();
 });

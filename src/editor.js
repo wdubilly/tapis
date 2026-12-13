@@ -1,4 +1,5 @@
 // Éditeur de parcours.
+import { openMode } from './modes.js';
 import { $ } from './dom.js';
 import { esc } from './format.js';
 import { t } from './i18n.js';
@@ -15,8 +16,8 @@ import { inSpd, sU } from './units.js';
 export const LIB = 'mes-parcours';
 export const showLib = on => { $('phome').hidden = on; $('plib').hidden = !on; };
 export function renderList() {
-  const n = ctx.progs.length; $('plibn').textContent = t(n === 1 ? '1 parcours enregistré : randonnées sur carte, séances générées et les tiens.' : '{n} parcours enregistrés : randonnées sur carte, séances générées et les tiens.', {n});
-  $('plist').innerHTML = ctx.progs.map(p => '<div class="card pitem">' + (p.route ? mapScene(esc(p.name), esc(info(p)), [traceD(p.route), profD(stepsEl(p))])
+  // chaque parcours enregistré est rangé dans son mode : ville, randonnée sur carte ou parcours illustré
+  $('plist').innerHTML = ctx.progs.map(p => '<div class="card pitem" data-k="' + (p.city ? 'ville' : p.route ? 'rando' : 'illus') + '">' + (p.route ? mapScene(esc(p.name), esc(info(p)), [traceD(p.route), profD(stepsEl(p))])
       : '<div class="scene sm"><svg data-p="' + esc(p.id) + '" aria-hidden="true"></svg><div class="cap"></div></div>') +
     '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">' + t('Choisir') + '</button><button data-e="' + esc(p.id) + '">' + t('Modifier') + '</button>' + (p.route || p.city ? '<button data-d="' + esc(p.id) + '">' + t('Supprimer') + '</button>' : '') + '</div></div>').join('');
   drawList(); renderSamples(); renderVilles();
@@ -49,7 +50,7 @@ export function editSummary() { if (!ctx.edit) return; ctx.edit.name = $('pname'
   sess(s => s.setItem(DRAFT, JSON.stringify(ctx.edit))); }
 // adresse #parcours/modifier/<id> : brouillon de ce parcours s'il existe, sinon le parcours enregistré ; introuvable : la liste
 export function reopenEdit(sub) {
-  if (sub === LIB) return showLib(true);
+  if (sub.startsWith(LIB)) return openMode(sub.split('/')[1], false);
   const id = decodeURIComponent(sub.replace(/^modifier\//, '')), d = draft(), p = d?.id === id ? d : ctx.progs.find(x => x.id === id);
   if (p && sub.startsWith('modifier/')) openEdit(p); else toUrl('prog', true);
 }

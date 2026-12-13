@@ -7,17 +7,15 @@
     <button class="pri resume" id="presume" hidden>▶ Reprendre : <span id="presumen"></span></button>
     <div class="tiles">
       <input type="file" id="gpxf" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
-      <button class="tile wide" id="plibt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg><b>Lancer un parcours</b><span id="plibn"></span></button>
-      <button class="tile" id="pmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><b>Randonnée sur carte</b><span>Une vraie randonnée (GPX) : la pente du tapis suit le terrain.</span></button>
-      <button class="tile" id="pvil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l4-3v15M9 21V4l6 3v14M15 21v-9l4 2v7"/></svg><b>Ville en 3D</b><span>Une vraie ville en 3D : elle avance au rythme du tapis.</span></button>
-      <button class="tile" id="pgenb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><b>Générer une séance</b><span>Durée et difficulté : la séance est prête.</span></button>
-      <button class="tile" id="pnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg><b>Créer mon parcours</b><span>Tes étapes : vitesse, pente, commentaires.</span></button>
+      <button class="tile" id="pvil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l4-3v15M9 21V4l6 3v14M15 21v-9l4 2v7"/></svg><b>Ville en 3D</b><span>De vraies villes en 3D : elles avancent au rythme du tapis.</span></button>
+      <button class="tile" id="pmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><b>Randonnées sur carte</b><span>De vraies randonnées : la pente du tapis suit le terrain.</span></button>
+      <button class="tile" id="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg><b>Parcours illustrés</b><span>Forêt, col, côte… et tes séances générées ou créées.</span></button>
       <button class="tile" id="tplan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Plan d'entraînement</b><span>Plusieurs semaines guidées, séance après séance.</span></button>
     </div>
     <div class="card" id="pmapc" hidden>
       <h2>Randonnée sur carte</h2>
       <p class="mute" style="margin-top:0">Importe une vraie randonnée (GPX) : tu marches sur une carte en relief, la pente du tapis suit le terrain.</p>
-      <div class="row" style="margin-bottom:10px"><button class="pri grow" id="tgpx">Importer un GPX</button><button id="pmapno">Fermer</button></div>
+      <div class="row" style="margin-bottom:10px"><button id="pmapno">Fermer</button></div>
       <details class="gpxex"><summary>Essayer un parcours d'exemple (7)</summary>
         <div class="samples" id="samples"></div>
         </details>
@@ -55,14 +53,15 @@
     </div>
    </div>
    <div id="plib" hidden>
-    <div class="libh"><button id="plibback">← Retour</button><h2>Mes parcours</h2></div>
+    <div class="libh"><button id="plibback">← Changer de mode</button><h2 id="plibh">Mes parcours</h2></div>
+    <div class="row modeact"><button class="pri" id="tgpx">+ Importer un GPX</button><button id="pgenb">+ Générer une séance</button><button id="pnew">+ Créer le mien</button></div>
     <h3 class="tiles-h" id="pvilx">Promenades en ville 3D</h3>
     <div class="plist" id="pvils"></div>
     <div id="plibx" hidden>
       <h3 class="tiles-h">Randonnées sur carte à essayer</h3>
       <div class="plist" id="plibs"></div>
     </div>
-    <h3 class="tiles-h">Mes parcours enregistrés</h3>
+    <h3 class="tiles-h savedh">Mes parcours enregistrés</h3>
     <div class="plist" id="plist"></div>
    </div>
   </div>

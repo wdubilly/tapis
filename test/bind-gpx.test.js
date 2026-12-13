@@ -70,10 +70,9 @@ test('parcours d\'exemple : le GPX livré avec l\'appli est gardé comme un fich
 test('tuile « Randonnée sur carte » : ouvre le choix du fichier', async () => {
   const e = await init(); e.el('tgpx').onclick(); assert.deepEqual(e.el('gpxf').calls.at(-1), ['click']); done();
 });
-test('tuile Randonnée sur carte : ouvre la carte d\'import (et ferme les autres), Fermer la referme', async () => {
-  const e = await init(); e.el('pmapc').hidden = true; e.el('pgen').hidden = false; e.el('pgpx').hidden = false;
-  e.el('pmap').onclick(); assert.equal(e.el('pmapc').hidden, false); assert.equal(e.el('pgen').hidden, true); assert.equal(e.el('pgpx').hidden, true);
-  e.el('pmapno').onclick(); assert.equal(e.el('pmapc').hidden, true); done();
+test('tuile Randonnées sur carte : ses randonnées prêtes à l\'emploi et « + Importer un GPX » ; Fermer referme l\'ancienne carte d\'import', async () => {
+  const e = await init(); e.el('pmap').onclick(); assert.equal(e.el('plib').hidden, false); assert.equal(e.el('plib').dataset.mode, 'rando');
+  e.el('pmapc').hidden = false; e.el('pmapno').onclick(); assert.equal(e.el('pmapc').hidden, true); done();
 });
 test('exemples sous « Mes parcours » : cartes d\'aperçu des seuls exemples pas encore ajoutés ; « Voir la carte » ouvre la fiche, « Choisir » lance la séance', async () => {
   const e = await init(); globalThis.fetch = async () => ({ok: true, text: async () => hill(80)}); renderList();

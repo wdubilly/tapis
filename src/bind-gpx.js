@@ -1,6 +1,6 @@
 // Import GPX (fichier ou parcours d'exemple) : le parcours est gardé dans « Mes parcours » dès qu'il est lu ;
 // la fiche d'import (nom, vitesse, durée max) met ensuite à jour ce même parcours.
-import { focusMode } from './modes.js';
+import { focusMode, openMode } from './modes.js';
 import { ask } from './dialog.js';
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
@@ -27,7 +27,7 @@ export function gpxKeep() {
 }
 // un GPX sans altitudes attend le relief (tuiles de terrain) : la fiche s'ouvre tout de suite, boutons grisés pendant la recherche
 async function importGpx(read, src) {
-  ctx.gpxCur = null; Pv.hide(); $('xgo').disabled = $('xrun').disabled = true; $('gpxinfo').textContent = t('Lecture du tracé et du relief…'); $('pgpx').hidden = false; $('pgen').hidden = $('pmapc').hidden = true;
+  showLib(false); focusMode(true); ctx.gpxCur = null; Pv.hide(); $('xgo').disabled = $('xrun').disabled = true; $('gpxinfo').textContent = t('Lecture du tracé et du relief…'); $('pgpx').hidden = false; $('pgen').hidden = $('pmapc').hidden = true;
   try { const g = await loadGpx(await read());
     // un fichier déjà importé (même nom de fichier) met à jour son parcours au lieu d'en ajouter un second
     ctx.gpxCur = Object.assign(g, {src, id:ctx.progs.find(x => x.route && x.src === src)?.id || 'p' + Date.now()});
@@ -39,7 +39,7 @@ async function importGpx(read, src) {
 const close = () => { $('pgpx').hidden = true; Pv.hide(); };
 export function bindGpx() {
   // tuile « Randonnée sur carte » : ouvre la carte d'import (bouton GPX, exemples, où trouver des tracés)
-  $('pmap').onclick = () => { focusMode(true); $('pmapc').hidden = false; $('pgen').hidden = true; close(); $('pmapc').scrollIntoView({block:'nearest'}); };
+  $('pmap').onclick = () => openMode('rando');
   $('pmapno').onclick = () => { $('pmapc').hidden = true; };
   $('tgpx').onclick = () => $('gpxf').click();
   $('gpxf').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) return importGpx(() => f.text(), f.name); };

@@ -33,7 +33,8 @@ test('choisir une ville : son parcours plat (créé une seule fois, supprimable)
   p.steps[1].d = 600; assert.equal(villeProg('doha-souq-waqif'), p); assert.equal(ctx.progs.length, 2); assert.equal(p.steps[1].d, 600);
   done();
 });
-test('tuile « Ville en 3D » : la liste des parcours, à la rubrique des villes', async () => {
+test('tuile « Ville en 3D » : ses villes prêtes à l\'emploi, avec leur adresse ; « Parcours illustrés » de même', async () => {
   const e = await init(); e.el('pvil').onclick();
-  assert.equal(e.el('plib').hidden, false); assert.deepEqual(e.el('pvilx').calls.at(-1), ['scrollIntoView', {block: 'start'}]); done();
+  assert.equal(e.el('plib').hidden, false); assert.equal(e.el('plib').dataset.mode, 'ville'); assert.equal(e.el('plibh').textContent, 'Ville en 3D'); assert.equal(location.hash, '#parcours/mes-parcours/ville');
+  e.el('pill').onclick(); assert.equal(e.el('plib').dataset.mode, 'illus'); assert.equal(e.el('plibh').textContent, 'Parcours illustrés'); done();
 });
