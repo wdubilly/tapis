@@ -5,7 +5,6 @@ import { CATALOG, loadCity } from "../../../ville/js/city/cities.js";
 import { detailedPlans } from "../../../ville/js/city/facades.js";
 import { MAX_LANDMARKS, buildLandmarks, heartOf, landmarkSigns } from "../../../ville/js/city/landmarks.js";
 import { DEFAULT_REPERES, DEFAULT_WATER, readHeight, readReperes, readWater } from "../../../ville/js/city/region-style.js";
-import { MAX_LANDMARK_NAMES, pickLandmarkLabels } from "../../../ville/js/city/street-names.js";
 import { styleOf } from "../../../ville/js/city/region-palette.js";
 const route = createPath([{ x: 0, z: 0 }, { x: 0, z: -200 }]);
 const square = (x, z, d = 10) => [{ x, z }, { x: x + d, z }, { x: x + d, z: z - d }, { x, z: z - d }, { x, z }];
@@ -84,19 +83,11 @@ describe("repères de la ville (gen-09)", () => {
     });
 });
 describe("noms et réglages des repères", () => {
-    it("APP-003: les repères nommés près du parcours ont une plaque à côté du chemin, une par nom, en nombre plafonné", () => {
-        const signs = landmarkSigns({ buildings: [building("temple", 5, -20, { name: "Mandir" }), building("temple", 5, -60), { ...building(undefined, 5, -90), name: "Maison" }],
+    it("APP-003: les repères nommés et leur place, pour la carte du lecteur", () => {
+        const signs = landmarkSigns({ buildings: [building("temple", 5, -20, { name: "Mandir" }), building("temple", 5, -60), { ...building(undefined, 0, -10), name: "Maison" }],
             landmarks: [{ kind: "fontaine", at: { x: -20, z: -200 }, name: "Trevi" }, { kind: "fontaine", at: { x: 0, z: 0 } }] });
         expect(signs.map((s) => s.name)).toEqual(["Mandir", "Trevi"]);
         expect(landmarkSigns({ buildings: [] })).toEqual([]);
-        const labels = pickLandmarkLabels([...signs, signs[0], { name: "Loin", at: { x: 500, z: 0 } }], route);
-        expect(labels.map((l) => l.text)).toEqual(["Trevi", "Mandir"]);
-        expect(labels.map((l) => Math.round(l.at.x * 10) / 10)).toEqual([-4.5, 4.5]); // du côté du repère, jamais sur le chemin
-        expect(labels[0].direction.x).toBeCloseTo(1);
-        const many = Array.from({ length: 9 }, (_, i) => ({ name: `R${String(i)}`, at: { x: 5 + i, z: 0 } }));
-        expect(pickLandmarkLabels(many, route)).toHaveLength(MAX_LANDMARK_NAMES);
-        const still = createPath([{ x: 0, z: 0 }, { x: 5, z: 0 }, { x: 0, z: 0 }]);
-        expect(pickLandmarkLabels([{ name: "a", at: { x: 5, z: 1 } }], still)[0].at.x).toBeCloseTo(5);
     });
     it("APP-012: un réglage de région illisible est refusé, le repli du moteur reste", () => {
         expect([{ eglise: "coupole" }, { eglise: "pagode" }, null, 3].map(readReperes)).toEqual([{ eglise: "coupole" }, undefined, undefined, undefined]);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { createPath } from "../../../ville/js/route/path.js";
-import { MAP_MARGIN, STREET_NEAR_M, cityMap, fitOf, streetAt } from "../../../ville/js/city/minimap.js";
+import { LANDMARK_NEAR_M, MAP_MARGIN, STREET_NEAR_M, cityMap, fitOf, landmarkAt, streetAt } from "../../../ville/js/city/minimap.js";
 // Une boucle carrée de 100 m, vers le nord puis l'est ; une rue nommée le long de son premier côté.
 const route = createPath([{ x: 0, z: 0 }, { x: 0, z: -100 }, { x: 100, z: -100 }, { x: 100, z: 0 }, { x: 0, z: 0 }]);
 const roads = [
@@ -23,12 +23,20 @@ describe("carte de la boucle dans le lecteur", () => {
         expect(streetAt(roads, { x: 200, z: 200 })).toBe("");
     });
     it("APP-003: la carte d'une ville : le chemin SVG du tracé, la position et la rue à une distance, en faisant le tour", () => {
-        const map = cityMap({ route, roads });
+        const map = cityMap({ route, roads, buildings: [] });
         expect(map.path.startsWith("M8.0 92.0L8.0 8.0")).toBe(true);
         expect(map.at(50)).toEqual({ x: 8, y: 50, street: "Rue Haute" });
         expect(map.at(450).street).toBe("Rue Haute");
         // Les rues autour, sans trottoir ni passage piéton.
         expect(map.streets.match(/M/g)).toHaveLength(3);
-        expect(cityMap({ route, roads: [{ footway: "sidewalk", points: [{ x: 0, z: 0 }, { x: 1, z: 1 }] }] }).streets).toBe("");
+        expect(cityMap({ route, buildings: [], roads: [{ footway: "sidewalk", points: [{ x: 0, z: 0 }, { x: 1, z: 1 }] }] }).streets).toBe("");
+    });
+    it("APP-003: le monument nommé tout proche s'ajoute au nom de la rue ; loin, la rue seule", () => {
+        expect(landmarkAt([{ name: "Trevi", at: { x: 10, z: 0 } }, { name: "Loin", at: { x: 500, z: 0 } }], { x: 0, z: 0 })).toBe("Trevi");
+        expect(landmarkAt([{ name: "Loin", at: { x: LANDMARK_NEAR_M + 1, z: 0 } }], { x: 0, z: 0 })).toBe("");
+        const map = cityMap({ route, roads, buildings: [], landmarks: [{ kind: "fontaine", name: "Trevi", at: { x: -10, z: -50 } }] });
+        expect(map.at(50).street).toBe("Rue Haute · Trevi");
+        expect(map.at(250).street).toBe("");
     });
 });
+

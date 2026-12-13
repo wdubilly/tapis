@@ -6,7 +6,7 @@ import { createAttributionLabel } from "./attribution.js";
 import { FOOT_LIGHT, buildBuildingsGeometry } from "./buildings.js";
 import { placeOf, styleOf, vegetationOf } from "./region-palette.js";
 import { openPassages, routePassages } from "./passages.js";
-import { buildLandmarks, landmarkSigns } from "./landmarks.js";
+import { buildLandmarks } from "./landmarks.js";
 import { buildWater } from "./water.js";
 import { buildPlanters } from "./planters.js";
 import { MAX_LOCAL_MATERIALS } from "./material-library.js";
@@ -20,7 +20,6 @@ import { buildOutlinesGeometry } from "./outlines.js";
 import { pushMarkings } from "./markings.js";
 import { buildRoadsGeometry } from "./roads.js";
 import { roadMaterial } from "./road-surface.js";
-import { MAX_LANDMARK_NAMES, MAX_STREET_NAMES, buildStreetLabels } from "./street-names.js";
 import { buildVegetation } from "./vegetation.js";
 import { buildWalkways } from "./walkways.js";
 import { buildingMaterial, toonMaterial } from "./toon.js";
@@ -30,8 +29,8 @@ import { skin } from "./skin.js";
 import { MAX_TRAFFIC_MODELS } from "./traffic-pack.js";
 import { DEFAULT_CAPS } from "./traffic-rule.js";
 const GROUND_SIZE_M = 3000;
-/** Budget de maillages de la ville en OpenStreetMap, sans le pack d'arbres : sol, verdure, voies, bâtiments, arbres, jardinières et buissons, mobilier, lanternes et halos, contours, repères, eau et rivage, noms des rues et des repères, matériaux locaux, figurants et leurs ombres, ombres de contact. */
-export const MAX_CITY_MESHES = 16 + MAX_STREET_NAMES + MAX_LANDMARK_NAMES + MAX_LOCAL_MATERIALS + MAX_TRAFFIC_MODELS;
+/** Budget de maillages de la ville en OpenStreetMap, sans le pack d'arbres : sol, verdure, voies, bâtiments, arbres, jardinières et buissons, mobilier, lanternes et halos, contours, repères, eau et rivage, matériaux locaux, figurants et leurs ombres, ombres de contact. */
+export const MAX_CITY_MESHES = 16 + MAX_LOCAL_MATERIALS + MAX_TRAFFIC_MODELS;
 /** Le trait des contours : un bleu nuit presque noir, lisible sur toutes les teintes de bâtiments. */
 const OUTLINE_COLOR = 0x1b1b2f;
 /** La scène : pas de fond (le passthrough le remplace), une lumière douce, le souk. */
@@ -63,7 +62,7 @@ export function createSouqScene(doc, souq, options = {}) {
     const osm = new Group();
     osm.name = "osm";
     const trees = buildTrees(souq.props, souq.route, options.trees, options.maxTrees, alignedTrees(souq.roads, souq.buildings, souq.props, souq.route), vegetation);
-    osm.add(ground, greenery, roads, buildings, buildStreetLabels(doc, rich ? souq.roads : [], souq.route, rich ? landmarkSigns(souq) : []), trees, furniture);
+    osm.add(ground, greenery, roads, buildings, trees, furniture);
     // repères et eau (gen-09, gen-10) : dans tous les profils, c'est ce qui fait reconnaître un lieu
     const style = styleOf(souq.origin);
     osm.add(buildLandmarks(souq, style.reperes), buildWater(souq, style.eau));

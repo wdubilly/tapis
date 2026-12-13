@@ -1,10 +1,18 @@
 // La carte de la boucle dans le lecteur (APP-003) : le tracé du parcours vu de dessus (le nord en haut), la position atteinte et
-// le nom de la rue où l'on marche. Les noms posés à plat dans la ville se lisent mal ; ici, ils se lisent d'un coup d'œil.
+// le nom de la rue où l'on marche, et du monument tout proche. Ils remplacent les noms peints au sol, illisibles en marchant.
 import { pointAt } from "../route/path.js";
+import { landmarkSigns } from "./landmarks.js";
 /** Marge autour du tracé, en part de la taille de la carte. */
 export const MAP_MARGIN = 0.08;
 /** Une rue donne son nom au point du parcours si son axe passe à moins de STREET_NEAR_M (le trottoir longe la chaussée). */
 export const STREET_NEAR_M = 15;
+/** Un monument nommé à moins de LANDMARK_NEAR_M s'ajoute au nom de la rue (« Via del Corso · Panthéon »). */
+export const LANDMARK_NEAR_M = 60;
+/** Le nom du monument le plus proche du point, à portée, ou une chaîne vide. */
+export function landmarkAt(signs, p) {
+    const near = signs.map((s) => ({ name: s.name, d: Math.hypot(s.at.x - p.x, s.at.z - p.z) })).filter((s) => s.d < LANDMARK_NEAR_M).sort((a, b) => a.d - b.d);
+    return near[0]?.name ?? "";
+}
 /** La mise à l'échelle qui fait tenir le tracé dans un carré de `size` (repère local : x vers l'est, z vers le sud). */
 export function fitOf(points, size) {
     const [xs, zs] = [points.map((p) => p.x), points.map((p) => p.z)];
@@ -39,13 +47,14 @@ const svgPath = (points, fit) => points.map((p, i) => { const q = fit(p); return
  */
 export function cityMap(souq, size = 100) {
     const fit = fitOf(souq.route.points, size);
+    const signs = landmarkSigns(souq);
     return {
         path: svgPath(souq.route.points, fit),
         // les rues autour, sous le tracé (ce qui sort du carré est coupé par la carte)
         streets: souq.roads.filter(MAP_ROAD).map((r) => svgPath(r.points, fit)).join(""),
         at: (distanceM) => {
             const p = pointAt(souq.route, distanceM);
-            return { ...fit(p), street: streetAt(souq.roads, p) };
+            return { ...fit(p), street: [streetAt(souq.roads, p), landmarkAt(signs, p)].filter(Boolean).join(" · ") };
         },
     };
 }

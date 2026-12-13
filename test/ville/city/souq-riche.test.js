@@ -55,11 +55,10 @@ function materials(world) {
 // arbres posés : un maillage instancié, ou un groupe (essences de la région, gen-07) dont on additionne les instances
 const instances = (o) => (o.isInstancedMesh ? o.count : o.children.reduce((sum, c) => sum + instances(c), 0));
 describe("ville riche", () => {
-    it("APP-003: la verdure et les noms des rues sont dans le groupe OpenStreetMap, sans dépasser le budget de maillages", () => {
+    it("APP-003: la verdure est dans le groupe OpenStreetMap, sans nom peint au sol, sans dépasser le budget de maillages", () => {
         const { osm } = setup(true);
         expect(osm.getObjectByName("verdure").geometry.getAttribute("position").count).toBeGreaterThan(0);
-        const plates = osm.getObjectByName("noms-de-rues");
-        expect(plates.children.map((c) => c.name)).toEqual(["rue-Corniche"]);
+        expect(osm.getObjectByName("noms-de-rues")).toBeUndefined();
         let meshes = 0;
         osm.traverse((o) => {
             if (o instanceof Mesh || o instanceof LineSegments)
@@ -73,11 +72,10 @@ describe("ville riche", () => {
         const yellow = Array.from({ length: colors.count }, (_, i) => i).filter((i) => colors.getX(i) === Math.fround(1) && colors.getZ(i) < 0.5);
         expect(yellow.length).toBe(0);
     });
-    it("APP-006: sans ville riche, la verdure et les noms des rues sont vides ; les plafonds réduisent arbres et mobilier", () => {
+    it("APP-006: sans ville riche, la verdure est vide ; les plafonds réduisent arbres et mobilier", () => {
         const doc = withCanvasContext(new Window().document);
         const { osm } = createSouqScene(doc, souq, { richCity: false, maxTrees: 0, maxFurniture: 0, maxGeneratedLamps: 0 });
         expect(osm.getObjectByName("verdure").geometry.getAttribute("position").count).toBe(0);
-        expect(osm.getObjectByName("noms-de-rues").children).toHaveLength(0);
         expect(instances(osm.getObjectByName("arbres"))).toBe(0);
         expect(osm.getObjectByName("jardinieres")).toBeUndefined();
         expect(osm.getObjectByName("mobilier").geometry.hasAttribute("position")).toBe(false);
@@ -88,12 +86,11 @@ describe("ville riche", () => {
         expect(vertices(true)).toBeGreaterThan(vertices(false));
         expect(createSouqScene(doc, souq, { markings: false }).osm.children).toHaveLength(createSouqScene(doc, souq).osm.children.length);
     });
-    it("APP-001: le fondu efface verdure et noms des rues, la zone tapis les découpe, et sans ville rien n'est rendu", () => {
+    it("APP-001: le fondu efface la verdure, la zone tapis la découpe, et sans ville rien n'est rendu", () => {
         const { world, osm } = setup();
         const planes = [new Plane()];
         setCityOpacity(world, 0.3, planes);
-        const plate = osm.getObjectByName("noms-de-rues").children[0];
-        for (const mesh of [osm.getObjectByName("verdure"), plate]) {
+        for (const mesh of [osm.getObjectByName("verdure")]) {
             const material = mesh.material;
             expect([mesh.name, material.transparent, material.opacity, material.clippingPlanes === planes]).toEqual([mesh.name, true, 0.3, true]);
         }

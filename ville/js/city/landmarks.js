@@ -102,7 +102,7 @@ export function buildLandmarks(souq, reperes) {
     mesh.userData["counts"] = counts;
     return mesh;
 }
-/** Les noms à montrer : un repère nommé près du parcours devient une plaque au sol, comme une rue (`street-names.js`). */
+/** Les repères nommés et leur place : la carte du lecteur nomme le plus proche (`minimap.js`). */
 export const landmarkSigns = (souq) => [
     ...souq.buildings.filter((b) => b.landmark !== undefined && b.name !== undefined).map((b) => ({ name: b.name, at: heartOf(b.footprint).at })),
     ...(souq.landmarks ?? []).filter((l) => l.name !== undefined).map((l) => ({ name: l.name, at: l.at })),
