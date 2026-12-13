@@ -37,7 +37,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | État partagé | `store` (réglages, `ctx`, sauvegardes), `runstate` (séance en cours), `live` (mesures du tapis), `config` |
 | Séance | `session` (démarrer, pause, arrêt), `tick` (boucle et coach), `control`, `zone` (zone cardio), `energy` (calories), `snapshot` (reprise après plantage), `resume`, `record` |
 | Parcours | `program`, `courses`, `editor`, `generator`, `gpx`, `geo`, `plan`, `plans`, `bind-editor`, `bind-gpx` |
-| Appareils | `connection`, `ftms`, `proprio`, `families`, `sim`, `hrsensor`, `bind-device` |
+| Appareils | `connection`, `ftms`, `proprio`, `families`, `drivers`, `domyos`, `sole`, `walkingpad`, `walkingpad-r2`, `lifespan`, `pafers`, `sim`, `hrsensor`, `bind-device` |
 | Voix et sons | `voice`, `sound`, `music`, `bpm`, `video`, `mediadb`, `mediaview`, `bind-media`, `bind-voice` |
 | Historique | `history`, `histview`, `tcx`, `backup` |
 | Langue et unités | `i18n` (`t`, `trHtml`, `relang`), `lang/en*` (dictionnaires anglais), `units` (km ou miles) |
@@ -87,7 +87,9 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `record` | enregistre la séance terminée |
 | `connection` | connexion, perte, reconnexion, simulateur |
 | `ftms` | protocole standard FTMS |
-| `families` | familles de tapis reconnues à leurs services (Domyos, WalkingPad, FitShow…), sans les piloter |
+| `families` | familles de tapis reconnues à leurs services (Domyos, WalkingPad, FitShow…), pour le dire et le rapport |
+| `drivers` | choix du pilote d'un tapis non FTMS (services et nom Bluetooth) |
+| `domyos`, `sole`, `walkingpad`, `walkingpad-r2`, `lifespan`, `pafers` | pilotes par marque, en validation (`exp`) |
 | `proprio` | protocole propriétaire `0xFFF0` (expérimental) |
 | `sim` | simulateur de tapis |
 | `hrsensor` | ceinture ou montre cardio |

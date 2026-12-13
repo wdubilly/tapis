@@ -92,7 +92,7 @@ export const EN_CONTENT = {
   'Envoyer le rapport': 'Send the report', 'Non merci': 'No thanks',
   'Se connecter à « {n} » ?': 'Connect to “{n}”?', 'Autre tapis': 'Other treadmill',
   '« {n} » ne répond pas (éteint ou hors de portée ?). Appuie de nouveau sur « Connecter le tapis » et choisis « Autre tapis » pour en prendre un autre.': '“{n}” does not answer (off or out of range?). Tap “Connect the treadmill” again and choose “Other treadmill” to use another one.',
-  'Tapis Domyos, WalkingPad, FitShow, ProForm, Bowflex… : Treadtrek les reconnaît et le dit clairement. Il ne sait pas encore les piloter, mais leur rapport de compatibilité nous aide à les ajouter.': 'Domyos, WalkingPad, FitShow, ProForm, Bowflex… treadmills: Treadtrek recognises them and says so clearly. It cannot control them yet, but their compatibility report helps us add them.',
+  'Nouveaux tapis pilotés : Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan et Pafers (en cours de validation). D\'autres marques sont reconnues (ProForm, Bowflex…) : leur rapport de compatibilité nous aide à les ajouter.': 'Newly supported treadmills: Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan and Pafers (being validated). Other brands are recognised (ProForm, Bowflex…): their compatibility report helps us add them.',
   'Pilote pas encore validé sur un vrai tapis : garde le bouton d\'arrêt ou la télécommande du tapis à portée de main.': 'Driver not yet validated on a real treadmill: keep the treadmill\'s stop button or remote within reach.',
   'Pilote non encore validé : {n}': 'Driver not yet validated: {n}',
 };

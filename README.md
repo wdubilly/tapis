@@ -15,8 +15,17 @@ Application web pour piloter un tapis de marche en Bluetooth avec des parcours i
 | Protocole Bluetooth | Support | Remarque |
 |---|---|---|
 | **FTMS** (service standard `0x1826`) | Prévu pour tous les tapis qui le diffusent | Protocole prioritaire s'il est présent |
-| **Propriétaire** (service `0xFFF0`) | **Expérimental** | Pouls non confirmé |
+| **FitShow** (services `0xFFF0`, `0xFFE0`, `0xAE00`) | En validation | Nombreux tapis vendus sous l'appli FitShow ; `src/proprio.js` |
+| **Domyos** (Decathlon, service série Microchip) | En validation | Reconnu au nom « Domyos… » ; `src/domyos.js` |
+| **Sole** et apparentés (F80, F85, F63, TT8, « SOLE BT », « SPIRIT BT »…) | En validation | Vitesse et pente par crans asservis ; `src/sole.js` |
+| **WalkingPad** A1, C2, R1 (`0xFE00`) et R2 (`0x1234`) | En validation | Pas de pente ; `src/walkingpad.js`, `src/walkingpad-r2.js` |
+| **LifeSpan** (`0xFFF0`, nom « LIFESPAN… ») | En validation | Pas de pente ; `src/lifespan.js` |
+| **Pafers** (et BH iBoxster) | En validation | Vitesse et pente entières ; `src/pafers.js` |
+| ProForm/NordicTrack (iFit), Nautilus, Bowflex, Octane, True, Activio, WalkingPad autres | Reconnus seulement | L'appli dit la marque ; le rapport de compatibilité aide à les ajouter |
 | Autre | Non supporté | L'appli affiche « Aucun protocole connu » : envoie le journal détaillé |
+
+« En validation » : pilote écrit d'après la description publique du protocole (QZ, ph4-walkingpad), pas encore essayé sur ce
+modèle ; le test de compatibilité se fait au premier branchement et l'appli rappelle de garder le bouton d'arrêt à portée de main.
 
 Testée en **mode simulateur** et sur un tapis réel, où elle fonctionne très bien. Les limites de vitesse et de pente (défaut : 1 à 12 km/h, 0 à 15 %) se règlent dans l'onglet Tapis.
 
@@ -45,7 +54,7 @@ Sur Android, menu ⋮ → **Ajouter à l'écran d'accueil** : l'appli s'ouvre al
 
 1. Le tapis n'accepte qu'un seul appareil à la fois.
 2. Onglet **Tapis** → **Connecter le tapis** → choisis ton tapis dans la liste.
-3. Le protocole détecté s'affiche (FTMS ou propriétaire).
+3. Le protocole détecté s'affiche (FTMS ou celui de la marque).
 4. Ne connecte **pas** le tapis depuis les réglages Bluetooth du téléphone : uniquement depuis l'appli.
 
 Pas de tapis sous la main ? **Mode simulateur** pour tout essayer.

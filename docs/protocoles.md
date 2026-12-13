@@ -9,11 +9,15 @@ Retour : [README](../README.md) · [Structure du code](structure.md) · [Tests](
 - Treadmill Data `0x2ACD` : lecture selon les bits de drapeaux (vitesse, distance, pente, pouls…).
 - Lus au démarrage : plages de vitesse `0x2AD4` et de pente `0x2AD5`, statut `0x2ADA`.
 
-**Protocole propriétaire** (service `0xFFF0`) — **expérimental**, d'après l'appli open source QZ. Les autres familles de tapis (Domyos, WalkingPad, FitShow, iFit…) : [tapis-qz.md](tapis-qz.md).
+**FitShow** (services `0xFFF0`, `0xFFE0`, `0xAE00`, `src/proprio.js`) — en validation, d'après l'appli open source QZ.
 - Trame : `02 [données] xor 03`.
 - Interrogation de l'état `[51]` toutes les 700 ms ; infos `[50 00]`.
 - Démarrer `[53 01]`, consigne `[53 02 vitesse×10 pente]`, stop `[53 03]`.
 - Réponse d'état : octet 2 = 3 → en marche ; octet 3 = vitesse×10 ; octet 4 = pente ; pouls supposé à l'octet 13 (à confirmer).
+
+**Autres marques** (`src/drivers.js` choisit d'après les services et le nom Bluetooth ; détail des trames en tête de
+chaque module, plan et provenance dans [tapis-qz.md](tapis-qz.md)) : Domyos, Sole, WalkingPad A1/C2/R1 et R2, LifeSpan,
+Pafers. Tous en validation (`exp`) : rappel du bouton d'arrêt à la connexion, test de compatibilité au premier contact.
 
 **Cardio** : service standard Heart Rate `0x180D` / `0x2A37`.
 
@@ -30,6 +34,8 @@ Retour : [README](../README.md) · [Structure du code](structure.md) · [Tests](
 | `tapis.media.v1` | descriptions des musiques et vidéos |
 | `tapis.cur` | séance en cours (reprise après plantage) |
 | `tapis.log.v1` | journal Bluetooth |
+| `tapis.known` | tapis déjà connectés, 5 au plus, le plus récent d'abord `[{id, name, bilan?}]` (bilan du test au premier contact) |
+| `tapis.reported` | identifiants des tapis reconnus mais non pilotés dont le rapport de compatibilité est déjà parti |
 | IndexedDB `tapis-media` | fichiers audio et vidéo |
 
 ## Formules

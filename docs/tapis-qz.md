@@ -41,8 +41,17 @@ Les services de chaque famille sont déclarés au navigateur (`optionalServices`
 paraissait n'avoir aucun service. Un tapis reconnu mais non piloté reçoit un message clair à la connexion, le test le
 juge « Non compatible » en nommant sa famille (ligne « Famille » du rapport), et son rapport part une fois par tapis
 (`tapis.reported`). Rien ne lui est envoyé. Identifiants repris tels qu'écrits dans le code de QZ (lignes citées lors
-du relevé du 2026-12-14) ; ProForm/iFit vient du premier relevé. Étape suivante : lecture seule (vitesse, distance) des
-familles les plus signalées par les rapports, avec un volontaire ; les commandes seulement après.
+du relevé du 2026-12-14) ; ProForm/iFit vient du premier relevé. 
+
+## Étape 2, faite : pilotes (`src/drivers.js` choisit)
+
+Domyos (`domyos.js`), Sole et apparentés (`sole.js`, crans asservis à l'état lu), WalkingPad A1/C2/R1 (`walkingpad.js`,
+d'après ph4-walkingpad, MIT) et R2 (`walkingpad-r2.js`, base64 + table, table reconnue à la première réponse), FitShow
+(`proprio.js` sur 0xFFF0, 0xFFE0, 0xAE00), LifeSpan (`lifespan.js`, reconnu à son nom sur 0xFFF0), Pafers (`pafers.js`).
+Tous écrits d'après la description des protocoles, sans code repris, et marqués `exp` : non validés sur un vrai tapis.
+Restent reconnus seulement : Octane et True (QZ les lit sans écrire), Activio (décodage par tables, trop incertain sans
+tapis), ProForm/iFit, Nautilus, Bowflex (protocoles plus lourds), TRX AppGate (pas de consigne de vitesse connue).
+Étape suivante : valider chaque pilote avec un volontaire (journal détaillé de l'onglet Tapis), puis retirer `exp`.
 
 ## Reconnaître un tapis dans un rapport
 
