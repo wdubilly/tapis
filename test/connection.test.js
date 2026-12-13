@@ -68,10 +68,16 @@ test('appareil au protocole inconnu : jamais retenu comme tapis connu', async ()
   const e = await setup(); const d = withBt(e, device('Autre', named('0000aaaa-0000-1000-8000-00805f9b34fb', 0xaaaa, {}))); d.id = 'q'; await connect();
   assert.equal(e.storage.getItem('tapis.known'), null); done();
 });
-test('premier contact avec un tapis : son test de compatibilité, en lecture seule, affiché et retenu avec lui', async () => {
+test('premier contact avec un tapis : test de compatibilité en lecture seule, bilan annoncé aussitôt, « Voir le détail » ouvre les réglages', async () => {
   const e = await setup(); const d = withBt(e, device('KT', ftmsSvc())); d.id = 'abc'; await connect();
   e.storage.setItem('tapis.known', JSON.stringify([{id: 'abc', name: 'KT'}, {id: 'z', name: 'Autre'}]));
-  await firstCheck(d, async () => {}); assert.equal(JSON.parse(e.storage.getItem('tapis.known'))[1].bilan, undefined); assert.match(e.el('proto').innerHTML, /Test de compatibilité de ce tapis : Diagnostic incomplet/);
-  assert.equal(JSON.parse(e.storage.getItem('tapis.known'))[0].bilan, 'incomplet');
-  await connect(); assert.equal(JSON.parse(e.storage.getItem('tapis.known'))[0].bilan, 'incomplet'); done();   // tapis déjà connu : pas de nouveau test, bilan gardé
+  let p = firstCheck(d, async () => {}); await flush(); assert.match(e.el('dlgt').textContent, /Le test de « KT » n'a reçu aucune donnée/);
+  assert.match(e.el('dlgt').textContent, /rapport technique/); assert.equal(e.el('dlgok').textContent, 'Envoyer le rapport');
+  let sent; globalThis.fetch = async (u, o) => { sent = o.body; return {ok: true}; };
+  e.el('dlgok').onclick(); await flush(); assert.match(sent, /form-name=diagnostic/); assert.match(sent, /Diagnostic\+incomplet/);
+  assert.equal(e.el('dlgt').textContent, 'Rapport envoyé, merci !'); e.el('dlgok').onclick(); await p; assert.equal(e.el('diagverdict').textContent, 'Diagnostic incomplet');
+  const known = JSON.parse(e.storage.getItem('tapis.known')); assert.equal(known[0].bilan, 'incomplet'); assert.equal(known[1].bilan, undefined);
+  d.name = ''; p = firstCheck(d, async () => {}); await flush(); assert.match(e.el('dlgt').textContent, /« Tapis »/); e.el('dlgno').onclick(); await p;
+  ctx.diagRun = true; e.el('dlgt').textContent = ''; await firstCheck(d, async () => {}); assert.equal(e.el('dlgt').textContent, ''); ctx.diagRun = false;   // test lancé à la main : pas de seconde fenêtre
+  await connect(); assert.equal(JSON.parse(e.storage.getItem('tapis.known'))[0].bilan, 'incomplet'); done();   // tapis déjà connu : pas de nouveau test
 });

@@ -18,7 +18,11 @@ export async function runDiag(wait) {
   $('bdiag').disabled = true;
   if (navigator.bluetooth && !ctx.dev) { $('diagst').textContent = t('Choisis ton tapis dans la liste…'); await connect(); }
   $('diagst').textContent = t('Écoute des données du tapis pendant quelques secondes. Le tapis ne bouge pas.');
-  const c = await diagnose(wait);
+  ctx.diagRun = true; const c = await diagnose(wait); ctx.diagRun = false;
+  showResult(c);
+}
+/** Le bilan d'un test dans la carte des réglages (lancé ici, ou tout seul au premier contact avec un tapis). */
+export function showResult(c) {
   ctx.diagReport = report(c);
   $('diagverdict').textContent = t(VERDICTS[c.verdict]); $('diagverdict').className = 'diagv ' + c.verdict;
   $('diaglist').innerHTML = checks(c).map(([m, l]) => '<li><b>' + m + '</b>' + esc(l) + '</li>').join('');

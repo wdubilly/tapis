@@ -4,7 +4,8 @@ import { ui } from './display.js';
 import { $ } from './dom.js';
 import { esc, sleep } from './format.js';
 import { ask } from './dialog.js';
-import { VERDICTS, diagnose } from './diag.js';
+import { diagnose } from './diag.js';
+import { sendDiag, showResult } from './bind-diag.js';
 import { FTMS } from './ftms.js';
 import { t } from './i18n.js';
 import { limitsNote, tighten } from './limits.js';
@@ -43,11 +44,22 @@ async function open(dev, ms) {
   // premier contact avec ce tapis : son test de compatibilité (lecture seule, le tapis ne bouge pas), retenu avec lui
   if (first) firstCheck(dev);
 }
-/** Le test de compatibilité d'un tapis rencontré pour la première fois : bilan affiché dans la page du tapis et gardé. */
+/** Ce que dit tout de suite le test de compatibilité au premier contact, selon son bilan. */
+export const FIRST_SAYS = {
+  compatible: 'Bonne nouvelle : « {n} » est compatible. L\'appli lit ses mesures et règle sa vitesse et sa pente.',
+  partiel: '« {n} » est partiellement compatible : certaines mesures ou commandes manquent (détail dans Réglages › Tapis et sécurité).',
+  non: '« {n} » ne semble pas compatible : l\'appli ne peut pas encore le piloter.',
+  incomplet: 'Le test de « {n} » n\'a reçu aucune donnée. Tapis allumé, relance-le depuis Réglages › Tapis et sécurité.'};
+/** Premier contact avec un tapis : son test de compatibilité (lecture seule), bilan annoncé aussitôt et retenu avec lui. */
 export async function firstCheck(dev, wait) {
   const c = await diagnose(wait);
   save('tapis.known', knownList().map(k => (k.id === dev.id ? {...k, bilan: c.verdict} : k)));
-  busyNote(t('Test de compatibilité de ce tapis : {v}. Détails : Réglages › Tapis et sécurité.', {v: t(VERDICTS[c.verdict])}));
+  showResult(c);
+  if (ctx.diagRun) return;   // test déjà lancé à la main : son propre bilan suffit
+  // l'envoi du rapport proposé tout de suite : il aide à prendre en charge d'autres tapis (aucune donnée personnelle)
+  const says = t(FIRST_SAYS[c.verdict], {n: dev.name || t('Tapis')}) + '\n\n' + t('Nous envoyer son rapport technique nous aide à prendre en charge plus de tapis : version de l\'appli, navigateur et ce que sait faire le tapis, rien d\'autre.');
+  if (!await ask(says, t('Envoyer le rapport'), t('Non merci'))) return;
+  await sendDiag(); await ask($('diagsent').textContent, 'OK', '');
 }
 const pick = () => navigator.bluetooth.requestDevice({acceptAllDevices: true, optionalServices: [0x1826, 0xfff0, 0x180a, 0x180d]});
 export async function connect() {

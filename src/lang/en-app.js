@@ -1,6 +1,11 @@
 // Anglais : messages du code (accueil, connexion, partage, sauvegarde). Clé = texte français ; {x} = valeur insérée.
 export const EN_APP = {
-  'Test de compatibilité de ce tapis : {v}. Détails : Réglages › Tapis et sécurité.': 'Compatibility test of this treadmill: {v}. Details: Settings › Treadmill and safety.',
+  'Bonne nouvelle : « {n} » est compatible. L\'appli lit ses mesures et règle sa vitesse et sa pente.': 'Good news: “{n}” is compatible. The app reads its data and sets its speed and incline.',
+  '« {n} » est partiellement compatible : certaines mesures ou commandes manquent (détail dans Réglages › Tapis et sécurité).': '“{n}” is partly compatible: some data or controls are missing (details in Settings › Treadmill and safety).',
+  '« {n} » ne semble pas compatible : l\'appli ne peut pas encore le piloter.': '“{n}” does not seem compatible: the app cannot control it yet.',
+  'Le test de « {n} » n\'a reçu aucune donnée. Tapis allumé, relance-le depuis Réglages › Tapis et sécurité.': 'The test of “{n}” received no data. With the treadmill on, run it again from Settings › Treadmill and safety.',
+  'Nous envoyer son rapport technique nous aide à prendre en charge plus de tapis : version de l\'appli, navigateur et ce que sait faire le tapis, rien d\'autre.': 'Sending us its technical report helps us support more treadmills: app version, browser and what the treadmill can do, nothing else.',
+  'Envoyer le rapport': 'Send the report', 'Non merci': 'No thanks',
   'Se connecter à « {n} » ?': 'Connect to “{n}”?', 'Autre tapis': 'Other treadmill',
   '« {n} » ne répond pas (éteint ou hors de portée ?). Appuie de nouveau sur « Connecter le tapis » et choisis « Autre tapis » pour en prendre un autre.': '“{n}” does not answer (off or out of range?). Tap “Connect the treadmill” again and choose “Other treadmill” to use another one.',
   'Tes tapis sont retenus (chez toi, à la salle…) : « Connecter le tapis » propose le dernier, ou « Autre tapis » pour en choisir un autre (Chrome).': 'Your treadmills are remembered (home, gym…): “Connect the treadmill” offers the last one, or “Other treadmill” to pick another (Chrome).',
