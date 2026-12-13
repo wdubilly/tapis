@@ -19,8 +19,17 @@ export function pointAt(path, distanceM) {
     if (!path.loop && distanceM >= path.lengthM)
         return path.points[path.points.length - 1];
     const d = path.loop ? ((distanceM % path.lengthM) + path.lengthM) % path.lengthM : Math.max(0, distanceM);
-    // Premier point plus loin que d : le segment qui le précède est de longueur non nulle.
-    const next = path.cumulativeM.findIndex((c) => c > d);
+    // Premier point plus loin que d (recherche dichotomique : les trajets enchaînés des figurants sont longs) ; le segment
+    // qui le précède est de longueur non nulle.
+    let [lo, hi] = [0, path.cumulativeM.length - 1];
+    while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (path.cumulativeM[mid] > d)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    const next = lo;
     const a = path.points[next - 1];
     const b = path.points[next];
     const start = path.cumulativeM[next - 1];

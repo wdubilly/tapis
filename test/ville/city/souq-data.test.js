@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { pointAt } from "../../../ville/js/route/path.js";
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { OSM_ATTRIBUTION } from "../../../ville/js/city/licence.js";
 import { cityFor, CATALOG, loadCity } from "../../../ville/js/city/cities.js";
@@ -119,10 +120,10 @@ describe("données du souk", () => {
         expect(souq.buildings[0]?.heightM).toBe(9);
         // Sur le trottoir de droite (on roule à droite au Qatar) : 4,5 m de demi-chaussée et 1,2 m jusqu'à l'axe du trottoir ;
         // au départ, l'angle du bâtiment bloque ce trottoir : on prend celui d'en face, puis on traverse droit (jamais en biais).
-        const right = souq.route.points.filter((p) => Math.abs(p.x - 5.7) < 0.01);
-        expect(right.length).toBeGreaterThan(souq.route.points.length / 2);
+        const along = Array.from({ length: Math.floor(souq.route.lengthM / 2) }, (_, i) => pointAt(souq.route, 2 * i));
+        expect(along.filter((p) => Math.abs(p.x - 5.7) < 0.01).length).toBeGreaterThan(along.length / 2);
         expect(souq.route.points[0].x).toBeCloseTo(-5.7);
-        expect(souq.route.points.slice(0, 5).some((p) => Math.abs(p.x) < 0.01)).toBe(true);
+        expect(along.slice(0, 6).some((p) => Math.abs(p.x) < 0.05)).toBe(true);
         expect(souq.route.lengthM).toBeGreaterThan(108);
     });
     it("APP-003: APP-014: lit les surfaces vertes, les haies, les noms, les trottoirs, les passages piétons, les sens uniques, les voies et les toits à deux pans", () => {

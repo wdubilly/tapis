@@ -88,6 +88,37 @@ export const shifted = (points, offsets) => points.map((p, i) => {
     const r = rightOf(points, i);
     return { x: p.x + r.x * offsets[i], z: p.z + r.z * offsets[i], ...(Math.abs(offsets[i]) > KERB_MIN_OFFSET_M ? { kerb: true } : {}) };
 });
+/** Écart toléré quand on fusionne des points presque alignés : le tracé ne change pas à l'œil, il a bien moins de points. */
+export const SIMPLIFY_M = 0.15;
+/** Distance de p à la droite (a, b). */
+const offLine = (p, a, b) => {
+    const [dx, dz] = [b.x - a.x, b.z - a.z];
+    const len = Math.hypot(dx, dz);
+    return len === 0 ? Math.hypot(p.x - a.x, p.z - a.z) : Math.abs((p.x - a.x) * dz - (p.z - a.z) * dx) / len;
+};
+/**
+ * Le tracé allégé (Douglas-Peucker) : les règles qui mesurent la distance au parcours (lampadaires, arbres, mobilier)
+ * parcourent ses points ; un point tous les 2 m les rendait lentes. Les extrémités sont gardées.
+ */
+export function simplify(points, tolerance = SIMPLIFY_M) {
+    const keep = new Uint8Array(points.length);
+    keep[0] = keep[points.length - 1] = 1;
+    const stack = [[0, points.length - 1]];
+    while (stack.length > 0) {
+        const [from, to] = stack.pop();
+        let [far, farD] = [-1, tolerance];
+        for (let i = from + 1; i < to; i += 1) {
+            const d = offLine(points[i], points[from], points[to]);
+            if (d > farD)
+                [far, farD] = [i, d];
+        }
+        if (far >= 0) {
+            keep[far] = 1;
+            stack.push([from, far], [far, to]);
+        }
+    }
+    return points.filter((_, i) => keep[i] === 1);
+}
 /** Retire les points qui feraient reculer (l'intérieur d'un virage, où les décalages se croisent). */
 export function forwardOnly(points, axis) {
     const out = [points[0]];
@@ -121,5 +152,5 @@ export function sidewalkRoute(route, roads, buildings, drive) {
     // Boucle fermée : l'arrivée retombe exactement sur le départ décalé, sans saut d'un tour à l'autre.
     if (route.loop && closed)
         walked[walked.length - 1] = walked[0];
-    return createPath(forwardOnly(walked, axis), route.loop);
+    return createPath(simplify(forwardOnly(walked, axis)), route.loop);
 }

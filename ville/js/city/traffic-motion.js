@@ -4,7 +4,7 @@ import { headingAt, pointAt } from "../route/path.js";
  * traverse pas l'utilisateur (sur écran ; le casque gardait 10 m, ce qui faisait fondre voitures et passants sous ses yeux).
  */
 export const KEEP_OUT_M = 1.2;
-/** Il grandit ou rapetisse sur FADE_M au bout de son trajet, et sur NEAR_FADE_M en approchant de KEEP_OUT_M. */
+/** Il grandit ou rapetisse sur FADE_M au bout de son trajet (s'il n'est pas en boucle), et sur NEAR_FADE_M en approchant de KEEP_OUT_M. */
 export const FADE_M = 4;
 export const NEAR_FADE_M = 1;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -21,6 +21,7 @@ export function poseAt(agent, timeS, user) {
         x: at.x,
         z: at.z,
         yaw: Math.atan2(sign * heading.x, sign * heading.z),
-        grow: clamp01(Math.min(Math.min(travelled, path.lengthM - travelled) / FADE_M, nearUser / NEAR_FADE_M)),
+        // Un trajet en boucle n'a pas de bout : rien ne rapetisse à sa jonction.
+        grow: clamp01(Math.min(path.loop ? Infinity : Math.min(travelled, path.lengthM - travelled) / FADE_M, nearUser / NEAR_FADE_M)),
     };
 }

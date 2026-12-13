@@ -84,7 +84,9 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 
 ## Figurants
 - (fait) Ils ne fondent plus à 10 m de l'utilisateur (règle du casque) mais à 1,2 m ; au plafond du profil, le dernier admis s'efface sur 15 m.
-- Au bout de leur trajet (coupé aux bâtiments, aux carrefours), ils rapetissent sur 4 m puis renaissent au début : les faire tourner au carrefour vers une autre voie les garderait entiers.
+- (fait) Ils tournent aux carrefours : leur trajet enchaîne les tronçons (tout droit ou en tournant, demi-tour seulement au bout d'une impasse), sur 1,2 km ou en boucle.
+- Les véhicules ne respectent ni feux ni priorités, et traversent le carrefour en ligne droite d'un tronçon à l'autre (jusqu'à 14 m).
+- La découpe des tronçons aux bâtiments prend 3 s à Paris : à accélérer (grille des bâtiments).
 
 ## Style réaliste
 - Pack « City Environment Pack » (3dmodelscc0, CC0) reçu le 2026-12-13, décompressé chez le demandeur (Téléchargements, 133 Mo) : 11 modèles FBX/OBJ à textures photo (distributeur, boîte aux lettres, cabine, benne, cône, plot, caméra, climatiseur, château d'eau, banc, lampadaire). Réservé au style réaliste : la couleur par face du style stylisé en perdrait le détail.

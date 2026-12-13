@@ -36,4 +36,9 @@ describe("mouvement des figurants", () => {
         expect(poseAt(agent(), 0, user(KEEP_OUT_M + NEAR_FADE_M / 2)).grow).toBeCloseTo(0.5);
         expect(poseAt(agent(), 0, user(KEEP_OUT_M + NEAR_FADE_M)).grow).toBe(1);
     });
+    it("APP-014: sur un trajet en boucle, il ne rapetisse jamais à la jonction", () => {
+        const ring = createPath([{ x: 0, z: 0 }, { x: 100, z: 0 }, { x: 100, z: 100 }, { x: 0, z: 0 }], true);
+        expect(poseAt(agent({ path: ring, startM: 0 }), 0, far).grow).toBe(1);
+    });
 });
+

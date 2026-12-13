@@ -6,6 +6,7 @@ import { seededRandom } from "./facade-seed.js";
 import { closest } from "./near-route.js";
 import { regionSetting } from "./traffic-catalog.js";
 import { laneLengthOf, trafficLanes } from "./traffic-lanes.js";
+import { laneChains } from "./lane-chains.js";
 /** Plafond de vitesse par lieu, quelle que soit la donnée du catalogue. */
 export const MAX_SPEED_KMH = { chaussee: 30, trottoir: 6, "voie-pietonne": 6 };
 /** Écart minimal entre deux figurants d'un même trajet, en plus de leur longueur. */
@@ -57,6 +58,7 @@ export function laneAgents(lane, catalogue, region, models) {
             type: name,
             model,
             lieu: lane.lieu,
+            lane,
             path,
             startM: ((i + 0.5 + (random() - 0.5) * 0.5) * lengthM) / count,
             speedMs: Math.min(kmh, MAX_SPEED_KMH[lane.lieu]) / 3.6,
@@ -70,10 +72,13 @@ export function laneAgents(lane, catalogue, region, models) {
  * piétons, les plus proches du parcours. `models` : les modèles disponibles dans le pack chargé.
  */
 export function planTraffic(roads, buildings, route, catalogue, region, models, caps) {
-    const all = trafficLanes(roads, buildings, catalogue, regionSetting(catalogue, region)).flatMap((lane) => laneAgents(lane, catalogue, region, models));
+    const lanes = trafficLanes(roads, buildings, catalogue, regionSetting(catalogue, region));
+    const all = lanes.flatMap((lane) => laneAgents(lane, catalogue, region, models));
     const anchor = (a) => pointAt(a.path, a.startM);
+    const chainOf = laneChains(lanes);
+    // Les retenus seulement reçoivent leur trajet enchaîné de carrefour en carrefour (lane-chains.js), dans leur sens de marche.
     return [
         ...closest(all.filter((a) => a.lieu === "chaussee"), route, caps.vehicles, anchor),
         ...closest(all.filter((a) => a.lieu !== "chaussee"), route, caps.pedestrians, anchor),
-    ];
+    ].map((a) => ({ ...a, path: chainOf(a.lane, a.reverse), reverse: false }));
 }

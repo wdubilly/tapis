@@ -2,7 +2,7 @@ import { describe, expect, it } from "../../helpers/vitest.js";
 import { createPath, pointAt } from "../../../ville/js/route/path.js";
 import { footprintOf } from "../../../ville/js/city/lamp-rule.js";
 import {
-    BESIDE_M, KERB_TO_WALK_M, ROAD_SNAP_M, clearOffsets, facing, forwardOnly, reversedLoop, roadUnder, shifted, sidewalkRoute, smooth, wantedOffset,
+    BESIDE_M, KERB_TO_WALK_M, ROAD_SNAP_M, SIMPLIFY_M, simplify, clearOffsets, facing, forwardOnly, reversedLoop, roadUnder, shifted, sidewalkRoute, smooth, wantedOffset,
 } from "../../../ville/js/city/sidewalk-route.js";
 const CARS = ["primary", "residential"];
 // Une voie vers le nord (z décroissant) le long de x = 0 : sa droite est l'est (x > 0).
@@ -71,7 +71,8 @@ describe("parcours sur le trottoir", () => {
         expect(right.points[0]).toEqual(right.points[right.points.length - 1]);
         expect(right.points.some((p) => Math.abs(p.x - 5.7) < 0.01)).toBe(true);
         const left = sidewalkRoute(createPath(up(40)), [north()], [], { conduite: "gauche", chaussee: CARS });
-        expect(left.points.filter((p) => Math.abs(p.x + 5.7) < 0.01).length).toBeGreaterThan(20);
+        const along = Array.from({ length: Math.floor(left.lengthM / 2) }, (_, i) => pointAt(left, 2 * i));
+        expect(along.filter((p) => Math.abs(p.x + 5.7) < 0.01).length).toBeGreaterThan(along.length / 2);
     });
     it("parcourt la boucle dans l'autre sens si elle remonte surtout un sens unique", () => {
         const loop = createPath([{ x: 0, z: 0 }, { x: 0, z: -100 }, { x: 30, z: -100 }, { x: 0, z: 0 }]);
@@ -86,4 +87,15 @@ describe("parcours sur le trottoir", () => {
         expect(open.loop).toBe(false);
         expect(open.points[open.points.length - 1].z).toBeLessThan(-30);
     });
+    it("allège le tracé : les points alignés disparaissent, les coins et les extrémités restent", () => {
+        const straight = Array.from({ length: 50 }, (_, i) => ({ x: 0, z: -2 * i }));
+        expect(simplify(straight)).toEqual([straight[0], straight[49]]);
+        const corner = [...straight, ...Array.from({ length: 20 }, (_, i) => ({ x: 2 * (i + 1), z: -98 }))];
+        expect(simplify(corner)).toEqual([corner[0], corner[49], corner[69]]);
+        // Une boucle fermée (départ et arrivée confondus) garde ses sommets.
+        const ring = [{ x: 0, z: 0 }, { x: 10, z: 0 }, { x: 10, z: 10 }, { x: 0, z: 0 }];
+        expect(simplify(ring)).toEqual(ring);
+        expect(SIMPLIFY_M).toBeLessThan(0.5);
+    });
 });
+
