@@ -3,7 +3,8 @@
 import { toLocalMetres } from "../route/geo.js";
 import { materialTone, parseHex } from "./tint.js";
 import { createPath } from "../route/path.js";
-import { sidewalkRoute } from "./sidewalk-route.js";
+import { BESIDE_M, roadUnder, sidewalkRoute } from "./sidewalk-route.js";
+import { roadSeed } from "./lamp-rule.js";
 import { figurantsKeyOf } from "./region-palette.js";
 import { bundledCatalogue } from "./traffic-assets.js";
 import { regionSetting } from "./traffic-catalog.js";
@@ -16,9 +17,20 @@ function tints(p) {
 }
 /** Le côté de conduite de la région et les voies à voitures : le parcours prend le trottoir où les voitures vont dans son sens. */
 const driveOf = (origin) => ({ conduite: regionSetting(bundledCatalogue, figurantsKeyOf(origin)).conduite, chaussee: bundledCatalogue.lieux.chaussee });
+/** Le bras d'un lampadaire du relevé se tend vers la chaussée la plus proche (sa lumière tombe sur la rue, pas sur le mur). */
+export function lampYaw(at, roads, cars) {
+    const road = roadUnder(at, roads, cars, BESIDE_M);
+    return road === undefined ? {} : { yaw: Math.atan2(road.at.x - at.x, road.at.z - at.z) };
+}
+/** Un arbre du relevé prend l'essence de la rue qu'il borde (graine de la voie) : une rue d'une seule essence, comme en vrai. */
+export function treeGroup(at, roads, streets) {
+    const road = roadUnder(at, roads, streets, BESIDE_M);
+    return road === undefined ? {} : { group: roadSeed(road.road) >>> 0 };
+}
 /** Le départ de la boucle est l'origine du repère local. */
 export function loadSouq(extract, loop, palette) {
     const origin = lonLat(loop.geometry.coordinates[0]);
+    const drive = driveOf(origin);
     const local = (p) => toLocalMetres(origin, lonLat(p));
     const buildings = extract.features
         .filter((f) => f.properties.kind === "building")
@@ -56,7 +68,9 @@ export function loadSouq(extract, loop, palette) {
         .map((f) => ({ points: f.geometry.coordinates.map(local) }));
     const props = extract.features
         .filter((f) => ["tree", "lamp", "bench", "bin", "sign"].includes(f.properties.kind))
-        .map((f) => ({ kind: f.properties.kind, source: "osm", at: local(f.geometry.coordinates) }));
+        .map((f) => ({ kind: f.properties.kind, source: "osm", at: local(f.geometry.coordinates) }))
+        .map((p) => (p.kind === "lamp" ? { ...p, ...lampYaw(p.at, roads, drive.chaussee) } : p))
+        .map((p) => (p.kind === "tree" ? { ...p, ...treeGroup(p.at, roads, [...drive.chaussee, "pedestrian"]) } : p));
     const landmarks = extract.features
         .filter((f) => f.properties.kind === "landmark")
         .map(({ properties: p, geometry }) => ({ kind: p.landmark, heightM: p.heightM, radiusM: p.radiusM, at: local(geometry.coordinates), ...(p.name ? { name: p.name } : {}) }));
@@ -66,5 +80,5 @@ export function loadSouq(extract, loop, palette) {
     const piers = extract.features
         .filter((f) => f.properties.kind === "pier")
         .map(({ geometry: g }) => ({ closed: g.type === "Polygon", points: (g.type === "Polygon" ? g.coordinates[0] : g.coordinates).map(local) }));
-    return { origin, route: sidewalkRoute(createPath(loop.geometry.coordinates.map(local)), roads, buildings, driveOf(origin)), buildings, roads, props, areas, hedges, landmarks, water, piers, palette };
+    return { origin, route: sidewalkRoute(createPath(loop.geometry.coordinates.map(local)), roads, buildings, drive), buildings, roads, props, areas, hedges, landmarks, water, piers, palette };
 }

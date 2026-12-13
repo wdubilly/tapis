@@ -80,10 +80,12 @@ export function clearOffsets(points, offsets, walls) {
         return TRIES.map((k) => k * offsets[i]).find(fits);
     });
 }
+/** Au-delà de cet écart à l'axe, le pas est sur un trottoir qui borde la chaussée : il se dessine en relief. */
+export const KERB_MIN_OFFSET_M = 2;
 /** Les points décalés, chacun de son écart, sur la droite de la marche (un écart négatif : sur sa gauche). */
 export const shifted = (points, offsets) => points.map((p, i) => {
     const r = rightOf(points, i);
-    return { x: p.x + r.x * offsets[i], z: p.z + r.z * offsets[i] };
+    return { x: p.x + r.x * offsets[i], z: p.z + r.z * offsets[i], ...(Math.abs(offsets[i]) > KERB_MIN_OFFSET_M ? { kerb: true } : {}) };
 });
 /** Retire les points qui feraient reculer (l'intérieur d'un virage, où les décalages se croisent). */
 export function forwardOnly(points, axis) {

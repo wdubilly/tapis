@@ -13,6 +13,13 @@ const STRIPE_LENGTH_M = 0.5;
 const STRIPE_PITCH_M = 1;
 const CROSSING_WIDTH_M = 3;
 const SIDEWALK_LIFT_M = 0.06;
+/** Le trottoir en relief : son dessus à hauteur de bordure, ses flancs plus sombres (les voies n'ont qu'une normale, vers le haut :
+ * la teinte tient lieu d'ombre) et une arête de pierre plus claire, qui dessinent la marche entre chaussée et trottoir. */
+export const KERB_LIFT_M = 0.15;
+const KERB_FOOT_M = 0.04;
+const KERB_EDGE_M = 0.15;
+const KERB_SIDE = new Color(0x77736b);
+const KERB_EDGE = new Color(0xe2ded4);
 const STRIPE_LIFT_M = 0.08;
 const segments = (points) => points.slice(1).map((b, i) => [points[i], b]);
 /** Des bandes blanches en travers du passage, une tous les mètres le long de son tracé. */
@@ -27,14 +34,34 @@ function zebra(out, points) {
         }
     }
 }
+/** Une face verticale le long de a→b, à `at` mètres de l'axe, entre deux hauteurs. */
+export function pushWall(out, a, b, at, low, high, color) {
+    const length = Math.hypot(b.x - a.x, b.z - a.z);
+    if (length === 0)
+        return;
+    const [nx, nz] = [-(b.z - a.z) / length, (b.x - a.x) / length];
+    const [p, q] = [[a.x + nx * at, a.z + nz * at], [b.x + nx * at, b.z + nz * at]];
+    for (const [[x, z], y] of [[p, low], [q, low], [q, high], [p, low], [q, high], [p, high]]) {
+        out.positions.push(x, y, z);
+        out.colors.push(color.r, color.g, color.b);
+    }
+}
+/** Un trottoir en relief entre deux distances à l'axe : dessus, arêtes claires et flancs sombres des deux côtés. */
+export function pushSlab(out, a, b, from, to) {
+    pushStrip(out, a, b, from, to, KERB_LIFT_M, PAVEMENT);
+    for (const [edge, inward] of [[from, 1], [to, -1]]) {
+        pushStrip(out, a, b, Math.min(edge, edge + inward * KERB_EDGE_M), Math.max(edge, edge + inward * KERB_EDGE_M), KERB_LIFT_M + 0.005, KERB_EDGE);
+        pushWall(out, a, b, edge, KERB_FOOT_M, KERB_LIFT_M, KERB_SIDE);
+    }
+}
 /** Les trottoirs d'une voie : un ruban de chaque côté demandé par sa balise `sidewalk`. */
 function roadSidewalks(out, road) {
     const half = widthOf(road.highway) / 2;
     for (const [a, b] of segments(road.points)) {
         if (road.sidewalk !== "right")
-            pushStrip(out, a, b, -half - SIDEWALK_WIDTH_M, -half, SIDEWALK_LIFT_M, PAVEMENT);
+            pushSlab(out, a, b, -half - SIDEWALK_WIDTH_M, -half);
         if (road.sidewalk !== "left")
-            pushStrip(out, a, b, half, half + SIDEWALK_WIDTH_M, SIDEWALK_LIFT_M, PAVEMENT);
+            pushSlab(out, a, b, half, half + SIDEWALK_WIDTH_M);
     }
 }
 export function buildWalkways(roads, route) {
@@ -42,13 +69,18 @@ export function buildWalkways(roads, route) {
     const anchor = (road) => road.points[0];
     for (const road of closest(roads.filter((r) => r.footway === "sidewalk"), route, MAX_SIDEWALK_ROADS, anchor)) {
         for (const [a, b] of segments(road.points))
-            pushStrip(out, a, b, -SIDEWALK_WIDTH_M / 2, SIDEWALK_WIDTH_M / 2, SIDEWALK_LIFT_M, PAVEMENT);
+            pushSlab(out, a, b, -SIDEWALK_WIDTH_M / 2, SIDEWALK_WIDTH_M / 2);
     }
     for (const road of closest(roads.filter((r) => r.sidewalk !== undefined), route, MAX_SIDEWALK_ROADS, anchor))
         roadSidewalks(out, road);
     for (const road of closest(roads.filter((r) => r.footway === "crossing"), route, MAX_CROSSINGS, anchor))
         zebra(out, road.points);
-    for (const [a, b] of segments(route.points))
-        pushStrip(out, a, b, -SIDEWALK_WIDTH_M / 2, SIDEWALK_WIDTH_M / 2, SIDEWALK_LIFT_M, PAVEMENT);
+    // Sous le chemin suivi : en relief le long d'une chaussée (`kerb`, voir sidewalk-route.js), à plat quand il la traverse.
+    for (const [a, b] of segments(route.points)) {
+        if (a.kerb === true && b.kerb === true)
+            pushSlab(out, a, b, -SIDEWALK_WIDTH_M / 2, SIDEWALK_WIDTH_M / 2);
+        else
+            pushStrip(out, a, b, -SIDEWALK_WIDTH_M / 2, SIDEWALK_WIDTH_M / 2, SIDEWALK_LIFT_M, PAVEMENT);
+    }
     return out;
 }

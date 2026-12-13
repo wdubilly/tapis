@@ -8,12 +8,13 @@ import { withCanvasContext } from "../doubles/canvas-double.js";
 import { createSouqScene, setCityOpacity } from "../../../ville/js/city/souq.js";
 import { MAX_STRETCH, buildTraffic, scaleOf } from "../../../ville/js/city/traffic.js";
 import { loadBundledModels } from "../../../ville/js/city/traffic-assets.js";
+import { KERB_LIFT_M } from "../../../ville/js/city/walkways.js";
 const souq = {
     origin: [51.53, 25.29],
     route: createPath([{ x: 0, z: 0 }, { x: 0, z: -600 }]),
     palette: { ground: 0x808080, road: 0x202020, buildings: [0xff0000] },
     roads: [
-        { highway: "primary", id: 3, points: [{ x: 30, z: 0 }, { x: 30, z: -600 }] },
+        { highway: "primary", id: 3, sidewalk: "both", points: [{ x: 30, z: 0 }, { x: 30, z: -600 }] },
         { highway: "pedestrian", id: 4, points: [{ x: -20, z: 0 }, { x: -20, z: -600 }] },
     ],
     areas: [],
@@ -53,6 +54,10 @@ describe("ville vivante dans la scène", () => {
             expect(shown(z)).toBeGreaterThan(3);
             expect(shown(z)).toBeLessThanOrEqual(12);
         }
+        // Les piétons des trottoirs marchent sur le dessus du trottoir en relief ; les véhicules restent sur la chaussée.
+        shown(-300);
+        const heights = new Set(meshes.flatMap((m) => Array.from({ length: m.count }, (_, i) => new Vector3().setFromMatrixPosition(m.getMatrixAt(i, new Matrix4()) ?? new Matrix4()).y)));
+        expect([...heights].sort()).toEqual([0, Math.fround(KERB_LIFT_M)]);
         expect(shown(5000)).toBe(0);
         expect(doc.getElementById("app")?.dataset["figurants"]).toMatch(/^\d+ véhicules · \d+ piétons$/);
     });

@@ -4,7 +4,7 @@ import { OSM_ATTRIBUTION } from "../../../ville/js/city/licence.js";
 import { cityFor, CATALOG, loadCity } from "../../../ville/js/city/cities.js";
 // les villes sont chargées à la demande : toutes ici, avant les tests
 await Promise.all(CATALOG.map((e) => loadCity(e.itinerary)));
-import { loadSouq } from "../../../ville/js/city/souq-data.js";
+import { lampYaw, loadSouq, treeGroup } from "../../../ville/js/city/souq-data.js";
 const read = (name) => JSON.parse(readFileSync(new URL(`../../../ville/data/${name}`, import.meta.url), "utf8"));
 const extractFile = read("souq-waqif.json");
 const loopFile = read("souq-waqif-boucle.json");
@@ -169,4 +169,16 @@ describe("données du souk", () => {
         expect(buildings[1]).not.toHaveProperty("levels");
         expect(buildings[1]).not.toHaveProperty("usage");
     });
+    it("APP-009: le bras d'un lampadaire du relevé se tend vers la chaussée ; un arbre prend la graine de la rue qu'il borde", () => {
+        const road = { highway: "residential", points: [{ x: 0, z: 0 }, { x: 0, z: -100 }] };
+        // Lampadaire à l'est de la voie : son bras (axe Z du modèle tourné de `yaw`) pointe vers l'ouest.
+        const { yaw } = lampYaw({ x: 4, z: -50 }, [road], ["residential"]);
+        expect(Math.sin(yaw)).toBeCloseTo(-1);
+        expect(lampYaw({ x: 40, z: -50 }, [road], ["residential"])).toEqual({});
+        const a = treeGroup({ x: 4, z: -20 }, [road], ["residential"]);
+        expect(a.group).toBeGreaterThanOrEqual(0);
+        expect(treeGroup({ x: -4, z: -80 }, [road], ["residential"])).toEqual(a);
+        expect(treeGroup({ x: 40, z: -80 }, [road], ["residential"])).toEqual({});
+    });
 });
+

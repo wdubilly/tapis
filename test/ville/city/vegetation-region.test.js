@@ -4,13 +4,14 @@ import { DEFAULT_VEGETATION, ESSENCES, essenceOf, readVegetation } from "../../.
 import { RECIPE, readRecipe, recipeFor, vegetationOf } from "../../../ville/js/city/region-palette.js";
 import { FRONDS, FROND_SEGMENTS, PALM_SHAPES, TRUNK_RINGS, TRUNK_SIDES, palmGeometry, palmVariants } from "../../../ville/js/city/palm.js";
 import { buildTrees, regionalPack } from "../../../ville/js/city/props.js";
-import { buildPackTrees } from "../../../ville/js/city/tree-instances.js";
+import { GROVE_M, buildPackTrees } from "../../../ville/js/city/tree-instances.js";
 import { createPath } from "../../../ville/js/route/path.js";
 import { testPack } from "../doubles/tree-pack-double.js";
 
 const DOHA = [51.53, 25.29], PUNE = [73.85, 18.52], ROME = [12.48, 41.9], PARIS = [2.35, 48.85];
 const route = createPath([{ x: 0, z: 0 }, { x: 0, z: -100 }]);
-const trees = Array.from({ length: 200 }, (_, i) => ({ kind: "tree", source: "osm", at: { x: 3 + (i % 20) * 2.3, z: -Math.floor(i / 20) * 7.1 } }));
+// Un arbre par carré de bosquet (GROVE_M) : chacun tire son essence, la proportion de la région se lit sur l'ensemble.
+const trees = Array.from({ length: 200 }, (_, i) => ({ kind: "tree", source: "osm", at: { x: 3 + (i % 20) * 53, z: -3 - Math.floor(i / 20) * 53 } }));
 const instances = (o) => (o.isInstancedMesh ? o.count : o.children.reduce((sum, c) => sum + instances(c), 0));
 const byEssence = (group) => {
     const out = { palmier: 0, feuillu: 0 };
@@ -78,5 +79,17 @@ describe("végétation régionale (gen-07)", () => {
         expect(india.feuillu).toBeGreaterThan(india.palmier);
         expect(byEssence(buildPackTrees(trees, regionalPack(pack, vegetationOf(DOHA).essences), vegetationOf(DOHA).essences))).toEqual(gulf);
         expect(byEssence(buildPackTrees(trees, pack))).toEqual({ palmier: 0, feuillu: trees.length }); // sans essences : tous feuillus, comme avant
+    });
+    it("APP-003: une essence par bosquet du relevé, une essence et une variante par rue d'alignement", async () => {
+        const pack = regionalPack(await testPack(), { palmier: 1, feuillu: 1 });
+        const kinds = (group) => group.children.filter((m) => m.count > 0 && !m.name.includes("feuillage")).map((m) => m.name);
+        // 40 arbres dans un même carré de 50 m : une seule essence.
+        const grove = Array.from({ length: 40 }, (_, i) => ({ kind: "tree", at: { x: 1 + (i % 8) * 6, z: -1 - Math.floor(i / 8) * 9 } }));
+        const one = byEssence(buildPackTrees(grove, pack, { palmier: 1, feuillu: 1 }));
+        expect(Math.min(one.palmier, one.feuillu)).toBe(0);
+        // Une rue : même groupe, donc une seule variante, quelle que soit la place de chaque arbre.
+        const street = Array.from({ length: 30 }, (_, i) => ({ kind: "tree", group: 7, at: { x: i * 37, z: 5 } }));
+        expect(kinds(buildPackTrees(street, pack, { palmier: 1, feuillu: 1 }))).toHaveLength(1);
+        expect(GROVE_M).toBe(50);
     });
 });

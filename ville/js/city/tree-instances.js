@@ -19,6 +19,10 @@ export function treeLook(x, z, variants) {
     const seed = treeSeed(x, z);
     return { variant: seed % variants, headingDeg: (seed >>> 8) % 360, scale: 0.85 + ((seed >>> 20) % 36) / 100 };
 }
+/** Côté du carré (mètres) dont les arbres du relevé partagent une essence : des bosquets, pas un palmier entre deux platanes. */
+export const GROVE_M = 50;
+/** La graine qui choisit l'essence : celle de la rue pour un alignement, celle du carré de GROVE_M mètres pour un arbre du relevé. */
+export const groveSeed = (tree) => tree.group ?? treeSeed(Math.floor(tree.at.x / GROVE_M) * GROVE_M, Math.floor(tree.at.z / GROVE_M) * GROVE_M);
 /** Les variantes du pack rangées par essence (une variante sans essence est un feuillu). */
 function byEssence(variants) {
     const groups = new Map();
@@ -26,17 +30,17 @@ function byEssence(variants) {
     return groups;
 }
 /**
- * Les arbres du pack : un maillage instancié par variante et par partie (écorce, feuillage). L'essence de chaque arbre est tirée
- * de sa graine selon les poids de la région (gen-07), puis la variante parmi celles de l'essence.
+ * Les arbres du pack : un maillage instancié par variante et par partie (écorce, feuillage). L'essence est tirée selon les poids
+ * de la région (gen-07) une fois par rue ou par bosquet ; une rue garde aussi une seule variante, un bosquet les mêle.
  */
 export function buildPackTrees(trees, pack, essences = { feuillu: 1 }) {
     const matrices = pack.variants.map(() => []);
     const groups = byEssence(pack.variants);
     for (const tree of trees) {
         const look = treeLook(tree.at.x, tree.at.z, pack.variants.length);
-        const pool = groups.get(essenceOf(hash32(treeSeed(tree.at.x, tree.at.z)), essences, [...groups.keys()]));
+        const pool = groups.get(essenceOf(hash32(groveSeed(tree)), essences, [...groups.keys()]));
         const turn = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), (look.headingDeg * Math.PI) / 180);
-        matrices[pool[look.variant % pool.length]].push(new Matrix4().compose(new Vector3(tree.at.x, 0, tree.at.z), turn, new Vector3(look.scale, look.scale, look.scale)));
+        matrices[pool[(tree.group ?? look.variant) % pool.length]].push(new Matrix4().compose(new Vector3(tree.at.x, 0, tree.at.z), turn, new Vector3(look.scale, look.scale, look.scale)));
     }
     const group = new Group();
     group.name = "arbres";
@@ -98,13 +102,13 @@ export function alignedTrees(roads, buildings, real, route) {
             const side = hash32(seed + i * 0x9e3779b1) % 2 === 0 ? 1 : -1;
             for (; next < walked + length; next += spacing * (1 + TREE_JITTER * (2 * random() - 1))) {
                 const t = (next - walked) / length;
-                wanted.push({ x: a.x + (b.x - a.x) * t - ((b.z - a.z) / length) * side * half, z: a.z + (b.z - a.z) * t + ((b.x - a.x) / length) * side * half });
+                wanted.push({ group: seed >>> 0, x: a.x + (b.x - a.x) * t - ((b.z - a.z) / length) * side * half, z: a.z + (b.z - a.z) * t + ((b.x - a.x) / length) * side * half });
             }
             walked += length;
         }
     }
     const trees = [];
-    for (const at of closest(wanted, route, wanted.length, (p) => p)) {
+    for (const { group, ...at } of closest(wanted, route, wanted.length, (p) => p)) {
         if (trees.length === MAX_ALIGNED_TREES)
             break;
         if (onOtherRoad(at, { highway: "", points: [] }, streets))
@@ -118,7 +122,7 @@ export function alignedTrees(roads, buildings, real, route) {
         if (taken.some((o) => Math.hypot(o.x - at.x, o.z - at.z) < TREE_GAP_M))
             continue;
         taken.push(at);
-        trees.push({ kind: "tree", at, source: "generated" });
+        trees.push({ kind: "tree", at, source: "generated", group });
     }
     return trees;
 }

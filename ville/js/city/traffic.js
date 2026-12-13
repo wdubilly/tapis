@@ -2,6 +2,7 @@
 // chacun), mis à jour avant chaque image d'après l'horloge et la position de l'utilisateur. Il est dans la ville : fondu tête
 // baissée, vignette et découpe de la zone tapis s'y appliquent comme au reste (APP-001).
 import { Euler, Group, InstancedMesh, Matrix4, Quaternion, Vector3 } from "three";
+import { KERB_LIFT_M } from "./walkways.js";
 import { figurantsKeyOf } from "./region-palette.js";
 import { toonMaterial } from "./toon.js";
 import { readCatalogue } from "./traffic-catalog.js";
@@ -38,7 +39,8 @@ function instanced(name, model, agents, group, now, crowd, caps) {
         const shown = crowd.at(t, { x: user.x, z: user.z }).get(name) ?? [];
         shown.forEach(({ agent, pose, grow }, i) => {
             turn.setFromEuler(new Euler(0, pose.yaw, 0));
-            matrix.compose(new Vector3(pose.x, 0, pose.z), turn, grown.copy(scales.get(agent)).multiplyScalar(grow));
+            // Les piétons des trottoirs marchent sur le dessus du trottoir en relief, pas à sa base.
+            matrix.compose(new Vector3(pose.x, agent.lieu === "trottoir" ? KERB_LIFT_M : 0, pose.z), turn, grown.copy(scales.get(agent)).multiplyScalar(grow));
             mesh.setMatrixAt(i, matrix);
             walk?.step(i, agent.startM + agent.speedMs * t);
         });
