@@ -63,4 +63,3 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
 .contact .hp{position:absolute;left:-9999px}
 .contact button{border:0;cursor:pointer;justify-self:start;font:inherit;font-weight:700}
 .ok{padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--acc)}
-.about{max-width:720px}.about .sig{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.about .sig b{display:block;font-size:1.15em;letter-spacing:.04em;text-transform:uppercase}.about .sig span{color:var(--mute);font-size:.92em}

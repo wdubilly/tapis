@@ -7,7 +7,7 @@ import { leaveSub, toUrl } from './router.js';
 import { set } from './store.js';
 import { inSpd, sU } from './units.js';
 
-export const PAGES = ['profil', 'coach', 'tapis', 'ville', 'langue', 'apparence', 'donnees', 'apropos'];
+export const PAGES = ['profil', 'coach', 'tapis', 'ville', 'langue', 'apparence', 'donnees', 'auteur', 'apropos'];
 const UIN = {energique:'Énergique', nature:'Nature'};
 const QUA = {performance:'Image légère', qualite:'Belle image'};
 const num = n => n.toLocaleString(L.loc);
@@ -20,6 +20,7 @@ const SUM = {
   langue: () => (L.lang === 'en' ? 'English' : 'Français') + ' · ' + sU(),
   apparence: () => t(UIN[set.ui] || 'Sombre'),
   donnees: () => set.lastBackup ? t('Dernier export :') + ' ' + new Date(set.lastBackup).toLocaleDateString(L.loc) : t('Jamais exporté'),
+  auteur: () => t('Une appli née d\'une passion'),
   apropos: () => t('Version {v} · mentions légales', {v: APP_V}),
 };
 // sub : rubrique de l'adresse ; vide ou inconnue → le menu, avec les résumés à jour

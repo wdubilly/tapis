@@ -19,7 +19,7 @@ export const EN_VIEWS2 = {
   'Sauvegarde': 'Backup',
   'Coach et séance': 'Coach and session', 'Tapis et sécurité': 'Treadmill and safety', 'Langue et apparence': 'Language and appearance',
   'Mes données': 'My data', 'À propos': 'About', 'Partager Treadtrek': 'Share Treadtrek', 'Présentation': 'Presentation', 'Contact': 'Contact',
-  'Ce que fait l\'appli, questions fréquentes': 'What the app does, FAQ', 'Qui fait Treadtrek, une question, une idée': 'Who makes Treadtrek, a question, an idea', 'Envoie le lien à un proche : rien à installer': 'Send the link to a friend: nothing to install',
+  'Ce que fait l\'appli, questions fréquentes': 'What the app does, FAQ', 'Une question, une idée, une collaboration': 'A question, an idea, a collaboration', 'Envoie le lien à un proche : rien à installer': 'Send the link to a friend: nothing to install',
   'Gratuit, sans publicité et sans compte : tes séances, parcours et réglages restent sur ton téléphone.': 'Free, ad-free and account-free: your sessions, routes and settings stay on your phone.', '← Réglages': '← Settings',
   'Tes séances, parcours, plan et réglages ne sont gardés que dans ce navigateur. Exporte-les de temps en temps dans un fichier (Drive, mail…) pour ne rien perdre. Les fichiers de musique et de vidéo ne sont pas inclus ; les liens YouTube le sont.':
     'Your sessions, routes, plan and settings are kept only in this browser. Export them to a file from time to time (Drive, email…) so you lose nothing. Music and video files are not included; YouTube links are.',
@@ -52,4 +52,11 @@ export const EN_VIEWS2 = {
   'Temps': 'Weather', 'Sec': 'Dry', 'Pluie': 'Rain',
   'Si l\'image saccade ou si le téléphone chauffe, choisis l\'image légère.': 'If the picture stutters or the phone gets hot, choose the light picture.',
   'Promenades en ville 3D': '3D city walks', '© OpenStreetMap': '© OpenStreetMap',
+  'L\'auteur': 'The author', 'Une appli née d\'une passion': 'An app born from a passion',
+  'Treadtrek est un projet indépendant, imaginé et développé par un ingénieur passionné de technologie, de randonnée et de rucking.': 'Treadtrek is an independent project, designed and built by an engineer passionate about technology, hiking and rucking.',
+  'Développeur full stack, DevOps et Product Builder, j\'aime concevoir des outils utiles qui répondent à de vrais besoins. Et je les veux sobres : c\'est l\'écoconception logicielle, un code léger, rapide, qui ne consomme que les ressources nécessaires. Treadtrek en est l\'exemple : pas de compte, pas de publicité, tout tourne sur ton téléphone.': 'Full-stack developer, DevOps and Product Builder, I like building useful tools that meet real needs. And I want them lean: that is software eco-design, light and fast code that uses only the resources it needs. Treadtrek is an example: no account, no ads, everything runs on your phone.',
+  'La musique qui accompagne tes randonnées fait aussi partie de l\'histoire : certaines playlists sont composées par mes soins, mais tu peux aussi utiliser tes propres morceaux.': 'The music that comes with your hikes is part of the story too: some playlists are my own compositions, but you can also use your own tracks.',
+  'Treadtrek est avant tout un projet personnel, construit avec passion et partagé avec tous ceux qui aiment explorer.': 'Treadtrek is above all a personal project, built with passion and shared with everyone who loves to explore.',
+  'Build. Create. Explore.': 'Build. Create. Explore.', 'Développeur full stack · DevOps · Product Builder · Écoconception · Beatmaker · Randonnée et rucking': 'Full-stack developer · DevOps · Product Builder · Eco-design · Beatmaker · Hiking and rucking',
+  'Léger et sobre : les chiffres': 'Light and lean: the figures',
 };

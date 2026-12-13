@@ -100,3 +100,4 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .modeact{margin:0 0 12px;flex-wrap:wrap}
 #plib[data-mode=ville] :is(.modeact,#plibx,.savedh,#plist),#plib[data-mode=rando] :is(#pvilx,#pvils,#pgenb,#pnew,#plist>.pitem:not([data-k=rando])),#plib[data-mode=illus] :is(#pvilx,#pvils,#plibx,#tgpx,#plist>.pitem:not([data-k=illus])){display:none}
 #plib[data-mode=ville] #pvilx{display:none}
+.about .lead{color:var(--mute);font-size:17px}.about .sig{margin:16px 0;padding-top:12px;border-top:1px solid var(--line)}.about .sig b{display:block;letter-spacing:.04em;text-transform:uppercase}.about .sig span{color:var(--mute);font-size:14px}
