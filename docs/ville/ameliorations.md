@@ -65,3 +65,10 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - Style stylisé à finir : vrais modèles libres (bancs, lampadaires, poubelles, panneaux), textures avec relief, ciel qui éclaire, ombre au pied des murs.
 - Style réaliste : à ajouter dans `SKINS`, réservé au profil « qualité », son pack téléchargé seulement si on le choisit.
 - Réglage « Style » dans Réglages › Ville en 3D quand le second habillage existera.
+
+## Lumière
+- (fait) Ciel en dégradé (zénith, horizon voilé repris par le brouillard), rebond chaud du sol, clair de lune froid la nuit, fenêtres allumées la nuit, ombres de contact sous arbres et lampadaires.
+- Les figurants et les voitures n'ont pas encore d'ombre de contact (ils bougent : la tache devrait les suivre à chaque image).
+- Les façades détaillées dessinent leurs vitres elles-mêmes : elles ne s'allument pas encore la nuit.
+- Lever et coucher du soleil : un horizon orangé quand le soleil est bas rendrait ces heures bien plus belles.
+- Halo des lampadaires : sur un trottoir en relief, il passe sous la dalle ; à poser au-dessus.

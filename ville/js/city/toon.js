@@ -26,23 +26,38 @@ export const WINDOW_SHADE = 0.55;
 /** Le shader de sommets passe la position et la normale locales : le motif suit le bâtiment, pas l'écran. */
 const VERTEX_DECL = "attribute float noWindows;\nvarying float vNoWindows;\nvarying vec3 vLocalPos;\nvarying vec3 vLocalNormal;\n#include <common>";
 const VERTEX_SET = "#include <begin_vertex>\nvLocalPos = transformed;\nvLocalNormal = objectNormal;\nvNoWindows = noWindows;";
-const FRAGMENT_DECL = "varying float vNoWindows;\nvarying vec3 vLocalPos;\nvarying vec3 vLocalNormal;\n#include <common>";
+const FRAGMENT_DECL = "uniform float uNight;\nvarying float vNoWindows;\nvarying vec3 vLocalPos;\nvarying vec3 vLocalNormal;\n#include <common>";
+/** Part des fenêtres allumées la nuit, et leur lumière : un jaune chaud, qui ne dépend pas de l'éclairage de la scène. */
+export const LIT_SHARE = 0.35;
+const LIT_GLOW = "vec3(1.0, 0.78, 0.45)";
+/** La nuit (1) ou le jour (0), partagé par tous les matériaux des façades : l'ambiance le règle (xr/ambience.js). */
+export const NIGHT = { value: 0 };
 /**
  * Sur un mur seulement (normale presque horizontale), au-dessus du rez-de-chaussée : une fenêtre au centre de chaque case.
  * Jamais là où la géométrie dessine ses propres fenêtres (attribut `noWindows`, façades détaillées et ajouts).
  */
 const FRAGMENT_WINDOWS = `#include <color_fragment>
+float litWindow = 0.0;
 if (vNoWindows < 0.5 && abs(vLocalNormal.y) < 0.5 && vLocalPos.y > ${WINDOW_CELL_M.toFixed(1)}) {
   float along = dot(vLocalPos.xz, vec2(-vLocalNormal.z, vLocalNormal.x)) / ${WINDOW_CELL_M.toFixed(1)};
   vec2 cell = vec2(fract(along), fract(vLocalPos.y / ${WINDOW_CELL_M.toFixed(1)}));
-  if (cell.x > 0.25 && cell.x < 0.75 && cell.y > 0.3 && cell.y < 0.75) diffuseColor.rgb *= ${WINDOW_SHADE.toFixed(2)};
+  if (cell.x > 0.25 && cell.x < 0.75 && cell.y > 0.3 && cell.y < 0.75) {
+    diffuseColor.rgb *= ${WINDOW_SHADE.toFixed(2)};
+    // Une fenêtre sur trois environ s'allume la nuit, toujours la même (tirée de sa case et de la façade).
+    vec3 id = vec3(floor(along), floor(vLocalPos.y / ${WINDOW_CELL_M.toFixed(1)}), floor(dot(vLocalPos.xz, vLocalNormal.xz)));
+    litWindow = step(fract(sin(dot(id, vec3(12.9898, 78.233, 37.719))) * 43758.5453), ${LIT_SHARE.toFixed(2)}) * uNight;
+  }
 }`;
+const FRAGMENT_GLOW = `#include <emissivemap_fragment>
+totalEmissiveRadiance += litWindow * ${LIT_GLOW};`;
 /** Ajoute le motif de fenêtres au shader d'un matériau (appelé par three.js à la compilation). */
 export function addWindows(shader) {
     shader.vertexShader = shader.vertexShader.replace("#include <common>", VERTEX_DECL).replace("#include <begin_vertex>", VERTEX_SET);
     shader.fragmentShader = shader.fragmentShader
         .replace("#include <common>", FRAGMENT_DECL)
-        .replace("#include <color_fragment>", FRAGMENT_WINDOWS);
+        .replace("#include <color_fragment>", FRAGMENT_WINDOWS)
+        .replace("#include <emissivemap_fragment>", FRAGMENT_GLOW);
+    shader.uniforms.uNight = NIGHT;
 }
 /** Le matériau des façades : toon, couleurs par sommet, fenêtres ; les faces reculent un peu pour laisser les contours visibles. */
 export function buildingMaterial() {

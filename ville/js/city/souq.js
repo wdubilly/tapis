@@ -14,6 +14,7 @@ import { LOCAL_MATERIALS_NAME, buildLocalMaterials } from "./material-mesh.js";
 import { generateLamps } from "./lamp-rule.js";
 import { alignedTrees } from "./tree-instances.js";
 import { buildFurniture, buildTrees } from "./props.js";
+import { buildContactShadows } from "./contact-shadows.js";
 import { buildStreetLights } from "./street-lights.js";
 import { buildOutlinesGeometry } from "./outlines.js";
 import { pushMarkings } from "./markings.js";
@@ -29,8 +30,8 @@ import { skin } from "./skin.js";
 import { MAX_TRAFFIC_MODELS } from "./traffic-pack.js";
 import { DEFAULT_CAPS } from "./traffic-rule.js";
 const GROUND_SIZE_M = 3000;
-/** Budget de maillages de la ville en OpenStreetMap, sans le pack d'arbres : sol, verdure, voies, bâtiments, arbres, jardinières et buissons, mobilier, lanternes et halos, contours, repères, eau et rivage, noms des rues et des repères, matériaux locaux, figurants. */
-export const MAX_CITY_MESHES = 14 + MAX_STREET_NAMES + MAX_LANDMARK_NAMES + MAX_LOCAL_MATERIALS + MAX_TRAFFIC_MODELS;
+/** Budget de maillages de la ville en OpenStreetMap, sans le pack d'arbres : sol, verdure, voies, bâtiments, arbres, jardinières et buissons, mobilier, lanternes et halos, contours, repères, eau et rivage, noms des rues et des repères, matériaux locaux, figurants, ombres de contact. */
+export const MAX_CITY_MESHES = 15 + MAX_STREET_NAMES + MAX_LANDMARK_NAMES + MAX_LOCAL_MATERIALS + MAX_TRAFFIC_MODELS;
 /** Le trait des contours : un bleu nuit presque noir, lisible sur toutes les teintes de bâtiments. */
 const OUTLINE_COLOR = 0x1b1b2f;
 /** La scène : pas de fond (le passthrough le remplace), une lumière douce, le souk. */
@@ -61,7 +62,8 @@ export function createSouqScene(doc, souq, options = {}) {
         page.dataset["mobilier"] = `${String(sources.osm)} d'OpenStreetMap · ${String(sources.generated)} produits`;
     const osm = new Group();
     osm.name = "osm";
-    osm.add(ground, greenery, roads, buildings, buildStreetLabels(doc, rich ? souq.roads : [], souq.route, rich ? landmarkSigns(souq) : []), buildTrees(souq.props, souq.route, options.trees, options.maxTrees, alignedTrees(souq.roads, souq.buildings, souq.props, souq.route), vegetation), furniture);
+    const trees = buildTrees(souq.props, souq.route, options.trees, options.maxTrees, alignedTrees(souq.roads, souq.buildings, souq.props, souq.route), vegetation);
+    osm.add(ground, greenery, roads, buildings, buildStreetLabels(doc, rich ? souq.roads : [], souq.route, rich ? landmarkSigns(souq) : []), trees, furniture);
     // repères et eau (gen-09, gen-10) : dans tous les profils, c'est ce qui fait reconnaître un lieu
     const style = styleOf(souq.origin);
     osm.add(buildLandmarks(souq, style.reperes), buildWater(souq, style.eau));
@@ -78,6 +80,9 @@ export function createSouqScene(doc, souq, options = {}) {
     }
     else if (options.streetLights !== false)
         osm.add(buildStreetLights(furniture.userData["lamps"]));
+    // Les ombres de contact des arbres et des lampadaires (ceux du mobilier, ou des mâts vivants).
+    const lampSpots = (osm.getObjectByName("lampadaires") ?? furniture).userData["lamps"].map((l) => ({ at: l.at, kind: "lamp" }));
+    osm.add(buildContactShadows([...trees.userData["spots"], ...lampSpots]));
     if (options.materials)
         osm.add(buildLocalMaterials(souq.buildings, options.materials, { detail: options.facades ?? "off", ...placeOf(souq.origin), route: souq.route, footLight: FOOT_LIGHT }));
     if (options.outlines === true) {

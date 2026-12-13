@@ -15,7 +15,7 @@ const GREY = new Color(0x8a949c);
 /** Mélange vers le gris ; la nuit reste la nuit. */
 const greyed = (hex, t) => { const c = new Color(hex); const dim = 0.04 + 0.96 * Math.min(1, (c.r + c.g + c.b) / 1.5); return c.lerp(GREY.clone().multiplyScalar(dim), t).getHex(); };
 /** La lumière sous un ciel couvert : peu de soleil, un ciel et un voile gris. */
-export const overcastOf = (daylight) => ({ ...daylight, sunIntensity: daylight.sunIntensity * 0.3, hemiIntensity: daylight.hemiIntensity * 0.9, skyColor: greyed(daylight.skyColor, 0.7), fogColor: greyed(daylight.fogColor, 0.7) });
+export const overcastOf = (daylight) => ({ ...daylight, sunIntensity: daylight.sunIntensity * 0.3, hemiIntensity: daylight.hemiIntensity * 0.9, skyColor: greyed(daylight.skyColor, 0.7), fogColor: greyed(daylight.fogColor, 0.7), zenithColor: greyed(daylight.zenithColor, 0.7), horizonColor: greyed(daylight.horizonColor, 0.7) });
 /** Le rideau de pluie : `drops` traits qui tombent, animés par le shader ; `now` donne les secondes. */
 export function createRain(drops, now = () => performance.now() / 1000) {
     const random = seededRandom(20261213);

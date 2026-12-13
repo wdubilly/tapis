@@ -8,7 +8,10 @@ describe("lumière du jour", () => {
         expect(midi.hemiIntensity).toBeGreaterThan(nuit.hemiIntensity);
         // Le ciel de midi est plus clair que celui de la nuit, sur les trois canaux.
         expect(midi.skyColor).toBeGreaterThan(nuit.skyColor);
-        expect(midi.fogColor).toBe(midi.skyColor);
+        // Le brouillard prend la teinte de l'horizon, plus claire que le zénith le jour ; la lune est froide.
+        expect(midi.fogColor).toBe(midi.horizonColor);
+        expect(midi.horizonColor & 0xff).toBeGreaterThan(midi.zenithColor & 0xff);
+        expect(nuit.sunColor & 0xff).toBeGreaterThan(nuit.sunColor >> 16);
     });
     it("APP-011: l'heure décimale vient de l'horloge locale, minutes comprises", () => {
         expect(hourOfDay(new Date(2026, 10, 3, 7, 30))).toBe(7.5);

@@ -34,8 +34,13 @@ export function buildTrees(props, route, pack, max = MAX_TREES, aligned = [], ve
     const real = nearest(props.filter((p) => p.kind === "tree"), route, Math.min(max, MAX_TREES));
     const trees = [...real, ...nearest(aligned, route, Math.min(max, MAX_TREES) - real.length)];
     const regional = regionalPack(pack, vegetation.essences);
-    if (regional)
-        return buildPackTrees(trees, regional, vegetation.essences);
+    const drawn = regional ? buildPackTrees(trees, regional, vegetation.essences) : simpleTrees(trees);
+    // Les pieds des arbres dessinés : leurs ombres de contact (contact-shadows.js).
+    drawn.userData["spots"] = trees.map((t) => ({ at: t.at, kind: "tree" }));
+    return drawn;
+}
+/** L'arbre procédural, un seul maillage instancié. */
+function simpleTrees(trees) {
     const mesh = new InstancedMesh(treeModel(), new MeshLambertMaterial({ vertexColors: true }), trees.length);
     for (const [i, tree] of trees.entries())
         mesh.setMatrixAt(i, new Matrix4().makeTranslation(tree.at.x, 0, tree.at.z));

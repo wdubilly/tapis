@@ -8,6 +8,16 @@ const MIN_SUN_Y = 0.2;
 const NIGHT_SKY = 0x101a2c;
 const DAY_SKY = 0xbfd9ef;
 const LOW_SUN = 0xffb07a;
+/** Le ciel en dégradé : plus profond au zénith, plus clair et voilé à l'horizon (le brouillard en prend la teinte). */
+const NIGHT_ZENITH = 0x050a18;
+const DAY_ZENITH = 0x5f9fd8;
+const NIGHT_HORIZON = 0x1c2840;
+const DAY_HORIZON = 0xe4edf2;
+/** La lumière renvoyée par le sol (hémisphère) : chaude le jour, presque éteinte la nuit. */
+const NIGHT_GROUND = 0x14120f;
+const DAY_GROUND = 0x8a7c66;
+/** La nuit, la lumière directe est celle de la lune : froide, jamais l'orangé du coucher. */
+const MOON = 0x8fa4d0;
 const HIGH_SUN = 0xffffff;
 /** Heure décimale locale (0 à 24) ; une date illisible retombe sur l'heure de repli. */
 export function hourOfDay(date) {
@@ -36,10 +46,13 @@ export function daylightAt(hour) {
     return {
         sun: { x: Math.cos(azimuth), y: Math.max(MIN_SUN_Y, elevation), z: 0.3 },
         sunIntensity: 0.25 + 1.35 * day,
-        sunColor: mix(LOW_SUN, HIGH_SUN, day),
+        sunColor: elevation < 0 ? MOON : mix(LOW_SUN, HIGH_SUN, day),
         hemiIntensity: 0.35 + 0.85 * day,
         skyColor: sky,
-        fogColor: sky,
+        zenithColor: mix(NIGHT_ZENITH, DAY_ZENITH, day),
+        horizonColor: mix(NIGHT_HORIZON, DAY_HORIZON, day),
+        groundColor: mix(NIGHT_GROUND, DAY_GROUND, day),
+        fogColor: mix(NIGHT_HORIZON, DAY_HORIZON, day),
         night: elevation < 0,
     };
 }

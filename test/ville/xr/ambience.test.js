@@ -2,6 +2,8 @@ import { Color, DirectionalLight, HemisphereLight, Scene } from "three";
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { HEADSET_FOG_MAX, fogFactorAt, VIEW_RANGE_M } from "../../../ville/js/render/fog.js";
 import { startAmbience } from "../../../ville/js/xr/ambience.js";
+import { SKY_NAME } from "../../../ville/js/render/sky.js";
+import { NIGHT } from "../../../ville/js/city/toon.js";
 function scene() {
     const s = new Scene();
     s.add(new HemisphereLight(0xffffff, 0x444444, 1.2), new DirectionalLight(0xffffff, 1.6));
@@ -47,6 +49,29 @@ describe("ambiance de la scène", () => {
         const ambience = startAmbience(o);
         expect(o.scene.background).toBeInstanceOf(Color);
         expect(ambience.summary).toBe("brouillard 90 % · sons 0 %");
+    });
+    it("APP-011: sur écran, une voûte en dégradé, repeinte (jamais doublée) quand l'heure change ; au casque, aucune", () => {
+        const o = { ...options({ hour: 13 }), target: "ecran" };
+        startAmbience(o);
+        const sky = o.scene.getObjectByName(SKY_NAME);
+        expect(sky).toBeDefined();
+        const noon = sky.geometry.getAttribute("color").getZ(0);
+        startAmbience({ ...o, now: at(2) });
+        expect(o.scene.children.filter((c) => c.name === SKY_NAME)).toHaveLength(1);
+        expect(sky.geometry.getAttribute("color").getZ(0)).toBeLessThan(noon);
+        const casque = options();
+        startAmbience(casque);
+        expect(casque.scene.getObjectByName(SKY_NAME)).toBeUndefined();
+    });
+    it("APP-011: le sol renvoie une lumière chaude le jour ; la nuit, les fenêtres des façades s'allument", () => {
+        const jour = options({ hour: 13 });
+        startAmbience(jour);
+        const ground = lights(jour.scene).hemi.groundColor;
+        expect(ground.r).toBeGreaterThan(ground.b);
+        expect(NIGHT.value).toBe(0);
+        startAmbience(options({ hour: 2 }));
+        expect(NIGHT.value).toBe(1);
+        startAmbience(options({ hour: 13 }));
     });
     it("APP-011: le volume choisi se lit sur la page, sans son sans navigateur audio", () => {
         const ambience = startAmbience({ ...options({ soundPct: 100 }), window: null });
