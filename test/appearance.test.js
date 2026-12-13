@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
 import { El } from './helpers/dom.js';
-import { applyUi, bindAppearance, UIS } from '../src/appearance.js';
+import { applyUi, bindAppearance, showDonate, UIS } from '../src/appearance.js';
 import { set, load } from '../src/store.js';
 import { L } from '../src/i18n.js';
 
@@ -23,6 +23,7 @@ test('langue : choix affiché, enregistré, puis page rechargée pour refaire to
   const e = await setup(); set.lang = undefined; bindAppearance(); assert.equal(e.el('llang').value, ''); assert.match(e.el('appver').textContent, /^Treadtrek version \d+\.\d+\.\d+ du \d+ \S+ 20\d\d$/);
   assert.equal(e.el('lkpres').href, './?site'); assert.equal(e.el('lklegal').href, 'legal.html'); L.lang = 'en'; bindAppearance();
   assert.equal(e.el('lkpres').href, 'en/?site'); assert.equal(e.el('lkcontact').href, 'en/contact.html'); assert.equal(e.el('lksobre').href, 'en/?site#sobre'); L.lang = 'fr';
+  showDonate(''); assert.equal(e.el('lkdon').hidden, true); showDonate('https://ko-fi.com/x'); assert.equal(e.el('lkdon').hidden, false); assert.equal(e.el('lkdon').href, 'https://ko-fi.com/x');   // dons : cachés tant que rien n'est configuré
   e.el('llang').onchange({target: {value: 'en'}}); assert.equal(set.lang, 'en'); assert.equal(location.reloads, 1); bindAppearance(); assert.equal(e.el('llang').value, 'en'); set.lang = ''; done();
 });
 test('unités : choix affiché, enregistré, puis page rechargée en km ou en miles ; la langue change aussi la voix', async () => {

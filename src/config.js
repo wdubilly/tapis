@@ -3,3 +3,5 @@
 // À chaque mise en ligne : nouveau numéro, repris dans le cache du service worker (tapis-v…, vérifié par un test), et date du jour.
 export const APP_V = '2.0.0';
 export const APP_DATE = '2026-12-14';
+// Page de dons (Ko-fi) ; vide, le bouton « Soutenir Treadtrek » des réglages reste caché.
+export const DON_URL = 'https://ko-fi.com/wdubilly';
