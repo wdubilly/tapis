@@ -11,6 +11,7 @@ Chaque document tient en moins de 200 lignes. Lire du plus général au plus pr�
 | 3 | [Protocoles, stockage, formules](protocoles.md) | FTMS, protocole propriétaire, clés `localStorage`, calculs |
 | 3 | [Tapis gérés par QZ](tapis-qz.md) | familles de protocoles des autres marques (Domyos, WalkingPad, FitShow, iFit…), priorités des prochains pilotes |
 | 3 | [Ville en 3D et générateur](ville/README.md) | moteur repris de drwil_walk, commandes de fabrication, état des fiches gen-07 à gen-13 |
+| 3 | [Accessibilité (audit RGAA)](accessibilite.md) | méthode, défauts corrigés, exception du logo, ce qui reste à vérifier, refaire l'audit |
 
 ## Je veux…
 
