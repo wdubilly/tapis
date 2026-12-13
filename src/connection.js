@@ -13,7 +13,6 @@ import { t } from './i18n.js';
 import { limitsNote, tighten } from './limits.js';
 import { live } from './live.js';
 import { log } from './log.js';
-import { PROPRIO } from './proprio.js';
 import { run } from './runstate.js';
 import { pauseRun } from './session.js';
 import { SIM } from './sim.js';
@@ -104,7 +103,7 @@ export async function attach(first) {
     } catch {}
   }
   // le pilote de la famille reconnue (FTMS d'abord) ; le test de compatibilité au premier contact le vérifie
-  const d = ids.some(u => u.startsWith('00001826')) ? FTMS : ids.some(u => u.startsWith('0000fff0')) ? PROPRIO : driverFor(ids, ctx.btDevice.name);
+  const d = ids.some(u => u.startsWith('00001826')) ? FTMS : driverFor(ids, ctx.btDevice.name);
   // tapis d'une famille connue mais pas encore pilotée : dit clairement, sans rien lui envoyer
   const fam = familyOf(ids);
   if (!d) { $('proto').innerHTML = '<div class="note">' + (fam ? t('Tapis reconnu : {f}. Treadtrek ne sait pas encore le piloter ; son rapport de compatibilité nous aide à l\'ajouter.', {f: fam}) : t('Aucun protocole connu trouvé. Envoie-moi le journal (bouton plus bas).')) + '</div>'; ctx.userDisc = true; ctx.btDevice.gatt.disconnect(); return; }

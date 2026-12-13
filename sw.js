@@ -58,6 +58,8 @@ const SHELL = [
   './src/domyos.js',
   './src/sole.js',
   './src/drivers.js',
+  './src/lifespan.js',
+  './src/pafers.js',
   './src/generator.js',
   './src/geo.js',
   './src/gpx.js',
