@@ -52,6 +52,8 @@ function materials(world) {
     });
     return found;
 }
+// arbres posés : un maillage instancié, ou un groupe (essences de la région, gen-07) dont on additionne les instances
+const instances = (o) => (o.isInstancedMesh ? o.count : o.children.reduce((sum, c) => sum + instances(c), 0));
 describe("ville riche", () => {
     it("APP-003: la verdure et les noms des rues sont dans le groupe OpenStreetMap, sans dépasser le budget de maillages", () => {
         const { osm } = setup(true);
@@ -76,7 +78,8 @@ describe("ville riche", () => {
         const { osm } = createSouqScene(doc, souq, { richCity: false, maxTrees: 0, maxFurniture: 0, maxGeneratedLamps: 0 });
         expect(osm.getObjectByName("verdure").geometry.getAttribute("position").count).toBe(0);
         expect(osm.getObjectByName("noms-de-rues").children).toHaveLength(0);
-        expect(osm.getObjectByName("arbres").count).toBe(0);
+        expect(instances(osm.getObjectByName("arbres"))).toBe(0);
+        expect(osm.getObjectByName("jardinieres")).toBeUndefined();
         expect(osm.getObjectByName("mobilier").geometry.hasAttribute("position")).toBe(false);
     });
     it("APP-009: les marquages des voies sont dans le maillage des voies, et un profil léger les retire", () => {

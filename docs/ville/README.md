@@ -50,7 +50,7 @@ Une nouvelle ville apparaît dans l'appli quand elle est ajoutée à `VILLES` de
 |---|---|
 | 1. Moteur et villes dans la séance (version 1.3.0) | fait le 2026-12-13, branche `ville-3d` |
 | 2. Commandes de fabrication dans `tools/ville/`, ce document | fait le 2026-12-13 |
-| gen-07 végétation régionale | voir `gen-07-vegetation-regionale.md`, section « Reprise » |
+| gen-07 végétation régionale | fait le 2026-12-13 (palmiers par code, jardinières, buissons) ; essai sur téléphone à faire |
 | gen-08 Pune Vieille ville avec le même moteur | voir `gen-08-pune-vieille-ville.md`, section « Reprise » |
 | gen-09 à gen-13 (repères, eau, vie, catalogue, ambiance) | cadrés le 2026-11-07, aucun code |
 

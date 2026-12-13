@@ -5,6 +5,7 @@ import { hash32, seededRandom } from "./facade-seed.js";
 import { MIN_SIDEWALK_M, footprintOf, nearBuilding, onOtherRoad, roadSeed } from "./lamp-rule.js";
 import { closest } from "./near-route.js";
 import { widthOf } from "./roads.js";
+import { essenceOf } from "./vegetation-region.js";
 /** Une graine stable tirée de la position (au décimètre) : le même extrait donne toujours la même forêt. */
 export function treeSeed(x, z) {
     const mixed = Math.imul(Math.round(x * 10), 73856093) ^ Math.imul(Math.round(z * 10), 19349663);
@@ -18,13 +19,24 @@ export function treeLook(x, z, variants) {
     const seed = treeSeed(x, z);
     return { variant: seed % variants, headingDeg: (seed >>> 8) % 360, scale: 0.85 + ((seed >>> 20) % 36) / 100 };
 }
-/** Les arbres du pack : un maillage instancié par variante et par partie (écorce, feuillage). */
-export function buildPackTrees(trees, pack) {
+/** Les variantes du pack rangées par essence (une variante sans essence est un feuillu). */
+function byEssence(variants) {
+    const groups = new Map();
+    variants.forEach((v, i) => { const name = v.essence ?? "feuillu"; groups.set(name, [...(groups.get(name) ?? []), i]); });
+    return groups;
+}
+/**
+ * Les arbres du pack : un maillage instancié par variante et par partie (écorce, feuillage). L'essence de chaque arbre est tirée
+ * de sa graine selon les poids de la région (gen-07), puis la variante parmi celles de l'essence.
+ */
+export function buildPackTrees(trees, pack, essences = { feuillu: 1 }) {
     const matrices = pack.variants.map(() => []);
+    const groups = byEssence(pack.variants);
     for (const tree of trees) {
         const look = treeLook(tree.at.x, tree.at.z, pack.variants.length);
+        const pool = groups.get(essenceOf(hash32(treeSeed(tree.at.x, tree.at.z)), essences, [...groups.keys()]));
         const turn = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), (look.headingDeg * Math.PI) / 180);
-        matrices[look.variant]?.push(new Matrix4().compose(new Vector3(tree.at.x, 0, tree.at.z), turn, new Vector3(look.scale, look.scale, look.scale)));
+        matrices[pool[look.variant % pool.length]].push(new Matrix4().compose(new Vector3(tree.at.x, 0, tree.at.z), turn, new Vector3(look.scale, look.scale, look.scale)));
     }
     const group = new Group();
     group.name = "arbres";
@@ -33,6 +45,8 @@ export function buildPackTrees(trees, pack) {
         if (placed.length === 0)
             continue;
         for (const [part, geometry, material] of [["ecorce", variant.bark, pack.barkMaterial], ["feuillage", variant.leaves, pack.leavesMaterial]]) {
+            if (!geometry)
+                continue;
             const mesh = new InstancedMesh(geometry, material, placed.length);
             placed.forEach((matrix, i) => mesh.setMatrixAt(i, matrix));
             mesh.name = `arbres-${part}-${variant.name}`;
@@ -54,7 +68,7 @@ const TREE_GAP_M = 3;
 const CROSSING_CLEAR_M = 3;
 /** Rien n'est planté dans la zone du tapis : le parcours reste libre de part et d'autre. */
 const ROUTE_CLEAR_M = 1.5;
-const distanceToLine = (p, line) => Math.min(...line.slice(1).map((b, i) => {
+export const distanceToLine = (p, line) => Math.min(...line.slice(1).map((b, i) => {
     const a = line[i];
     const [dx, dz] = [b.x - a.x, b.z - a.z];
     const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.z) * dz) / (dx * dx + dz * dz || 1)));

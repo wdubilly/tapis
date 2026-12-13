@@ -52,6 +52,8 @@ function materials(world) {
     });
     return found;
 }
+// arbres posés : un maillage instancié, ou un groupe (essences de la région, gen-07) dont on additionne les instances
+const instances = (o) => (o.isInstancedMesh ? o.count : o.children.reduce((sum, c) => sum + instances(c), 0));
 describe("scène du souk", () => {
     it("laisse le fond vide pour le passthrough, avec une lumière, le sol, les bâtiments et la mention", () => {
         const { scene, camera, world, city, buildingCount } = setup();
@@ -97,16 +99,17 @@ describe("scène du souk", () => {
     });
     it("APP-003: les arbres sont un maillage instancié, le mobilier un maillage fusionné, dans le groupe OpenStreetMap", () => {
         const { osm } = setup();
-        const trees = osm.getObjectByName("arbres");
-        expect(trees.count).toBeGreaterThan(1); // l'arbre du relevé et ceux d'alignement
+        expect(instances(osm.getObjectByName("arbres"))).toBeGreaterThan(1); // l'arbre du relevé et ceux d'alignement
         expect(osm.getObjectByName("mobilier").geometry.getAttribute("position").count).toBeGreaterThan(0);
     });
     it("APP-001: le fondu de sécurité efface aussi les arbres et le mobilier", () => {
         const { world, osm } = setup();
         setCityOpacity(world, 0.3, []);
-        for (const name of ["arbres", "mobilier", "batiments"]) {
-            const material = osm.getObjectByName(name).material;
-            expect([name, material.transparent, material.opacity]).toEqual([name, true, 0.3]);
+        for (const name of ["arbres", "mobilier", "batiments", "jardinieres"]) {
+            osm.getObjectByName(name).traverse((o) => {
+                if (o.material)
+                    expect([o.name, o.material.transparent, o.material.opacity]).toEqual([o.name, true, 0.3]);
+            });
         }
         setCityOpacity(world, 0, []);
         expect(world.visible).toBe(false);

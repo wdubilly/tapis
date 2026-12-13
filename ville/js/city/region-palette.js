@@ -1,5 +1,6 @@
 import { regionOf } from "./facade-family.js";
 import data from "../../assets/recette-regions.json" with { type: "json" };
+import { DEFAULT_VEGETATION, readVegetation } from "./vegetation-region.js";
 const isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 const isColour = (v) => Number.isInteger(v) && v >= 0 && v <= 0xffffff;
 function readElement(raw, where, readValue) {
@@ -42,6 +43,8 @@ function readEntry(raw, where) {
         entry.figurants = readElement(raw.figurants, `${where}.figurants`, readSetting);
     if (raw.sols !== undefined)
         entry.sols = readElement(raw.sols, `${where}.sols`, readSols);
+    if (raw.vegetation !== undefined)
+        entry.vegetation = readElement(raw.vegetation, `${where}.vegetation`, readVegetation);
     return entry;
 }
 /** Lit et valide une recette : refuse un champ mal formé, une origine inconnue ou une région « ailleurs » incomplète. */
@@ -70,7 +73,8 @@ export function recipeFor(file, region, district) {
     const own = file.regions[hood?.region ?? region];
     const pick = (key) => (hood?.[key] ?? own?.[key] ?? file.regions.ailleurs[key]);
     const sols = hood?.sols ?? own?.sols ?? file.regions.ailleurs.sols;
-    return { palette: pick("palette"), facadeSet: pick("facadeSet"), figurants: pick("figurants"), ...(sols ? { sols } : {}) };
+    const vegetation = hood?.vegetation ?? own?.vegetation ?? file.regions.ailleurs.vegetation ?? { value: DEFAULT_VEGETATION, origin: "regle" };
+    return { palette: pick("palette"), facadeSet: pick("facadeSet"), figurants: pick("figurants"), ...(sols ? { sols } : {}), vegetation };
 }
 /** Le quartier dont l'emprise contient l'origine (le premier du fichier), s'il y en a un : aucun nom de quartier n'est dans le code. */
 export function districtAt(file, origin) {
@@ -118,6 +122,8 @@ export function loadRecipe(raw) {
 export const RECIPE = loadRecipe(data);
 /** La palette du sol, des voies et des bâtiments du quartier de l'origine, sinon de sa région, lue de la recette ; « ailleurs » en repli. */
 export const paletteOf = (origin) => recipeFor(RECIPE, regionOf(origin), districtAt(RECIPE, origin)).palette.value;
+/** La végétation du lieu (essences, jardinières, buissons, gen-07) : quartier, région, « ailleurs », sinon le repli du moteur. */
+export const vegetationOf = (origin) => recipeFor(RECIPE, regionOf(origin), districtAt(RECIPE, origin)).vegetation.value;
 /** La région d'un lieu et, s'il tombe dans l'emprise d'un quartier de la recette, ce quartier : façades et matériaux en lisent la surcharge. */
 export function placeOf(origin) {
     const district = districtAt(RECIPE, origin);

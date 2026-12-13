@@ -7,6 +7,9 @@ import { closest } from "./near-route.js";
 import { colored, furnitureParts, mergeParts } from "./furniture.js";
 import { buildPackTrees } from "./tree-instances.js";
 import { MAX_MODEL_TRIANGLES } from "./tree-pack.js";
+import { palmVariants } from "./palm.js";
+import { toonMaterial } from "./toon.js";
+import { DEFAULT_VEGETATION } from "./vegetation-region.js";
 /** Plafond des arbres dessinés : les plus proches du parcours d'abord. */
 export const MAX_TREES = 300;
 /** Plafond de triangles de tous les arbres du pack ensemble : MAX_TREES arbres de la taille maximale d'un modèle. */
@@ -27,16 +30,27 @@ export const nearest = (props, route, max) => closest(props, route, max, (p) => 
  * Les arbres, dans le plafond MAX_TREES : ceux du pack Quaternius s'il est chargé (instances par variante), sinon l'arbre
  * procédural, un seul maillage instancié.
  */
-export function buildTrees(props, route, pack, max = MAX_TREES, aligned = []) {
+export function buildTrees(props, route, pack, max = MAX_TREES, aligned = [], vegetation = DEFAULT_VEGETATION) {
     const real = nearest(props.filter((p) => p.kind === "tree"), route, Math.min(max, MAX_TREES));
     const trees = [...real, ...nearest(aligned, route, Math.min(max, MAX_TREES) - real.length)];
-    if (pack)
-        return buildPackTrees(trees, pack);
+    const regional = regionalPack(pack, vegetation.essences);
+    if (regional)
+        return buildPackTrees(trees, regional, vegetation.essences);
     const mesh = new InstancedMesh(treeModel(), new MeshLambertMaterial({ vertexColors: true }), trees.length);
     for (const [i, tree] of trees.entries())
         mesh.setMatrixAt(i, new Matrix4().makeTranslation(tree.at.x, 0, tree.at.z));
     mesh.name = "arbres";
     return mesh;
+}
+/**
+ * Le pack de la région : celui chargé, complété des palmiers si la région en veut (gen-07) ; sans pack chargé, l'arbre simple tient
+ * lieu de feuillu. Sans palmier voulu, le pack tel quel (ou rien : l'arbre simple en un seul maillage).
+ */
+export function regionalPack(pack, essences) {
+    if (!essences.palmier)
+        return pack;
+    const base = pack ?? { variants: [{ name: "feuillu-simple", bark: treeModel(), leaves: null }], barkMaterial: toonMaterial({ vertexColors: true }) };
+    return { ...base, variants: [...base.variants, ...palmVariants()] };
 }
 /** Le cap de la rue à l'endroit du mobilier : celui du parcours au sommet le plus proche, pour que rien ne soit posé de travers. */
 export function routeYaw(at, route) {

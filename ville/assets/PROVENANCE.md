@@ -35,6 +35,10 @@ Les arbres d'origine pèsent de 1 700 à 6 900 triangles d'écorce et 1 300 à 1
 Relancer (depuis `app/`, l'archive étant hors du dépôt) :
 `node -e "import('./scripts/prepare-nature-pack.ts').then(m=>m.prepareFiles(process.argv[1],'assets'))" "<chemin de l'archive>.zip"`.
 
+# Palmiers, jardinières et buissons
+
+Produits par code (`ville/js/city/palm.js`, `ville/js/city/planters.js`), sans modèle tiers ni texture : rien à attribuer.
+
 # Provenance des matériaux locaux du souk (`materials/`)
 
 Les textures de `materials/doha-souq-waqif.json` viennent d'ambientCG, sous licence **CC0 1.0** (domaine public :

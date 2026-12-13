@@ -21,6 +21,8 @@ async function scene() {
     const doc = withCanvasContext(new Window().document);
     return createSouqScene(doc, souq, { trees: await testPack() });
 }
+// arbres posés : un maillage instancié, ou un groupe (essences de la région, gen-07) dont on additionne les instances
+const instances = (o) => (o.isInstancedMesh ? o.count : o.children.reduce((sum, c) => sum + instances(c), 0));
 describe("ville avec les arbres du pack", () => {
     it("APP-003: les arbres du pack remplacent l'arbre procédural, dans le plafond d'arbres", async () => {
         const { osm } = await scene();
@@ -28,6 +30,8 @@ describe("ville avec les arbres du pack", () => {
         expect(trees).toBeInstanceOf(Group);
         const bark = trees.children.filter((m) => m.name.startsWith("arbres-ecorce"));
         expect(bark.reduce((sum, m) => sum + m.count, 0)).toBe(MAX_TREES);
+        // à Doha (région golfe), palmiers et feuillus du pack se partagent les arbres
+        expect(bark.some((m) => m.name.includes("palmier")) && bark.some((m) => !m.name.includes("palmier"))).toBe(true);
     });
     it("APP-001: le fondu de sécurité efface les arbres du pack et la zone tapis les découpe", async () => {
         const { world, osm } = await scene();
@@ -46,6 +50,6 @@ describe("ville avec les arbres du pack", () => {
         const doc = withCanvasContext(new Window().document);
         const bare = { ...souq, props: [], roads: [{ highway: "tertiary", id: 3, points: [{ x: 0, z: 0 }, { x: 0, z: -200 }] }] };
         const { osm } = createSouqScene(doc, bare);
-        expect(osm.getObjectByName("arbres").count).toBeGreaterThan(5);
+        expect(instances(osm.getObjectByName("arbres"))).toBeGreaterThan(5);
     });
 });

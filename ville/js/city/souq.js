@@ -4,7 +4,8 @@ import { Color, DirectionalLight, DoubleSide, Group, HemisphereLight, Line, Line
 import { headingAt, pointAt } from "../route/path.js";
 import { createAttributionLabel } from "./attribution.js";
 import { FOOT_LIGHT, buildBuildingsGeometry } from "./buildings.js";
-import { placeOf } from "./region-palette.js";
+import { placeOf, vegetationOf } from "./region-palette.js";
+import { buildPlanters } from "./planters.js";
 import { MAX_LOCAL_MATERIALS } from "./material-library.js";
 import { buildLocalMaterials } from "./material-mesh.js";
 import { generateLamps } from "./lamp-rule.js";
@@ -24,13 +25,14 @@ import { bundledCatalogue, loadBundledModels } from "./traffic-assets.js";
 import { MAX_TRAFFIC_MODELS } from "./traffic-pack.js";
 import { DEFAULT_CAPS } from "./traffic-rule.js";
 const GROUND_SIZE_M = 3000;
-/** Budget de maillages de la ville en OpenStreetMap, sans le pack d'arbres : sol, verdure, voies, bâtiments, arbres, mobilier, lanternes et halos, contours, noms des rues, matériaux locaux, figurants. */
-export const MAX_CITY_MESHES = 10 + MAX_STREET_NAMES + MAX_LOCAL_MATERIALS + MAX_TRAFFIC_MODELS;
+/** Budget de maillages de la ville en OpenStreetMap, sans le pack d'arbres : sol, verdure, voies, bâtiments, arbres, jardinières et buissons, mobilier, lanternes et halos, contours, noms des rues, matériaux locaux, figurants. */
+export const MAX_CITY_MESHES = 11 + MAX_STREET_NAMES + MAX_LOCAL_MATERIALS + MAX_TRAFFIC_MODELS;
 /** Le trait des contours : un bleu nuit presque noir, lisible sur toutes les teintes de bâtiments. */
 const OUTLINE_COLOR = 0x1b1b2f;
 /** La scène : pas de fond (le passthrough le remplace), une lumière douce, le souk. */
 export function createSouqScene(doc, souq, options = {}) {
     const rich = options.richCity !== false;
+    const vegetation = vegetationOf(souq.origin);
     const city = new Group();
     city.name = "ville";
     const ground = new Mesh(new PlaneGeometry(GROUND_SIZE_M, GROUND_SIZE_M), toonMaterial({ color: new Color(souq.palette.ground) }));
@@ -54,7 +56,10 @@ export function createSouqScene(doc, souq, options = {}) {
         page.dataset["mobilier"] = `${String(sources.osm)} d'OpenStreetMap · ${String(sources.generated)} produits`;
     const osm = new Group();
     osm.name = "osm";
-    osm.add(ground, greenery, roads, buildings, buildStreetLabels(doc, rich ? souq.roads : [], souq.route), buildTrees(souq.props, souq.route, options.trees, options.maxTrees, alignedTrees(souq.roads, souq.buildings, souq.props, souq.route)), furniture);
+    osm.add(ground, greenery, roads, buildings, buildStreetLabels(doc, rich ? souq.roads : [], souq.route), buildTrees(souq.props, souq.route, options.trees, options.maxTrees, alignedTrees(souq.roads, souq.buildings, souq.props, souq.route), vegetation), furniture);
+    // jardinières et buissons (gen-07) : avec la ville riche seulement, comme la verdure
+    if (rich)
+        osm.add(buildPlanters(souq, vegetation));
     if (options.liveLamps) {
         const masts = buildFurniture(souq.props.filter((p) => p.kind === "lamp"), souq.route, options.maxFurniture, lamps, options.maxGeneratedLamps);
         masts.name = "lampadaires";

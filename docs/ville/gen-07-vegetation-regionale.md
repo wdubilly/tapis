@@ -1,6 +1,6 @@
 # Chantier : végétation régionale — palmiers, arbres d'alignement, buissons, jardinières
 
-**Statut** : cadré le 2026-11-07.
+**Statut** : fait le 2026-12-13 dans Treadtrek (incréments 2 à 4) ; reste l'essai sur téléphone [human].
 **Risque** : HIGH
 **Maturité** : prêt
 **Intention** : `docs/intentions/recette-visuelle-promenade.md` (ensemble : `docs/ville/generateur.md`)
@@ -81,6 +81,11 @@ composants de la recette peuvent aussi utiliser (`docs/intentions/rendu-jeu-vide
 - 2026-11-12 : jardinières et buissons : **formes produites par code**, comme les haies.
 - 2026-11-12 : plafonds provisoires : **+5 Mo** pour `ville/assets/` et **environ 2000 instances** au casque, à ajuster après la mesure.
 
+- 2026-12-13 (Treadtrek, agent, demandeur absent) : **palmiers produits par code** (`ville/js/city/palm.js`, environ 200
+  triangles, sans texture) : le téléchargement automatique du Nature Kit de Kenney (CC0) a été refusé, le pack Quaternius est
+  derrière une vérification anti-robot. Un pack CC0 de palmiers pourra les remplacer sans toucher au placement : il suffit
+  d'ajouter ses variantes avec `essence: "palmier"` (table des essences en données).
+
 ## 5. Points à décider
 
 Aucun : tranchés le 2026-11-12 (voir « Décisions »).
@@ -96,6 +101,15 @@ Aucun : tranchés le 2026-11-12 (voir « Décisions »).
 
 ## 7. Reprise
 
-- **Dernier état (2026-11-07)**: cadrage seul, aucun code.
-- **Travail non commité** : la fiche.
-- **Prochaine étape** : [human] trancher la source et la licence des modèles (section 5).
+- **Dernier état (2026-12-13)** : fait dans Treadtrek, branche `ville-3d`.
+  - Table région → essences dans `ville/assets/recette-regions.json` (champ `vegetation` : essences pondérées, densités des
+    jardinières et des buissons), lue par `region-palette.js` (`vegetationOf`) avec repli quartier → région → « ailleurs » →
+    moteur (`DEFAULT_VEGETATION`). Golfe : palmiers 3, feuillus 1 ; Inde : feuillus 4, palmiers 1 ; Italie : feuillus 5,
+    palmiers 1 ; ailleurs : feuillus.
+  - Essence tirée de la graine de chaque arbre (`essenceOf`, `tree-instances.js`), puis variante dans l'essence ; sans pack
+    Quaternius, l'arbre simple tient lieu de feuillu (`regionalPack`, `props.js`).
+  - Jardinières (bord du trottoir des rues) et buissons (jardins, parcs, pelouses) produits par code (`planters.js`), un seul
+    maillage `jardinieres`, avec la ville riche seulement ; jamais sur le parcours, dans un bâtiment ou près d'un objet.
+  - Poids de `ville/assets/` inchangé (rien d'ajouté) ; budget de maillages : +1 (`MAX_CITY_MESHES`).
+  - Vérifié par capture (navigateur, format téléphone) : palmiers au souk Waqif, feuillus et quelques palmiers à Pune.
+- **Prochaine étape** : [human] essai sur téléphone (deux régions, fluidité).
