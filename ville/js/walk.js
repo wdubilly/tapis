@@ -8,7 +8,7 @@ import { localMaterialsFor } from "./city/material-library.js";
 import { textureLoader } from "./city/material-ktx2.js";
 import { styleOf } from "./city/region-palette.js";
 import { placeOnRoute } from "./city/souq.js";
-import { loadBundledTreePack } from "./city/tree-assets.js";
+import { applySkinRendering, skin } from "./city/skin.js";
 import { createGlide } from "./pc/glide.js";
 import { EYE_HEIGHT_M, NO_LOOK, lookOrientation, turn } from "./pc/look.js";
 import { clockFor } from "./render/daylight.js";
@@ -26,13 +26,14 @@ import { preloadTrees } from "./xr/trees-load.js";
 export async function startWalk(box, itinerary, { sound = 0, light = "reel", rain = false, quality = FALLBACK_PROFILE } = {}) {
     const doc = box.ownerDocument, win = doc.defaultView;
     const profile = isProfileId(quality) ? quality : FALLBACK_PROFILE, settings = settingsOf(profile);
-    const [souq, trees] = await Promise.all([loadCity(itinerary), preloadTrees(loadBundledTreePack)]);
+    const [souq, trees] = await Promise.all([loadCity(itinerary), preloadTrees(skin().loadTrees)]);
     const live = createLiveCity(doc, souq, { only: profile, ...(trees.pack && { trees: trees.pack }), materials: await localMaterialsFor(itinerary, textureLoader(doc)) });
     const { scene, camera, city } = live;
     live.label.mesh.visible = false; // la mention © OpenStreetMap est déjà écrite dans le cadre (views/run.html), pas sur le chemin
     const ambience = startAmbience({ scene, target: "ecran", fog: true, soundPct: sound, sounds: styleOf(souq.origin).sons, overcast: rain, now: () => clockFor(light, new Date()), window: win });
     live.apply({ ...DEFAULT_PREFERENCES, profile, traffic: true }, ambience.daylight.night);
     const renderer = new WebGLRenderer({ antialias: true });
+    applySkinRendering(renderer);
     renderer.setPixelRatio(appliedPixelRatio(settings, win.devicePixelRatio));
     if (rain)
         applyRain(scene, settings, ambience.daylight.skyColor);

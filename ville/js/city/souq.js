@@ -24,7 +24,8 @@ import { buildVegetation } from "./vegetation.js";
 import { buildWalkways } from "./walkways.js";
 import { buildingMaterial, toonMaterial } from "./toon.js";
 import { buildTraffic } from "./traffic.js";
-import { bundledCatalogue, loadBundledModels } from "./traffic-assets.js";
+import { bundledCatalogue } from "./traffic-assets.js";
+import { skin } from "./skin.js";
 import { MAX_TRAFFIC_MODELS } from "./traffic-pack.js";
 import { DEFAULT_CAPS } from "./traffic-rule.js";
 const GROUND_SIZE_M = 3000;
@@ -85,7 +86,7 @@ export function createSouqScene(doc, souq, options = {}) {
         osm.add(outlines);
     }
     const caps = { vehicles: options.maxVehicles ?? DEFAULT_CAPS.vehicles, pedestrians: options.maxPedestrians ?? DEFAULT_CAPS.pedestrians };
-    const traffic = options.traffic === true ? buildTraffic(doc, souq, { caps, catalogue: bundledCatalogue, loadModels: options.trafficModels ?? loadBundledModels }) : undefined;
+    const traffic = options.traffic === true ? buildTraffic(doc, souq, { caps, catalogue: bundledCatalogue, loadModels: options.trafficModels ?? skin().loadTraffic }) : undefined;
     if (traffic)
         osm.add(traffic.group);
     const passages = routePassages(souq.buildings, souq.route);

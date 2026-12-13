@@ -1,7 +1,8 @@
 // Le mobilier urbain produit par code (APP-009) : lampadaire, banc, poubelle et panneau, aux dimensions réelles, posés au sol
-// (y = 0) et tournés dans l'axe de la rue. Rien n'est tiré d'un modèle : ces quatre pièces sont du mobilier courant (APP-003).
+// (y = 0) et tournés dans l'axe de la rue. Ce sont les modèles de l'habillage stylisé ; l'habillage en cours choisit (skin.js).
 import { BoxGeometry, BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { skin } from "./skin.js";
 /** Hauteurs réelles, en mètres : un mât de lampadaire, l'assise et le dossier d'un banc, une corbeille, un panneau de rue. */
 export const LAMP_HEIGHT_M = 4.5;
 export const BENCH_SEAT_M = 0.45;
@@ -52,10 +53,11 @@ const sign = () => [
     colored(new BoxGeometry(0.04, 0.62, 0.62), SIGN_RIM, 0, SIGN_HEIGHT_M - 0.3, 0),
     colored(new BoxGeometry(0.06, 0.5, 0.5), SIGN_FACE, 0, SIGN_HEIGHT_M - 0.3, 0),
 ];
-const MODELS = { tree: () => [], lamp, bench, bin, sign };
-/** Les pièces d'un mobilier, tournées du cap de la rue et posées à sa place ; un arbre n'en est pas (il a son modèle). */
+/** Le mobilier de l'habillage stylisé (`skin.js`) : un autre habillage fournit ses propres modèles, aux mêmes dimensions. */
+export const STYLISED_FURNITURE = { lamp, bench, bin, sign };
+/** Les pièces d'un mobilier, dessinées par l'habillage en cours, tournées du cap de la rue et posées à sa place. */
 export function furnitureParts(prop, yaw) {
-    return MODELS[prop.kind]().map((part) => part.rotateY(yaw).translate(prop.at.x, 0, prop.at.z));
+    return skin().furniture(prop.kind).map((part) => part.rotateY(yaw).translate(prop.at.x, 0, prop.at.z));
 }
 /** Les pièces fusionnées en une seule géométrie, vide s'il n'y a aucun mobilier. */
 export const mergeParts = (parts) => (parts.length > 0 ? mergeGeometries(parts) : null) ?? new BufferGeometry();

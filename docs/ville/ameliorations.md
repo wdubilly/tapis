@@ -59,3 +59,9 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - La traversée d'une rue se fait en biais quand le trottoir change de côté (mur, chaussée à gauche puis à droite) : la ramener sur le passage piéton le plus proche.
 - Une voie sans trottoir relevé reçoit le nôtre sous les pas seulement : en poser un sur toute la longueur de la rue, de chaque côté.
 - Retourner une boucle change l'ordre des étapes `--via` : la commande devrait choisir le sens dès la création et l'écrire dans la boucle.
+
+## Habillage (styles)
+- (fait) Le style est séparé du générateur (`ville/js/city/skin.js`) : surfaces, mobilier, arbres, figurants, rendu des couleurs. Seul « stylisé » existe.
+- Style stylisé à finir : vrais modèles libres (bancs, lampadaires, poubelles, panneaux), textures avec relief, ciel qui éclaire, ombre au pied des murs.
+- Style réaliste : à ajouter dans `SKINS`, réservé au profil « qualité », son pack téléchargé seulement si on le choisit.
+- Réglage « Style » dans Réglages › Ville en 3D quand le second habillage existera.

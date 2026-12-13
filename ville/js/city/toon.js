@@ -1,6 +1,7 @@
 // Le rendu cartoon (APP-003) : un matériau toon à paliers de couleur et un motif de fenêtres dessiné par le shader,
 // sans texture photo, sans modèle 3D et sans maillage en plus.
 import { DataTexture, MeshToonMaterial, NearestFilter, RedFormat } from "three";
+import { skin } from "./skin.js";
 /** Les paliers de lumière, du plus sombre au plus clair : l'ombre d'un mur ne glisse pas, elle passe d'un palier à l'autre. */
 export const TOON_STEPS = [0.5, 0.7, 0.88, 1];
 let gradient;
@@ -14,7 +15,10 @@ export function toonGradient() {
     }
     return gradient;
 }
-export const toonMaterial = (parameters) => new MeshToonMaterial({ ...parameters, gradientMap: toonGradient() });
+/** La surface toon à paliers : celle de l'habillage stylisé (`skin.js`). */
+export const toonSurface = (parameters) => new MeshToonMaterial({ ...parameters, gradientMap: toonGradient() });
+/** Le matériau d'une surface de la ville, tel que le dessine l'habillage en cours (toon pour le style stylisé). */
+export const toonMaterial = (parameters) => skin().surface(parameters);
 /** Côté d'une case de façade, en mètres : une fenêtre par case. */
 export const WINDOW_CELL_M = 3;
 /** Part de teinte gardée dans une fenêtre : plus sombre que le mur, la couleur d'OpenStreetMap reste lisible. */
