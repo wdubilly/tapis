@@ -11,7 +11,7 @@ export const EN_APP = {
   'Écoute des données du tapis pendant quelques secondes. Le tapis ne bouge pas.': 'Listening to the treadmill data for a few seconds. The treadmill does not move.',
   'Rapport envoyé, merci !': 'Report sent, thank you!',
   'L\'envoi a échoué (hors ligne ?). Réessaie plus tard.': 'Sending failed (offline?). Try again later.',
-  'Nouveau : Réglages › Tapis › « Tester mon tapis » vérifie sa compatibilité (sans le démarrer) et envoie le rapport au développeur si tu veux.': 'New: Settings › Treadmill › “Test my treadmill” checks its compatibility (without starting it) and sends the report to the developer if you want.',
+  'Nouveau : Réglages › Tapis et sécurité, « Test de compatibilité de mon tapis » : il vérifie ton tapis sans le démarrer et envoie le rapport au développeur si tu veux.': 'New: Settings › Treadmill and safety, “My treadmill compatibility test”: it checks your treadmill without starting it and sends the report to the developer if you want.',
   'Nouveau réglage : ta vitesse de départ préférée (Réglages › Profil). Tous les parcours partent à cette vitesse et gardent leurs écarts.': 'New setting: your preferred starting speed (Settings › Profile). Every route starts at this speed and keeps its differences.',
   'Pendant la promenade en ville, une petite carte montre la boucle, où tu en es, et le nom de la rue.': 'During the city walk, a small map shows the loop, where you are, and the street name.',
   'Si le tapis est déjà connecté à un autre téléphone ou piloté par une autre appli, l\'onglet Tapis le dit.': 'If the treadmill is already connected to another phone or controlled by another app, the Treadmill tab tells you.',

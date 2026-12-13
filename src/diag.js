@@ -1,4 +1,4 @@
-// Diagnostic de compatibilité du tapis (Réglages › Tapis › Tester mon tapis) : lecture seule. Il ne démarre jamais le tapis et ne
+// Diagnostic de compatibilité du tapis (Réglages › Tapis et sécurité › Test de compatibilité de mon tapis) : lecture seule. Il ne démarre jamais le tapis et ne
 // change ni sa vitesse ni sa pente : il regarde le navigateur, le service FTMS, les fonctions annoncées et les données reçues.
 import { APP_V } from './config.js';
 import { FTMS } from './ftms.js';

@@ -1,4 +1,4 @@
-// Réglages › Tapis › Tester mon tapis : lance le diagnostic (lecture seule, diag.js), affiche le bilan et l'envoie au développeur
+// Réglages › Tapis et sécurité › Test de compatibilité de mon tapis : lance le diagnostic (lecture seule, diag.js), affiche le bilan et l'envoie au développeur
 // par le formulaire Netlify « diagnostic » (déclaré dans app.html). Le tapis ne démarre pas et ne change ni de vitesse ni de pente.
 import { connect } from './connection.js';
 import { VERDICTS, checks, diagnose, report } from './diag.js';

@@ -1,6 +1,7 @@
 // Anglais : textes des écrans (app.html, onglets Séance, Parcours, Médias, Tapis). Clé = texte français, espaces regroupés.
 export const EN_VIEWS = {
-  'Tester mon tapis': 'Test my treadmill',
+  'Aide-nous à faire évoluer Treadtrek': 'Help us improve Treadtrek', ': envoie ce rapport, il nous apprend quels tapis fonctionnent et ce qu\'il faut améliorer.': ': send this report, it tells us which treadmills work and what needs improving.',
+  'Test de compatibilité de mon tapis': 'My treadmill compatibility test', 'Tester la compatibilité': 'Test compatibility',
   'Vérifie que ton tapis est compatible : Bluetooth du navigateur, service FTMS, mesures envoyées. Le tapis ne démarre pas et sa vitesse comme sa pente ne changent pas.': 'Check that your treadmill is compatible: browser Bluetooth, FTMS service, readings sent. The treadmill does not start, and neither its speed nor its incline changes.',
   'Détails techniques': 'Technical details',
   'Ton e-mail, si tu veux une réponse (facultatif)': 'Your email, if you would like a reply (optional)',
