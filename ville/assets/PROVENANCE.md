@@ -73,6 +73,10 @@ défaut, de la palette de la région (`APP-008`) : la bibliothèque porte, pour 
 tracé, auteur, licence, lien). Les photos ne sont jamais embarquées ; l'inventaire `<itinéraire>-photos.json` n'en garde que
 les liens, auteurs et licences. Panoramax publie ses photos sous licence ouverte indiquée par photo ; Mapillary sous CC BY-SA 4.0.
 
+Bibliothèques embarquées (liste dans `materials/index.json`, tenue par la commande) : souk Waqif (couleurs provisoires),
+Rome (couleurs relevées sur photos), Pune Vieille ville (2026-12-13, Treadtrek : aucune photo Panoramax à moins de 30 m du
+tracé, Mapillary non interrogé faute de jeton ; couleurs provisoires de la région « inde »).
+
 # Provenance des figurants : véhicules et piétons (`figurants.json`)
 
 Ces modèles servent à la ville vivante (`APP-014`, chantier ville-vivante-souk). Ils viennent de trois sources gratuites

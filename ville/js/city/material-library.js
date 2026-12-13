@@ -1,8 +1,8 @@
-// Les bibliothèques de matériaux locaux (prototype : le souk seul) : préparées hors casque (`app/scripts/materials-run.ts`),
-// embarquées dans le dépôt comme du JSON (donc dans le paquet de la page : aucun appel réseau dans le casque), textures en base64
-// (JPEG décodés par three.js, KTX2 transcodés par `material-ktx2.ts`). Un quartier sans bibliothèque n'a pas l'option à l'accueil.
+// Les bibliothèques de matériaux locaux : préparées sur le PC (`tools/ville/materials-run.ts`), qui les inscrit dans l'index
+// `ville/assets/materials/index.json` (données : aucune ville n'est nommée dans ce code, gen-08). Chargées à la demande avec la
+// ville, textures en base64 (JPEG décodés par three.js, KTX2 transcodés par `material-ktx2.js`). Sans bibliothèque : la palette.
 import { RepeatWrapping, SRGBColorSpace, TextureLoader, Texture } from "three";
-import souqWaqif from "../../assets/materials/doha-souq-waqif.json" with { type: "json" };
+import index from "../../assets/materials/index.json" with { type: "json" };
 /** Un matériau = un maillage de plus dans la ville : le plafond reste petit (budget de maillages de la scène). */
 export const MAX_LOCAL_MATERIALS = 3;
 /** Le budget de mémoire GPU des textures d'une bibliothèque (couleur et normale, mipmaps comprises), en octets. */
@@ -61,9 +61,11 @@ export function parseLibrary(json) {
         fail("budget de mémoire des textures dépassé");
     return library;
 }
-/** Les bibliothèques embarquées, par itinéraire. */
-export const LIBRARIES = { "doha-souq-waqif": souqWaqif };
-export const hasLocalMaterials = (itineraryId) => Object.hasOwn(LIBRARIES, itineraryId);
+/** Les quartiers qui ont une bibliothèque, lus de l'index. */
+export const LIBRARY_INDEX = index;
+export const hasLocalMaterials = (itineraryId) => LIBRARY_INDEX.includes(itineraryId);
+/** Le fichier de la bibliothèque d'un quartier de l'index (chargé à la demande). */
+export const readLibrary = async (itineraryId) => (await import(`../../assets/materials/${itineraryId}.json`, { with: { type: "json" } })).default;
 /** Le document injecté possède les images : aucun DOM global n'est requis par la scène. */
 export function documentTexture(doc, url) {
     const image = doc.createElement("img");
@@ -72,10 +74,11 @@ export function documentTexture(doc, url) {
     image.src = url;
     return texture;
 }
-export function localMaterialsFor(itineraryId, load = (url) => new TextureLoader().load(url)) {
+/** Les matériaux d'un quartier de l'index (bibliothèque lue et validée, textures créées une fois), sinon undefined. */
+export async function localMaterialsFor(itineraryId, load = (url) => new TextureLoader().load(url), read = readLibrary) {
     if (!hasLocalMaterials(itineraryId))
         return undefined;
-    const library = parseLibrary(LIBRARIES[itineraryId]);
+    const library = parseLibrary(await read(itineraryId));
     const cache = new Map();
     return {
         library,

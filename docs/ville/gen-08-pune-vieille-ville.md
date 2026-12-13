@@ -1,6 +1,6 @@
 # Chantier : jalon de généralisation — Pune Vieille ville avec le même moteur que le souk Waqif
 
-**Statut** : cadré le 2026-11-07.
+**Statut** : fait le 2026-12-13 dans Treadtrek (incréments 2 et 3) ; reste l'essai des deux quartiers sur téléphone [human].
 **Risque** : HIGH
 **Maturité** : prêt
 **Intention** : `docs/intentions/recette-visuelle-promenade.md` (ensemble : `docs/ville/generateur.md`)
@@ -85,6 +85,10 @@ paramètres `inde` en données, et la preuve d'absence de code propre à une vil
 
 - 2026-11-12 : valeurs `inde` : **valeurs par défaut posées pendant le chantier** (conduite à gauche, façades, sols, essences, mobilier, figurants), jugées ensuite au casque par le demandeur ; Panoramax reste la première source.
 
+- 2026-12-13 (Treadtrek, agent, demandeur absent) : les bibliothèques de matériaux sont activées par un **index en données**
+  (`ville/assets/materials/index.json`, tenu par `npm run materials:library`) au lieu de la table codée `LIBRARIES`, qui
+  nommait le souk : retouche généralisante (décision du 2026-11-07). Rome, dont la bibliothèque existait, en profite.
+
 ## 5. Points à décider
 
 Aucun : tranchés le 2026-11-12 (voir « Décisions »).
@@ -100,6 +104,15 @@ Aucun : tranchés le 2026-11-12 (voir « Décisions »).
 
 ## 7. Reprise
 
-- **Dernier état (2026-11-07)**: cadrage seul, aucun code.
-- **Travail non commité** : la fiche.
-- **Prochaine étape** : attendre la livraison de gen-02 à gen-07, puis [human] valider les références de Pune.
+- **Dernier état (2026-12-13)** : fait dans Treadtrek, branche `ville-3d`.
+  - Valeurs `inde` en données (`recette-regions.json`) : palette, façades `inde`, sols, figurants (conduite à gauche, deux-roues),
+    végétation (gen-07). Gardées telles que posées le 2026-11-12, à juger sur téléphone.
+  - Bibliothèque de Pune produite par la commande, sans code : `npm run materials:inventory -- pune-vieille-ville` (aucune photo
+    Panoramax à moins de 30 m, Mapillary sans jeton) puis `npm run materials:library -- pune-vieille-ville` (couleurs provisoires
+    de la région, textures CC0 d'ambientCG en KTX2, ~400 Ko) ; inscrite dans l'index, donc active dans l'appli.
+  - Preuve d'absence de code par ville : `test/ville/city/sans-code-par-ville.test.js` (aucune chaîne de `ville/js` ne cite une
+    ville du catalogue) ; `route/itineraries.js` (accueil du casque, qui nommait le souk par défaut) retiré.
+  - Vérifié par capture (format téléphone, de jour) : murs de brique ocre de Pune, pierre de Rome, palmiers du souk.
+  - Reste propre à l'appli (hors moteur) : la liste `VILLES` de `src/villes.js` (nom traduit, longueur de boucle).
+- **Prochaine étape** : [human] comparer le souk et Pune sur téléphone ; avec un jeton Mapillary, relancer l'inventaire de
+  Pune pour des couleurs relevées.

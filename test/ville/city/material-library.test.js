@@ -1,7 +1,7 @@
 import { RepeatWrapping, Texture, TextureLoader } from "three";
 import { describe, expect, it, vi } from "../../helpers/vitest.js";
-import { KTX2, MAX_LOCAL_MATERIALS, MAX_TEXTURE_BYTES, hasLocalMaterials, localMaterialsFor, parseLibrary, textureBytes } from "../../../ville/js/city/material-library.js";
-import { ITINERARIES } from "../../../ville/js/route/itineraries.js";
+import { KTX2, LIBRARY_INDEX, MAX_LOCAL_MATERIALS, MAX_TEXTURE_BYTES, hasLocalMaterials, readLibrary, localMaterialsFor, parseLibrary, textureBytes } from "../../../ville/js/city/material-library.js";
+import { CATALOG } from "../../../ville/js/city/cities.js";
 import { materialEntry as entry, rawLibrary as raw } from "../doubles/material-double.js";
 import { Window } from "happy-dom";
 import recipeData from "../../../ville/assets/recette-regions.json" with { type: "json" };
@@ -18,17 +18,19 @@ describe("bibliothèque de matériaux locaux", () => {
         image.dispatchEvent(new doc.defaultView.Event("load"));
         expect(texture.version).toBe(before + 1);
     });
-    it("APP-012: seul le souk a une bibliothèque embarquée, lisible, aux couleurs dites provisoires, dans le budget de mémoire", () => {
-        expect(ITINERARIES.filter((i) => hasLocalMaterials(i.id)).map((i) => i.id)).toEqual(["doha-souq-waqif"]);
-        const local = localMaterialsFor("doha-souq-waqif", () => new Texture());
+    it("APP-012: les quartiers de l'index (souk, Pune Vieille ville, Rome) ont une bibliothèque lisible, dans le budget de mémoire ; le souk a des couleurs provisoires", async () => {
+        expect(CATALOG.filter((c) => hasLocalMaterials(c.itinerary)).map((c) => c.itinerary)).toEqual(["pune-vieille-ville", "doha-souq-waqif", "rome"]);
+        for (const id of LIBRARY_INDEX)
+            expect(textureBytes((await localMaterialsFor(id, () => new Texture())).library)).toBeLessThanOrEqual(MAX_TEXTURE_BYTES);
+        const local = await localMaterialsFor("doha-souq-waqif", () => new Texture());
         expect(local?.library.provisional).toBe(true);
         expect(local?.library.materials.map((m) => m.id)).toEqual(["enduit", "pierre", "bois"]);
         expect(textureBytes(local?.library)).toBeLessThanOrEqual(MAX_TEXTURE_BYTES);
-        expect(localMaterialsFor("pune-fc-road")).toBeUndefined();
+        expect(await localMaterialsFor("pune-fc-road")).toBeUndefined();
         expect(hasLocalMaterials("toString")).toBe(false);
     });
-    it("APP-012: les textures du souk sont des KTX2 de 512 px embarqués, compressés en mémoire graphique, sous le budget de 4 Mo", () => {
-        const library = localMaterialsFor("doha-souq-waqif", () => new Texture())?.library;
+    it("APP-012: les textures du souk sont des KTX2 de 512 px embarqués, compressés en mémoire graphique, sous le budget de 4 Mo", async () => {
+        const library = (await localMaterialsFor("doha-souq-waqif", () => new Texture()))?.library;
         expect(library?.textureSizePx).toBe(512);
         expect(library?.materials.flatMap((m) => [m.albedo, m.normal]).every((url) => url.startsWith(KTX2))).toBe(true);
         expect(textureBytes(library)).toBe(Math.ceil((6 * 512 * 512 * 4) / 3));
@@ -62,9 +64,9 @@ describe("bibliothèque de matériaux locaux", () => {
         expect(() => parseLibrary(raw({ families: { ...raw().families, ancien: ["marbre"] } }))).toThrow("famille ancien");
         expect(() => parseLibrary(raw({ textureSizePx: 2048 }))).toThrow("budget de mémoire des textures dépassé");
     });
-    it("APP-012: crée chaque texture une seule fois, répétée sur le mur, la couleur en sRGB", () => {
+    it("APP-012: crée chaque texture une seule fois, répétée sur le mur, la couleur en sRGB", async () => {
         const load = vi.spyOn(TextureLoader.prototype, "load").mockImplementation(() => new Texture());
-        const local = localMaterialsFor("doha-souq-waqif");
+        const local = await localMaterialsFor("doha-souq-waqif");
         const m = local?.library.materials[0];
         const albedo = local?.texture(m?.albedo, true);
         expect(local?.texture(m?.albedo, true)).toBe(albedo);
@@ -80,7 +82,7 @@ const at = (group, name) => group[name] ?? {};
 const copy = () => JSON.parse(JSON.stringify(recipeData));
 describe("repli des matériaux par région, en données", () => {
     it("APP-012: un quartier sans bibliothèque reçoit la palette de sa région, une région sans jeu propre celle d'« ailleurs »", () => {
-        expect(hasLocalMaterials("pune-vieille-ville")).toBe(false);
+        expect(hasLocalMaterials("pune-fc-road")).toBe(false);
         expect(recipeFor(RECIPE, "inde", "pune-vieille-ville").palette.value).toEqual(RECIPE.regions["inde"]?.palette?.value);
         expect(paletteOf([73.857, 18.517])).toEqual(RECIPE.regions["inde"]?.palette?.value);
         expect(paletteOf([2.35, 48.85])).toEqual(RECIPE.regions["ailleurs"].palette.value);

@@ -16,6 +16,16 @@ export interface Files {
   write(path: string, text: string): void;
 }
 
+/** L'index des bibliothèques (données) : l'appli active les matériaux d'un quartier qui y figure, sans code par ville. */
+export const MATERIALS_INDEX = "assets/materials/index.json";
+/** L'index après l'ajout d'un quartier : trié, sans doublon ; un index absent ou illisible repart de zéro. */
+export function indexText(current: string, id: string): string {
+  let known: unknown;
+  try { known = JSON.parse(current); } catch { known = []; }
+  const list = Array.isArray(known) ? known.filter((k): k is string => typeof k === "string") : [];
+  return `${JSON.stringify([...new Set([...list, id])].sort())}\n`;
+}
+
 export const DISK: Files = { read: (path) => readFileSync(path, "utf8"), write: writeFileSync };
 
 const loopOf = (area: MaterialArea, files: Files): LonLat[] =>
@@ -73,6 +83,7 @@ export async function writeLibrary(fetchFn: typeof fetch, id: string, area: Mate
   }
   const library = { schema: 1, itinerary: id, colours, textureSizePx, materials, families: area.families };
   files.write(area.library, `${JSON.stringify(library)}\n`);
+  files.write(MATERIALS_INDEX, indexText(files.read(MATERIALS_INDEX), id));
   return `${colours.source} : ${hexes.join(", ")}`;
 }
 

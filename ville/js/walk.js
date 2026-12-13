@@ -18,7 +18,7 @@ import { preloadTrees } from "./xr/trees-load.js";
 export async function startWalk(box, itinerary) {
     const doc = box.ownerDocument, win = doc.defaultView;
     const [souq, trees] = await Promise.all([loadCity(itinerary), preloadTrees(loadBundledTreePack)]);
-    const live = createLiveCity(doc, souq, { ...(trees.pack && { trees: trees.pack }), materials: localMaterialsFor(itinerary, textureLoader(doc)) });
+    const live = createLiveCity(doc, souq, { ...(trees.pack && { trees: trees.pack }), materials: await localMaterialsFor(itinerary, textureLoader(doc)) });
     const { scene, camera, city } = live;
     const ambience = startAmbience({ scene, target: "ecran", fog: true, soundPct: 0, now: () => new Date(), window: win });
     live.apply({ ...DEFAULT_PREFERENCES, traffic: true }, ambience.daylight.night);

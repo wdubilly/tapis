@@ -2,7 +2,7 @@ import { encode } from "jpeg-js";
 import { describe, expect, it, vi } from "../../helpers/vitest.js";
 import { areaFor, areaOf } from "../../../tools/ville/materials-areas.ts";
 import { CITIES } from "../../../tools/ville/cities.ts";
-import { DISK, coloursOf, runInventory, runLibrary, toneOf } from "../../../tools/ville/materials-run.ts";
+import { DISK, MATERIALS_INDEX, coloursOf, indexText, runInventory, runLibrary, toneOf } from "../../../tools/ville/materials-run.ts";
 import { KTX2_PX, ktx2DataUri, prepareKtx2Material } from "../../../tools/ville/materials-textures.ts";
 import { parseLibrary } from "../../../ville/js/city/material-library.js";
 import { makeZip } from "../doubles/zip-double.js";
@@ -80,6 +80,15 @@ describe("préparation des matériaux d'un quartier (hors casque)", () => {
         expect(library.materials.map((m) => m.asset)).toEqual(["Plaster001", "Bricks106A", "Planks037A"]);
         expect(library.materials.every((m) => m.albedo.startsWith("data:image/ktx2;base64,q0tUWCAy") && m.normal.startsWith("data:image/ktx2;base64,"))).toBe(true);
         expect(library.textureSizePx).toBe(256);
+        expect(JSON.parse(files.files[MATERIALS_INDEX])).toEqual(["doha-souq-waqif"]); // l'appli active ses matériaux sans code (gen-08)
+    });
+    it("APP-012: l'index des bibliothèques garde chaque quartier une fois, trié ; un index illisible repart de zéro", () => {
+        expect(indexText('["rome","doha-souq-waqif"]', "pune-vieille-ville")).toBe('["doha-souq-waqif","pune-vieille-ville","rome"]\n');
+        expect(indexText('["rome"]', "rome")).toBe('["rome"]\n');
+        expect(indexText("", "rome")).toBe('["rome"]\n');
+        expect(indexText('{"a":1}', "rome")).toBe('["rome"]\n');
+        expect(indexText('["rome",3]', "a")).toBe('["a","rome"]\n');
+        expect(MATERIALS_INDEX).toBe("assets/materials/index.json");
     });
     it("APP-012: encode en KTX2 à 512 px (jamais agrandi), couleur sRGB et normale linéaire, mipmaps comprises", async () => {
         expect(KTX2_PX).toBe(512);

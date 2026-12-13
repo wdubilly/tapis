@@ -42,7 +42,8 @@ npm run materials:library -- <identifiant>      # bibliothèque de matériaux à
 ```
 
 Elles s'exécutent dans `ville/` : les chemins `data/…` et `assets/…` des commandes y désignent `ville/data` et `ville/assets`.
-Une nouvelle ville apparaît dans l'appli quand elle est ajoutée à `VILLES` de `src/villes.js` (nom affiché, longueur).
+Une bibliothèque de matériaux s'active seule (index `ville/assets/materials/index.json`, tenu par la commande). Une nouvelle
+ville apparaît dans l'appli quand elle est ajoutée à `VILLES` de `src/villes.js` (nom affiché, longueur).
 
 ## Où on en est
 
@@ -51,7 +52,7 @@ Une nouvelle ville apparaît dans l'appli quand elle est ajoutée à `VILLES` de
 | 1. Moteur et villes dans la séance (version 1.3.0) | fait le 2026-12-13, branche `ville-3d` |
 | 2. Commandes de fabrication dans `tools/ville/`, ce document | fait le 2026-12-13 |
 | gen-07 végétation régionale | fait le 2026-12-13 (palmiers par code, jardinières, buissons) ; essai sur téléphone à faire |
-| gen-08 Pune Vieille ville avec le même moteur | voir `gen-08-pune-vieille-ville.md`, section « Reprise » |
+| gen-08 Pune Vieille ville avec le même moteur | fait le 2026-12-13 (matériaux par la commande, index en données, test sans code par ville) ; essai sur téléphone à faire |
 | gen-09 à gen-13 (repères, eau, vie, catalogue, ambiance) | cadrés le 2026-11-07, aucun code |
 
 Les fiches gardent leur forme d'origine (besoin, critères, décisions, incréments, reprise) ; la section « Reprise » de
