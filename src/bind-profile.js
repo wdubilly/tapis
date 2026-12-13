@@ -29,6 +29,9 @@ export function bindProfile() {
   $('pload').value = set.load || '';
   $('pload').placeholder = '0';
   $('pload').onchange = e => { set.load = Math.min(60, Math.max(0, Math.round((+String(e.target.value).replace(',', '.') || 0) * 2) / 2)); e.target.value = set.load || ''; saveSet(); };
+  $('lvdep').value = set.vdep ? inSpd(set.vdep) : '';
+  $('lvdep').onchange = e => { const v = toKmh(+String(e.target.value).replace(',', '.'));
+    set.vdep = v > 0 ? Math.round(Math.min(set.smax, Math.max(set.smin, v)) * 10) / 10 : ''; e.target.value = set.vdep ? inSpd(set.vdep) : ''; saveSet(); };
   $('lweight').value = set.weight;
   $('lweight').onchange = e => { set.weight = Math.min(250, Math.max(30, +e.target.value || 70)); e.target.value = set.weight; saveSet(); };
   $('lname').value = set.name; $('lname').onchange = e => { set.name = e.target.value.trim().slice(0, 24); e.target.value = set.name; saveSet(); renderWelcome(); };

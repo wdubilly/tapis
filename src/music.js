@@ -5,6 +5,7 @@ import { L, t } from './i18n.js';
 import { live } from './live.js';
 import { log } from './log.js';
 import { PL } from './playlists.js';
+import { paced } from './pace.js';
 import { DB } from './mediadb.js';
 import { curProg, run } from './runstate.js';
 import { ctx, set } from './store.js';
@@ -16,7 +17,7 @@ export const tracks = mode => PL[mode] ? lib(mode) : mode === 'mix' ? [...Object
 export const songs = mode => !!PL[mode] || mode === 'mine' || mode === 'mix';
 const plName = mode => PL[mode]?.name || (mode === 'mix' ? t('Aléatoire') : t('Mes musiques'));
 // cadence de pas actuelle (pas/min), ou prévue si la séance n'est pas lancée
-export const cadence = () => { const sp = run.on && !run.paused ? (live.speed > .5 ? live.speed : run.s) : (run.s || curProg()?.steps[0]?.s || 4.5);
+export const cadence = () => { const sp = run.on && !run.paused ? (live.speed > .5 ? live.speed : run.s) : (run.s || paced(curProg())?.steps[0]?.s || 4.5);
   return sp / 3.6 / stepLen(sp) * 60; };
 export const M = {
   ctx:null, gain:null, src:null, aud:new Audio(), vol:.7, ducked:false, mode:'off', playing:false, held:false,   // held : musique mise en pause par l'utilisateur, séance en cours

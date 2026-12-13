@@ -1,5 +1,6 @@
 // Anglais : messages du code (accueil, connexion, partage, sauvegarde). Clé = texte français ; {x} = valeur insérée.
 export const EN_APP = {
+  'Nouveau réglage : ta vitesse de départ préférée (Réglages › Profil). Tous les parcours partent à cette vitesse et gardent leurs écarts.': 'New setting: your preferred starting speed (Settings › Profile). Every route starts at this speed and keeps its differences.',
   'Pendant la promenade en ville, une petite carte montre la boucle, où tu en es, et le nom de la rue.': 'During the city walk, a small map shows the loop, where you are, and the street name.',
   'Si le tapis est déjà connecté à un autre téléphone ou piloté par une autre appli, l\'onglet Tapis le dit.': 'If the treadmill is already connected to another phone or controlled by another app, the Treadmill tab tells you.',
   'Connexion refusée. Le tapis est peut-être déjà connecté à un autre téléphone ou à une autre appli : déconnecte-le là-bas, puis réessaie.': 'Connection refused. The treadmill may already be connected to another phone or app: disconnect it there, then try again.',

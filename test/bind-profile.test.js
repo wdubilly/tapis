@@ -37,3 +37,8 @@ test('zone, méthode de calcul : enregistrées, note mise à jour', async () => 
   const e = await setup(); bindProfile(); e.el('zsel').onchange({target: {value: 'perso'}}); assert.equal(set.zone, 'perso'); e.el('lkcal').onchange({target: {value: 'cardio'}}); assert.equal(set.kcalM, 'cardio'); assert.match(e.el('kcalnote').textContent, /Keytel/);
   e.el('lsex').onchange({target: {value: 'f'}}); assert.match(e.el('kcalnote').textContent, /Keytel/); assert.ok(e.storage.getItem('tapis.settings.v1').includes('perso')); done();
 });
+test('vitesse de départ préférée : bornée aux limites du tapis, virgule acceptée, vide pour revenir au parcours', async () => {
+  const e = await setup(); set.smin = 2; set.smax = 8; set.vdep = 4.5; bindProfile(); assert.equal(e.el('lvdep').value, 4.5);
+  check(e, 'lvdep', '5,2', 'vdep', 5.2); check(e, 'lvdep', '12', 'vdep', 8); check(e, 'lvdep', '1', 'vdep', 2); check(e, 'lvdep', '', 'vdep', '');
+  set.vdep = ''; bindProfile(); assert.equal(e.el('lvdep').value, ''); done();
+});

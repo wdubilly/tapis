@@ -1,5 +1,7 @@
 // Anglais : textes des écrans (app.html, onglets Séance, Parcours, Médias, Tapis). Clé = texte français, espaces regroupés.
 export const EN_VIEWS = {
+  'Vitesse de départ préférée (km/h)': 'Preferred starting speed (km/h)',
+  'Tous les parcours partent à cette vitesse ; leurs étapes gardent leurs écarts (plus vite, plus lentement). Vide : la vitesse prévue par chaque parcours.': 'Every route starts at this speed; its steps keep their differences (faster, slower). Empty: the speed planned by each route.',
   // en-tête, onglets, dialogues
   'Plein écran (paysage)': 'Full screen (landscape)', 'Plein écran': 'Full screen', 'Réglages': 'Settings', 'Non connecté': 'Not connected',
   'Connexion au tapis perdue. La séance est en pause. Reconnecte-toi depuis l\'onglet Tapis.': 'Connection to the treadmill lost. The session is paused. Reconnect from the Treadmill tab.',
