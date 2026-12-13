@@ -29,7 +29,8 @@ const page = (route = "doha-souq-waqif") => {
     doc.body.append(app);
     return doc;
 };
-const meshesOf = (scene) => (scene.osm.getObjectByName("figurants")?.children ?? []);
+const SHADOWS = "ombres-figurants";
+const meshesOf = (scene) => (scene.osm.getObjectByName("figurants")?.children ?? []).filter((m) => m.name !== SHADOWS);
 const render = (mesh, camera = new PerspectiveCamera()) => {
     mesh.onBeforeRender({}, {}, camera, mesh.geometry, mesh.material, null);
 };
@@ -58,6 +59,12 @@ describe("ville vivante dans la scène", () => {
         shown(-300);
         const heights = new Set(meshes.flatMap((m) => Array.from({ length: m.count }, (_, i) => new Vector3().setFromMatrixPosition(m.getMatrixAt(i, new Matrix4()) ?? new Matrix4()).y)));
         expect([...heights].sort()).toEqual([0, Math.fround(KERB_LIFT_M)]);
+        // Chaque figurant montré a son ombre de contact sous lui ; les places libres sont vides (échelle nulle).
+        const shadows = scene.osm.getObjectByName("figurants").getObjectByName(SHADOWS);
+        const onScreen = meshes.reduce((sum, m) => sum + m.count, 0);
+        const scales = Array.from({ length: shadows.count }, (_, i) => new Vector3().setFromMatrixScale(shadows.getMatrixAt(i, new Matrix4()) ?? new Matrix4()).x);
+        expect(scales.filter((x) => x > 0)).toHaveLength(onScreen);
+        expect(Math.min(...scales.filter((x) => x > 0))).toBeGreaterThan(0.1);
         expect(shown(5000)).toBe(0);
         expect(doc.getElementById("app")?.dataset["figurants"]).toMatch(/^\d+ véhicules · \d+ piétons$/);
     });

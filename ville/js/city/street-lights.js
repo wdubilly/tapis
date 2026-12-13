@@ -6,8 +6,8 @@ import { LANTERN_AT_M, LANTERN_SIZE_M } from "./furniture.js";
 export const STREET_LIGHTS_NAME = "lanternes";
 /** Rayon du halo au sol, en mètres : la flaque de lumière sous un mât de 4,5 m. */
 export const HALO_RADIUS_M = 3.5;
-/** Le halo flotte au-dessus des voies pour ne pas scintiller avec elles. */
-const HALO_LIFT_M = 0.05;
+/** Le halo flotte au-dessus des voies et du trottoir en relief (15 cm) : sinon la dalle du trottoir le couvre. */
+export const HALO_LIFT_M = 0.18;
 const HALO_SEGMENTS = 20;
 /** La lanterne allumée enveloppe celle du mât, un peu plus grande, pour la couvrir sans scintiller. */
 const GLOW_SCALE = 1.06;
@@ -40,6 +40,10 @@ export function glowMaterial() {
         blendDst: OneFactor,
         blendSrcAlpha: ZeroFactor,
         blendDstAlpha: OneFactor,
+        // Les voies reculent (polygonOffset -2) : le halo recule davantage, sinon un trottoir vu en biais le couvrirait.
+        polygonOffset: true,
+        polygonOffsetFactor: -4,
+        polygonOffsetUnits: -4,
     });
 }
 /** Les lanternes et leurs halos, un maillage instancié chacun ; le groupe est éteint tant que l'ambiance ne l'allume pas. */

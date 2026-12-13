@@ -1,5 +1,5 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
-import { FALLBACK_HOUR, daylightAt, daylightNow, hourOfDay, sunElevation } from "../../../ville/js/render/daylight.js";
+import { FALLBACK_HOUR, daylightAt, duskGlow, daylightNow, hourOfDay, sunElevation } from "../../../ville/js/render/daylight.js";
 describe("lumière du jour", () => {
     it("APP-011: l'éclairage suit l'heure locale réelle de l'utilisateur", () => {
         const midi = daylightNow(() => new Date(2026, 10, 3, 12, 0));
@@ -42,4 +42,14 @@ describe("lumière du jour", () => {
         expect([daylightAt(12).night, daylightAt(6.5).night, daylightAt(17.5).night]).toEqual([false, false, false]);
         expect([daylightAt(18.5).night, daylightAt(0).night, daylightAt(5.5).night]).toEqual([true, true, true]);
     });
+    it("APP-011: au lever et au coucher, l'horizon rougeoie ; ni en plein jour ni en pleine nuit", () => {
+        expect(duskGlow(0.05)).toBeGreaterThan(0.6);
+        expect(duskGlow(1)).toBe(0);
+        expect(duskGlow(-1)).toBe(0);
+        const red = (hex) => hex >> 16, blue = (hex) => hex & 0xff;
+        const dusk = daylightAt(17.8);
+        expect(red(dusk.horizonColor) - blue(dusk.horizonColor)).toBeGreaterThan(40);
+        expect(red(daylightAt(12).horizonColor) - blue(daylightAt(12).horizonColor)).toBeLessThan(0);
+    });
 });
+

@@ -3,6 +3,8 @@
 import { Color } from "three";
 import { addAwning } from "./shop-awning.js";
 import { addQuad, addTriangle } from "./soup.js";
+import { hash32 } from "./facade-seed.js";
+import { LIT_SHARE } from "./toon.js";
 /** Tailles de fenêtre (largeur, hauteur) selon le style : étroite, haute, large. */
 const WINDOWS = [[1, 1.3], [0.9, 1.7], [1.4, 1.2]];
 const SILL_M = 0.9;
@@ -31,7 +33,12 @@ function opening(d, w, centre, floor) {
     if (!spend(d, 4))
         return false;
     panel(d, w, [centre - half - 0.1, centre + half + 0.1], [y0 - 0.1, y1 + 0.1], 0.04, plan.palette.trim);
+    const first = d.soup.positions.length / 3;
     panel(d, w, [centre - half, centre + half], [y0, y1], 0.06, plan.palette.glass);
+    // La nuit, une vitre sur trois environ s'allume (toon.js) : toujours la même, tirée de sa place.
+    const [x, , z] = at(w, centre, y0, 0);
+    if (hash32(Math.round(x * 10) * 7919 + Math.round(z * 10) * 104729 + floor) % 100 < LIT_SHARE * 100)
+        (d.soup.lit ??= []).push([first, d.soup.positions.length / 3]);
     return true;
 }
 function shutters(d, w, centre, floor) {

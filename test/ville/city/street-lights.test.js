@@ -1,3 +1,4 @@
+import { KERB_LIFT_M } from "../../../ville/js/city/walkways.js";
 import { Plane } from "three";
 import { Window } from "happy-dom";
 import { AddEquation, CustomBlending, Matrix4, Mesh, OneFactor, Vector3, ZeroFactor } from "three";
@@ -7,7 +8,7 @@ import { startAmbience } from "../../../ville/js/xr/ambience.js";
 import { withCanvasContext } from "../doubles/canvas-double.js";
 import { LANTERN_AT_M, furnitureParts } from "../../../ville/js/city/furniture.js";
 import { MAX_CITY_MESHES, createSouqScene, setCityOpacity } from "../../../ville/js/city/souq.js";
-import { HALO_CORE, HALO_RADIUS_M, STREET_LIGHTS_NAME, buildStreetLights, haloGeometry, lampMatrix } from "../../../ville/js/city/street-lights.js";
+import { HALO_CORE, HALO_LIFT_M, HALO_RADIUS_M, STREET_LIGHTS_NAME, buildStreetLights, haloGeometry, lampMatrix } from "../../../ville/js/city/street-lights.js";
 const route = createPath([{ x: 0, z: 0 }, { x: 0, z: -600 }]);
 const souq = {
     origin: [51.5, 25.3],
@@ -60,7 +61,9 @@ describe("lanternes allumées la nuit", () => {
         expect(glow.distanceTo(lit)).toBeLessThan(1e-5);
         halos.geometry.computeBoundingBox();
         const halo = halos.geometry.boundingBox;
-        expect(halo?.max.y).toBeLessThan(0.1);
+        // Juste au-dessus du trottoir en relief, que le halo doit éclairer.
+        expect(halo?.max.y).toBeCloseTo(HALO_LIFT_M);
+        expect(HALO_LIFT_M).toBeGreaterThan(KERB_LIFT_M);
         expect((halo?.max.z ?? 0) - LANTERN_AT_M.z).toBeCloseTo(HALO_RADIUS_M);
     });
     it("APP-001: le halo éclaircit le sol sans jamais toucher à l'alpha de l'image, donc sans rien masquer du réel", () => {

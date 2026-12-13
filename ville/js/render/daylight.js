@@ -16,6 +16,13 @@ const DAY_HORIZON = 0xe4edf2;
 /** La lumière renvoyée par le sol (hémisphère) : chaude le jour, presque éteinte la nuit. */
 const NIGHT_GROUND = 0x14120f;
 const DAY_GROUND = 0x8a7c66;
+/** Lever et coucher : l'horizon rougeoie quand le soleil est bas, un peu avant comme un peu après qu'il passe l'horizon. */
+const DUSK = 0xf2a066;
+const DUSK_PEAK = 0.05;
+const DUSK_SPAN = 0.25;
+const DUSK_STRENGTH = 0.7;
+/** La part d'orangé à l'horizon (0 à DUSK_STRENGTH) selon la hauteur du soleil : nulle en plein jour et en pleine nuit. */
+export const duskGlow = (elevation) => DUSK_STRENGTH * Math.max(0, 1 - Math.abs(elevation - DUSK_PEAK) / DUSK_SPAN);
 /** La nuit, la lumière directe est celle de la lune : froide, jamais l'orangé du coucher. */
 const MOON = 0x8fa4d0;
 const HIGH_SUN = 0xffffff;
@@ -43,6 +50,7 @@ export function daylightAt(hour) {
     const day = Math.min(1, Math.max(0, elevation));
     const azimuth = (Math.PI * (hour - DAY_START_H)) / (DAY_END_H - DAY_START_H);
     const sky = mix(NIGHT_SKY, DAY_SKY, day);
+    const horizon = mix(mix(NIGHT_HORIZON, DAY_HORIZON, day), DUSK, duskGlow(elevation));
     return {
         sun: { x: Math.cos(azimuth), y: Math.max(MIN_SUN_Y, elevation), z: 0.3 },
         sunIntensity: 0.25 + 1.35 * day,
@@ -50,9 +58,9 @@ export function daylightAt(hour) {
         hemiIntensity: 0.35 + 0.85 * day,
         skyColor: sky,
         zenithColor: mix(NIGHT_ZENITH, DAY_ZENITH, day),
-        horizonColor: mix(NIGHT_HORIZON, DAY_HORIZON, day),
+        horizonColor: horizon,
         groundColor: mix(NIGHT_GROUND, DAY_GROUND, day),
-        fogColor: mix(NIGHT_HORIZON, DAY_HORIZON, day),
+        fogColor: horizon,
         night: elevation < 0,
     };
 }

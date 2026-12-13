@@ -67,8 +67,6 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - Réglage « Style » dans Réglages › Ville en 3D quand le second habillage existera.
 
 ## Lumière
+- (fait) Ombres des passants et des voitures, vitres des façades détaillées allumées la nuit, horizon orangé au lever et au coucher, halos des lampadaires sur les trottoirs.
 - (fait) Ciel en dégradé (zénith, horizon voilé repris par le brouillard), rebond chaud du sol, clair de lune froid la nuit, fenêtres allumées la nuit, ombres de contact sous arbres et lampadaires.
-- Les figurants et les voitures n'ont pas encore d'ombre de contact (ils bougent : la tache devrait les suivre à chaque image).
-- Les façades détaillées dessinent leurs vitres elles-mêmes : elles ne s'allument pas encore la nuit.
-- Lever et coucher du soleil : un horizon orangé quand le soleil est bas rendrait ces heures bien plus belles.
-- Halo des lampadaires : sur un trottoir en relief, il passe sous la dalle ; à poser au-dessus.
+- Au crépuscule, le brouillard orangé teinte toute la ville : un brouillard plus léger à ces heures garderait les couleurs.

@@ -21,11 +21,12 @@ export function shadowDisc() {
     disc.setAttribute("color", new Float32BufferAttribute(colors, 4));
     return disc;
 }
+/** Le matériau des taches : noir transparent, sans écriture de profondeur. Les voies reculent (polygonOffset -2) pour ne pas
+ * scintiller avec le sol : la tache recule davantage, sinon un trottoir vu en biais la couvrirait. */
+export const shadowMaterial = () => new MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
 /** Les taches de `spots` ({ at, kind }) ; un maillage vide s'il n'y en a pas. */
 export function buildContactShadows(spots) {
-    // Les voies reculent (polygonOffset -2) pour ne pas scintiller avec le sol : la tache recule davantage, sinon un trottoir vu en biais la couvrirait.
-    const material = new MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
-    const mesh = new InstancedMesh(shadowDisc(), material, spots.length);
+    const mesh = new InstancedMesh(shadowDisc(), shadowMaterial(), spots.length);
     for (const [i, { at, kind }] of spots.entries()) {
         const r = SHADOW_RADIUS_M[kind];
         mesh.setMatrixAt(i, new Matrix4().makeScale(r, 1, r).setPosition(at.x, SHADOW_LIFT_M, at.z));

@@ -6,6 +6,7 @@ import { addFacades } from "./facades.js";
 import { closest } from "./near-route.js";
 import { AWNING_COLOUR_COUNT, MAX_AWNINGS, MAX_GABLED_ROOFS, addAwning, addGabledRoof } from "./roofs.js";
 import { newSoup, soupGeometry } from "./soup.js";
+import { LIT_GLASS } from "./toon.js";
 /** Le ton d'un bâtiment, déterministe : il ne dépend que de la position de son premier sommet (aucune donnée en plus). */
 export function toneIndex(building, toneCount) {
     const p = building.footprint[0];
@@ -70,7 +71,11 @@ export function buildBuildingsGeometry(buildings, tones, route, facades = { deta
     if (extra.positions.length > 0) {
         const geometry = soupGeometry(extra);
         // Toits, auvents et façades dessinent leurs propres détails : jamais le motif de fenêtres du shader.
-        geometry.setAttribute("noWindows", new Float32BufferAttribute(new Array(extra.positions.length / 3).fill(1), 1));
+        // Les vitres qui s'allument la nuit portent 3 (LIT_GLASS) : le shader les fait briller, sans motif ajouté.
+        const flags = new Array(extra.positions.length / 3).fill(1);
+        for (const [from, to] of extra.lit ?? [])
+            flags.fill(LIT_GLASS, from, to);
+        geometry.setAttribute("noWindows", new Float32BufferAttribute(flags, 1));
         parts.push(geometry);
     }
     // mergeGeometries échoue sur une liste vide : sans bâtiment, un maillage vide.

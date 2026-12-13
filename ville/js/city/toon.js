@@ -32,12 +32,14 @@ export const LIT_SHARE = 0.35;
 const LIT_GLOW = "vec3(1.0, 0.78, 0.45)";
 /** La nuit (1) ou le jour (0), partagé par tous les matériaux des façades : l'ambiance le règle (xr/ambience.js). */
 export const NIGHT = { value: 0 };
+/** Valeur de l'attribut `noWindows` d'une vitre dessinée par la façade détaillée qui s'allume la nuit. */
+export const LIT_GLASS = 3;
 /**
  * Sur un mur seulement (normale presque horizontale), au-dessus du rez-de-chaussée : une fenêtre au centre de chaque case.
  * Jamais là où la géométrie dessine ses propres fenêtres (attribut `noWindows`, façades détaillées et ajouts).
  */
 const FRAGMENT_WINDOWS = `#include <color_fragment>
-float litWindow = 0.0;
+float litWindow = step(${(LIT_GLASS - 0.5).toFixed(1)}, vNoWindows) * uNight;
 if (vNoWindows < 0.5 && abs(vLocalNormal.y) < 0.5 && vLocalPos.y > ${WINDOW_CELL_M.toFixed(1)}) {
   float along = dot(vLocalPos.xz, vec2(-vLocalNormal.z, vLocalNormal.x)) / ${WINDOW_CELL_M.toFixed(1)};
   vec2 cell = vec2(fract(along), fract(vLocalPos.y / ${WINDOW_CELL_M.toFixed(1)}));

@@ -1,3 +1,4 @@
+import { LIT_GLASS } from "../../../ville/js/city/toon.js";
 import { Color } from "three";
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { MAX_AWNINGS } from "../../../ville/js/city/roofs.js";
@@ -90,7 +91,10 @@ describe("bâtiments extrudés", () => {
         const [bare, detailed] = [buildBuildingsGeometry([building], TONES, near), buildBuildingsGeometry([building], TONES, near, { detail: "full", region: "ailleurs" })];
         expect(detailed.getAttribute("position").count).toBeGreaterThan(bare.getAttribute("position").count);
         expect(detailed.hasAttribute("uv")).toBe(false);
-        expect(Array.from(detailed.getAttribute("noWindows").array).every((v) => v === 1)).toBe(true);
+        // Sans motif ajouté : 1, ou LIT_GLASS pour une vitre qui s'allume la nuit (environ une sur trois).
+        const flags = Array.from(detailed.getAttribute("noWindows").array);
+        expect(flags.every((v) => v === 1 || v === LIT_GLASS)).toBe(true);
+        expect(flags.filter((v) => v === LIT_GLASS).length).toBeGreaterThan(0);
         expect(new Set(bare.getAttribute("noWindows").array)).toEqual(new Set([0, 1]));
         expect(buildBuildingsGeometry([building], TONES, near, { detail: "off", region: "ailleurs" }).getAttribute("position").count).toBe(bare.getAttribute("position").count);
     });

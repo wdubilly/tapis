@@ -30,8 +30,8 @@ import { skin } from "./skin.js";
 import { MAX_TRAFFIC_MODELS } from "./traffic-pack.js";
 import { DEFAULT_CAPS } from "./traffic-rule.js";
 const GROUND_SIZE_M = 3000;
-/** Budget de maillages de la ville en OpenStreetMap, sans le pack d'arbres : sol, verdure, voies, bâtiments, arbres, jardinières et buissons, mobilier, lanternes et halos, contours, repères, eau et rivage, noms des rues et des repères, matériaux locaux, figurants, ombres de contact. */
-export const MAX_CITY_MESHES = 15 + MAX_STREET_NAMES + MAX_LANDMARK_NAMES + MAX_LOCAL_MATERIALS + MAX_TRAFFIC_MODELS;
+/** Budget de maillages de la ville en OpenStreetMap, sans le pack d'arbres : sol, verdure, voies, bâtiments, arbres, jardinières et buissons, mobilier, lanternes et halos, contours, repères, eau et rivage, noms des rues et des repères, matériaux locaux, figurants et leurs ombres, ombres de contact. */
+export const MAX_CITY_MESHES = 16 + MAX_STREET_NAMES + MAX_LANDMARK_NAMES + MAX_LOCAL_MATERIALS + MAX_TRAFFIC_MODELS;
 /** Le trait des contours : un bleu nuit presque noir, lisible sur toutes les teintes de bâtiments. */
 const OUTLINE_COLOR = 0x1b1b2f;
 /** La scène : pas de fond (le passthrough le remplace), une lumière douce, le souk. */

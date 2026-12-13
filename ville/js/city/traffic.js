@@ -3,6 +3,7 @@
 // baissée, vignette et découpe de la zone tapis s'y appliquent comme au reste (APP-001).
 import { Euler, Group, InstancedMesh, Matrix4, Quaternion, Vector3 } from "three";
 import { KERB_LIFT_M } from "./walkways.js";
+import { shadowDisc, shadowMaterial } from "./contact-shadows.js";
 import { figurantsKeyOf } from "./region-palette.js";
 import { toonMaterial } from "./toon.js";
 import { readCatalogue } from "./traffic-catalog.js";
@@ -19,9 +20,34 @@ export function scaleOf(agent, size) {
     const y = agent.gabarit.hauteurM / size.y;
     return new Vector3(clamp(agent.gabarit.largeurM / size.x, y / MAX_STRETCH, y * MAX_STRETCH), y, clamp(agent.gabarit.longueurM / size.z, y / MAX_STRETCH, y * MAX_STRETCH));
 }
-function instanced(name, model, agents, group, now, crowd, caps) {
+/** Les places d'un modèle : ses figurants, au plus le plafond de leur lieu. */
+const roomOf = (agents, caps) => Math.min(agents.length, agents[0].lieu === "chaussee" ? caps.vehicles : caps.pedestrians);
+/** Demi-largeur et demi-longueur de l'ombre d'un figurant, rapportées à son gabarit (un peu plus large que lui). */
+export const SHADOW_SPREAD = 0.6;
+/** Au-dessus de la chaussée (et du trottoir en relief pour un piéton), sous les pieds. */
+export const FIGURE_SHADOW_LIFT_M = 0.07;
+const HIDDEN = new Matrix4().makeScale(0, 0, 0);
+/** L'ombre de contact de chaque figurant montré, dans les places [offset, offset + room) du maillage d'ombres partagé ; les autres places, vides. */
+function shadeFigures(shade, shown, room, base) {
+    const matrix = new Matrix4();
+    for (let i = 0; i < room; i += 1) {
+        const figure = shown[i];
+        if (figure === undefined) {
+            shade.mesh.setMatrixAt(shade.offset + i, HIDDEN);
+            continue;
+        }
+        const { agent, pose, grow } = figure;
+        const [sx, sz] = [agent.gabarit.largeurM * SHADOW_SPREAD * grow, agent.gabarit.longueurM * SHADOW_SPREAD * grow];
+        matrix.compose(new Vector3(pose.x, base(agent) + FIGURE_SHADOW_LIFT_M, pose.z), new Quaternion().setFromEuler(new Euler(0, pose.yaw, 0)), new Vector3(sx, 1, sz));
+        shade.mesh.setMatrixAt(shade.offset + i, matrix);
+    }
+    shade.mesh.instanceMatrix.needsUpdate = true;
+}
+/** Le pied d'un figurant : le dessus du trottoir en relief pour un piéton des trottoirs, le sol sinon. */
+const footOf = (agent) => (agent.lieu === "trottoir" ? KERB_LIFT_M : 0);
+function instanced(name, model, agents, group, now, crowd, caps, shade) {
     const onRoad = agents[0].lieu === "chaussee";
-    const room = Math.min(agents.length, onRoad ? caps.vehicles : caps.pedestrians);
+    const room = roomOf(agents, caps);
     const walk = onRoad ? undefined : walker(model, room); // un piéton marche, un véhicule roule
     const mesh = new InstancedMesh(model.geometry, walk?.material ?? toonMaterial({ vertexColors: true }), room);
     // Les figurants sont répartis dans toute la ville : la boîte du modèle seul ne dit pas où ils sont.
@@ -40,12 +66,13 @@ function instanced(name, model, agents, group, now, crowd, caps) {
         shown.forEach(({ agent, pose, grow }, i) => {
             turn.setFromEuler(new Euler(0, pose.yaw, 0));
             // Les piétons des trottoirs marchent sur le dessus du trottoir en relief, pas à sa base.
-            matrix.compose(new Vector3(pose.x, agent.lieu === "trottoir" ? KERB_LIFT_M : 0, pose.z), turn, grown.copy(scales.get(agent)).multiplyScalar(grow));
+            matrix.compose(new Vector3(pose.x, footOf(agent), pose.z), turn, grown.copy(scales.get(agent)).multiplyScalar(grow));
             mesh.setMatrixAt(i, matrix);
             walk?.step(i, agent.startM + agent.speedMs * t);
         });
         mesh.count = shown.length;
         mesh.instanceMatrix.needsUpdate = true;
+        shadeFigures(shade, shown, room, footOf);
     };
     return mesh;
 }
@@ -69,8 +96,16 @@ export function buildTraffic(doc, souq, options) {
         const byModel = new Map();
         for (const agent of agents)
             byModel.set(agent.model, [...(byModel.get(agent.model) ?? []), agent]);
-        const meshes = [...byModel].map(([name, list]) => instanced(name, pack.get(name), list, group, now, crowd, options.caps));
-        group.add(...meshes);
+        // Une seule ombre de contact pour tous les figurants : chaque modèle y a ses places, recalculées à chaque image.
+        const lists = [...byModel];
+        const rooms = lists.map(([, list]) => roomOf(list, options.caps));
+        const shadows = new InstancedMesh(shadowDisc(), shadowMaterial(), rooms.reduce((a, b) => a + b, 0));
+        shadows.name = "ombres-figurants";
+        shadows.frustumCulled = false;
+        shadows.renderOrder = 1;
+        const offsets = rooms.map((_, i) => rooms.slice(0, i).reduce((a, b) => a + b, 0));
+        const meshes = lists.map(([name, list], i) => instanced(name, pack.get(name), list, group, now, crowd, options.caps, { mesh: shadows, offset: offsets[i] }));
+        group.add(...meshes, shadows);
         const vehicles = agents.filter((a) => a.lieu === "chaussee").length;
         write(`${String(vehicles)} véhicules · ${String(agents.length - vehicles)} piétons`);
     })().catch((error) => {
