@@ -95,3 +95,8 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 
 ## Style réaliste
 - Pack « City Environment Pack » (3dmodelscc0, CC0) reçu le 2026-12-13, décompressé chez le demandeur (Téléchargements, 133 Mo) : 11 modèles FBX/OBJ à textures photo (distributeur, boîte aux lettres, cabine, benne, cône, plot, caméra, climatiseur, château d'eau, banc, lampadaire). Réservé au style réaliste : la couleur par face du style stylisé en perdrait le détail.
+
+## Lecteur
+- (fait) Carte de la boucle dans le lecteur : tracé, position, nom de la rue (les plaques posées à plat se lisent mal).
+- Les plaques de noms à plat restent dans la ville : les retirer, ou les dresser face au marcheur, si la carte suffit.
+- La carte ne tourne pas avec le marcheur (le nord reste en haut) : une flèche de direction aiderait à s'y retrouver.

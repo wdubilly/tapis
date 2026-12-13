@@ -8,6 +8,7 @@ import { localMaterialsFor } from "./city/material-library.js";
 import { textureLoader } from "./city/material-ktx2.js";
 import { styleOf } from "./city/region-palette.js";
 import { placeOnRoute } from "./city/souq.js";
+import { cityMap } from "./city/minimap.js";
 import { applySkinRendering, skin } from "./city/skin.js";
 import { createGlide } from "./pc/glide.js";
 import { EYE_HEIGHT_M, NO_LOOK, lookOrientation, turn } from "./pc/look.js";
@@ -68,6 +69,7 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     });
     return {
         lengthM: souq.route.lengthM,
+        map: cityMap(souq),
         walk: (d) => { glide.target(d, seconds()); },
         stop: () => {
             renderer.setAnimationLoop(null);

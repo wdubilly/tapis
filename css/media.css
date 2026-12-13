@@ -56,3 +56,10 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 @keyframes mpin{0%{box-shadow:0 0 0 0 #e8251acc,0 2px 6px #0009}100%{box-shadow:0 0 0 16px #e8251a00,0 2px 6px #0009}}
 .vwrap .maplibregl-ctrl-top-right{top:52px}
 .gmap{height:240px;border-radius:var(--r);overflow:hidden;margin:0 0 12px;background:#1c2b3a}
+
+.hud .f{display:none}.vwrap.theater .hud .f{display:block}
+.cmap{position:absolute;top:52px;right:8px;width:clamp(70px,20%,110px);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
+.cmap svg{width:100%;aspect-ratio:1;background:#0009;border-radius:10px;backdrop-filter:blur(3px)}
+.cmap path{fill:none;stroke:#fffc;stroke-width:2.2;stroke-linejoin:round}.cmap circle{fill:var(--acc);stroke:#fff;stroke-width:1.5}
+.cmap span{max-width:100%;font-size:12px;font-weight:600;color:#fff;background:#0009;padding:2px 8px;border-radius:99px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmap span:empty{display:none}.vwrap.theater .cmap{top:112px;width:clamp(110px,16%,190px)}.vwrap.theater .cmap span{font-size:15px}

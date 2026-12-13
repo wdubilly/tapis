@@ -12,12 +12,14 @@ export const Ct = {
     const c = p?.city ? p : null;
     if (c?.city === this.p?.city) return;
     this.walk?.stop(); Object.assign(this, {p:c, walk:null}); const n = ++this.n;
-    $('citybox').hidden = !c;
+    $('citybox').hidden = !c; $('cmap').hidden = true;
     if (!c) return;
     $('citymsg').textContent = t('Chargement de la ville…'); $('citymsg').hidden = false;
     this.open().then(m => m.startWalk($('citybox'), c.city, {quality:set.cityQ, light:set.cityL, rain:set.cityW === 'pluie', sound:set.cityS})).then(w => {
       if (n !== this.n) return w.stop();
       this.walk = w; $('citymsg').hidden = true;
+      // la carte de la boucle : le tracé une fois, la position et le nom de la rue à chaque pas (sync)
+      $('cmapp').setAttribute('d', w.map.path); $('cmap').hidden = false; this.mark(0);
     }, () => { if (n === this.n) this.fail(); });
   },
   // réglages changés (Réglages › Ville en 3D) : la ville ouverte est refaite, la distance revient à la seconde suivante
@@ -27,6 +29,14 @@ export const Ct = {
     this.p = null; $('citybox').hidden = true;
     if ($('vid').hidden && $('ytbox').hidden && $('mapbox').hidden) { $('vwrap').hidden = true; $('scnWrap').hidden = false; }
   },
-  // km parcourus depuis le début de la séance
-  sync(km) { this.walk?.walk(km * 1000); },
+  // km parcourus depuis le début de la séance : la ville avance, le point de la carte suit, le nom de la rue s'écrit dessous
+  sync(km) {
+    if (!this.walk) return;
+    this.walk.walk(km * 1000); this.mark(km * 1000);
+  },
+  // le point de la carte à `d` mètres du départ, et le nom de la rue
+  mark(d) {
+    const at = this.walk.map.at(d);
+    $('cmapd').setAttribute('cx', at.x.toFixed(1)); $('cmapd').setAttribute('cy', at.y.toFixed(1)); $('cmaps').textContent = at.street;
+  },
 };

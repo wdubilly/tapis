@@ -13,7 +13,8 @@ import { ui } from '../src/display.js';
 // faux moteur 3D : enregistre les villes ouvertes, les distances et les arrêts
 const realOpen = Ct.open;
 const opened = [];
-const walker = city => { const w = {city, at: [], stopped: 0, walk: d => w.at.push(d), stop: () => { w.stopped++; }}; opened.push(w); return w; };
+const walker = city => { const w = {city, at: [], stopped: 0, walk: d => w.at.push(d), stop: () => { w.stopped++; },
+  map: {path: 'M0 0L10 10', at: d => ({x: d / 10, y: 5, street: d > 100 ? 'Rue Haute' : ''})}}; opened.push(w); return w; };
 const engine = {startWalk: async (box, city, opts) => Object.assign(walker(city), {opts})};
 const prog = (o = {}) => ({id: 'v1', name: 'Souk', theme: 'ville', city: 'doha-souq-waqif', steps: [{d: 300, s: 3.5, i: 0, say: ''}, {d: 600, s: 4.5, i: 0, say: ''}], ...o});
 const init = async () => { const e = await setup(); opened.length = 0; Object.assign(Ct, {p: null, walk: null, open: async () => engine}); return e; };
@@ -23,8 +24,12 @@ test('parcours de ville : la ville 3D prend le cadre de la séance, puis avance 
   assert.equal(e.el('citybox').hidden, false); assert.equal(e.el('vwrap').hidden, false); assert.equal(e.el('scnWrap').hidden, true);
   assert.equal(e.el('citymsg').hidden, false); assert.equal(e.el('citymsg').textContent, 'Chargement de la ville…');
   Ct.sync(.5); await flush(); await flush();
+  assert.equal(e.el('cmapd').getAttribute('cx'), '0.0');   // avant le premier pas : le point au départ
   assert.equal(opened.length, 1); assert.equal(opened[0].city, 'doha-souq-waqif'); assert.equal(e.el('citymsg').hidden, true);
   Ct.sync(.25); assert.deepEqual(opened[0].at, [250]);
+  // la carte de la boucle : tracé posé, point à la position atteinte, nom de la rue où l'on marche
+  assert.equal(e.el('cmap').hidden, false); assert.equal(e.el('cmapp').getAttribute('d'), 'M0 0L10 10');
+  assert.equal(e.el('cmapd').getAttribute('cx'), '25.0'); assert.equal(e.el('cmaps').textContent, 'Rue Haute');
   Vd.load(prog({id: 'copie'})); assert.equal(opened.length, 1);   // même ville (la séance travaille sur une copie) : rien n'est rechargé
   Vd.load(prog({city: 'rome'})); await flush(); await flush(); assert.equal(opened[0].stopped, 1); assert.equal(opened[1].city, 'rome');
   Vd.load({id: 'x', name: 'Plat', steps: [{d: 60, s: 4, i: 0}]}); assert.equal(opened[1].stopped, 1); assert.equal(Ct.p, null);

@@ -89,8 +89,9 @@ export const Vd = {
     $('hud').innerHTML = (st ? '<div class="x"><b>' + fmt(stepEnd(p, k) - t) + '</b><span>' + tr('étape {k}/{n}', {k: k + 1, n: p.steps.length}) + '</span></div>' : '') +
       '<div><b>' + fmt(tot - t) + '</b><span>' + tr('restant') + '</span></div><div><b>' + n1(spd(sp)) + '</b><span>' + sU() + '</span></div><div><b>' + n0(inc) + ' %</b><span>' + tr('pente') + '</span></div>' +
       (hb ? '<div><b>' + hb.v + '</b><span>♥ bpm</span></div>' : '') +
-      '<div><b>' + dst(km).toLocaleString(L.loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</b><span>' + dU() + '</span></div>' +
-      '<div><b>' + Math.round(run.climb) + ' m</b><span>' + tr('dénivelé') + '</span></div><div><b>' + Math.round(run.kcal) + '</b><span>kcal</span></div>' +
+      // en plein écran seulement (classe f) : le petit lecteur garde l'essentiel, l'écran Séance montre le reste en dessous
+      '<div class="f"><b>' + dst(km).toLocaleString(L.loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</b><span>' + dU() + '</span></div>' +
+      '<div class="f"><b>' + Math.round(run.climb) + ' m</b><span>' + tr('dénivelé') + '</span></div><div class="f"><b>' + Math.round(run.kcal) + '</b><span>kcal</span></div>' +
       '<div class="x"><b>' + nf(run.steps || 0) + '</b><span>' + tr('pas') + '</span></div>' +
       (st?.say ? '<div class="x" style="flex-basis:100%;font-size:14px">' + esc(st.say) + '</div>' : '') +
       '<div class="bar">' + segs(p, t, false) + '</div>';
