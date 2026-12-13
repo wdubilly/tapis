@@ -29,7 +29,7 @@ export async function readFeatures(svc) {
 export function verdict(c) {
   if (c.family && !c.connected) return 'non';   // famille reconnue, pas encore pilotée
   if (!c.bluetooth || !c.connected || c.frames === 0) return 'incomplet';
-  if (!c.ftms) return c.proprio ? 'partiel' : 'non';
+  if (!c.ftms) return c.proprio || c.exp ? 'partiel' : 'non';
   const full = c.seen.includes('vitesse') && c.chars['Point de commande'] && c.control !== 'refusé' && (!c.features || c.features.consignes.includes('vitesse'));
   return full ? 'compatible' : 'partiel';
 }
@@ -37,7 +37,7 @@ export const VERDICTS = {compatible: 'Compatible', partiel: 'Partiellement compa
 
 /** Les constats, en lecture seule ; `wait` (injecté par les tests) laisse passer le temps d'écoute. */
 export async function diagnose(wait = ms => new Promise(r => setTimeout(r, ms))) {
-  const c = {bluetooth: !!navigator.bluetooth, ios: platform().ios, connected: !!ctx.dev && ctx.dev !== SIM, ftms: ctx.dev === FTMS, proprio: ctx.dev === PROPRIO,
+  const c = {bluetooth: !!navigator.bluetooth, ios: platform().ios, connected: !!ctx.dev && ctx.dev !== SIM, ftms: ctx.dev === FTMS, proprio: ctx.dev === PROPRIO, exp: !!ctx.dev?.exp, driver: ctx.dev?.name || '',
     device: ctx.btDevice?.name || '', info: ctx.devInfo || {}, services: ctx.svcIds || [], family: ctx.dev ? null : familyOf(ctx.svcIds), chars: {}, seen: [], frames: null, control: '', ranges: {}};
   if (c.ftms) {
     for (const [u, nm] of CHARS) c.chars[nm] = await FTMS.svc.getCharacteristic(u).then(() => true, () => false);
@@ -56,7 +56,8 @@ export function checks(c) {
   if (c.family) out.push([NO, t('Tapis reconnu : {f}, pas encore piloté par Treadtrek', {f: c.family})]);
   if (!c.connected) return out;
   out.push([c.ftms ? OK : NO, t('Service standard FTMS')]);
-  if (!c.ftms) return [...out, [c.proprio ? UNK : NO, t(c.proprio ? 'Protocole propriétaire 0xFFF0 (expérimental)' : 'Aucun protocole connu')]];
+  const other = c.proprio ? t('Protocole propriétaire 0xFFF0 (expérimental)') : c.exp ? t('Pilote non encore validé : {n}', {n: t(c.driver)}) : t('Aucun protocole connu');
+  if (!c.ftms) return [...out, [c.proprio || c.exp ? UNK : NO, other]];
   for (const [, nm] of CHARS) out.push([c.chars[nm] ? OK : NO, t(nm)]);
   const refused = c.control === 'refusé', ctl = refused ? 'Contrôle refusé : un autre appareil pilote le tapis' : 'Contrôle du tapis par Treadtrek';
   out.push([c.control === 'ok' ? OK : refused ? NO : UNK, t(ctl)]);

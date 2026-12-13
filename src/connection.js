@@ -6,6 +6,7 @@ import { esc, sleep } from './format.js';
 import { ask } from './dialog.js';
 import { diagnose, report } from './diag.js';
 import { FAMILY_SVCS, familyOf } from './families.js';
+import { driverFor } from './drivers.js';
 import { sendDiag, showResult } from './bind-diag.js';
 import { FTMS } from './ftms.js';
 import { t } from './i18n.js';
@@ -102,14 +103,16 @@ export async function attach(first) {
         ctx.devInfo[nm] = new TextDecoder().decode(await (await di.getCharacteristic(u)).readValue()).replace(/\0/g, ''); log(nm + ' :', ctx.devInfo[nm]); } catch {}
     } catch {}
   }
-  const d = ids.some(u => u.startsWith('00001826')) ? FTMS : ids.some(u => u.startsWith('0000fff0')) ? PROPRIO : null;
+  // le pilote de la famille reconnue (FTMS d'abord) ; le test de compatibilité au premier contact le vérifie
+  const d = ids.some(u => u.startsWith('00001826')) ? FTMS : ids.some(u => u.startsWith('0000fff0')) ? PROPRIO : driverFor(ids, ctx.btDevice.name);
   // tapis d'une famille connue mais pas encore pilotée : dit clairement, sans rien lui envoyer
   const fam = familyOf(ids);
   if (!d) { $('proto').innerHTML = '<div class="note">' + (fam ? t('Tapis reconnu : {f}. Treadtrek ne sait pas encore le piloter ; son rapport de compatibilité nous aide à l\'ajouter.', {f: fam}) : t('Aucun protocole connu trouvé. Envoie-moi le journal (bouton plus bas).')) + '</div>'; ctx.userDisc = true; ctx.btDevice.gatt.disconnect(); return; }
   // La réponse du tapis peut arriver avant l'affichage du protocole : le refus est retenu, puis affiché après lui.
   ctx.taken = false; d.onRefused = () => { ctx.taken = true; busyNote(t(TAKEN)); };
-  await d.init(server); ctx.dev = d;
+  await d.init(server, ctx.btDevice.name || ''); ctx.dev = d;
   $('proto').innerHTML = '<div class="note">' + t('Protocole détecté :') + ' <b>' + esc(t(ctx.dev.name)) + '</b></div>';
+  if (d.exp) $('proto').innerHTML += '<div class="note">' + t('Pilote pas encore validé sur un vrai tapis : garde le bouton d\'arrêt ou la télécommande du tapis à portée de main.') + '</div>';
   if (ctx.taken) busyNote(t(TAKEN));
   $('proto').innerHTML += limitsNote(d.ranges, tighten(d.ranges));   // limites du tapis : celles de Treadtrek resserrées si plus larges
   setConn('on', ctx.btDevice.name || t('Tapis'));

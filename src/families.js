@@ -1,13 +1,14 @@
 // Familles de tapis reconnues à leurs services Bluetooth (relevés dans les pilotes de QZ, docs/tapis-qz.md) : reconnaître
 // un tapis que Treadtrek ne pilote pas encore, le dire clairement et classer son rapport de compatibilité.
-// Lecture seule : aucune commande n'est envoyée à ces tapis. Le navigateur ne montre que les services déclarés d'avance
+// Reconnaître n'envoie aucune commande ; le pilote de chaque famille est choisi dans src/drivers.js. Le navigateur ne montre que les services déclarés d'avance
 // (optionalServices) : sans cette liste, un tapis Domyos ou WalkingPad paraît n'avoir aucun service.
 const std = x => '0000' + x + '-0000-1000-8000-00805f9b34fb';
 
 /** Famille : son nom (marques) et les services qui la signalent. Ordre : de la plus précise à la plus générale. */
 export const FAMILIES = [
   {name: 'Domyos (Decathlon), Sole, Spirit, Kettler', svcs: ['49535343-fe7d-4ae5-8fa9-9fafd205e455']},
-  {name: 'Kingsmith WalkingPad', svcs: [std('1234'), '00021234-0000-1000-8000-00805f9b34fb', '00011234-0000-1000-8000-00805f9b34fb', std('fe00')]},
+  {name: 'Kingsmith WalkingPad (A1, C2, R1…)', svcs: [std('fe00')]},
+  {name: 'Kingsmith WalkingPad R2', svcs: [std('1234'), '00021234-0000-1000-8000-00805f9b34fb', '00011234-0000-1000-8000-00805f9b34fb']},
   {name: 'FitShow', svcs: [std('ae00'), std('ffe0')]},
   {name: 'ProForm, NordicTrack (iFit)', svcs: ['00001533-1412-efde-1523-785feabcd123']},
   {name: 'Nautilus', svcs: ['89e14b5e-a841-48ad-b580-935f4545fffc']},

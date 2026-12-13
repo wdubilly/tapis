@@ -1,4 +1,4 @@
-// Protocole propriétaire (service 0xFFF0) : EXPÉRIMENTAL (trames 02 … xor 03, d'après l'appli open source QZ).
+// Protocole FitShow (services 0xFFF0, 0xFFE0 ou 0xAE00) : EXPÉRIMENTAL (trames 02 … xor 03, d'après l'appli open source QZ).
 import { log, dlog } from './log.js';
 import { hex } from './format.js';
 import { live, setHrT } from './live.js';
@@ -6,7 +6,9 @@ import { live, setHrT } from './live.js';
 export const PROPRIO = {
   name: 'Propriétaire 0xFFF0 (expérimental)', q: Promise.resolve(), target: {s:1, i:0},
   async init(server) {
-    const svc = await server.getPrimaryService(0xfff0);
+    // FitShow : le même protocole sur 0xFFF0, 0xFFE0 ou 0xAE00 selon les modèles
+    let svc; for (const u of [0xfff0, 0xffe0, 0xae00]) { svc = await server.getPrimaryService(u).catch(() => null); if (svc) break; }
+    if (!svc) throw new Error('service FitShow introuvable');
     const chars = await svc.getCharacteristics();
     this.tx = chars.find(c => c.properties.write || c.properties.writeWithoutResponse);
     this.rx = chars.find(c => c.properties.notify);
