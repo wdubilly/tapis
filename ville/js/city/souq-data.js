@@ -5,6 +5,7 @@ import { materialTone, parseHex } from "./tint.js";
 import { createPath } from "../route/path.js";
 import { BESIDE_M, roadUnder, sidewalkRoute } from "./sidewalk-route.js";
 import { roadSeed } from "./lamp-rule.js";
+import { clearOfRoute } from "./near-route.js";
 import { figurantsKeyOf } from "./region-palette.js";
 import { bundledCatalogue } from "./traffic-assets.js";
 import { regionSetting } from "./traffic-catalog.js";
@@ -80,5 +81,7 @@ export function loadSouq(extract, loop, palette) {
     const piers = extract.features
         .filter((f) => f.properties.kind === "pier")
         .map(({ geometry: g }) => ({ closed: g.type === "Polygon", points: (g.type === "Polygon" ? g.coordinates[0] : g.coordinates).map(local) }));
-    return { origin, route: sidewalkRoute(createPath(loop.geometry.coordinates.map(local)), roads, buildings, drive), buildings, roads, props, areas, hedges, landmarks, water, piers, palette };
+    const route = sidewalkRoute(createPath(loop.geometry.coordinates.map(local)), roads, buildings, drive);
+    // Rien du relevé ne reste sur le chemin suivi : un objet qui le gêne est écarté en travers, jamais retiré.
+    return { origin, route, buildings, roads, props: props.map((p) => clearOfRoute(p, route)), areas, hedges, landmarks, water, piers, palette };
 }

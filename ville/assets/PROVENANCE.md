@@ -133,3 +133,20 @@ facteur 1,6 au plus.
 
 Relancer (depuis `app/`, les trois fichiers étant réunis dans un dossier hors du dépôt) :
 `node --experimental-strip-types -e "import('./scripts/prepare-traffic-pack.ts').then(m=>m.prepareFiles(process.argv[1],'assets'))" "<dossier des packs>"`.
+
+# Banc et poubelle (mobilier-loafbrr.json)
+
+| | |
+|---|---|
+| Pack | « Lamp Post Bench TrashCan », par loafbrr |
+| Page | https://loafbrr.itch.io/lamp-post-bench-trashcan |
+| Licence | CC0 (domaine public), selon la page du pack |
+| Fichier reçu | `LampPostBenchTrashCan_Preview.blend` (Blender 3.0, textures incluses), fourni par le demandeur le 2026-12-13 ; resté hors du dépôt |
+
+Retenus : `Bench` (158 triangles) et `TrashCan` avec son couvercle `TrashCanLid` (136 triangles). Écartés pour l'instant :
+les lampadaires (12 m, anneau lumineux au sommet : un autre style que le lampadaire à bras de la ville), les armoires
+électriques et les canettes.
+
+Conversion (`tools/ville/blender-mobilier.py`, lancé par Blender 4.2 portable, scripts du fichier désactivés) : triangles mis
+en Y vers le haut, base à y = 0, centrés ; chaque face prend la couleur de la texture de base à son centre (couleur par sommet,
+sans texture, comme le reste du style stylisé). Le fichier pèse 31 Ko.

@@ -2,7 +2,7 @@ import { Group, InstancedMesh } from "three";
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { createPath } from "../../../ville/js/route/path.js";
 import { MAX_FURNITURE, MAX_TREES, MAX_TREE_TRIANGLES, buildFurniture, buildTrees, nearest, routeYaw } from "../../../ville/js/city/props.js";
-import { LAMP_HEIGHT_M } from "../../../ville/js/city/furniture.js";
+import { BENCH_LENGTH_M, LAMP_HEIGHT_M } from "../../../ville/js/city/furniture.js";
 import { testPack } from "../doubles/tree-pack-double.js";
 const route = createPath([{ x: 0, z: 0 }, { x: 0, z: -100 }]);
 const at = (kind, x) => ({ kind, source: "osm", at: { x, z: -50 } });
@@ -55,9 +55,9 @@ describe("arbres et mobilier urbain", () => {
         expect(routeYaw({ x: 99, z: 2 }, bent)).toBeCloseTo(0);
         const bench = buildFurniture([at("bench", 1)], route).geometry;
         bench.computeBoundingBox();
-        // Le banc, long de 1,8 m, s'allonge le long du parcours (axe z) et non en travers.
+        // Le banc, long de 1,75 m, s'allonge le long du parcours (axe z) et non en travers.
         const box = bench.boundingBox;
-        expect((box?.max.z ?? 0) - (box?.min.z ?? 0)).toBeCloseTo(1.8, 1);
+        expect((box?.max.z ?? 0) - (box?.min.z ?? 0)).toBeCloseTo(BENCH_LENGTH_M, 1);
     });
     it("APP-003: avec le pack, les arbres sont ceux du pack, dans le plafond d'arbres et le plafond de triangles", async () => {
         const pack = await testPack();

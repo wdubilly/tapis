@@ -62,7 +62,8 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 
 ## Habillage (styles)
 - (fait) Le style est séparé du générateur (`ville/js/city/skin.js`) : surfaces, mobilier, arbres, figurants, rendu des couleurs. Seul « stylisé » existe.
-- Style stylisé à finir : vrais modèles libres (bancs, lampadaires, poubelles, panneaux), textures avec relief, ciel qui éclaire, ombre au pied des murs.
+- (fait) Banc et poubelle : modèles CC0 de loafbrr, convertis par `tools/ville/blender-mobilier.py` ; le mobilier qui gênait le chemin en est écarté.
+- Style stylisé à finir : lampadaires et panneaux en modèles (Kenney City Kit Roads), textures avec relief, ciel qui éclaire, ombre au pied des murs.
 - Style réaliste : à ajouter dans `SKINS`, réservé au profil « qualité », son pack téléchargé seulement si on le choisit.
 - Réglage « Style » dans Réglages › Ville en 3D quand le second habillage existera.
 
@@ -70,3 +71,8 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - (fait) Ombres des passants et des voitures, vitres des façades détaillées allumées la nuit, horizon orangé au lever et au coucher, halos des lampadaires sur les trottoirs.
 - (fait) Ciel en dégradé (zénith, horizon voilé repris par le brouillard), rebond chaud du sol, clair de lune froid la nuit, fenêtres allumées la nuit, ombres de contact sous arbres et lampadaires.
 - (fait) Crépuscule : la lumière monte vite dès que le soleil passe l'horizon (heure dorée claire) ; le brouillard ne garde qu'un quart de l'orangé du ciel.
+
+## Mobilier
+- Les lampadaires modernes du pack loafbrr (12 m, anneau lumineux) conviendraient aux grandes avenues ; il faudrait que la lanterne et son halo suivent le modèle (aujourd'hui au bout d'un bras).
+- Les armoires électriques du même pack habilleraient les trottoirs (une par carrefour, par exemple).
+- Un objet écarté du chemin peut se retrouver contre un autre ou sur une chaussée voisine : vérifier sa nouvelle place.
