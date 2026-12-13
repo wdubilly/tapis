@@ -55,8 +55,9 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - Les textures des murs arrivent une seconde après la ville : le mur est noir entre-temps, sa teinte unie serait mieux.
 
 ## Trottoir et sens de marche
+- (fait) Changer de trottoir se fait droit, sur le passage piéton relevé le plus proche (30 m au plus), sinon droit sur place.
+- Quand la boucle tourne à un carrefour et coupe une autre rue, la traversée suit encore l'angle du carrefour, parfois à quelques mètres du passage : il faudrait déformer le tracé lui-même.
 - Les boucles aller-retour (Corniche, FC Road) font face aux voitures sur une moitié quoi qu'on fasse : la commande pourrait chercher un retour par une rue parallèle.
-- La traversée d'une rue se fait en biais quand le trottoir change de côté (mur, chaussée à gauche puis à droite) : la ramener sur le passage piéton le plus proche.
 - Une voie sans trottoir relevé reçoit le nôtre sous les pas seulement : en poser un sur toute la longueur de la rue, de chaque côté.
 - Retourner une boucle change l'ordre des étapes `--via` : la commande devrait choisir le sens dès la création et l'écrire dans la boucle.
 
@@ -80,3 +81,10 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - (fait) Feux tricolores relevés (`highway=traffic_signals`) et panneaux selon leur genre (stop, danger, sinon plaque de rue), ramenés de l'axe au bord de la chaussée, face aux voitures.
 - Les feux ne s'allument pas encore la nuit (ni rouge ni vert) ; les panneaux d'interdiction (ronds) n'ont pas de modèle.
 - Kenney City Kit (Roads) a aussi des cônes et barrières de chantier, une benne ; Kenney Suburban (téléchargé) des clôtures, haies et jardinières : à placer par règle.
+
+## Figurants
+- (fait) Ils ne fondent plus à 10 m de l'utilisateur (règle du casque) mais à 1,2 m ; au plafond du profil, le dernier admis s'efface sur 15 m.
+- Au bout de leur trajet (coupé aux bâtiments, aux carrefours), ils rapetissent sur 4 m puis renaissent au début : les faire tourner au carrefour vers une autre voie les garderait entiers.
+
+## Style réaliste
+- Pack « City Environment Pack » (3dmodelscc0, CC0) reçu le 2026-12-13, décompressé chez le demandeur (Téléchargements, 133 Mo) : 11 modèles FBX/OBJ à textures photo (distributeur, boîte aux lettres, cabine, benne, cône, plot, caméra, climatiseur, château d'eau, banc, lampadaire). Réservé au style réaliste : la couleur par face du style stylisé en perdrait le détail.

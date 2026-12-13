@@ -1,5 +1,5 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
-import { CROWD_RADIUS_M, createCrowd, poolCaps } from "../../../ville/js/city/crowd.js";
+import { CROWD_RADIUS_M, RANK_FADE_M, capped, createCrowd, poolCaps } from "../../../ville/js/city/crowd.js";
 import { createPath } from "../../../ville/js/route/path.js";
 const lane = createPath([{ x: 20, z: 0 }, { x: 20, z: -1000 }], false);
 const agent = (startM, lieu = "trottoir", model = "a") => ({ path: lane, startM, speedMs: 1, reverse: false, lieu, model });
@@ -27,4 +27,13 @@ describe("foule autour du marcheur (gen-11)", () => {
         expect(crowd.at(1.1, { x: 1, z: -500 })).not.toBe(first);
         expect(crowd.at(1.1, { x: 1, z: -499 }).get("a")).toHaveLength(1);
     });
+    it("APP-014: au plafond, le dernier admis s'efface en douceur avant d'être remplacé, jamais d'un coup", () => {
+        const near = [0, 10, 40, 50].map((d) => ({ d }));
+        const kept = capped(near, 3);
+        expect(kept.map((k) => k.d)).toEqual([0, 10, 40]);
+        expect(kept[0].rank).toBe(1);
+        expect(kept[2].rank).toBeCloseTo(10 / RANK_FADE_M);
+        expect(capped(near, 10).every((k) => k.rank === 1)).toBe(true);
+    });
 });
+

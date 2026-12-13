@@ -6,6 +6,7 @@ import { createPath } from "../route/path.js";
 import { footprintOf, nearBuilding } from "./lamp-rule.js";
 import { widthOf } from "./roads.js";
 import { resample } from "./traffic-lanes.js";
+import { crossAtZebras } from "./crossings.js";
 /** Écart de l'axe du trottoir au bord de la chaussée ; distance au-delà de laquelle aucune voie ne porte le parcours. */
 export const KERB_TO_WALK_M = 1.2;
 export const ROAD_SNAP_M = 4;
@@ -112,7 +113,10 @@ export function sidewalkRoute(route, roads, buildings, drive) {
         [axis, nears] = [reversedLoop(axis, closed), reversedLoop(nears, closed)];
     const unders = nears.map((u) => (u !== undefined && u.d < ROAD_SNAP_M ? u : undefined));
     const wanted = unders.map((u) => side * wantedOffset(u));
-    const offsets = smooth(clearOffsets(axis, wanted, buildings.map(footprintOf)), SMOOTH_POINTS, route.loop);
+    const clear = clearOffsets(axis, wanted, buildings.map(footprintOf));
+    // Changer de trottoir se fait sur un passage piéton, droit, et non en biais au fil du lissage (crossings.js).
+    const zebras = roads.filter((r) => r.footway === "crossing");
+    const offsets = crossAtZebras(smooth(clear, SMOOTH_POINTS, route.loop), clear, axis, zebras, route.loop, SMOOTH_POINTS);
     const walked = shifted(axis, offsets);
     // Boucle fermée : l'arrivée retombe exactement sur le départ décalé, sans saut d'un tour à l'autre.
     if (route.loop && closed)

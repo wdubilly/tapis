@@ -1,6 +1,6 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { createPath } from "../../../ville/js/route/path.js";
-import { FADE_M, KEEP_OUT_M, poseAt } from "../../../ville/js/city/traffic-motion.js";
+import { FADE_M, KEEP_OUT_M, NEAR_FADE_M, poseAt } from "../../../ville/js/city/traffic-motion.js";
 const agent = (extra = {}) => ({
     type: "berline",
     model: "sedan",
@@ -28,11 +28,12 @@ describe("mouvement des figurants", () => {
         expect(poseAt(agent({ startM: 100 - FADE_M / 4 }), 0, far).grow).toBeCloseTo(0.25);
         expect(poseAt(agent({ startM: FADE_M / 4, reverse: true }), 0, far).grow).toBeCloseTo(0.25);
     });
-    it("APP-014: retiré de l'image à moins de KEEP_OUT_M de l'utilisateur, il rapetisse de KEEP_OUT_M + FADE_M à KEEP_OUT_M", () => {
+    it("APP-014: retiré de l'image à moins de KEEP_OUT_M de l'utilisateur, il rapetisse de KEEP_OUT_M + NEAR_FADE_M à KEEP_OUT_M", () => {
         const user = (d) => ({ x: 50, z: d });
-        expect(poseAt(agent(), 0, user(KEEP_OUT_M - 1)).grow).toBe(0);
+        expect(poseAt(agent(), 0, user(KEEP_OUT_M - 0.5)).grow).toBe(0);
+        expect(KEEP_OUT_M).toBeLessThan(2);
         expect(poseAt(agent(), 0, user(0)).grow).toBe(0);
-        expect(poseAt(agent(), 0, user(KEEP_OUT_M + FADE_M / 2)).grow).toBeCloseTo(0.5);
-        expect(poseAt(agent(), 0, user(KEEP_OUT_M + FADE_M)).grow).toBe(1);
+        expect(poseAt(agent(), 0, user(KEEP_OUT_M + NEAR_FADE_M / 2)).grow).toBeCloseTo(0.5);
+        expect(poseAt(agent(), 0, user(KEEP_OUT_M + NEAR_FADE_M)).grow).toBe(1);
     });
 });

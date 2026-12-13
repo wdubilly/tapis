@@ -1,8 +1,12 @@
 import { headingAt, pointAt } from "../route/path.js";
-/** À moins de KEEP_OUT_M de la position de marche, un figurant est retiré de l'image. */
-export const KEEP_OUT_M = 10;
-/** Il grandit ou rapetisse sur FADE_M : au bout de son trajet, et de KEEP_OUT_M + FADE_M à KEEP_OUT_M de l'utilisateur. */
+/**
+ * À moins de KEEP_OUT_M de la position de marche, un figurant est retiré de l'image : juste assez pour qu'un passant ne
+ * traverse pas l'utilisateur (sur écran ; le casque gardait 10 m, ce qui faisait fondre voitures et passants sous ses yeux).
+ */
+export const KEEP_OUT_M = 1.2;
+/** Il grandit ou rapetisse sur FADE_M au bout de son trajet, et sur NEAR_FADE_M en approchant de KEEP_OUT_M. */
 export const FADE_M = 4;
+export const NEAR_FADE_M = 1;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 /** La pose d'un figurant `timeS` secondes après le chargement, l'utilisateur étant en `user` (repère de la ville). */
 export function poseAt(agent, timeS, user) {
@@ -17,6 +21,6 @@ export function poseAt(agent, timeS, user) {
         x: at.x,
         z: at.z,
         yaw: Math.atan2(sign * heading.x, sign * heading.z),
-        grow: clamp01(Math.min(travelled, path.lengthM - travelled, nearUser) / FADE_M),
+        grow: clamp01(Math.min(Math.min(travelled, path.lengthM - travelled) / FADE_M, nearUser / NEAR_FADE_M)),
     };
 }

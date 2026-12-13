@@ -4,6 +4,13 @@ import { poseAt } from "./traffic-motion.js";
 /** Au-delà, un figurant est trop petit pour compter ; il apparaît en grandissant sur FADE_IN_M. */
 export const CROWD_RADIUS_M = 130;
 const FADE_IN_M = 12;
+/** Au-delà du plafond du profil, le dernier admis s'efface sur RANK_FADE_M avant celui qui ne l'est plus : personne ne disparaît d'un coup. */
+export const RANK_FADE_M = 15;
+/** Les `cap` premiers d'une liste triée par distance, chacun avec sa part de taille : 1, sauf en approchant de la limite du plafond. */
+export function capped(near, cap) {
+    const cut = near[cap]?.d ?? Infinity;
+    return near.slice(0, cap).map((one) => ({ ...one, rank: Math.min(1, Math.max(0, (cut - one.d) / RANK_FADE_M)) }));
+}
 /** Un figurant prévu par tranche de parcours : le plafond du profil vaut pour ce que l'on voit, pas pour toute la boucle. */
 export const poolCaps = (caps, lengthM) => {
     const times = Math.max(1, Math.ceil(lengthM / (2 * CROWD_RADIUS_M)));
@@ -24,8 +31,8 @@ export function createCrowd(agents, caps) {
                 .sort((a, b) => a.d - b.d);
             const onRoad = ({ agent }) => agent.lieu === "chaussee";
             const byModel = new Map();
-            for (const one of [...near.filter(onRoad).slice(0, caps.vehicles), ...near.filter((n) => !onRoad(n)).slice(0, caps.pedestrians)])
-                byModel.set(one.agent.model, [...(byModel.get(one.agent.model) ?? []), { ...one, grow: one.pose.grow * Math.min(1, (CROWD_RADIUS_M - one.d) / FADE_IN_M) }]);
+            for (const one of [...capped(near.filter(onRoad), caps.vehicles), ...capped(near.filter((n) => !onRoad(n)), caps.pedestrians)])
+                byModel.set(one.agent.model, [...(byModel.get(one.agent.model) ?? []), { ...one, grow: one.pose.grow * one.rank * Math.min(1, (CROWD_RADIUS_M - one.d) / FADE_IN_M) }]);
             last = { t, x: user.x, z: user.z, byModel };
             return byModel;
         },
