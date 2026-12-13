@@ -53,12 +53,15 @@ describe("lanternes allumées la nuit", () => {
         const placed = new Matrix4();
         lanterns.getMatrixAt(0, placed);
         lampMatrix(lamp).elements.forEach((value, i) => { expect(placed.elements[i]).toBeCloseTo(value, 5); });
+        // La lueur est au bout du bras du modèle : sous son sommet, à moins de 30 cm de son extrémité côté chaussée.
         lanterns.geometry.computeBoundingBox();
-        const glow = (lanterns.geometry.boundingBox?.getCenter(new Vector3())).applyMatrix4(placed);
-        const pole = furnitureParts({ kind: "lamp", source: "osm", at: lamp.at }, lamp.yaw)[3];
-        pole?.computeBoundingBox();
-        const lit = pole?.boundingBox?.getCenter(new Vector3());
-        expect(glow.distanceTo(lit)).toBeLessThan(1e-5);
+        const glow = lanterns.geometry.boundingBox.getCenter(new Vector3());
+        const [model] = furnitureParts({ kind: "lamp", source: "osm", at: { x: 0, z: 0 } }, 0);
+        model.computeBoundingBox();
+        const tip = model.boundingBox.max;
+        expect(Math.abs(glow.z - (tip.z - 0.2))).toBeLessThan(0.3);
+        expect(glow.y).toBeLessThan(tip.y);
+        expect(glow.y).toBeGreaterThan(tip.y - 0.4);
         halos.geometry.computeBoundingBox();
         const halo = halos.geometry.boundingBox;
         // Juste au-dessus du trottoir en relief, que le halo doit éclairer.

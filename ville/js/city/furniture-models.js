@@ -1,8 +1,8 @@
-// Le mobilier tiré de modèles (pack CC0 « Lamp Post Bench TrashCan » de loafbrr, provenance dans ville/assets/PROVENANCE.md) :
-// des triangles colorés par face, déjà mis à l'échelle et posés au sol (y = 0), le dossier du banc vers −Z comme le banc produit
-// par code. Les couleurs du fichier sont celles de la texture (sRGB) : converties ici dans l'espace de travail de three.js.
+// Le mobilier tiré de modèles CC0 (banc et poubelle de loafbrr, lampadaire et panneau de Kenney ; provenance dans
+// ville/assets/PROVENANCE.md) : des triangles colorés par face, à l'échelle réelle, posés au sol (y = 0) ; le dossier du banc
+// vers −Z, le bras du lampadaire vers +Z (la chaussée), le pied du mât à l'origine. Les couleurs du fichier sont celles de la texture (sRGB) : converties ici dans l'espace de travail de three.js.
 import { BufferGeometry, Color, Float32BufferAttribute, SRGBColorSpace } from "three";
-import models from "../../assets/mobilier-loafbrr.json" with { type: "json" };
+import models from "../../assets/mobilier.json" with { type: "json" };
 /** La géométrie d'un modèle du fichier : positions, couleurs converties, normales de face (rendu à facettes). */
 export function modelGeometry(model) {
     const geometry = new BufferGeometry();
@@ -18,7 +18,7 @@ export function modelGeometry(model) {
     return geometry;
 }
 const built = new Map();
-/** Une copie du modèle `kind` (banc ou poubelle), prête à être tournée et posée : chaque mobilier a la sienne. */
+/** Une copie du modèle `kind` (banc, poubelle, lampadaire, panneau), prête à être tournée et posée : chaque mobilier a la sienne. */
 export function modelParts(kind) {
     if (!built.has(kind))
         built.set(kind, modelGeometry(models[kind]));

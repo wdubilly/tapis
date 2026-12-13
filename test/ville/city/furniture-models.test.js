@@ -1,8 +1,8 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { MODEL_KINDS, modelGeometry, modelParts } from "../../../ville/js/city/furniture-models.js";
 describe("mobilier tiré de modèles", () => {
-    it("APP-009: banc et poubelle du pack, posés au sol, colorés par sommet, à facettes", () => {
-        expect(MODEL_KINDS).toEqual(["bench", "bin"]);
+    it("APP-009: banc, poubelle, lampadaire et panneau des packs, posés au sol, colorés par sommet, à facettes", () => {
+        expect(MODEL_KINDS).toEqual(["bench", "bin", "lamp", "sign"]);
         for (const kind of MODEL_KINDS) {
             const [g] = modelParts(kind);
             g.computeBoundingBox();
@@ -10,6 +10,11 @@ describe("mobilier tiré de modèles", () => {
             expect(g.getAttribute("color").count).toBe(g.getAttribute("position").count);
             expect(g.getAttribute("normal").count).toBe(g.getAttribute("position").count);
         }
+        // Le bras du lampadaire se tend vers +Z (la chaussée), le mât au pied de l'origine.
+        const [lamp] = modelParts("lamp");
+        lamp.computeBoundingBox();
+        expect(lamp.boundingBox.max.z).toBeGreaterThan(1);
+        expect(lamp.boundingBox.min.z).toBeGreaterThan(-0.3);
     });
     it("APP-009: chaque mobilier a sa copie : tourner l'un ne touche pas les autres", () => {
         const [a] = modelParts("bench");

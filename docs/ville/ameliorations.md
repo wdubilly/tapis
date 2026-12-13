@@ -63,7 +63,8 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 ## Habillage (styles)
 - (fait) Le style est séparé du générateur (`ville/js/city/skin.js`) : surfaces, mobilier, arbres, figurants, rendu des couleurs. Seul « stylisé » existe.
 - (fait) Banc et poubelle : modèles CC0 de loafbrr, convertis par `tools/ville/blender-mobilier.py` ; le mobilier qui gênait le chemin en est écarté.
-- Style stylisé à finir : lampadaires et panneaux en modèles (Kenney City Kit Roads), textures avec relief, ciel qui éclaire, ombre au pied des murs.
+- (fait) Lampadaire et panneau : modèles Kenney City Kit (Roads).
+- Style stylisé à finir : textures avec relief, ciel qui éclaire, ombre au pied des murs.
 - Style réaliste : à ajouter dans `SKINS`, réservé au profil « qualité », son pack téléchargé seulement si on le choisit.
 - Réglage « Style » dans Réglages › Ville en 3D quand le second habillage existera.
 
@@ -76,3 +77,5 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - Les lampadaires modernes du pack loafbrr (12 m, anneau lumineux) conviendraient aux grandes avenues ; il faudrait que la lanterne et son halo suivent le modèle (aujourd'hui au bout d'un bras).
 - Les armoires électriques du même pack habilleraient les trottoirs (une par carrefour, par exemple).
 - Un objet écarté du chemin peut se retrouver contre un autre ou sur une chaussée voisine : vérifier sa nouvelle place.
+- Kenney City Kit (Roads) a aussi des feux tricolores (aux carrefours des grandes voies), des cônes et barrières de chantier, une benne : à placer par règle.
+- Le panneau est toujours une plaque de rue : les balises OSM (`traffic_sign`) diraient stop, danger ou sens interdit.

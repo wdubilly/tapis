@@ -134,19 +134,20 @@ facteur 1,6 au plus.
 Relancer (depuis `app/`, les trois fichiers étant réunis dans un dossier hors du dépôt) :
 `node --experimental-strip-types -e "import('./scripts/prepare-traffic-pack.ts').then(m=>m.prepareFiles(process.argv[1],'assets'))" "<dossier des packs>"`.
 
-# Banc et poubelle (mobilier-loafbrr.json)
+# Mobilier (mobilier.json)
 
-| | |
-|---|---|
-| Pack | « Lamp Post Bench TrashCan », par loafbrr |
-| Page | https://loafbrr.itch.io/lamp-post-bench-trashcan |
-| Licence | CC0 (domaine public), selon la page du pack |
-| Fichier reçu | `LampPostBenchTrashCan_Preview.blend` (Blender 3.0, textures incluses), fourni par le demandeur le 2026-12-13 ; resté hors du dépôt |
+Converti par `tools/ville/blender-mobilier.py` (Blender 4.2 portable, scripts des fichiers désactivés) : triangles mis en Y vers
+le haut, base à y = 0, à l'échelle réelle ; chaque face prend la couleur de la texture de base à son centre (couleur par sommet,
+sans texture, comme le reste du style stylisé). Le fichier pèse 58 Ko. Recette : banc `Bench` et poubelle `TrashCan` +
+`TrashCanLid` (taille d'origine, centrés) ; lampadaire `light-curved.glb` (4,5 m, pied du mât à l'origine, tourné d'un demi-tour
+pour que le bras se tende vers +Z) ; panneau `road-sign-street.glb` (2,4 m, pied à l'origine).
 
-Retenus : `Bench` (158 triangles) et `TrashCan` avec son couvercle `TrashCanLid` (136 triangles). Écartés pour l'instant :
-les lampadaires (12 m, anneau lumineux au sommet : un autre style que le lampadaire à bras de la ville), les armoires
-électriques et les canettes.
+| | Banc, poubelle | Lampadaire, panneau |
+|---|---|---|
+| Pack | « Lamp Post Bench TrashCan », par loafbrr | « City Kit (Roads) » 2.2, par Kenney |
+| Page | https://loafbrr.itch.io/lamp-post-bench-trashcan | https://kenney.nl/assets/city-kit-roads |
+| Licence | CC0, selon la page du pack | CC0 1.0 : texte de l'archive copié dans `kenney-licence.txt` |
+| Reçu | `LampPostBenchTrashCan_Preview.blend`, fourni par le demandeur le 2026-12-13 | archive téléchargée le 2026-12-13 à la demande du demandeur (lien signé de la page) |
 
-Conversion (`tools/ville/blender-mobilier.py`, lancé par Blender 4.2 portable, scripts du fichier désactivés) : triangles mis
-en Y vers le haut, base à y = 0, centrés ; chaque face prend la couleur de la texture de base à son centre (couleur par sommet,
-sans texture, comme le reste du style stylisé). Le fichier pèse 31 Ko.
+Les fichiers d'origine sont restés hors du dépôt. Écartés pour l'instant : les lampadaires de loafbrr (12 m, anneau lumineux),
+ses armoires électriques et canettes ; chez Kenney, les feux tricolores, cônes, barrières de chantier, benne et pylônes.

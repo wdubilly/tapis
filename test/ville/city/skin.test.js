@@ -14,12 +14,12 @@ const other = {
     exposure: 1.2,
 };
 describe("habillage de la ville", () => {
-    it("le style stylisé est celui par défaut : surfaces toon, mobilier produit par code, couleurs sans retouche", () => {
+    it("le style stylisé est celui par défaut : surfaces toon, mobilier tiré des modèles, couleurs sans retouche", () => {
         expect(DEFAULT_SKIN).toBe("stylise");
         expect(Object.keys(SKINS)).toEqual(["stylise"]);
         expect(skin()).toBe(STYLISE);
         expect(toonMaterial({ vertexColors: true })).toBeInstanceOf(MeshToonMaterial);
-        expect(furnitureParts({ kind: "lamp", at: { x: 0, z: 0 } }, 0).length).toBe(4);
+        expect(furnitureParts({ kind: "lamp", at: { x: 0, z: 0 } }, 0).length).toBe(1);
         expect(STYLISE.furniture("inconnu")).toEqual([]);
         const renderer = {};
         applySkinRendering(renderer);
