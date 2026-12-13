@@ -35,6 +35,15 @@ Pour chaque nouveau pilote, sur le modèle de `src/ftms.js` et `src/proprio.js` 
 (`src/connection.js`), lire vitesse et pente, envoyer vitesse et pente, et le faire reconnaître par le test de compatibilité
 (`src/diag.js`). Sans le tapis sous la main, il faut un utilisateur volontaire et le journal détaillé (onglet Tapis).
 
+## Étape 1, faite : reconnaître les familles (`src/families.js`)
+
+Les services de chaque famille sont déclarés au navigateur (`optionalServices`), sans quoi il les cache : un Domyos
+paraissait n'avoir aucun service. Un tapis reconnu mais non piloté reçoit un message clair à la connexion, le test le
+juge « Non compatible » en nommant sa famille (ligne « Famille » du rapport), et son rapport part une fois par tapis
+(`tapis.reported`). Rien ne lui est envoyé. Identifiants repris tels qu'écrits dans le code de QZ (lignes citées lors
+du relevé du 2026-12-14) ; ProForm/iFit vient du premier relevé. Étape suivante : lecture seule (vitesse, distance) des
+familles les plus signalées par les rapports, avec un volontaire ; les commandes seulement après.
+
 ## Reconnaître un tapis dans un rapport
 
 Le rapport du test de compatibilité liste les services du tapis (ligne « Services »). Chercher l'identifiant dans le tableau

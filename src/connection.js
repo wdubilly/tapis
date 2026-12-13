@@ -5,6 +5,7 @@ import { $ } from './dom.js';
 import { esc, sleep } from './format.js';
 import { ask } from './dialog.js';
 import { diagnose, report } from './diag.js';
+import { FAMILY_SVCS, familyOf } from './families.js';
 import { sendDiag, showResult } from './bind-diag.js';
 import { FTMS } from './ftms.js';
 import { t } from './i18n.js';
@@ -38,7 +39,11 @@ async function open(dev, ms) {
   setConn('', t('Connexion…'));
   await (ms ? within(attach(true), ms) : attach(true));
   // retenu s'il est reconnu, en tête de liste : la prochaine fois, proposé sans nouvelle recherche
-  if (!ctx.dev) return;
+  if (!ctx.dev) {   // pas encore piloté : son rapport, une seule fois par tapis, s'il est d'une famille connue
+    const done = load('tapis.reported', []);
+    if (familyOf(ctx.svcIds) && !done.includes(dev.id)) { save('tapis.reported', [...done, dev.id]); firstCheck(dev); }
+    return;
+  }
   const first = !knownList().some(k => k.id === dev.id);
   save('tapis.known', [{id: dev.id, name: dev.name || '', ...knownList().find(k => k.id === dev.id)}, ...knownList().filter(k => k.id !== dev.id)].slice(0, 5));
   // premier contact avec ce tapis : son test de compatibilité (lecture seule, le tapis ne bouge pas), retenu avec lui
@@ -65,7 +70,7 @@ export async function firstCheck(dev, wait) {
   }
   if (await ask(says + t('Nous envoyer son rapport technique nous aide à prendre en charge plus de tapis : version de l\'appli, navigateur et ce que sait faire le tapis, rien d\'autre.'), t('Envoyer le rapport'), t('Non merci'))) await sendDiag();
 }
-const pick = () => navigator.bluetooth.requestDevice({acceptAllDevices: true, optionalServices: [0x1826, 0xfff0, 0x180a, 0x180d]});
+const pick = () => navigator.bluetooth.requestDevice({acceptAllDevices: true, optionalServices: [0x1826, 0xfff0, 0x180a, 0x180d, ...FAMILY_SVCS]});
 export async function connect() {
   try {
     // un tapis déjà connu est proposé ; « Autre tapis » ouvre la liste (chez soi, à la salle : jamais bloqué sur le premier)
@@ -98,7 +103,9 @@ export async function attach(first) {
     } catch {}
   }
   const d = ids.some(u => u.startsWith('00001826')) ? FTMS : ids.some(u => u.startsWith('0000fff0')) ? PROPRIO : null;
-  if (!d) { $('proto').innerHTML = '<div class="note">' + t('Aucun protocole connu trouvé. Envoie-moi le journal (bouton plus bas).') + '</div>'; ctx.userDisc = true; ctx.btDevice.gatt.disconnect(); return; }
+  // tapis d'une famille connue mais pas encore pilotée : dit clairement, sans rien lui envoyer
+  const fam = familyOf(ids);
+  if (!d) { $('proto').innerHTML = '<div class="note">' + (fam ? t('Tapis reconnu : {f}. Treadtrek ne sait pas encore le piloter ; son rapport de compatibilité nous aide à l\'ajouter.', {f: fam}) : t('Aucun protocole connu trouvé. Envoie-moi le journal (bouton plus bas).')) + '</div>'; ctx.userDisc = true; ctx.btDevice.gatt.disconnect(); return; }
   // La réponse du tapis peut arriver avant l'affichage du protocole : le refus est retenu, puis affiché après lui.
   ctx.taken = false; d.onRefused = () => { ctx.taken = true; busyNote(t(TAKEN)); };
   await d.init(server); ctx.dev = d;

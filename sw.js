@@ -52,6 +52,7 @@ const SHELL = [
   './src/entry.js',
   './src/format.js',
   './src/ftms.js',
+  './src/families.js',
   './src/generator.js',
   './src/geo.js',
   './src/gpx.js',

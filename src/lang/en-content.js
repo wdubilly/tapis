@@ -1,4 +1,4 @@
-// Anglais : contenu (parcours fournis, phrases du coach, générateur, plans, randonnées importées). Clé = texte français.
+// Anglais : contenu (parcours fournis, phrases du coach, générateur, plans, randonnées importées, tapis reconnus). Clé = texte français.
 export const EN_CONTENT = {
   // parcours fournis
   'Sentier forestier': 'Forest trail',
@@ -79,4 +79,18 @@ export const EN_CONTENT = {
   'Sur le vrai sentier, ça descend : le tapis reste à plat. Profites-en pour récupérer.': 'On the real trail it goes downhill: the treadmill stays flat. Use it to recover.',
   'Dernière portion, l\'arrivée approche.': 'Last stretch, the finish is near.',
   'Arrivée ! Retour au calme, bravo pour cette randonnée.': 'Finish! Cool-down, well done on this hike.',
+  // tapis : connexion, tapis connus, familles reconnues, test de compatibilité au premier contact
+  'Tapis reconnu : {f}. Treadtrek ne sait pas encore le piloter ; son rapport de compatibilité nous aide à l\'ajouter.': 'Treadmill recognised: {f}. Treadtrek cannot control it yet; its compatibility report helps us add it.',
+  'Tapis reconnu : {f}, pas encore piloté par Treadtrek': 'Treadmill recognised: {f}, not yet controlled by Treadtrek',
+  'Son rapport technique (rien de ton profil) nous a été envoyé : merci, il aide à prendre en charge plus de tapis. (Désactivable dans Réglages › Tapis et sécurité.)': 'Its technical report (nothing from your profile) was sent to us: thanks, it helps us support more treadmills. (Can be turned off in Settings › Treadmill and safety.)',
+  'Son rapport technique n\'a pas pu être envoyé (hors ligne ?).': 'Its technical report could not be sent (offline?).',
+  'Bonne nouvelle : « {n} » est compatible. L\'appli lit ses mesures et règle sa vitesse et sa pente.': 'Good news: “{n}” is compatible. The app reads its data and sets its speed and incline.',
+  '« {n} » est partiellement compatible : certaines mesures ou commandes manquent (détail dans Réglages › Tapis et sécurité).': '“{n}” is partly compatible: some data or controls are missing (details in Settings › Treadmill and safety).',
+  '« {n} » ne semble pas compatible : l\'appli ne peut pas encore le piloter.': '“{n}” does not seem compatible: the app cannot control it yet.',
+  'Le test de « {n} » n\'a reçu aucune donnée. Tapis allumé, relance-le depuis Réglages › Tapis et sécurité.': 'The test of “{n}” received no data. With the treadmill on, run it again from Settings › Treadmill and safety.',
+  'Nous envoyer son rapport technique nous aide à prendre en charge plus de tapis : version de l\'appli, navigateur et ce que sait faire le tapis, rien d\'autre.': 'Sending us its technical report helps us support more treadmills: app version, browser and what the treadmill can do, nothing else.',
+  'Envoyer le rapport': 'Send the report', 'Non merci': 'No thanks',
+  'Se connecter à « {n} » ?': 'Connect to “{n}”?', 'Autre tapis': 'Other treadmill',
+  '« {n} » ne répond pas (éteint ou hors de portée ?). Appuie de nouveau sur « Connecter le tapis » et choisis « Autre tapis » pour en prendre un autre.': '“{n}” does not answer (off or out of range?). Tap “Connect the treadmill” again and choose “Other treadmill” to use another one.',
+  'Tapis Domyos, WalkingPad, FitShow, ProForm, Bowflex… : Treadtrek les reconnaît et le dit clairement. Il ne sait pas encore les piloter, mais leur rapport de compatibilité nous aide à les ajouter.': 'Domyos, WalkingPad, FitShow, ProForm, Bowflex… treadmills: Treadtrek recognises them and says so clearly. It cannot control them yet, but their compatibility report helps us add them.',
 };

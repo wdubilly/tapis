@@ -1,5 +1,6 @@
 // Diagnostic de compatibilité du tapis (Réglages › Tapis et sécurité › Test de compatibilité de mon tapis) : lecture seule. Il ne démarre jamais le tapis et ne
 // change ni sa vitesse ni sa pente : il regarde le navigateur, le service FTMS, les fonctions annoncées et les données reçues.
+import { familyOf } from './families.js';
 import { APP_V } from './config.js';
 import { FTMS } from './ftms.js';
 import { t } from './i18n.js';
@@ -26,6 +27,7 @@ export async function readFeatures(svc) {
 }
 /** Le bilan à partir des constats : compatible, partiellement compatible, non compatible ou diagnostic incomplet. */
 export function verdict(c) {
+  if (c.family && !c.connected) return 'non';   // famille reconnue, pas encore pilotée
   if (!c.bluetooth || !c.connected || c.frames === 0) return 'incomplet';
   if (!c.ftms) return c.proprio ? 'partiel' : 'non';
   const full = c.seen.includes('vitesse') && c.chars['Point de commande'] && c.control !== 'refusé' && (!c.features || c.features.consignes.includes('vitesse'));
@@ -36,7 +38,7 @@ export const VERDICTS = {compatible: 'Compatible', partiel: 'Partiellement compa
 /** Les constats, en lecture seule ; `wait` (injecté par les tests) laisse passer le temps d'écoute. */
 export async function diagnose(wait = ms => new Promise(r => setTimeout(r, ms))) {
   const c = {bluetooth: !!navigator.bluetooth, ios: platform().ios, connected: !!ctx.dev && ctx.dev !== SIM, ftms: ctx.dev === FTMS, proprio: ctx.dev === PROPRIO,
-    device: ctx.btDevice?.name || '', info: ctx.devInfo || {}, services: ctx.svcIds || [], chars: {}, seen: [], frames: null, control: '', ranges: {}};
+    device: ctx.btDevice?.name || '', info: ctx.devInfo || {}, services: ctx.svcIds || [], family: ctx.dev ? null : familyOf(ctx.svcIds), chars: {}, seen: [], frames: null, control: '', ranges: {}};
   if (c.ftms) {
     for (const [u, nm] of CHARS) c.chars[nm] = await FTMS.svc.getCharacteristic(u).then(() => true, () => false);
     c.features = await readFeatures(FTMS.svc);
@@ -51,6 +53,7 @@ export function checks(c) {
   const out = [[c.bluetooth ? OK : NO, t('Bluetooth web du navigateur')], [c.connected ? OK : UNK, c.connected ? t('Tapis connecté : {n}', {n: c.device || t('sans nom')}) : t('Aucun tapis connecté')]];
   // Sur iPhone, Safari n'a pas le Bluetooth web : l'appli gratuite Bluefy, si.
   if (!c.bluetooth && c.ios) out.push(['→', t('Sur iPhone, ouvre Treadtrek dans l\'appli gratuite Bluefy, puis relance le test.')]);
+  if (c.family) out.push([NO, t('Tapis reconnu : {f}, pas encore piloté par Treadtrek', {f: c.family})]);
   if (!c.connected) return out;
   out.push([c.ftms ? OK : NO, t('Service standard FTMS')]);
   if (!c.ftms) return [...out, [c.proprio ? UNK : NO, t(c.proprio ? 'Protocole propriétaire 0xFFF0 (expérimental)' : 'Aucun protocole connu')]];
@@ -62,18 +65,17 @@ export function checks(c) {
   for (const [, m] of TARGETS) out.push([!c.features ? UNK : c.features.consignes.includes(m) ? OK : NO, t('Consigne de {m}', {m: t(m)})]);
   return out;
 }
-/** Le rapport texte (bilan et détails techniques), à afficher et à envoyer ; il ne contient ni nom ni adresse de l'utilisateur. */
-/** Le navigateur et le système seuls (« Chrome 120 · Android ») : ce que garde le rapport anonyme, rien qui distingue un appareil. */
+/** Le navigateur et le système seuls (« Chrome 120 · Android ») : ce que garde le rapport réduit (envoi automatique), sans l'identification complète du navigateur. */
 export function browserOf(ua) {
   const b = ua.match(/(Bluefy|Edg|CriOS|Chrome|FxiOS|Firefox|Version)\/(\d+)/);
   const o = ['Android', 'iPhone', 'iPad', 'Windows', 'Mac OS', 'CrOS', 'Linux'].find(x => ua.includes(x));   // Android avant Linux, qu'il contient
   return [b ? b.slice(1).join(' ') : '?', o || '?'].join(' · ');
 }
-/** Le rapport du test ; anonyme (envoi automatique), il ne garde que le jour, le navigateur et le système. */
+/** Le rapport du test (bilan et détails techniques), sans nom ni adresse de l'utilisateur ; réduit (envoi automatique), il ne garde que le jour, le navigateur et le système. */
 export function report(c, date = new Date(), anon = false) {
   const when = anon ? date.toISOString().slice(0, 10) + ' · ' + browserOf(navigator.userAgent) : date.toISOString() + ' · ' + navigator.userAgent;
   return ['Treadtrek ' + APP_V + ' · ' + when, t('Bilan : {v}', {v: t(VERDICTS[c.verdict])}), '',
     ...checks(c).map(([m, l]) => m + ' ' + l), '',
     ['Appareil : ' + (c.device || '–'), ...Object.entries(c.info).map(([k, v]) => k + ' ' + v)].join(' · '),
-    'Services : ' + (c.services.join(', ') || '–'), 'Fonctions : ' + JSON.stringify(c.features ?? null), 'Plages : ' + JSON.stringify(c.ranges)].join('\n');
+    'Famille : ' + (c.family || '–'), 'Services : ' + (c.services.join(', ') || '–'), 'Fonctions : ' + JSON.stringify(c.features ?? null), 'Plages : ' + JSON.stringify(c.ranges)].join('\n');
 }
