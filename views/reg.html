@@ -65,6 +65,20 @@
     </div>
     <p class="mute">Toute commande hors de ces limites est ramenée dans la plage avant d'être envoyée. Par défaut : 1 à 12 km/h, 0 à 15 % : règle-les selon ton tapis.</p>
   </div>
+  <div class="card">
+    <h2>Tester mon tapis</h2>
+    <p class="mute" style="margin-top:0">Vérifie que ton tapis est compatible : Bluetooth du navigateur, service FTMS, mesures envoyées. Le tapis ne démarre pas et sa vitesse comme sa pente ne changent pas.</p>
+    <button class="pri" id="bdiag">Tester mon tapis</button>
+    <p class="mute" id="diagst" aria-live="polite"></p>
+    <div id="diagres" hidden>
+      <p class="diagv" id="diagverdict"></p>
+      <ul class="checks diagl" id="diaglist"></ul>
+      <details><summary>Détails techniques</summary><pre class="log" id="diagtech"></pre></details>
+      <div style="margin-top:10px"><label for="diagmail">Ton e-mail, si tu veux une réponse (facultatif)</label><input id="diagmail" type="email" autocomplete="email" maxlength="120"></div>
+      <div class="row" style="margin-top:10px"><button id="bdiagsend">Envoyer le rapport au développeur</button></div>
+      <p class="mute" id="diagsent" aria-live="polite"></p>
+    </div>
+  </div>
   </div>
   <div class="rpage" id="rp-ville" hidden>
     <div class="libh"><button data-rback>← Réglages</button><h2>Ville en 3D</h2></div>

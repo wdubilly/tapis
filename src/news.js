@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 export const NEWS = [
   ['1.3.0', ['Nouveau : marche dans une vraie ville en 3D (Doha, Pune, Rome, Paris, Erevan). Elle avance au rythme du tapis ; glisse le doigt pour regarder autour, double appui pour revenir droit devant. Tuile « Ville en 3D ».',
     'Temples, minarets, coupoles, fleuves et bord de mer sont à leur vraie place, et les rues sont animées. Pluie, nuit, sons de la rue et qualité de l\'image : Réglages, rubrique « Ville en 3D ».',
+    'Nouveau : Réglages › Tapis › « Tester mon tapis » vérifie sa compatibilité (sans le démarrer) et envoie le rapport au développeur si tu veux.',
     'Nouveau réglage : ta vitesse de départ préférée (Réglages › Profil). Tous les parcours partent à cette vitesse et gardent leurs écarts.',
     'Pendant la promenade en ville, une petite carte montre la boucle, où tu en es, et le nom de la rue.',
     'En plein écran, toutes les mesures restent bien lisibles : distance, dénivelé, calories et pas en plus.',

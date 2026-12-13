@@ -36,12 +36,14 @@ const TAKEN = 'Le tapis est déjà piloté par un autre appareil ou une autre ap
 export async function attach(first) {
   const server = await ctx.btDevice.gatt.connect();
   const ids = (await server.getPrimaryServices()).map(s => s.uuid);
+  ctx.svcIds = ids;   // gardés pour le diagnostic
   if (first) {
+    ctx.devInfo = {};
     $('svcs').innerHTML = ids.map(u => '<li>' + esc(u) + (u.startsWith('00001826') ? ' : <b>FTMS ✓</b>' : u.startsWith('0000fff0') ? ' : ' + t('propriétaire') : '') + '</li>').join('');
     log('Services :', ids.join(', '));
     try { const di = await server.getPrimaryService(0x180a);   // fabricant, modèle, version : utile pour le diagnostic
       for (const [u, nm] of [[0x2a29, t('Fabricant')], [0x2a24, t('Modèle')], [0x2a26, 'Firmware'], [0x2a27, t('Matériel')]]) try {
-        log(nm + ' :', new TextDecoder().decode(await (await di.getCharacteristic(u)).readValue()).replace(/\0/g, '')); } catch {}
+        ctx.devInfo[nm] = new TextDecoder().decode(await (await di.getCharacteristic(u)).readValue()).replace(/\0/g, ''); log(nm + ' :', ctx.devInfo[nm]); } catch {}
     } catch {}
   }
   const d = ids.some(u => u.startsWith('00001826')) ? FTMS : ids.some(u => u.startsWith('0000fff0')) ? PROPRIO : null;

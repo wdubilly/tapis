@@ -90,3 +90,6 @@ details.gpxsrc{margin:0 0 14px;font-size:14px}details.gpxsrc summary{cursor:poin
 .rmenu b{display:block;font-size:17px}.rmenu small{display:block;color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rmenu i{font-style:normal;font-size:24px;color:var(--mute)}
 .rver{text-align:center;font-size:13px}.rpage h3{margin:0 0 12px}
 a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-weight:600;text-decoration:none}
+
+.diagv{font:700 22px/1.2 var(--font-d);margin:12px 0 4px}.diagv.compatible{color:var(--acc)}.diagv.partiel,.diagv.incomplet{color:#f5b041}.diagv.non{color:#ff6b5b}
+.diagl{list-style:none;padding:0;margin:6px 0 10px}.diagl li{margin:4px 0}.diagl li::before{content:none}.diagl b{display:inline-block;width:1.4em}#diagtech{white-space:pre-wrap;word-break:break-word}

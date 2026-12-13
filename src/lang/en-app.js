@@ -1,5 +1,17 @@
 // Anglais : messages du code (accueil, connexion, partage, sauvegarde). Clé = texte français ; {x} = valeur insérée.
 export const EN_APP = {
+  'Bluetooth web du navigateur': 'Browser Web Bluetooth', 'Tapis connecté : {n}': 'Treadmill connected: {n}', 'sans nom': 'unnamed', 'Aucun tapis connecté': 'No treadmill connected',
+  'Service standard FTMS': 'Standard FTMS service', 'Protocole propriétaire 0xFFF0 (expérimental)': 'Proprietary 0xFFF0 protocol (experimental)', 'Aucun protocole connu': 'No known protocol', 'Données du tapis': 'Treadmill data',
+  'Point de commande': 'Control point', 'État de la machine': 'Machine status', 'Plage de vitesse': 'Speed range', 'Plage de pente': 'Incline range',
+  'Fonctions annoncées': 'Advertised features', 'Contrôle refusé : un autre appareil pilote le tapis': 'Control refused: another device is driving the treadmill', 'Contrôle du tapis par Treadtrek': 'Treadmill control by Treadtrek', '{n} trames de données en {s} s': '{n} data frames in {s} s',
+  'Aucune donnée reçue en {s} s': 'No data received in {s} s', 'Mesure : {m}': 'Reading: {m}', 'Consigne de {m}': 'Target {m}', 'Bilan : {v}': 'Result: {v}',
+  'Compatible': 'Compatible', 'Partiellement compatible': 'Partly compatible', 'Non compatible': 'Not compatible', 'Diagnostic incomplet': 'Incomplete test',
+  'vitesse': 'speed', 'énergie': 'energy', 'cœur': 'heart rate', 'temps': 'time',
+  'Termine d\'abord la séance en cours.': 'Finish the current session first.', 'Choisis ton tapis dans la liste…': 'Pick your treadmill in the list…',
+  'Écoute des données du tapis pendant quelques secondes. Le tapis ne bouge pas.': 'Listening to the treadmill data for a few seconds. The treadmill does not move.',
+  'Rapport envoyé, merci !': 'Report sent, thank you!',
+  'L\'envoi a échoué (hors ligne ?). Réessaie plus tard.': 'Sending failed (offline?). Try again later.',
+  'Nouveau : Réglages › Tapis › « Tester mon tapis » vérifie sa compatibilité (sans le démarrer) et envoie le rapport au développeur si tu veux.': 'New: Settings › Treadmill › “Test my treadmill” checks its compatibility (without starting it) and sends the report to the developer if you want.',
   'Nouveau réglage : ta vitesse de départ préférée (Réglages › Profil). Tous les parcours partent à cette vitesse et gardent leurs écarts.': 'New setting: your preferred starting speed (Settings › Profile). Every route starts at this speed and keeps its differences.',
   'Pendant la promenade en ville, une petite carte montre la boucle, où tu en es, et le nom de la rue.': 'During the city walk, a small map shows the loop, where you are, and the street name.',
   'Si le tapis est déjà connecté à un autre téléphone ou piloté par une autre appli, l\'onglet Tapis le dit.': 'If the treadmill is already connected to another phone or controlled by another app, the Treadmill tab tells you.',

@@ -1,0 +1,38 @@
+// Réglages › Tapis › Tester mon tapis : lance le diagnostic (lecture seule, diag.js), affiche le bilan et l'envoie au développeur
+// par le formulaire Netlify « diagnostic » (déclaré dans app.html). Le tapis ne démarre pas et ne change ni de vitesse ni de pente.
+import { connect } from './connection.js';
+import { VERDICTS, checks, diagnose, report } from './diag.js';
+import { $ } from './dom.js';
+import { esc } from './format.js';
+import { t } from './i18n.js';
+import { run } from './runstate.js';
+import { ctx } from './store.js';
+
+export function bindDiag() {
+  $('bdiag').onclick = () => runDiag();
+  $('bdiagsend').onclick = () => sendDiag();
+}
+/** Le diagnostic : connexion d'abord si aucun tapis n'est relié (choix de l'appareil, comme l'onglet Tapis), puis le bilan. */
+export async function runDiag(wait) {
+  if (run.on) { $('diagst').textContent = t('Termine d\'abord la séance en cours.'); return; }
+  $('bdiag').disabled = true;
+  if (navigator.bluetooth && !ctx.dev) { $('diagst').textContent = t('Choisis ton tapis dans la liste…'); await connect(); }
+  $('diagst').textContent = t('Écoute des données du tapis pendant quelques secondes. Le tapis ne bouge pas.');
+  const c = await diagnose(wait);
+  ctx.diagReport = report(c);
+  $('diagverdict').textContent = t(VERDICTS[c.verdict]); $('diagverdict').className = 'diagv ' + c.verdict;
+  $('diaglist').innerHTML = checks(c).map(([m, l]) => '<li><b>' + m + '</b>' + esc(l) + '</li>').join('');
+  $('diagtech').textContent = ctx.diagReport; $('diagsent').textContent = '';
+  $('diagres').hidden = false; $('bdiag').disabled = false; $('diagst').textContent = '';
+}
+/** L'envoi du rapport au formulaire Netlify ; l'e-mail n'y est que s'il a été saisi. */
+export async function sendDiag(post = fetch) {
+  const fields = {'form-name': 'diagnostic', rapport: ctx.diagReport || '', email: $('diagmail').value.trim()};
+  $('bdiagsend').disabled = true;
+  try {
+    const r = await post('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(fields).toString()});
+    if (!r.ok) throw new Error(String(r.status));
+    $('diagsent').textContent = t('Rapport envoyé, merci !');
+  } catch { $('diagsent').textContent = t('L\'envoi a échoué (hors ligne ?). Réessaie plus tard.'); }
+  $('bdiagsend').disabled = false;
+}

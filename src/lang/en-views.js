@@ -1,5 +1,10 @@
 // Anglais : textes des écrans (app.html, onglets Séance, Parcours, Médias, Tapis). Clé = texte français, espaces regroupés.
 export const EN_VIEWS = {
+  'Tester mon tapis': 'Test my treadmill',
+  'Vérifie que ton tapis est compatible : Bluetooth du navigateur, service FTMS, mesures envoyées. Le tapis ne démarre pas et sa vitesse comme sa pente ne changent pas.': 'Check that your treadmill is compatible: browser Bluetooth, FTMS service, readings sent. The treadmill does not start, and neither its speed nor its incline changes.',
+  'Détails techniques': 'Technical details',
+  'Ton e-mail, si tu veux une réponse (facultatif)': 'Your email, if you would like a reply (optional)',
+  'Envoyer le rapport au développeur': 'Send the report to the developer',
   'Vitesse de départ préférée (km/h)': 'Preferred starting speed (km/h)',
   'Tous les parcours partent à cette vitesse ; leurs étapes gardent leurs écarts (plus vite, plus lentement). Vide : la vitesse prévue par chaque parcours.': 'Every route starts at this speed; its steps keep their differences (faster, slower). Empty: the speed planned by each route.',
   // en-tête, onglets, dialogues
