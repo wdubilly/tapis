@@ -1,6 +1,7 @@
 // Navigation entre les onglets (l'adresse suit l'onglet : voir router.js).
 import { ui } from './display.js';
 import { $ } from './dom.js';
+import { t } from './i18n.js';
 import { drawList, editSummary, renderList, reopenEdit, showLib } from './editor.js';
 import { renderHist } from './histview.js';
 import { renderMedia } from './mediaview.js';
@@ -18,7 +19,10 @@ import { run } from './runstate.js';
 let last = 'prog'; // écran affiché avant les réglages, pour y revenir (l'appli s'ouvre sur Parcours)
 // replace : l'adresse est remplacée au lieu d'ajouter une entrée d'historique (démarrage, Précédent / Suivant)
 // sub : suite de l'adresse (éditeur ouvert : « modifier/<id> »)
+// titre de l'onglet propre à chaque écran (RGAA 8.6)
+const TITLES = {run: 'Séance', prog: 'Marcher', media: 'Médias', hist: 'Historique', dev: 'Tapis', reg: 'Réglages'};
 export const showView = (v, replace, sub) => {
+  document.title = t(TITLES[v]) + ' · Treadtrek';
   unparkView(v); toUrl(v, replace, sub);
   if (v !== 'reg') last = v; $('bset').setAttribute('aria-pressed', v === 'reg');
   // l'écran de départ fait partie de l'onglet Marcher (il n'a plus d'onglet à lui)
@@ -33,6 +37,7 @@ export const showView = (v, replace, sub) => {
 };
 export function bindNav() {
   bindRouter(showView);
+  $('skip').onclick = () => $('main').focus();   // « Aller au contenu » (RGAA 12.7) : saute le bandeau du haut
   $('bset').onclick = () => showView($('v-reg').hidden ? 'reg' : last);
   // pendant une séance, l'onglet Marcher ramène au lecteur
   document.querySelectorAll('nav button[data-v]').forEach(b => b.onclick = () => showView(b.dataset.v === 'prog' && run.on ? 'run' : b.dataset.v));

@@ -13,12 +13,13 @@
 <script>/* même ambiance que l'appli (Réglages > Apparence) */try{const u=JSON.parse(localStorage.getItem('tapis.settings.v1')||'{}').ui;if(u==='energique'||u==='nature'){document.documentElement.dataset.ui=u;document.querySelector('meta[name=theme-color]')?.setAttribute('content',u==='nature'?'#f4efe2':'#fff6ec')}}catch(e){}</script>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
   <a class="brand" href="./"><img src="icon-192.png" alt="" width="32" height="32"><span class="wm">tread<b>trek</b></span></a>
   <a class="btn small" href="app">Ouvrir l'appli</a>
 </header>
 
-<main>
+<main id="contenu" tabindex="-1">
 <section>
   <h1>Mentions légales et confidentialité</h1>
   <p>Mise à jour le 12 décembre 2026. <a href="en/legal.html" hreflang="en" lang="en">English version</a></p>

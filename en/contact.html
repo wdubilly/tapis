@@ -14,12 +14,13 @@
 <script>/* même ambiance que l'appli (Réglages > Apparence) */try{const u=JSON.parse(localStorage.getItem('tapis.settings.v1')||'{}').ui;if(u==='energique'||u==='nature'){document.documentElement.dataset.ui=u;document.querySelector('meta[name=theme-color]')?.setAttribute('content',u==='nature'?'#f4efe2':'#fff6ec')}}catch(e){}</script>
 </head>
 <body>
+<a class="skip" href="#contenu">Skip to content</a>
 <header class="top">
   <a class="brand" href="./"><img src="../icon-192.png" alt="" width="32" height="32"><span class="wm">tread<b>trek</b></span></a>
   <a class="btn small" href="../app">Open the app</a>
 </header>
 
-<main>
+<main id="contenu" tabindex="-1">
 <section>
   <h1>Contact and collaboration</h1>
   <p class="lead">Treadmill maker, route creator, developer, translator, or just an idea: write here. You can also report a treadmill that is not recognised.</p>

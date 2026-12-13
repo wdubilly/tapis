@@ -30,7 +30,7 @@
 <script>
 // appli installée (écran d'accueil) ou ancien lien vers un onglet (…/#historique) : directement dans l'appli
 // …sauf si on vient de l'appli exprès (Réglages → Présentation, L'auteur → « Léger et sobre » : ?site, même avec un #)
-if (!location.search.includes('site') && (location.hash || matchMedia('(display-mode: standalone)').matches)) location.replace('app' + location.hash);
+if (!location.search.includes('site') && ((location.hash && location.hash !== '#contenu') || matchMedia('(display-mode: standalone)').matches)) location.replace('app' + location.hash);
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[
@@ -44,12 +44,13 @@ if (!location.search.includes('site') && (location.hash || matchMedia('(display-
 </script>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
   <a class="brand" href="./"><img src="icon-192.png" alt="" width="32" height="32"><span class="wm">tread<b>trek</b></span></a>
   <a class="btn small" href="app">Ouvrir l'appli</a>
 </header>
 
-<main>
+<main id="contenu" tabindex="-1">
 <section class="hero">
   <h1>De vraies randonnées sur ton tapis de marche</h1>
   <p class="lead">Importe un parcours GPX, marche sur une carte en relief : la pente de ton tapis suit le terrain, mètre après mètre. Treadtrek pilote ton tapis en Bluetooth, directement depuis le navigateur.</p>

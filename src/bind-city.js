@@ -11,6 +11,8 @@ export function bindCity() {
     $(id).value = set[k];
     $(id).onchange = e => { set[k] = e.target.value; for (const other of ids) $(other).value = set[k]; saveSet(); Ct.reload(); };
   }
-  $('cset').onclick = () => { $('cpanel').hidden = !$('cpanel').hidden; };
-  $('cpx').onclick = () => { $('cpanel').hidden = true; };
+  // le focus suit le panneau : son premier réglage à l'ouverture, le bouton ⚙ à la fermeture (RGAA 7.1, 12.8)
+  const panel = on => { $('cpanel').hidden = !on; $(on ? 'rcq' : 'cset').focus(); };
+  $('cset').onclick = () => panel($('cpanel').hidden);
+  $('cpx').onclick = () => panel(false);
 }

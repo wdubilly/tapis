@@ -1,7 +1,7 @@
 /* Page de présentation (decouvrir.html) : statique, sans JavaScript, mêmes couleurs que l'appli */
 :root{--bg:#0b0f14;--card:#141b24;--line:#232d3a;--ink:#e8edf3;--mute:#9aa7b6;--acc:#f28a2e;--on:#0b0f14;--gold:#ffd23f;--top:#0b0f14e6;--shade:#0008}
 /* ambiance choisie dans l'appli (Réglages > Apparence), lue au chargement de la page */
-:root[data-ui=energique]{color-scheme:light;--bg:#fff6ec;--card:#fff;--line:#e9e2ff;--ink:#1b1340;--mute:#625b8a;--acc:#ff5a36;--on:#fff;--gold:#c8401f;--top:#fff6ece6;--shade:#1b134022}
+:root[data-ui=energique]{color-scheme:light;--bg:#fff6ec;--card:#fff;--line:#e9e2ff;--ink:#1b1340;--mute:#625b8a;--acc:#cf3618;--on:#fff;--gold:#c8401f;--top:#fff6ece6;--shade:#1b134022}
 :root[data-ui=nature]{color-scheme:light;--bg:#f4efe2;--card:#fff;--line:#ddd5c0;--ink:#1f3d2f;--mute:#5a6859;--acc:#2f6b4f;--on:#fff;--gold:#2f6b4f;--top:#f4efe2e6;--shade:#1f3d2f22}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -48,7 +48,7 @@ figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
 .faq summary{cursor:pointer;font-weight:700}
 .faq p{margin:10px 0 0;color:var(--mute)}
 .end{text-align:center}
-footer .small{font-size:13px;opacity:.8}
+footer .small{font-size:13px}
 footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--mute);font-size:15px}
 @media (min-width:800px){
   .split{grid-template-columns:2fr 3fr}
@@ -65,3 +65,4 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
 .ok{padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--acc)}
 #sobre{scroll-margin-top:72px}
 .wm{letter-spacing:-.02em}.wm b{color:#F28A2E;font-weight:inherit}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;padding:10px 14px;border-radius:10px;background:var(--acc);color:var(--on);font-weight:700;text-decoration:none;min-height:0;border:0}.skip:focus{left:8px}main:focus{outline:0}

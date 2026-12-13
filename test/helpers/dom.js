@@ -20,6 +20,7 @@ export class El {
   append(x) { this.calls.push(['append', x]); }
   remove() { this.calls.push(['remove']); }
   click() { this.calls.push(['click']); }
+  focus() { this.calls.push(['focus']); }
   showModal() { this.open = true; }
   close() { this.open = false; }
   scrollIntoView(o) { this.calls.push(['scrollIntoView', o]); }

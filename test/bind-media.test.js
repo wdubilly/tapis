@@ -90,7 +90,7 @@ test('musiques de Treadtrek : une seule, puis toutes les autres ; échec réseau
   await e.el('msamples-boom').onclick({target: {closest: () => ({dataset: {mx: 'ace.mp3'}})}}); assert.equal(got.at(-1), 'music/ace.mp3'); assert.equal(ctx.media.at(-1).name, 'Ace feat. Drw'); done();
 });
 test('♪ du lecteur : ouvre la liste de lecture ; précédent ; bouton pause', async () => {
-  const e = await init(); e.el('mpanel').hidden = true; e.el('mmode').onclick(); assert.equal(e.el('mpanel').hidden, false); assert.match(e.el('mpchips').innerHTML, /data-pm="boom"/);
+  const e = await init(); e.el('mpanel').hidden = true; e.el('mmode').onclick(); assert.equal(e.el('mpanel').hidden, false); assert.deepEqual(e.el('mpx').calls.at(-1), ['focus']); assert.match(e.el('mpchips').innerHTML, /data-pm="boom"/);
   let p = 0; const pv = M.prev; M.prev = () => p++; e.el('mprev').onclick(); M.prev = pv; assert.equal(p, 1);
   let h = 0; const hd = M.hold; M.hold = () => h++; e.el('mplay').onclick(); M.hold = hd; assert.equal(h, 1); done();
 });

@@ -16,7 +16,8 @@ test('showView : médias, séance, parcours (listes, plan) et appareil', async (
   showView('run'); assert.equal(e.el('v-run').hidden, false); showView('dev'); assert.equal(e.el('v-dev').hidden, false); assert.equal(e.el('v-run').hidden, true); done();
 });
 test('bindNav : les boutons changent d\'écran', async () => {
-  const e = await setup(); const bs = buttons(e); e.doc.one.main = new El('main'); bindNav(); bs[4].onclick(); assert.equal(e.el('v-dev').hidden, false); bs[1].onclick(); assert.equal(e.el('v-prog').hidden, false); done();
+  const e = await setup(); const bs = buttons(e); e.doc.one.main = new El('main'); bindNav(); bs[4].onclick(); assert.equal(e.el('v-dev').hidden, false); bs[1].onclick(); assert.equal(e.el('v-prog').hidden, false); assert.equal(document.title, 'Marcher · Treadtrek');
+  e.el('skip').onclick(); assert.deepEqual(e.el('main').calls.at(-1), ['focus']); done();   // « Aller au contenu » et titre propre à l'écran
 });
 test('redimensionnement : redessine la séance et les parcours ou l\'éditeur', async () => {
   const e = await setup(); buttons(e); e.doc.one.main = new El('main'); bindNav(); const f = ResizeObserver.last.f; e.el('v-prog').hidden = true; f();

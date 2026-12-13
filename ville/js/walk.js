@@ -41,6 +41,9 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     if (settings.shadows && !rain && !ambience.daylight.night)
         castShadows(scene, renderer);
     renderer.domElement.className = "citycv";
+    // alternative textuelle (RGAA 1.1) : distance, vitesse et carte sont données à côté, en texte
+    renderer.domElement.setAttribute("role", "img");
+    renderer.domElement.setAttribute("aria-label", document.documentElement.lang === "en" ? "3D street view, moving at the pace of the treadmill" : "Vue de la ville en 3D, à hauteur d'yeux, qui avance au rythme du tapis");
     box.append(renderer.domElement);
     const resize = () => {
         const w = box.clientWidth || 1, h = box.clientHeight || 1;

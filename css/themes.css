@@ -1,10 +1,10 @@
 /* Trois ambiances au choix (Réglages > Apparence). Par défaut : sombre. */
 :root,:root[data-ui=sombre]{color-scheme:dark;
---bg:#0b0f14;--panel:#121a23;--ink:#e8eef5;--mute:#8a9aae;--line:#2a3441;--acc:#f28a2e;--on:#0b0f14;--danger:#ff6b5b;--warn-fg:#2a0905;
+--bg:#0b0f14;--panel:#121a23;--ink:#e8eef5;--mute:#8a9aae;--line:#2a3441;--acc:#f28a2e;--on:#0b0f14;--danger:#ff6b5b;--danger-fg:#2a0905;--warn-fg:#2a0905;
 --r:16px;--font-d:"Space Grotesk",Inter,system-ui,sans-serif;--nav-bg:#0f151c;--nav-fg:#8a9aae;--nav-act-bg:#1e2833;--nav-act-fg:#f28a2e}
 :root[data-ui=energique]{color-scheme:light;
---bg:#fff6ec;--panel:#fff;--ink:#1b1340;--mute:#625b8a;--line:#e9e2ff;--acc:#ff5a36;--on:#fff;--danger:#c4163f;
+--bg:#fff6ec;--panel:#fff;--ink:#1b1340;--mute:#625b8a;--line:#e9e2ff;--acc:#cf3618;--on:#fff;--danger:#c4163f;--danger-fg:#fff;
 --r:22px;--font-d:"Bricolage Grotesque",Inter,system-ui,sans-serif;--nav-bg:#fff;--nav-fg:#625b8a;--nav-act-bg:#ffe0d6;--nav-act-fg:#8e2a11}
 :root[data-ui=nature]{color-scheme:light;
---bg:#f4efe2;--panel:#fff;--ink:#1f3d2f;--mute:#5a6859;--line:#ddd5c0;--acc:#2f6b4f;--on:#fff;--danger:#b3402a;
+--bg:#f4efe2;--panel:#fff;--ink:#1f3d2f;--mute:#5a6859;--line:#ddd5c0;--acc:#2f6b4f;--on:#fff;--danger:#b3402a;--danger-fg:#fff;
 --r:18px;--font-d:Fraunces,Georgia,serif;--nav-bg:#1f3d2f;--nav-fg:#a9bfa9;--nav-act-bg:#2f6b4f;--nav-act-fg:#fff}

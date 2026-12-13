@@ -19,7 +19,8 @@ export function renderPanel() {
 }
 // mode : changement de playlist (le même que le menu Musique de l'écran Séance)
 export function bindPanel(mode) {
-  const open = on => { $('mpanel').hidden = !on; renderPanel(); };
+  // le focus suit le panneau : sa croix à l'ouverture, le bouton Musique à la fermeture (RGAA 7.1, 12.8)
+  const open = on => { $('mpanel').hidden = !on; renderPanel(); $(on ? 'mpx' : 'mmode').focus(); };
   M.onchange = renderPanel;
   $('mmode').onclick = () => open($('mpanel').hidden);
   $('mpanel').onclick = e => {

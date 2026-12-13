@@ -42,6 +42,7 @@
 <link rel="stylesheet" href="css/media.css">
 </head>
 <body>
+<button class="skip" id="skip">Aller au contenu</button>
 <header>
   <span class="dot" id="cdot"></span>
   <h1 class="wm" aria-label="Treadtrek">tread<b>trek</b></h1>
@@ -50,7 +51,7 @@
   <button class="hbtn" id="bset" aria-label="Réglages" title="Réglages" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.1 9.3 L21.8 10.0 L21.8 14.0 L19.1 14.7 L18.9 15.1 L20.3 17.5 L17.5 20.3 L15.1 18.9 L14.7 19.1 L14.0 21.8 L10.0 21.8 L9.3 19.1 L8.9 18.9 L6.5 20.3 L3.7 17.5 L5.1 15.1 L4.9 14.7 L2.2 14.0 L2.2 10.0 L4.9 9.3 L5.1 8.9 L3.7 6.5 L6.5 3.7 L8.9 5.1 L9.3 4.9 L10.0 2.2 L14.0 2.2 L14.7 4.9 L15.1 5.1 L17.5 3.7 L20.3 6.5 L18.9 8.9Z"/><circle cx="12" cy="12" r="3"/></svg></button>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <div id="nobt" class="warn" hidden></div>
 <div id="lost" class="warn" hidden>Connexion au tapis perdue. La séance est en pause. Reconnecte-toi depuis l'onglet Tapis.</div>
 
