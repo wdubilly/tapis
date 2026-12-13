@@ -11,7 +11,7 @@ import { logEl } from '../src/log.js';
 test('setConn : points de couleur et boutons', async () => {
   const e = await setup();
   setConn('', 'Non connecté'); assert.equal(e.el('cdot').className, 'dot '); assert.equal(e.el('bdisc').disabled, true); assert.equal(e.el('bconn').disabled, false);
-  setConn('on', 'Tapis'); assert.equal(e.el('cstat').textContent, 'Tapis'); assert.equal(e.el('bdisc').disabled, false); assert.equal(e.el('bconn').disabled, true); assert.equal(e.el('bsim').disabled, true);
+  setConn('on', 'Tapis'); assert.equal(e.el('cstat').textContent, 'Tapis'); assert.equal(e.el('cstat').title, 'Voir le tapis'); assert.equal(e.el('bdisc').disabled, false); assert.equal(e.el('bconn').disabled, true); assert.equal(e.el('bsim').disabled, true);
   const f = await setup({bluetooth: false}); setConn('', 'x'); assert.equal(f.el('bconn').disabled, true); done();
 });
 test('connexion à un tapis FTMS : services, infos de l\'appareil, protocole', async () => {

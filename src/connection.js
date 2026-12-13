@@ -14,7 +14,9 @@ import { SIM } from './sim.js';
 import { ctx } from './store.js';
 import { V } from './voice.js';
 
+// La pastille d'état du bandeau est aussi un bouton : son infobulle dit ce qu'un appui fera (connecter, ou voir le tapis).
 export const setConn = (state, txt) => { $('cdot').className = 'dot ' + state; $('cstat').textContent = txt;
+  $('cstat').title = t(state ? 'Voir le tapis' : 'Connecter le tapis');
   $('bdisc').disabled = !state; $('bconn').disabled = !!state || !navigator.bluetooth; $('bsim').disabled = !!state; };
 export async function connect() {
   try {

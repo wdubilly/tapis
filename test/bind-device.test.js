@@ -4,7 +4,7 @@ import { setup, tick, done, flush } from './helpers/setup.js';
 import { bindDevice, checkBluetooth, logText } from '../src/bind-device.js';
 import { initLog } from '../src/log.js';
 import { APP_V } from '../src/config.js';
-import { set } from '../src/store.js';
+import { ctx, set } from '../src/store.js';
 
 test('logText : version, navigateur et contenu du journal', async () => {
   const e = await setup(); e.el('log').textContent = 'ligne\n'; assert.equal(logText(), 'Treadtrek · appli ' + APP_V + ' · Chrome\nligne\n'); done();
@@ -37,4 +37,13 @@ test('checkBluetooth : message adapté au navigateur, rien si disponible', async
 });
 test('checkBluetooth : navigateur compatible', async () => {
   const e = await setup({bluetooth: {}}); checkBluetooth(); assert.equal(e.el('nobt').hidden, false); assert.equal(e.el('nobt').textContent, ''); done();
+});
+test('pastille d\'état : déconnecté, un appui connecte ; connecté, en reconnexion ou sans Bluetooth, il ouvre l\'onglet Tapis', async () => {
+  const e = await setup(); bindDevice(); const asked = []; const bt = navigator.bluetooth;
+  navigator.bluetooth = { requestDevice: async () => { asked.push(1); throw new Error('annulé'); } };
+  e.el('v-dev').hidden = true; ctx.dev = null; ctx.reconnecting = false; await e.el('cstat').onclick(); assert.equal(asked.length, 1); assert.equal(e.el('v-dev').hidden, true);
+  ctx.dev = {}; e.el('cstat').onclick(); assert.equal(e.el('v-dev').hidden, false); assert.equal(asked.length, 1);
+  e.el('v-dev').hidden = true; ctx.dev = null; ctx.reconnecting = true; e.el('cstat').onclick(); assert.equal(e.el('v-dev').hidden, false);
+  e.el('v-dev').hidden = true; ctx.reconnecting = false; navigator.bluetooth = undefined; e.el('cstat').onclick(); assert.equal(e.el('v-dev').hidden, false); assert.equal(asked.length, 1);
+  navigator.bluetooth = bt; done();
 });

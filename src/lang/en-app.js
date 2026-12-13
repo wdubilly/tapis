@@ -1,5 +1,7 @@
 // Anglais : messages du code (accueil, connexion, partage, sauvegarde). Clé = texte français ; {x} = valeur insérée.
 export const EN_APP = {
+  'En plein écran, toutes les mesures restent bien lisibles : distance, dénivelé, calories et pas en plus.': 'In full screen, every reading stays clearly visible, now with distance, climbing, calories and steps.',
+  'La pastille « Non connecté » en haut de l\'écran connecte le tapis d\'un appui ; une fois connecté, elle ouvre l\'onglet Tapis.': 'The “Not connected” badge at the top of the screen connects the treadmill with one tap; once connected, it opens the Treadmill tab.',
   // accueil
   'Bonjour': 'Good morning', 'Bon après-midi': 'Good afternoon', 'Bonsoir': 'Good evening',
   'Une petite marche pour lancer la semaine ?': 'A short walk to start the week?',
@@ -151,7 +153,7 @@ export const EN_APP = {
   'Vidéos YouTube lues en mode sans cookie.': 'YouTube videos play in cookie-free mode.', 'L\'appli existe en anglais.': 'The app is available in English.',
   'Kilomètres ou miles, au choix dans Réglages, carte Apparence.': 'Kilometres or miles, to choose in Settings, Appearance card.',
   'Numéro de version en bas des Réglages.': 'Version number at the bottom of Settings.',
-  'Treadtrek version {v} du {d}': 'Treadtrek version {v}, {d}', 'erreur {n}': 'error {n}', 'Connexion…': 'Connecting…', 'Reconnexion… {n}/8': 'Reconnecting… {n}/8',
+  'Treadtrek version {v} du {d}': 'Treadtrek version {v}, {d}', 'erreur {n}': 'error {n}', 'Connexion…': 'Connecting…', 'Voir le tapis': 'View the treadmill', 'Reconnexion… {n}/8': 'Reconnecting… {n}/8',
   'FTMS (standard)': 'FTMS (standard)', 'Propriétaire 0xFFF0 (expérimental)': 'Proprietary 0xFFF0 (experimental)', 'Simulateur': 'Simulator',
   'Automatique (français)': 'Automatic (English)', 'Ce navigateur ne propose pas de synthèse vocale.': 'This browser does not offer speech synthesis.',
   'Bonjour ! Prêt pour la montée au col ? {etape}.': 'Hello! Ready for the climb to the pass? {etape}.',

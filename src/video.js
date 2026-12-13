@@ -2,8 +2,8 @@
 import { segs } from './display.js';
 import { $ } from './dom.js';
 import { esc, fmt, n0, n1, nf } from './format.js';
-import { t as tr } from './i18n.js';   // t est déjà le temps écoulé dans hud()
-import { sU, spd } from './units.js';
+import { L, t as tr } from './i18n.js';   // t est déjà le temps écoulé dans hud()
+import { dU, dst, sU, spd } from './units.js';
 import { heart, live } from './live.js';
 import { Ct } from './cityview.js';
 import { Mp } from './mapview.js';
@@ -81,13 +81,17 @@ export const Vd = {
   // Le navigateur n'autorise le son qu'après un geste : appelé au démarrage, à la reprise ou par le bouton « Son ».
   unmute() { $('vid').muted = false; this.yt?.unMute?.(); this.yt?.setVolume?.(Math.round(this.level * 100)); },
   muted() { return this.cur.type === 'yt' ? !!this.yt?.isMuted?.() : $('vid').muted; },
-  hud(p, t, tot, k) {
+  // `km` : la distance parcourue (celle du tapis si FTMS la donne), comme l'écran Séance.
+  hud(p, t, tot, k, km = 0) {
     if (!this.cur && !Mp.p && !Ct.p) return;
     $('vsnd').hidden = !(run.on && this.cur && this.muted());
     const sp = live.speed ?? (run.on ? run.s : 0), inc = live.incline ?? (run.on ? run.i : 0), hb = heart(), st = run.on ? p.steps[k] : null;
     $('hud').innerHTML = (st ? '<div class="x"><b>' + fmt(stepEnd(p, k) - t) + '</b><span>' + tr('étape {k}/{n}', {k: k + 1, n: p.steps.length}) + '</span></div>' : '') +
       '<div><b>' + fmt(tot - t) + '</b><span>' + tr('restant') + '</span></div><div><b>' + n1(spd(sp)) + '</b><span>' + sU() + '</span></div><div><b>' + n0(inc) + ' %</b><span>' + tr('pente') + '</span></div>' +
-      (hb ? '<div><b>' + hb.v + '</b><span>♥ bpm</span></div>' : '') + '<div class="x"><b>' + nf(run.steps || 0) + '</b><span>' + tr('pas') + '</span></div>' +
+      (hb ? '<div><b>' + hb.v + '</b><span>♥ bpm</span></div>' : '') +
+      '<div><b>' + dst(km).toLocaleString(L.loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</b><span>' + dU() + '</span></div>' +
+      '<div><b>' + Math.round(run.climb) + ' m</b><span>' + tr('dénivelé') + '</span></div><div><b>' + Math.round(run.kcal) + '</b><span>kcal</span></div>' +
+      '<div class="x"><b>' + nf(run.steps || 0) + '</b><span>' + tr('pas') + '</span></div>' +
       (st?.say ? '<div class="x" style="flex-basis:100%;font-size:14px">' + esc(st.say) + '</div>' : '') +
       '<div class="bar">' + segs(p, t, false) + '</div>';
   },

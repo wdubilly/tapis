@@ -39,13 +39,12 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 .vwrap.theater .vctl{display:flex;gap:6px;position:absolute;top:8px;left:8px}
 .vctl button{background:#0007;color:#fff;border:0;width:44px;min-height:44px;padding:0;font-size:20px;backdrop-filter:blur(4px)}
 .vctl button:disabled{opacity:.4}.vctl .wide{width:auto;padding:0 12px;font-size:15px}
-.vwrap.theater .hud .x{display:none}
 .vwrap.theater .hud{padding:40px 16px calc(12px + env(safe-area-inset-bottom));gap:22px;background:linear-gradient(transparent,#000a 45%,#000d)}
-.vwrap.theater .hud b{font-size:clamp(24px,5vw,44px);text-shadow:0 1px 4px #000}
+.vwrap.theater .hud b{font-size:clamp(22px,4vw,40px);text-shadow:0 1px 4px #000}
 .vwrap.theater .hud span{text-shadow:0 1px 3px #000;opacity:1}
 .hud b,.hud span{text-shadow:0 1px 3px #000}
 .vwrap.theater .hud,.vwrap.theater .vctl,.vwrap.theater .vfull{transition:opacity .6s}
-.vwrap.theater.idle .hud,.vwrap.theater.idle .vctl,.vwrap.theater.idle .vfull{opacity:.35}
+.vwrap.theater.idle .vctl,.vwrap.theater.idle .vfull{opacity:.35}
 
 /* carte du parcours : relief 3D, point de marche qui pulse ; l'attribution des cartes reste lisible */
 .vwrap #mapbox{position:absolute;inset:0}

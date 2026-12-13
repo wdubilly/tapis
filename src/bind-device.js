@@ -6,11 +6,15 @@ import { download } from './format.js';
 import { t } from './i18n.js';
 import { log, logEl } from './log.js';
 import { platform } from './platform.js';
-import { save, saveSet, set } from './store.js';
+import { ctx, save, saveSet, set } from './store.js';
+import { showView } from './nav.js';
 
 export const logText = () => 'Treadtrek · appli ' + APP_V + ' · ' + navigator.userAgent + '\n' + logEl().textContent;
 export function bindDevice() {
   $('bconn').onclick = connect; $('bsim').onclick = startSim; $('bdisc').onclick = disconnect;
+  // La pastille d'état du bandeau : déconnecté, un appui lance la connexion ; sinon (connecté, simulateur, reconnexion, ou
+  // navigateur sans Bluetooth), il ouvre l'onglet Tapis, qui détaille l'état et propose de se déconnecter ou le simulateur.
+  $('cstat').onclick = () => (!ctx.dev && !ctx.reconnecting && navigator.bluetooth ? connect() : showView('dev'));
   $('bshare').onclick = async () => {
     const f = new File([logText()], 'journal-tapis.txt', {type:'text/plain'});
     if (navigator.canShare?.({files:[f]})) { try { await navigator.share({files:[f], title:t('Journal du tapis')}); return; } catch (e) { if (e.name === 'AbortError') return; } }
