@@ -52,6 +52,7 @@ ville apparaît dans l'appli quand elle est ajoutée à `VILLES` de `src/villes.
 | 1. Moteur et villes dans la séance (version 1.3.0) | fait le 2026-12-13, branche `ville-3d` |
 | 2. Commandes de fabrication dans `tools/ville/`, ce document | fait le 2026-12-13 |
 | gen-07 végétation régionale | fait le 2026-12-13 (palmiers par code, jardinières, buissons) ; essai sur téléphone à faire |
+| (carnet) | pistes d'amélioration par étape : `ameliorations.md` |
 | gen-08 Pune Vieille ville avec le même moteur | fait le 2026-12-13 (matériaux par la commande, index en données, test sans code par ville) ; essai sur téléphone à faire |
 | gen-09 à gen-13 (repères, eau, vie, catalogue, ambiance) | cadrés le 2026-11-07, aucun code |
 
