@@ -15,7 +15,7 @@ export const NEWS = [
     'En plein écran, toutes les mesures restent bien lisibles : distance, dénivelé, calories et pas en plus.',
     'En haut de l\'écran, « Connecter le tapis » le connecte d\'un appui ; une fois connecté, la pastille affiche son nom et ouvre l\'onglet Tapis.',
     'Si le tapis est déjà connecté à un autre téléphone ou piloté par une autre appli, l\'onglet Tapis le dit.',
-    'À la connexion, l\'onglet Tapis rappelle les limites de vitesse et de pente annoncées par ton tapis, et propose de les reprendre.']],
+    'À la connexion, Treadtrek reprend les limites de vitesse et de pente de ton tapis quand elles sont plus étroites que les siennes (jamais l\'inverse sans ton accord).']],
   ['1.2.3', ['Les randonnées sur carte ont leur aperçu : tracé, dénivelé, distance, durée. Aussi celles que tu importes. Pour les exemples, « Choisir » lance la randonnée, « Voir la carte » ouvre sa fiche.']],
   ['1.2.2', ['« Lancer un parcours » propose aussi les randonnées sur carte d\'exemple que tu n\'as pas encore essayées.']],
   ['1.2.1', ['En plein écran (vidéo ou carte), le lecteur de musique et sa liste de lecture restent visibles.']],

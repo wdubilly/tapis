@@ -1,6 +1,7 @@
 // Anglais : messages du code (accueil, connexion, partage, sauvegarde). Clé = texte français ; {x} = valeur insérée.
 export const EN_APP = {
-  'À la connexion, l\'onglet Tapis rappelle les limites de vitesse et de pente annoncées par ton tapis, et propose de les reprendre.': 'On connection, the Treadmill tab shows the speed and incline limits your treadmill announces, and offers to use them.',
+  'Limites de Treadtrek ajustées à ton tapis : vitesse de {a} à {b} {u}, pente jusqu\'à {i} %.': 'Treadtrek limits adjusted to your treadmill: speed from {a} to {b} {u}, incline up to {i}%.',
+  'À la connexion, Treadtrek reprend les limites de vitesse et de pente de ton tapis quand elles sont plus étroites que les siennes (jamais l\'inverse sans ton accord).': 'On connection, Treadtrek takes your treadmill\'s speed and incline limits when they are narrower than its own (never the other way without your consent).',
   ', pente jusqu\'à {i} %': ', incline up to {i}%', 'Ton tapis annonce : vitesse de {a} à {b} {u}': 'Your treadmill announces: speed from {a} to {b} {u}',
   'Limites de Treadtrek : vitesse de {a} à {b} {u}, pente jusqu\'à {i} %.': 'Treadtrek limits: speed from {a} to {b} {u}, incline up to {i}%.', 'Reprendre celles du tapis': 'Use the treadmill\'s', 'Limites reprises ✓': 'Limits applied ✓',
   'Sur iPhone, ouvre Treadtrek dans l\'appli gratuite Bluefy, puis relance le test.': 'On iPhone, open Treadtrek in the free Bluefy app, then run the test again.',

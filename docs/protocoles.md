@@ -9,7 +9,7 @@ Retour : [README](../README.md) · [Structure du code](structure.md) · [Tests](
 - Treadmill Data `0x2ACD` : lecture selon les bits de drapeaux (vitesse, distance, pente, pouls…).
 - Lus au démarrage : plages de vitesse `0x2AD4` et de pente `0x2AD5`, statut `0x2ADA`.
 
-**Protocole propriétaire** (service `0xFFF0`) — **expérimental**, d'après l'appli open source QZ.
+**Protocole propriétaire** (service `0xFFF0`) — **expérimental**, d'après l'appli open source QZ. Les autres familles de tapis (Domyos, WalkingPad, FitShow, iFit…) : [tapis-qz.md](tapis-qz.md).
 - Trame : `02 [données] xor 03`.
 - Interrogation de l'état `[51]` toutes les 700 ms ; infos `[50 00]`.
 - Démarrer `[53 01]`, consigne `[53 02 vitesse×10 pente]`, stop `[53 03]`.
