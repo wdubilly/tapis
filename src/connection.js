@@ -4,7 +4,7 @@ import { ui } from './display.js';
 import { $ } from './dom.js';
 import { esc, sleep } from './format.js';
 import { ask } from './dialog.js';
-import { diagnose } from './diag.js';
+import { diagnose, report } from './diag.js';
 import { sendDiag, showResult } from './bind-diag.js';
 import { FTMS } from './ftms.js';
 import { t } from './i18n.js';
@@ -15,7 +15,7 @@ import { PROPRIO } from './proprio.js';
 import { run } from './runstate.js';
 import { pauseRun } from './session.js';
 import { SIM } from './sim.js';
-import { ctx, load, save } from './store.js';
+import { ctx, load, save, set } from './store.js';
 import { V } from './voice.js';
 
 // La pastille d'état du bandeau est aussi un bouton : son infobulle dit ce qu'un appui fera (connecter, ou voir le tapis).
@@ -56,10 +56,14 @@ export async function firstCheck(dev, wait) {
   save('tapis.known', knownList().map(k => (k.id === dev.id ? {...k, bilan: c.verdict} : k)));
   showResult(c);
   if (ctx.diagRun) return;   // test déjà lancé à la main : son propre bilan suffit
-  // l'envoi du rapport proposé tout de suite : il aide à prendre en charge d'autres tapis (aucune donnée personnelle)
-  const says = t(FIRST_SAYS[c.verdict], {n: dev.name || t('Tapis')}) + '\n\n' + t('Nous envoyer son rapport technique nous aide à prendre en charge plus de tapis : version de l\'appli, navigateur et ce que sait faire le tapis, rien d\'autre.');
-  if (!await ask(says, t('Envoyer le rapport'), t('Non merci'))) return;
-  await sendDiag(); await ask($('diagsent').textContent, 'OK', '');
+  const says = t(FIRST_SAYS[c.verdict], {n: dev.name || t('Tapis')}) + '\n\n';
+  // rapport anonyme (jour, navigateur, ce que sait faire le tapis) envoyé tout seul, sauf si décoché dans les réglages
+  if (set.diagauto !== false) {
+    const ok = await sendDiag(undefined, report(c, new Date(), true));
+    await ask(says + t(ok ? 'Son rapport technique anonyme nous a été envoyé : merci, il aide à prendre en charge plus de tapis. (Désactivable dans Réglages › Tapis et sécurité.)' : 'Son rapport technique anonyme n\'a pas pu être envoyé (hors ligne ?).'), 'OK', '');
+    return;
+  }
+  if (await ask(says + t('Nous envoyer son rapport technique nous aide à prendre en charge plus de tapis : version de l\'appli, navigateur et ce que sait faire le tapis, rien d\'autre.'), t('Envoyer le rapport'), t('Non merci'))) await sendDiag();
 }
 const pick = () => navigator.bluetooth.requestDevice({acceptAllDevices: true, optionalServices: [0x1826, 0xfff0, 0x180a, 0x180d]});
 export async function connect() {

@@ -6,11 +6,13 @@ import { $ } from './dom.js';
 import { esc } from './format.js';
 import { t } from './i18n.js';
 import { run } from './runstate.js';
-import { ctx } from './store.js';
+import { ctx, saveSet, set } from './store.js';
 
 export function bindDiag() {
   $('bdiag').onclick = () => runDiag();
   $('bdiagsend').onclick = () => sendDiag();
+  // envoi automatique du rapport anonyme d'un nouveau tapis : actif sauf si décoché
+  $('ldiagauto').checked = set.diagauto !== false; $('ldiagauto').onchange = e => { set.diagauto = e.target.checked; saveSet(); };
 }
 /** Le diagnostic : connexion d'abord si aucun tapis n'est relié (choix de l'appareil, comme l'onglet Tapis), puis le bilan. */
 export async function runDiag(wait) {
@@ -29,14 +31,14 @@ export function showResult(c) {
   $('diagtech').textContent = ctx.diagReport; $('diagsent').textContent = '';
   $('diagres').hidden = false; $('bdiag').disabled = false; $('diagst').textContent = '';
 }
-/** L'envoi du rapport au formulaire Netlify ; l'e-mail n'y est que s'il a été saisi. */
-export async function sendDiag(post = fetch) {
-  const fields = {'form-name': 'diagnostic', rapport: ctx.diagReport || '', email: $('diagmail').value.trim()};
-  $('bdiagsend').disabled = true;
+/** L'envoi du rapport au formulaire Netlify ; l'e-mail n'y est que s'il a été saisi. Un rapport anonyme passé en argument part sans e-mail. */
+export async function sendDiag(post = fetch, anon) {
+  const fields = {'form-name': 'diagnostic', rapport: anon || ctx.diagReport || '', email: anon ? '' : $('diagmail').value.trim()};
+  $('bdiagsend').disabled = true; let ok = false;
   try {
     const r = await post('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(fields).toString()});
     if (!r.ok) throw new Error(String(r.status));
-    $('diagsent').textContent = t('Rapport envoyé, merci !');
+    $('diagsent').textContent = t('Rapport envoyé, merci !'); ok = true;
   } catch { $('diagsent').textContent = t('L\'envoi a échoué (hors ligne ?). Réessaie plus tard.'); }
-  $('bdiagsend').disabled = false;
+  $('bdiagsend').disabled = false; return ok;
 }

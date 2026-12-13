@@ -8,7 +8,7 @@ import { FTMS } from '../src/ftms.js';
 import { PROPRIO } from '../src/proprio.js';
 import { SIM } from '../src/sim.js';
 import { ctx } from '../src/store.js';
-import { LISTEN_MS, checks, diagnose, readFeatures, report, verdict } from '../src/diag.js';
+import { LISTEN_MS, browserOf, checks, diagnose, readFeatures, report, verdict } from '../src/diag.js';
 
 const u32 = (...w) => { const d = new DataView(new ArrayBuffer(w.length * 4)); w.forEach((x, i) => d.setUint32(i * 4, x, true)); return d; };
 // Un tapis FTMS complet : données, commande, état, plages, fonctions (distance, pente, énergie, cœur ; consignes vitesse et pente).
@@ -60,4 +60,9 @@ test('bilan : non compatible sans protocole connu ; fonctions illisibles ; vites
   assert.equal(await readFeatures({getCharacteristic: async () => { throw new Error('x'); }}), undefined);
   // Des données sans vitesse : la vitesse reste à vérifier, jamais déclarée absente.
   const noSpeed = checks({...base, ftms: true, frames: 3, seen: [], chars: {}}); assert.ok(noSpeed.some(([m, l]) => m === '?' && /Mesure : vitesse/.test(l))); done();
+});
+test('rapport anonyme : le jour, le navigateur et le système seuls', () => {
+  assert.equal(browserOf('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/120.0.1 Mobile Safari/537.36'), 'Chrome 120 · Android');
+  assert.equal(browserOf('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) Version/17.0 Mobile Safari'), 'Version 17 · iPhone');
+  assert.equal(browserOf('inconnu'), '? · ?');
 });

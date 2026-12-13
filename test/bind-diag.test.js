@@ -5,7 +5,7 @@ import { Chr, dv } from './helpers/bt.js';
 import { device, named, U, withBt } from './helpers/devs.js';
 import { bindDiag, runDiag, sendDiag } from '../src/bind-diag.js';
 import { run } from '../src/runstate.js';
-import { ctx } from '../src/store.js';
+import { ctx, set } from '../src/store.js';
 
 const treadmill = () => { const c = {0x2acd: new Chr(0x2acd), 0x2ad9: new Chr(0x2ad9)}; return c; };
 test('« Tester mon tapis » : connexion d\'abord, puis le bilan, la liste et les détails ; jamais pendant une séance', async () => {
@@ -27,4 +27,9 @@ test('envoi du rapport : formulaire Netlify « diagnostic », e-mail seulement s
   e.el('diagmail').value = ' moi@exemple.fr '; await sendDiag(async (url, o) => { sent.push([url, o]); return {ok: false, status: 404}; });
   assert.equal(new URLSearchParams(sent[1][1].body).get('email'), 'moi@exemple.fr'); assert.match(e.el('diagsent').textContent, /échoué/);
   ctx.diagReport = undefined; await sendDiag(async () => { throw new Error('hors ligne'); }); assert.match(e.el('diagsent').textContent, /échoué/); assert.equal(e.el('bdiagsend').disabled, false); done();
+});
+test('case « Envoyer tout seul le rapport anonyme » : cochée par défaut, retenue décochée', async () => {
+  const e = await setup(); bindDiag(); assert.equal(e.el('ldiagauto').checked, true);
+  e.el('ldiagauto').onchange({target: {checked: false}}); assert.equal(set.diagauto, false); bindDiag(); assert.equal(e.el('ldiagauto').checked, false);
+  set.diagauto = undefined; done();
 });

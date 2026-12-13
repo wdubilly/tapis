@@ -63,8 +63,16 @@ export function checks(c) {
   return out;
 }
 /** Le rapport texte (bilan et détails techniques), à afficher et à envoyer ; il ne contient ni nom ni adresse de l'utilisateur. */
-export function report(c, date = new Date()) {
-  return ['Treadtrek ' + APP_V + ' · ' + date.toISOString() + ' · ' + navigator.userAgent, t('Bilan : {v}', {v: t(VERDICTS[c.verdict])}), '',
+/** Le navigateur et le système seuls (« Chrome 120 · Android ») : ce que garde le rapport anonyme, rien qui distingue un appareil. */
+export function browserOf(ua) {
+  const b = ua.match(/(Bluefy|Edg|CriOS|Chrome|FxiOS|Firefox|Version)\/(\d+)/);
+  const o = ['Android', 'iPhone', 'iPad', 'Windows', 'Mac OS', 'CrOS', 'Linux'].find(x => ua.includes(x));   // Android avant Linux, qu'il contient
+  return [b ? b.slice(1).join(' ') : '?', o || '?'].join(' · ');
+}
+/** Le rapport du test ; anonyme (envoi automatique), il ne garde que le jour, le navigateur et le système. */
+export function report(c, date = new Date(), anon = false) {
+  const when = anon ? date.toISOString().slice(0, 10) + ' · ' + browserOf(navigator.userAgent) : date.toISOString() + ' · ' + navigator.userAgent;
+  return ['Treadtrek ' + APP_V + ' · ' + when, t('Bilan : {v}', {v: t(VERDICTS[c.verdict])}), '',
     ...checks(c).map(([m, l]) => m + ' ' + l), '',
     ['Appareil : ' + (c.device || '–'), ...Object.entries(c.info).map(([k, v]) => k + ' ' + v)].join(' · '),
     'Services : ' + (c.services.join(', ') || '–'), 'Fonctions : ' + JSON.stringify(c.features ?? null), 'Plages : ' + JSON.stringify(c.ranges)].join('\n');

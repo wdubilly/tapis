@@ -1,5 +1,8 @@
 // Anglais : messages du code (accueil, connexion, partage, sauvegarde). Clé = texte français ; {x} = valeur insérée.
 export const EN_APP = {
+  'Son rapport technique anonyme nous a été envoyé : merci, il aide à prendre en charge plus de tapis. (Désactivable dans Réglages › Tapis et sécurité.)': 'Its anonymous technical report was sent to us: thanks, it helps us support more treadmills. (Can be turned off in Settings › Treadmill and safety.)',
+  'Son rapport technique anonyme n\'a pas pu être envoyé (hors ligne ?).': 'Its anonymous technical report could not be sent (offline?).',
+  'À la première connexion d\'un tapis, son test de compatibilité se fait tout seul, sans le démarrer : le bilan s\'affiche aussitôt et un rapport anonyme nous aide à prendre en charge plus de tapis (désactivable).': 'When a treadmill connects for the first time, its compatibility test runs by itself, without starting it: the result shows at once and an anonymous report helps us support more treadmills (can be turned off).',
   'Bonne nouvelle : « {n} » est compatible. L\'appli lit ses mesures et règle sa vitesse et sa pente.': 'Good news: “{n}” is compatible. The app reads its data and sets its speed and incline.',
   '« {n} » est partiellement compatible : certaines mesures ou commandes manquent (détail dans Réglages › Tapis et sécurité).': '“{n}” is partly compatible: some data or controls are missing (details in Settings › Treadmill and safety).',
   '« {n} » ne semble pas compatible : l\'appli ne peut pas encore le piloter.': '“{n}” does not seem compatible: the app cannot control it yet.',

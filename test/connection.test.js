@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { setup, done, flush } from './helpers/setup.js';
 import { device, ftmsSvc, propSvc, infoSvc, withBt, named, U } from './helpers/devs.js';
 import { setConn, connect, firstCheck } from '../src/connection.js';
-import { ctx } from '../src/store.js';
+import { ctx, set } from '../src/store.js';
 import { FTMS } from '../src/ftms.js';
 import { PROPRIO } from '../src/proprio.js';
 import { logEl } from '../src/log.js';
@@ -68,16 +68,20 @@ test('appareil au protocole inconnu : jamais retenu comme tapis connu', async ()
   const e = await setup(); const d = withBt(e, device('Autre', named('0000aaaa-0000-1000-8000-00805f9b34fb', 0xaaaa, {}))); d.id = 'q'; await connect();
   assert.equal(e.storage.getItem('tapis.known'), null); done();
 });
-test('premier contact avec un tapis : test de compatibilité en lecture seule, bilan annoncé aussitôt, « Voir le détail » ouvre les réglages', async () => {
+test('premier contact : test de compatibilité en lecture seule, rapport anonyme envoyé tout seul (sans e-mail), bilan annoncé aussitôt', async () => {
   const e = await setup(); const d = withBt(e, device('KT', ftmsSvc())); d.id = 'abc'; await connect();
   e.storage.setItem('tapis.known', JSON.stringify([{id: 'abc', name: 'KT'}, {id: 'z', name: 'Autre'}]));
-  let p = firstCheck(d, async () => {}); await flush(); assert.match(e.el('dlgt').textContent, /Le test de « KT » n'a reçu aucune donnée/);
-  assert.match(e.el('dlgt').textContent, /rapport technique/); assert.equal(e.el('dlgok').textContent, 'Envoyer le rapport');
-  let sent; globalThis.fetch = async (u, o) => { sent = o.body; return {ok: true}; };
-  e.el('dlgok').onclick(); await flush(); assert.match(sent, /form-name=diagnostic/); assert.match(sent, /Diagnostic\+incomplet/);
-  assert.equal(e.el('dlgt').textContent, 'Rapport envoyé, merci !'); e.el('dlgok').onclick(); await p; assert.equal(e.el('diagverdict').textContent, 'Diagnostic incomplet');
+  let sent; globalThis.fetch = async (u, o) => { sent = o.body; return {ok: true}; }; e.el('diagmail').value = 'moi@exemple.fr';
+  let p = firstCheck(d, async () => {}); await flush(); assert.match(e.el('dlgt').textContent, /Le test de « KT » n'a reçu aucune donnée[\s\S]*anonyme nous a été envoyé/);
+  assert.match(sent, /form-name=diagnostic/); assert.match(sent, /email=$/); assert.doesNotMatch(sent, /T\d\d%3A|T\d\d:/);   // ni e-mail, ni heure
+  e.el('dlgok').onclick(); await p; assert.equal(e.el('diagverdict').textContent, 'Diagnostic incomplet');
   const known = JSON.parse(e.storage.getItem('tapis.known')); assert.equal(known[0].bilan, 'incomplet'); assert.equal(known[1].bilan, undefined);
-  d.name = ''; p = firstCheck(d, async () => {}); await flush(); assert.match(e.el('dlgt').textContent, /« Tapis »/); e.el('dlgno').onclick(); await p;
+  globalThis.fetch = async () => ({ok: false, status: 500}); d.name = '';
+  p = firstCheck(d, async () => {}); await flush(); assert.match(e.el('dlgt').textContent, /« Tapis »[\s\S]*n'a pas pu être envoyé/); e.el('dlgok').onclick(); await p;
+  // envoi automatique décoché : l'envoi est proposé, rien ne part sans « Envoyer le rapport »
+  set.diagauto = false; sent = null; globalThis.fetch = async (u, o) => { sent = o.body; return {ok: true}; };
+  p = firstCheck(d, async () => {}); await flush(); assert.equal(e.el('dlgok').textContent, 'Envoyer le rapport'); e.el('dlgno').onclick(); await p; assert.equal(sent, null);
+  p = firstCheck(d, async () => {}); await flush(); e.el('dlgok').onclick(); await p; assert.match(sent, /email=moi%40exemple.fr/); set.diagauto = undefined;
   ctx.diagRun = true; e.el('dlgt').textContent = ''; await firstCheck(d, async () => {}); assert.equal(e.el('dlgt').textContent, ''); ctx.diagRun = false;   // test lancé à la main : pas de seconde fenêtre
   await connect(); assert.equal(JSON.parse(e.storage.getItem('tapis.known'))[0].bilan, 'incomplet'); done();   // tapis déjà connu : pas de nouveau test
 });
