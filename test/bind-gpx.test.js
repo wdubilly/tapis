@@ -75,13 +75,17 @@ test('tuile Randonnée sur carte : ouvre la carte d\'import (et ferme les autres
   e.el('pmap').onclick(); assert.equal(e.el('pmapc').hidden, false); assert.equal(e.el('pgen').hidden, true); assert.equal(e.el('pgpx').hidden, true);
   e.el('pmapno').onclick(); assert.equal(e.el('pmapc').hidden, true); done();
 });
-test('exemples sous « Mes parcours » : seulement ceux pas encore ajoutés ; un appui revient à l\'accueil et ouvre la fiche', async () => {
+test('exemples sous « Mes parcours » : cartes d\'aperçu des seuls exemples pas encore ajoutés ; « Voir la carte » ouvre la fiche, « Choisir » lance la séance', async () => {
   const e = await init(); globalThis.fetch = async () => ({ok: true, text: async () => hill(80)}); renderList();
   assert.match(e.el('samples').innerHTML, /data-gx="vidauban-thoronet.gpx">Vidauban, boucle du Thoronet <i>3,1 km · D\+ 7 m/); assert.equal(e.el('plibx').hidden, false);
-  const b = gx => ({target: {closest: s => s === 'button[data-gx]' ? {dataset: {gx}} : null}});
+  const h = e.el('plibs').innerHTML; assert.equal(h.match(/class="card pitem"/g).length, SAMPLES.length);
+  assert.match(h, /<b>Vidauban, boucle du Thoronet<\/b><span>3,1 km · D\+ 7 m · ≈ 45 min à pied/); assert.match(h, /<circle cx="\d+" cy="\d+" r="5"\/>/); assert.match(h, /data-gx="vidauban-thoronet.gpx" data-go="1">Choisir/);
+  const b = (gx, go) => ({target: {closest: s => s === 'button[data-gx]' ? {dataset: {gx, ...go && {go}}} : null}});
   assert.equal(e.el('plibs').onclick({target: {closest: () => null}}), undefined);
-  e.el('plib').hidden = false; await e.el('plibs').onclick(b('vidauban-thoronet.gpx')); await flush();
+  e.el('plib').hidden = false; e.el('plibs').onclick(b('vidauban-thoronet.gpx')); await flush(); await flush();
   assert.equal(e.el('plib').hidden, true); assert.equal(e.el('pgpx').hidden, false); assert.equal(ctx.progs[0].src, 'vidauban-thoronet.gpx');
   assert.doesNotMatch(e.el('plibs').innerHTML, /thoronet/); assert.match(e.el('samples').innerHTML, /thoronet/);
-  for (const [f] of SAMPLES) ctx.progs.push({id: f, route: [], src: f, steps: []}); renderList(); assert.equal(e.el('plibx').hidden, true); done();
+  let go = 0; const xr = e.el('xrun').onclick; e.el('xrun').onclick = () => go++; e.el('plibs').onclick(b('vidauban-hauteurs.gpx', '1')); await flush(); await flush(); e.el('xrun').onclick = xr;
+  assert.equal(go, 1); assert.equal(ctx.progs[0].src, 'vidauban-hauteurs.gpx');
+  for (const [f] of SAMPLES) ctx.progs.push({id: f, route: [[45, 6], [45.01, 6]], src: f, steps: [{d: 60, s: 4, i: 2}]}); renderList(); assert.equal(e.el('plibx').hidden, true); done();
 });

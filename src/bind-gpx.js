@@ -44,7 +44,9 @@ export function bindGpx() {
   $('gpxf').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) return importGpx(() => f.text(), f.name); };
   // parcours d'exemple livrés avec l'appli (dossier gpx/), ouverts comme un fichier importé
   // sous « Mes parcours » : on revient à l'accueil de l'écran, où s'ouvre la fiche de la randonnée
-  $('plibs').onclick = e => { if (e.target.closest('button[data-gx]')) { showLib(false); leaveSub('prog', () => $('samples').onclick(e)); } };
+  // « Choisir » (data-go) : une fois gardée, la randonnée est choisie pour la séance, comme « Marcher ce parcours »
+  $('plibs').onclick = e => { const b = e.target.closest('button[data-gx]'); if (!b) return;
+    showLib(false); leaveSub('prog', async () => { await $('samples').onclick(e); if (b.dataset.go) $('xrun').onclick(); }); };
   $('samples').onclick = e => { const b = e.target.closest('button[data-gx]'); if (!b) return;
     return importGpx(async () => { const r = await fetch('gpx/' + encodeURIComponent(b.dataset.gx)); if (!r.ok) throw new Error(t('parcours d\'exemple introuvable')); return r.text(); }, b.dataset.gx); };
   $('xspd').oninput = gpxEst;
