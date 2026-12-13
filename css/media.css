@@ -65,4 +65,5 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 .cmap span:empty{display:none}.vwrap.theater .cmap{top:112px;width:clamp(110px,16%,190px)}.vwrap.theater .cmap span{font-size:15px}
 .cset{pointer-events:auto;align-self:flex-end;width:34px;height:34px;min-height:0;padding:0;border-radius:99px;border:0;background:#0009;color:#fff;font-size:18px}
 .cpanel{position:absolute;z-index:4;top:8px;right:8px;width:min(270px,calc(100% - 16px));display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:#000d;color:#fff;backdrop-filter:blur(4px)}
-.cpanel label{font-size:12px;color:#fffb;margin-top:4px}.cpanel select{font-size:14px}.vwrap.theater .cpanel{top:112px}
+.cpanel label{font-size:12px;color:#fffb;margin-top:4px}.cpanel select{font-size:14px;background:#1b2129;color:#fff;border-color:#fff5}.cpanel option{background:#1b2129;color:#fff}.cpanel button{background:#fff2;color:#fff;border:1px solid #fff5;width:40px;min-height:40px;padding:0}.vwrap.theater .cpanel{top:112px}
+.cpanel :focus-visible{outline-color:#fff}
