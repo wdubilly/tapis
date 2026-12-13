@@ -4,7 +4,7 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 
 ## Étape 1 : moteur importé (1.3.0)
 - Fluidité non mesurée sur téléphone : relever images par seconde, chauffe et batterie. C'est la priorité avant toute autre piste.
-- Le large ruban jaune et noir du parcours vient du casque (sécurité) : sur un écran, un trait fin suffirait et laisserait voir la rue.
+- (fait) Le ruban jaune et noir du casque est retiré : on marche sur le trottoir (`sidewalk-route.js`), du côté de conduite de la région, la boucle retournée si elle venait surtout face aux voitures.
 - `walk.js` est le seul fichier hors couverture : un test de fumée en navigateur (capture comparée) le garderait honnête.
 - (fait en gen-13) La lumière suit l'heure du téléphone, donc sombre le soir : réglage « Toujours de jour ».
 
@@ -53,3 +53,9 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - Pas de bruit de pluie, pas de gouttes au sol ; la pluie est tout ou rien (bruine, averse, brouillard, neige à prévoir).
 - Les ombres s'arrêtent à 45 m et n'existent ni la nuit ni sous la pluie ; les lampadaires n'éclairent pas les passants.
 - Les textures des murs arrivent une seconde après la ville : le mur est noir entre-temps, sa teinte unie serait mieux.
+
+## Trottoir et sens de marche
+- Les boucles aller-retour (Corniche, FC Road) font face aux voitures sur une moitié quoi qu'on fasse : la commande pourrait chercher un retour par une rue parallèle.
+- La traversée d'une rue se fait en biais quand le trottoir change de côté (mur, chaussée à gauche puis à droite) : la ramener sur le passage piéton le plus proche.
+- Une voie sans trottoir relevé reçoit le nôtre sous les pas seulement : en poser un sur toute la longueur de la rue, de chaque côté.
+- Retourner une boucle change l'ordre des étapes `--via` : la commande devrait choisir le sens dès la création et l'écrire dans la boucle.

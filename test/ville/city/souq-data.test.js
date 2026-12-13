@@ -32,10 +32,10 @@ describe("données du souk", () => {
         const { route } = cityFor("doha-souq-waqif");
         expect(route.lengthM).toBeGreaterThan(1200);
         expect(route.lengthM).toBeLessThan(1800);
-        expect(route.points[0]).toEqual({ x: 0, z: -0 });
         const last = route.points[route.points.length - 1];
-        expect(last?.x).toBeCloseTo(0);
-        expect(last?.z).toBeCloseTo(0);
+        // Départ sur le trottoir, à quelques mètres de l'axe relevé ; l'arrivée retombe sur le départ.
+        expect(last).toEqual(route.points[0]);
+        expect(Math.hypot(last.x, last.z)).toBeLessThan(8);
         const coordinates = loopFile.geometry.coordinates;
         expect(coordinates[0]).toEqual(coordinates[coordinates.length - 1]);
     });
@@ -117,7 +117,12 @@ describe("données du souk", () => {
         expect(souq.roads[0]?.highway).toBe("primary");
         expect(souq.roads[0]?.points[1]?.z).toBeCloseTo(-111.2, 0);
         expect(souq.buildings[0]?.heightM).toBe(9);
-        expect(souq.route.lengthM).toBeCloseTo(111.2, 0);
+        // Sur le trottoir de droite (on roule à droite au Qatar) : 4,5 m de demi-chaussée et 1,2 m jusqu'à l'axe du trottoir ;
+        // au départ, l'angle du bâtiment le ramène vers la bordure.
+        const right = souq.route.points.filter((p) => Math.abs(p.x - 5.7) < 0.01);
+        expect(right.length).toBeGreaterThan(souq.route.points.length / 2);
+        expect(Math.min(...souq.route.points.map((p) => p.x))).toBeGreaterThan(2);
+        expect(souq.route.lengthM).toBeGreaterThan(108);
     });
     it("APP-003: APP-014: lit les surfaces vertes, les haies, les noms, les trottoirs, les passages piétons, les sens uniques, les voies et les toits à deux pans", () => {
         const at = (x, z) => [51.5 + x, 25.3 + z];

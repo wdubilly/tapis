@@ -7,14 +7,13 @@ const BASE = buildWalkways([], route).positions.length / 3;
 const line = (extra, length = 10, x = 20) => ({ highway: "footway", points: [{ x, z: 0 }, { x, z: -length }], ...extra });
 const added = (roads) => buildWalkways(roads, route).positions.length / 3 - BASE;
 describe("sol et route", () => {
-    it("APP-003: le chemin suivi est un ruban jaune bordé de sombre, plus contrasté que la route", () => {
+    it("APP-003: le chemin suivi a son trottoir, un ruban gris de 1,8 m (plus de ruban jaune, qui cachait la rue)", () => {
         const { positions, colors } = buildWalkways([], route);
-        expect(BASE).toBe(12);
-        // Le liseré sombre (2 m) sous le cœur clair (1,2 m), plus haut.
-        expect(Math.max(...positions.filter((_, i) => i % 3 === 0).map(Math.abs))).toBeCloseTo(1);
-        expect(positions[1]).toBeLessThan(positions[19]);
-        expect(colors[0]).toBeLessThan(0.2);
-        expect(colors[18]).toBeGreaterThan(0.9);
+        expect(BASE).toBe(6);
+        expect(Math.max(...positions.filter((_, i) => i % 3 === 0).map(Math.abs))).toBeCloseTo(0.9);
+        // Gris clair : les trois composantes proches, aucune dominante jaune.
+        expect(Math.max(...colors) - Math.min(...colors)).toBeLessThan(0.15);
+        expect(Math.min(...colors)).toBeGreaterThan(0.4);
     });
     it("APP-003: un trottoir tracé à part est un ruban de 1,8 m, un passage piéton une suite de bandes en travers", () => {
         expect(added([line({ footway: "sidewalk" })])).toBe(6);

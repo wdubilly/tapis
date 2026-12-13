@@ -1,6 +1,6 @@
 {
   "lieux": {
-    "chaussee": ["primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link", "unclassified", "residential", "living_street", "service"],
+    "chaussee": ["trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link", "unclassified", "residential", "living_street", "service"],
     "voie-pietonne": ["pedestrian", "footway"]
   },
   "types": {

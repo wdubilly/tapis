@@ -3,6 +3,10 @@
 import { toLocalMetres } from "../route/geo.js";
 import { materialTone, parseHex } from "./tint.js";
 import { createPath } from "../route/path.js";
+import { sidewalkRoute } from "./sidewalk-route.js";
+import { figurantsKeyOf } from "./region-palette.js";
+import { bundledCatalogue } from "./traffic-assets.js";
+import { regionSetting } from "./traffic-catalog.js";
 const lonLat = (p) => [p[0], p[1]];
 /** Les teintes d'un bâtiment : sa couleur, sinon la teinte de son matériau ; le toit à part s'il a sa couleur. */
 function tints(p) {
@@ -10,6 +14,8 @@ function tints(p) {
     const roof = p.roofColour ? parseHex(p.roofColour) : undefined;
     return { ...(wall === undefined ? {} : { wall }), ...(roof === undefined ? {} : { roof }) };
 }
+/** Le côté de conduite de la région et les voies à voitures : le parcours prend le trottoir où les voitures vont dans son sens. */
+const driveOf = (origin) => ({ conduite: regionSetting(bundledCatalogue, figurantsKeyOf(origin)).conduite, chaussee: bundledCatalogue.lieux.chaussee });
 /** Le départ de la boucle est l'origine du repère local. */
 export function loadSouq(extract, loop, palette) {
     const origin = lonLat(loop.geometry.coordinates[0]);
@@ -60,5 +66,5 @@ export function loadSouq(extract, loop, palette) {
     const piers = extract.features
         .filter((f) => f.properties.kind === "pier")
         .map(({ geometry: g }) => ({ closed: g.type === "Polygon", points: (g.type === "Polygon" ? g.coordinates[0] : g.coordinates).map(local) }));
-    return { origin, route: createPath(loop.geometry.coordinates.map(local)), buildings, roads, props, areas, hedges, landmarks, water, piers, palette };
+    return { origin, route: sidewalkRoute(createPath(loop.geometry.coordinates.map(local)), roads, buildings, driveOf(origin)), buildings, roads, props, areas, hedges, landmarks, water, piers, palette };
 }

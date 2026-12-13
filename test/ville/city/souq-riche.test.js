@@ -67,11 +67,11 @@ describe("ville riche", () => {
         });
         expect(meshes).toBeLessThanOrEqual(MAX_CITY_MESHES);
     });
-    it("APP-003: le chemin suivi est dans les voies, jaune sur la route", () => {
+    it("APP-003: le chemin suivi n'est plus marqué en jaune sur la route", () => {
         const { osm } = setup();
         const colors = osm.getObjectByName("voies").geometry.getAttribute("color");
         const yellow = Array.from({ length: colors.count }, (_, i) => i).filter((i) => colors.getX(i) === Math.fround(1) && colors.getZ(i) < 0.5);
-        expect(yellow.length).toBeGreaterThan(0);
+        expect(yellow.length).toBe(0);
     });
     it("APP-006: sans ville riche, la verdure et les noms des rues sont vides ; les plafonds réduisent arbres et mobilier", () => {
         const doc = withCanvasContext(new Window().document);

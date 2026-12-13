@@ -29,8 +29,9 @@ describe("villes des itinéraires", () => {
         expect(route.lengthM).toBeGreaterThan(1200);
         expect(route.lengthM).toBeLessThan(1800);
         const last = route.points[route.points.length - 1];
-        expect(last?.x).toBeCloseTo(0);
-        expect(last?.z).toBeCloseTo(0);
+        // Départ sur le trottoir, à quelques mètres de l'axe relevé ; l'arrivée retombe sur le départ.
+        expect(last).toEqual(route.points[0]);
+        expect(Math.hypot(last.x, last.z)).toBeLessThan(8);
         const vertices = new Set(extractFile.features
             .filter((f) => f.properties.kind === "highway")
             .flatMap((f) => f.geometry.coordinates.map((p) => p.join(","))));
@@ -49,8 +50,9 @@ describe("villes des itinéraires", () => {
         expect(route.lengthM).toBeGreaterThan(3500);
         expect(route.lengthM).toBeLessThan(4500);
         const last = route.points[route.points.length - 1];
-        expect(last?.x).toBeCloseTo(0);
-        expect(last?.z).toBeCloseTo(0);
+        // Départ sur le trottoir, à quelques mètres de l'axe relevé ; l'arrivée retombe sur le départ.
+        expect(last).toEqual(route.points[0]);
+        expect(Math.hypot(last.x, last.z)).toBeLessThan(8);
         const vertices = new Set(corniche.extract.features
             .filter((f) => f.properties.kind === "highway")
             .flatMap((f) => f.geometry.coordinates.map((p) => p.join(","))));
@@ -69,8 +71,9 @@ describe("villes des itinéraires", () => {
         expect(route.lengthM).toBeGreaterThan(3000);
         expect(route.lengthM).toBeLessThan(4000);
         const last = route.points[route.points.length - 1];
-        expect(last?.x).toBeCloseTo(0);
-        expect(last?.z).toBeCloseTo(0);
+        // Départ sur le trottoir, à quelques mètres de l'axe relevé ; l'arrivée retombe sur le départ.
+        expect(last).toEqual(route.points[0]);
+        expect(Math.hypot(last.x, last.z)).toBeLessThan(8);
         const vertices = new Set(fcRoad.extract.features
             .filter((f) => f.properties.kind === "highway")
             .flatMap((f) => f.geometry.coordinates.map((p) => p.join(","))));
