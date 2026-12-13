@@ -13,7 +13,7 @@ export const NEWS = [
     'Nouveau réglage : ta vitesse de départ préférée (Réglages › Profil). Tous les parcours partent à cette vitesse et gardent leurs écarts.',
     'Pendant la promenade en ville, une petite carte montre la boucle, où tu en es, et le nom de la rue.',
     'En plein écran, toutes les mesures restent bien lisibles : distance, dénivelé, calories et pas en plus.',
-    'La pastille « Non connecté » en haut de l\'écran connecte le tapis d\'un appui ; une fois connecté, elle ouvre l\'onglet Tapis.',
+    'En haut de l\'écran, « Connecter le tapis » le connecte d\'un appui ; une fois connecté, la pastille affiche son nom et ouvre l\'onglet Tapis.',
     'Si le tapis est déjà connecté à un autre téléphone ou piloté par une autre appli, l\'onglet Tapis le dit.']],
   ['1.2.3', ['Les randonnées sur carte ont leur aperçu : tracé, dénivelé, distance, durée. Aussi celles que tu importes. Pour les exemples, « Choisir » lance la randonnée, « Voir la carte » ouvre sa fiche.']],
   ['1.2.2', ['« Lancer un parcours » propose aussi les randonnées sur carte d\'exemple que tu n\'as pas encore essayées.']],

@@ -38,7 +38,7 @@ const upgrade = () => { const old = ctx.progs.filter(modernize); for (const p of
 export async function boot() {
   initStore(); pickLang(); relang(ctx.progs); upgrade(); pickUnits(); trShell(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
   bindNav(); bindRegNav(); bindAppearance(); bindShare(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot(); bindCity(); bindDiag();
-  checkBluetooth(); adaptPlatform(); setConn('', t('Non connecté'));
+  checkBluetooth(); adaptPlatform(); setConn('', t('Connecter le tapis'));
   fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday(); parkViews(); showView(viewOf(location.hash), true, subOf(location.hash));   // l'onglet de l'adresse (actualisation), sinon Parcours
   navigator.storage?.persist?.();
   if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(e => log('Mode hors ligne indisponible :', e.message)); reloadOnUpdate(); }

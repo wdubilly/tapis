@@ -1,5 +1,6 @@
 // Anglais : messages du code (accueil, connexion, partage, sauvegarde). Clé = texte français ; {x} = valeur insérée.
 export const EN_APP = {
+  'Sur iPhone, ouvre Treadtrek dans l\'appli gratuite Bluefy, puis relance le test.': 'On iPhone, open Treadtrek in the free Bluefy app, then run the test again.',
   'Bluetooth web du navigateur': 'Browser Web Bluetooth', 'Tapis connecté : {n}': 'Treadmill connected: {n}', 'sans nom': 'unnamed', 'Aucun tapis connecté': 'No treadmill connected',
   'Service standard FTMS': 'Standard FTMS service', 'Protocole propriétaire 0xFFF0 (expérimental)': 'Proprietary 0xFFF0 protocol (experimental)', 'Aucun protocole connu': 'No known protocol', 'Données du tapis': 'Treadmill data',
   'Point de commande': 'Control point', 'État de la machine': 'Machine status', 'Plage de vitesse': 'Speed range', 'Plage de pente': 'Incline range',
@@ -18,7 +19,7 @@ export const EN_APP = {
   'Connexion refusée. Le tapis est peut-être déjà connecté à un autre téléphone ou à une autre appli : déconnecte-le là-bas, puis réessaie.': 'Connection refused. The treadmill may already be connected to another phone or app: disconnect it there, then try again.',
   'Le tapis est déjà piloté par un autre appareil ou une autre appli (appli du fabricant, Kinomap, Zwift…). Ferme-la pour que Treadtrek puisse régler la vitesse et la pente.': 'The treadmill is already controlled by another device or app (the maker\'s app, Kinomap, Zwift…). Close it so Treadtrek can set the speed and incline.',
   'En plein écran, toutes les mesures restent bien lisibles : distance, dénivelé, calories et pas en plus.': 'In full screen, every reading stays clearly visible, now with distance, climbing, calories and steps.',
-  'La pastille « Non connecté » en haut de l\'écran connecte le tapis d\'un appui ; une fois connecté, elle ouvre l\'onglet Tapis.': 'The “Not connected” badge at the top of the screen connects the treadmill with one tap; once connected, it opens the Treadmill tab.',
+  'En haut de l\'écran, « Connecter le tapis » le connecte d\'un appui ; une fois connecté, la pastille affiche son nom et ouvre l\'onglet Tapis.': 'At the top of the screen, “Connect the treadmill” connects it with one tap; once connected, the badge shows its name and opens the Treadmill tab.',
   // accueil
   'Bonjour': 'Good morning', 'Bon après-midi': 'Good afternoon', 'Bonsoir': 'Good evening',
   'Une petite marche pour lancer la semaine ?': 'A short walk to start the week?',

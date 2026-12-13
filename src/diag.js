@@ -3,6 +3,7 @@
 import { APP_V } from './config.js';
 import { FTMS } from './ftms.js';
 import { t } from './i18n.js';
+import { platform } from './platform.js';
 import { PROPRIO } from './proprio.js';
 import { SIM } from './sim.js';
 import { ctx } from './store.js';
@@ -34,7 +35,7 @@ export const VERDICTS = {compatible: 'Compatible', partiel: 'Partiellement compa
 
 /** Les constats, en lecture seule ; `wait` (injecté par les tests) laisse passer le temps d'écoute. */
 export async function diagnose(wait = ms => new Promise(r => setTimeout(r, ms))) {
-  const c = {bluetooth: !!navigator.bluetooth, connected: !!ctx.dev && ctx.dev !== SIM, ftms: ctx.dev === FTMS, proprio: ctx.dev === PROPRIO,
+  const c = {bluetooth: !!navigator.bluetooth, ios: platform().ios, connected: !!ctx.dev && ctx.dev !== SIM, ftms: ctx.dev === FTMS, proprio: ctx.dev === PROPRIO,
     device: ctx.btDevice?.name || '', info: ctx.devInfo || {}, services: ctx.svcIds || [], chars: {}, seen: [], frames: null, control: '', ranges: {}};
   if (c.ftms) {
     for (const [u, nm] of CHARS) c.chars[nm] = await FTMS.svc.getCharacteristic(u).then(() => true, () => false);
@@ -48,6 +49,8 @@ export async function diagnose(wait = ms => new Promise(r => setTimeout(r, ms)))
 /** Les lignes du bilan : chaque point pris en charge (✓), non pris en charge (✗) ou impossible à vérifier (?). */
 export function checks(c) {
   const out = [[c.bluetooth ? OK : NO, t('Bluetooth web du navigateur')], [c.connected ? OK : UNK, c.connected ? t('Tapis connecté : {n}', {n: c.device || t('sans nom')}) : t('Aucun tapis connecté')]];
+  // Sur iPhone, Safari n'a pas le Bluetooth web : l'appli gratuite Bluefy, si.
+  if (!c.bluetooth && c.ios) out.push(['→', t('Sur iPhone, ouvre Treadtrek dans l\'appli gratuite Bluefy, puis relance le test.')]);
   if (!c.connected) return out;
   out.push([c.ftms ? OK : NO, t('Service standard FTMS')]);
   if (!c.ftms) return [...out, [c.proprio ? UNK : NO, t(c.proprio ? 'Protocole propriétaire 0xFFF0 (expérimental)' : 'Aucun protocole connu')]];

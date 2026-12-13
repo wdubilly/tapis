@@ -47,6 +47,7 @@ test('tapis FTMS qui refuse le contrôle ou ne dit rien : partiellement compatib
 });
 test('sans Bluetooth, sans tapis, en simulateur ou au protocole propriétaire', async () => {
   let e = await setup({bluetooth: false}); Object.assign(ctx, {dev: null, btDevice: undefined, devInfo: undefined, svcIds: undefined}); let c = await diagnose(); assert.equal(c.verdict, 'incomplet'); assert.equal(checks(c)[0][0], '✗'); assert.equal(checks(c).length, 2);
+  assert.match(checks({...c, ios: true})[2][1], /Bluefy/);
   e = await setup(); ctx.dev = SIM; c = await diagnose(); assert.equal(c.verdict, 'incomplet'); assert.match(report(c), /Appareil : –/);
   withBt(e, device('P', propSvc())); await connect(); c = await diagnose(); assert.equal(ctx.dev, PROPRIO); assert.equal(c.verdict, 'partiel'); assert.match(checks(c).at(-1)[1], /propriétaire/);
   PROPRIO.close(); done();

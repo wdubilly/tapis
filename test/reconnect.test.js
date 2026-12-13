@@ -28,29 +28,29 @@ test('huit essais ratés : abandon avec un message pendant la séance', async ()
   const e = await setup(); const d = await online(e); run.on = true; run.paused = true; run.prog = ctx.progs[0]; d.failConnect = true; d.gatt.disconnect();
   for (const ms of [1000, 2000, 4000, 8000, 10000, 10000, 10000, 10000]) await wait(ms);
   assert.match(logEl().textContent, /Reconnexion, essai 8 : connexion refusée/); assert.match(e.el('lost').textContent, /Impossible de se reconnecter/);
-  assert.equal(e.el('cstat').textContent, 'Non connecté'); assert.equal(ctx.reconnecting, false); done();
+  assert.equal(e.el('cstat').textContent, 'Connecter le tapis'); assert.equal(ctx.reconnecting, false); done();
 });
 test('huit essais ratés hors séance : pas de message d\'alerte', async () => {
   const e = await setup(); const d = await online(e); d.failConnect = true; d.gatt.disconnect();
   for (const ms of [1000, 2000, 4000, 8000, 10000, 10000, 10000, 10000]) await wait(ms);
-  assert.equal(e.el('lost').textContent, ''); assert.equal(e.el('cstat').textContent, 'Non connecté'); done();
+  assert.equal(e.el('lost').textContent, ''); assert.equal(e.el('cstat').textContent, 'Connecter le tapis'); done();
 });
 test('reconnexion : une seule à la fois, et arrêt si l\'utilisateur déconnecte', async () => {
   const e = await setup(); await online(e); ctx.reconnecting = true; await reconnect(); assert.equal(e.el('cstat').textContent, 'KT'); ctx.reconnecting = false;
-  const p = reconnect(); ctx.userDisc = true; await wait(1000); await p; assert.equal(e.el('cstat').textContent, 'Non connecté');
-  ctx.userDisc = false; ctx.btDevice = null; onLost(); assert.equal(e.el('cstat').textContent, 'Non connecté'); done();
+  const p = reconnect(); ctx.userDisc = true; await wait(1000); await p; assert.equal(e.el('cstat').textContent, 'Connecter le tapis');
+  ctx.userDisc = false; ctx.btDevice = null; onLost(); assert.equal(e.el('cstat').textContent, 'Connecter le tapis'); done();
 });
 test('l\'utilisateur déconnecte pendant l\'attente entre deux essais', async () => {
-  const e = await setup(); await online(e); const p = reconnect(); await flush(); ctx.userDisc = true; await wait(1000); await p; assert.equal(ctx.userDisc, false); assert.equal(e.el('cstat').textContent, 'Non connecté'); done();
+  const e = await setup(); await online(e); const p = reconnect(); await flush(); ctx.userDisc = true; await wait(1000); await p; assert.equal(ctx.userDisc, false); assert.equal(e.el('cstat').textContent, 'Connecter le tapis'); done();
 });
 test('simulateur : démarrage puis déconnexion', async () => {
   const e = await setup(); await startSim(); assert.equal(ctx.dev, SIM); assert.equal(e.el('cstat').textContent, 'Simulateur'); assert.match(e.el('proto').innerHTML, /simulateur/);
-  disconnect(); assert.equal(ctx.dev, null); assert.equal(e.el('cstat').textContent, 'Non connecté'); done();
+  disconnect(); assert.equal(ctx.dev, null); assert.equal(e.el('cstat').textContent, 'Connecter le tapis'); done();
 });
 test('déconnexion d\'un vrai tapis : demande au tapis, ou simple remise à zéro', async () => {
   const e = await setup(); const d = await online(e); disconnect(); assert.equal(d.gatt.connected, false);
   await wait(1000);
-  ctx.btDevice = device('x'); disconnect(); assert.equal(ctx.userDisc, false); assert.equal(e.el('cstat').textContent, 'Non connecté');
+  ctx.btDevice = device('x'); disconnect(); assert.equal(ctx.userDisc, false); assert.equal(e.el('cstat').textContent, 'Connecter le tapis');
   ctx.reconnecting = true; ctx.userDisc = false; disconnect(); assert.equal(ctx.userDisc, true); ctx.btDevice = null; disconnect(); done();
 });
 test('onLost : le protocole en cours est fermé', async () => {

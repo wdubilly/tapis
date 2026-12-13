@@ -10,7 +10,7 @@ import { logEl } from '../src/log.js';
 
 test('setConn : points de couleur et boutons', async () => {
   const e = await setup();
-  setConn('', 'Non connecté'); assert.equal(e.el('cdot').className, 'dot '); assert.equal(e.el('bdisc').disabled, true); assert.equal(e.el('bconn').disabled, false);
+  setConn('', 'Connecter le tapis'); assert.equal(e.el('cdot').className, 'dot '); assert.equal(e.el('bdisc').disabled, true); assert.equal(e.el('bconn').disabled, false);
   setConn('on', 'Tapis'); assert.equal(e.el('cstat').textContent, 'Tapis'); assert.equal(e.el('cstat').title, 'Voir le tapis'); assert.equal(e.el('bdisc').disabled, false); assert.equal(e.el('bconn').disabled, true); assert.equal(e.el('bsim').disabled, true);
   const f = await setup({bluetooth: false}); setConn('', 'x'); assert.equal(f.el('bconn').disabled, true); done();
 });
@@ -27,13 +27,13 @@ test('connexion à un tapis au protocole propriétaire, sans nom ni service d\'i
 });
 test('appareil inconnu : message, puis déconnexion volontaire', async () => {
   const e = await setup(); const d = withBt(e, device('Autre', named('0000aaaa-0000-1000-8000-00805f9b34fb', 0xaaaa, {}))); await connect();
-  assert.match(e.el('proto').innerHTML, /Aucun protocole connu/); assert.equal(ctx.dev, null); assert.equal(d.gatt.connected, false); assert.equal(e.el('cstat').textContent, 'Non connecté');
+  assert.match(e.el('proto').innerHTML, /Aucun protocole connu/); assert.equal(ctx.dev, null); assert.equal(d.gatt.connected, false); assert.equal(e.el('cstat').textContent, 'Connecter le tapis');
   assert.match(e.el('svcs').innerHTML, /0000aaaa/); done();
 });
 test('échec du choix ou de la connexion : journalisé, état « Non connecté »', async () => {
   const e = await setup(); await connect(); assert.match(logEl().textContent, /Échec : Aucun appareil/);
   const d = withBt(e, device('KT', ftmsSvc())); d.failConnect = true; await connect(); assert.match(logEl().textContent, /Échec : connexion refusée/);
-  assert.equal(e.el('cstat').textContent, 'Non connecté'); assert.equal(U.ftms.length, 36);
+  assert.equal(e.el('cstat').textContent, 'Connecter le tapis'); assert.equal(U.ftms.length, 36);
   // Une connexion refusée suggère que le tapis est occupé ailleurs ; annuler le choix de l'appareil ne dit rien.
   assert.match(e.el('proto').innerHTML, /Connexion refusée/);
   e.el('proto').innerHTML = ''; navigator.bluetooth.requestDevice = async () => { throw Object.assign(new Error('User cancelled'), {name: 'NotFoundError'}); };

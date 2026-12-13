@@ -25,7 +25,7 @@ export async function connect() {
     ctx.btDevice.addEventListener('gattserverdisconnected', onLost);
     setConn('', t('Connexion…'));
     await attach(true);
-  } catch (e) { log('Échec :', e.message); setConn('', t('Non connecté'));
+  } catch (e) { log('Échec :', e.message); setConn('', t('Connecter le tapis'));
     // Annuler le choix de l'appareil n'est pas un échec ; sinon, le tapis est souvent occupé ailleurs (un seul lien à la fois).
     if (e.name !== 'NotFoundError') { $('proto').innerHTML = ''; busyNote(t('Connexion refusée. Le tapis est peut-être déjà connecté à un autre téléphone ou à une autre appli : déconnecte-le là-bas, puis réessaie.')); } }
 }
@@ -60,7 +60,7 @@ export function onLost() {
   const wasRunning = run.on && !run.paused;
   if (wasRunning) { pauseRun(true); lostMsg(t('Connexion au tapis perdue. La séance est en pause. Reconnexion automatique en cours…'));
     V.say(t('Attention, connexion au tapis perdue. Je tente de me reconnecter.'), true); }
-  if (ctx.userDisc || !ctx.btDevice) { ctx.userDisc = false; setConn('', t('Non connecté')); return; }
+  if (ctx.userDisc || !ctx.btDevice) { ctx.userDisc = false; setConn('', t('Connecter le tapis')); return; }
   reconnect();
 }
 export const lostMsg = t => { $('lost').textContent = t; $('lost').hidden = !t; };
@@ -75,11 +75,11 @@ export async function reconnect() {
       try { await attach(false); log('Reconnecté'); if (run.on) { lostMsg('Tapis reconnecté. Appuie sur Reprendre quand tu es prêt.'); V.say('Tapis reconnecté. Appuie sur Reprendre quand tu es prêt.', true); } return; }
       catch (e) { log('Reconnexion, essai ' + (k + 1) + ' :', e.message); }
     }
-    setConn('', t('Non connecté'));
+    setConn('', t('Connecter le tapis'));
     if (run.on) lostMsg(t('Impossible de se reconnecter. Rallume le Bluetooth du tapis puis reconnecte-toi depuis l\'onglet Tapis : la séance reprendra où elle en était.'));
   } finally { ctx.reconnecting = false; ctx.userDisc = false; }
 }
 export async function startSim() { await SIM.init(); ctx.dev = SIM; setConn('sim', t('Simulateur'));
   $('proto').innerHTML = '<div class="note">' + t('Mode simulateur : aucune commande n\'est envoyée à un vrai tapis.') + '</div>'; }
-export function disconnect() { if (ctx.dev === SIM) { SIM.close(); ctx.dev = null; live.speed = live.incline = null; setConn('', t('Non connecté')); ui(); }
-  else { ctx.userDisc = true; if (ctx.btDevice?.gatt?.connected) ctx.btDevice.gatt.disconnect(); else if (!ctx.reconnecting) { ctx.userDisc = false; setConn('', t('Non connecté')); } } }
+export function disconnect() { if (ctx.dev === SIM) { SIM.close(); ctx.dev = null; live.speed = live.incline = null; setConn('', t('Connecter le tapis')); ui(); }
+  else { ctx.userDisc = true; if (ctx.btDevice?.gatt?.connected) ctx.btDevice.gatt.disconnect(); else if (!ctx.reconnecting) { ctx.userDisc = false; setConn('', t('Connecter le tapis')); } } }
