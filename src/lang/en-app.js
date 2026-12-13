@@ -25,7 +25,7 @@ export const EN_APP = {
   'Connexion refusée. Le tapis est peut-être déjà connecté à un autre téléphone ou à une autre appli : déconnecte-le là-bas, puis réessaie.': 'Connection refused. The treadmill may already be connected to another phone or app: disconnect it there, then try again.',
   'Le tapis est déjà piloté par un autre appareil ou une autre appli (appli du fabricant, Kinomap, Zwift…). Ferme-la pour que Treadtrek puisse régler la vitesse et la pente.': 'The treadmill is already controlled by another device or app (the maker\'s app, Kinomap, Zwift…). Close it so Treadtrek can set the speed and incline.',
   'En plein écran, toutes les mesures restent bien lisibles : distance, dénivelé, calories et pas en plus.': 'In full screen, every reading stays clearly visible, now with distance, climbing, calories and steps.',
-  'En haut de l\'écran, « Connecter le tapis » le connecte d\'un appui ; une fois connecté, la pastille affiche son nom et ouvre l\'onglet Tapis.': 'At the top of the screen, “Connect the treadmill” connects it with one tap; once connected, the badge shows its name and opens the Treadmill tab.',
+  'L\'onglet Tapis passe en haut de l\'écran : « Connecter le tapis » le connecte d\'un appui ; une fois connecté, la pastille affiche son nom et ouvre la page du tapis.': 'The Treadmill tab moves to the top of the screen: “Connect the treadmill” connects it with one tap; once connected, the badge shows its name and opens the treadmill page.',
   // accueil
   'Bonjour': 'Good morning', 'Bon après-midi': 'Good afternoon', 'Bonsoir': 'Good evening',
   'Une petite marche pour lancer la semaine ?': 'A short walk to start the week?',

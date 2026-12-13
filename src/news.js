@@ -15,7 +15,7 @@ export const NEWS = [
     'Pendant la promenade en ville, une petite carte montre la boucle, les rues autour, où tu en es et le nom de la rue. Le bouton ⚙ sous la carte règle l\'image, la lumière et la pluie sans quitter la séance.',
     'La musique part en Aléatoire par défaut (toutes les playlists mélangées), tant que tu n\'as pas choisi la tienne.',
     'En plein écran, toutes les mesures restent bien lisibles : distance, dénivelé, calories et pas en plus.',
-    'En haut de l\'écran, « Connecter le tapis » le connecte d\'un appui ; une fois connecté, la pastille affiche son nom et ouvre l\'onglet Tapis.',
+    'L\'onglet Tapis passe en haut de l\'écran : « Connecter le tapis » le connecte d\'un appui ; une fois connecté, la pastille affiche son nom et ouvre la page du tapis.',
     'Si le tapis est déjà connecté à un autre téléphone ou piloté par une autre appli, l\'onglet Tapis le dit.',
     'À la connexion, Treadtrek reprend les limites de vitesse et de pente de ton tapis quand elles sont plus étroites que les siennes (jamais l\'inverse sans ton accord).']],
   ['1.2.3', ['Les randonnées sur carte ont leur aperçu : tracé, dénivelé, distance, durée. Aussi celles que tu importes. Pour les exemples, « Choisir » lance la randonnée, « Voir la carte » ouvre sa fiche.']],
