@@ -2,7 +2,7 @@
 
 Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; chaque ligne est une piste, pas une décision.
 
-## Étape 1 : moteur importé (1.3.0)
+## Étape 1 : moteur importé (2.0.0)
 - Fluidité non mesurée sur téléphone : relever images par seconde, chauffe et batterie. C'est la priorité avant toute autre piste.
 - (fait) Le ruban jaune et noir du casque est retiré : on marche sur le trottoir (`sidewalk-route.js`), du côté de conduite de la région, la boucle retournée si elle venait surtout face aux voitures.
 - `walk.js` est le seul fichier hors couverture : un test de fumée en navigateur (capture comparée) le garderait honnête.

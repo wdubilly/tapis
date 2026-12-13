@@ -50,7 +50,7 @@ Overpass répond souvent « serveur plein » (502) : relancer la commande ; en c
 
 | Étape | État |
 |---|---|
-| 1. Moteur et villes dans la séance (version 1.3.0) | fait le 2026-12-13, branche `ville-3d` |
+| 1. Moteur et villes dans la séance (version 2.0.0) | fait le 2026-12-13, branche `ville-3d` |
 | 2. Commandes de fabrication dans `tools/ville/`, ce document | fait le 2026-12-13 |
 | gen-07 végétation régionale | fait le 2026-12-13 (palmiers par code, jardinières, buissons) ; essai sur téléphone à faire |
 | (carnet) | pistes d'amélioration par étape : `ameliorations.md` |

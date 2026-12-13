@@ -1,6 +1,6 @@
 # Accessibilité : audit RGAA du 13 décembre 2026
 
-Référentiel : RGAA 4.1 (critères WCAG 2.1 niveaux A et AA, plus WCAG 2.2 AA). Branche `ville-3d`, version 1.3.0.
+Référentiel : RGAA 4.1 (critères WCAG 2.1 niveaux A et AA, plus WCAG 2.2 AA). Branche `ville-3d`, version 2.0.0.
 Ce n'est pas un audit de conformité certifié : il combine un contrôle automatique complet et une relecture manuelle
 ciblée. Les points non vérifiés sont listés à la fin.
 
