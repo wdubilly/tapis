@@ -1,5 +1,5 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
-import { FALLBACK_HOUR, daylightAt, duskGlow, daylightNow, hourOfDay, sunElevation } from "../../../ville/js/render/daylight.js";
+import { DUSK_FOG_SHARE, FALLBACK_HOUR, daylightAt, duskGlow, daylightNow, hourOfDay, sunElevation } from "../../../ville/js/render/daylight.js";
 describe("lumière du jour", () => {
     it("APP-011: l'éclairage suit l'heure locale réelle de l'utilisateur", () => {
         const midi = daylightNow(() => new Date(2026, 10, 3, 12, 0));
@@ -10,6 +10,7 @@ describe("lumière du jour", () => {
         expect(midi.skyColor).toBeGreaterThan(nuit.skyColor);
         // Le brouillard prend la teinte de l'horizon, plus claire que le zénith le jour ; la lune est froide.
         expect(midi.fogColor).toBe(midi.horizonColor);
+        expect(DUSK_FOG_SHARE).toBeLessThan(0.5);
         expect(midi.horizonColor & 0xff).toBeGreaterThan(midi.zenithColor & 0xff);
         expect(nuit.sunColor & 0xff).toBeGreaterThan(nuit.sunColor >> 16);
     });
@@ -50,6 +51,8 @@ describe("lumière du jour", () => {
         const dusk = daylightAt(17.8);
         expect(red(dusk.horizonColor) - blue(dusk.horizonColor)).toBeGreaterThan(40);
         expect(red(daylightAt(12).horizonColor) - blue(daylightAt(12).horizonColor)).toBeLessThan(0);
+        // Le brouillard ne garde qu'une part de l'orangé : la ville n'est pas noyée dans la teinte du ciel.
+        expect(red(dusk.fogColor) - blue(dusk.fogColor)).toBeLessThan((red(dusk.horizonColor) - blue(dusk.horizonColor)) / 2);
     });
 });
 

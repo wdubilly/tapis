@@ -69,4 +69,4 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 ## Lumière
 - (fait) Ombres des passants et des voitures, vitres des façades détaillées allumées la nuit, horizon orangé au lever et au coucher, halos des lampadaires sur les trottoirs.
 - (fait) Ciel en dégradé (zénith, horizon voilé repris par le brouillard), rebond chaud du sol, clair de lune froid la nuit, fenêtres allumées la nuit, ombres de contact sous arbres et lampadaires.
-- Au crépuscule, le brouillard orangé teinte toute la ville : un brouillard plus léger à ces heures garderait les couleurs.
+- (fait) Crépuscule : la lumière monte vite dès que le soleil passe l'horizon (heure dorée claire) ; le brouillard ne garde qu'un quart de l'orangé du ciel.
