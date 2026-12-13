@@ -8,6 +8,7 @@ import { colored, furnitureParts, mergeParts } from "./furniture.js";
 import { buildPackTrees } from "./tree-instances.js";
 import { MAX_MODEL_TRIANGLES } from "./tree-pack.js";
 import { palmVariants } from "./palm.js";
+import { modelParts } from "./furniture-models.js";
 import { toonMaterial } from "./toon.js";
 import { DEFAULT_VEGETATION } from "./vegetation-region.js";
 /** Plafond des arbres dessinés : les plus proches du parcours d'abord. */
@@ -48,15 +49,18 @@ function simpleTrees(trees) {
     return mesh;
 }
 /**
- * Le pack de la région : celui chargé, complété des palmiers si la région en veut (gen-07) ; sans pack chargé, l'arbre simple tient
+ * Le pack de la région : celui chargé, complété des palmiers et des cyprès si la région en veut (gen-07) ; sans pack chargé, l'arbre simple tient
  * lieu de feuillu. Sans palmier voulu, le pack tel quel (ou rien : l'arbre simple en un seul maillage).
  */
 export function regionalPack(pack, essences) {
-    if (!essences.palmier)
+    const extra = [...(essences.palmier ? palmVariants() : []), ...(essences.cypres ? cypressVariants() : [])];
+    if (extra.length === 0)
         return pack;
     const base = pack ?? { variants: [{ name: "feuillu-simple", bark: treeModel(), leaves: null }], barkMaterial: toonMaterial({ vertexColors: true }) };
-    return { ...base, variants: [...base.variants, ...palmVariants()] };
+    return { ...base, variants: [...base.variants, ...extra] };
 }
+/** Les deux cyprès du pack Kenney Suburban (7 et 10 m), en une seule géométrie colorée chacun, comme les palmiers. */
+export const cypressVariants = () => ["cypres-1", "cypres-2"].map((name) => ({ name, essence: "cypres", bark: modelParts(name)[0], leaves: null }));
 /** Le cap de la rue à l'endroit du mobilier : celui du parcours au sommet le plus proche, pour que rien ne soit posé de travers. */
 export function routeYaw(at, route) {
     const points = route.points;

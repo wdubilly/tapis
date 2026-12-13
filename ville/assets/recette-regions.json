@@ -33,10 +33,11 @@
       "sons": {"value":{"cloche":0.5,"klaxon":1,"oiseau":5},"origin":"regle"},
       "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1,"trottoir":1.5,"voie-pietonne":4},"poids":{"berline":4,"utilitaire":1,"taxi":1,"deux-roues":4,"pieton":1,"flaneur":1}},"origin":"regle"},
       "reperes": { "value": { "eglise": "coupole" }, "origin": "regle" },
-      "eau": { "value": 7311224, "origin": "regle" },"facadeSet":{"value":"italie","origin":"regle"},"vegetation":{"value":{"essences":{"feuillu":5,"palmier":1},"jardinieres":1,"buissons":0.5},"origin":"regle"}},
+      "eau": { "value": 7311224, "origin": "regle" },"facadeSet":{"value":"italie","origin":"regle"},"vegetation":{"value":{"essences":{"feuillu":5,"palmier":1,"cypres":2},"jardinieres":1,"buissons":0.5},"origin":"regle"}},
     "caucase": {
       "sons": {"value":{"klaxon":2,"oiseau":4},"origin":"regle"},
-      "hauteur": {"value":12,"origin":"regle"},"facadeSet":{"value":"caucase","origin":"regle"}},
+      "hauteur": {"value":12,"origin":"regle"},"facadeSet":{"value":"caucase","origin":"regle"},
+      "vegetation": {"value":{"essences":{"feuillu":3,"cypres":1},"jardinieres":1,"buissons":0.5},"origin":"regle"}},
     "france-nord": {
       "hauteur": {"value":18,"origin":"regle"},
       "sons": {"value":{"cloche":0.4,"sonnette":1,"oiseau":6},"origin":"regle"},

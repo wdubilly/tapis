@@ -1,8 +1,8 @@
 // La végétation d'une région (gen-07, APP-003) : essences d'arbres pondérées, densité des jardinières et des buissons, lues de la
 // recette en données (`ville/assets/recette-regions.json`, champ `vegetation`) ; aucune essence n'est écrite par ville.
 // Repli, si ni le quartier, ni la région, ni « ailleurs » n'en disent rien : un feuillu seul, sans jardinière ni buisson.
-/** Les essences connues du moteur : les feuillus du pack (ou l'arbre simple), les palmiers produits par code (`palm.js`). */
-export const ESSENCES = ["feuillu", "palmier"];
+/** Les essences connues du moteur : les feuillus du pack (ou l'arbre simple), les palmiers produits par code (`palm.js`), les cyprès du pack Kenney. */
+export const ESSENCES = ["feuillu", "palmier", "cypres"];
 export const DEFAULT_VEGETATION = { essences: { feuillu: 1 }, jardinieres: 0, buissons: 0 };
 /** Densité relative (0 : aucune, 1 : densité de base, 4 au plus). */
 export const MAX_DENSITY = 4;

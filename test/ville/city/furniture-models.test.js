@@ -4,7 +4,7 @@ import { furnitureParts } from "../../../ville/js/city/furniture.js";
 import { signModel } from "../../../ville/js/city/souq-data.js";
 describe("mobilier tiré de modèles", () => {
     it("APP-009: banc, poubelle, lampadaire et panneau des packs, posés au sol, colorés par sommet, à facettes", () => {
-        expect(MODEL_KINDS).toEqual(["bench", "bin", "lamp", "sign", "sign-stop", "sign-warning", "signal", "fence", "planter", "hedge"]);
+        expect(MODEL_KINDS).toEqual(["bench", "bin", "lamp", "sign", "sign-stop", "sign-warning", "signal", "fence", "planter", "cypres-1", "cypres-2"]);
         for (const kind of MODEL_KINDS) {
             const [g] = modelParts(kind);
             g.computeBoundingBox();

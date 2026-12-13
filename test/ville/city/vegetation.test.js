@@ -3,7 +3,7 @@ import { createPath } from "../../../ville/js/route/path.js";
 import { MAX_AREAS, buildVegetation } from "../../../ville/js/city/vegetation.js";
 import { MAX_LINE_PIECES, partsAlong } from "../../../ville/js/city/along-lines.js";
 import { FENCE_STEP_M, HEDGE_DEPTH, HEDGE_STEP_M } from "../../../ville/js/city/planters.js";
-import { mergeParts } from "../../../ville/js/city/furniture.js";
+import { HEDGE_HEIGHT_M, mergeParts } from "../../../ville/js/city/furniture.js";
 const route = createPath([{ x: 0, z: 0 }, { x: 0, z: -100 }]);
 const square = (x, kind = "park") => ({
     kind,
@@ -28,14 +28,14 @@ describe("verdure au sol, haies et clôtures", () => {
         expect(count([{ kind: "grass", ring: square(0).ring.slice(0, 3) }])).toBe(0);
         expect(count([])).toBe(0);
     });
-    it("APP-003: une haie est une suite de buissons dans l'axe de sa ligne, qui la remplit sans déborder", () => {
+    it("APP-003: une haie taillée, basse, dans l'axe de sa ligne, qui la remplit sans déborder", () => {
         const hedge = partsAlong([line(4, 11)], "hedge", HEDGE_STEP_M, route, HEDGE_DEPTH);
         expect(hedge).toHaveLength(Math.round(11 / HEDGE_STEP_M));
         const b = box(hedge);
         // La ligne va vers le nord : la haie s'allonge en z, mince en x autour de x = 4.
         expect(b.max.z - b.min.z).toBeGreaterThan(10);
         expect(b.max.x - b.min.x).toBeLessThan(1.5);
-        expect(b.max.y).toBeCloseTo(1.2, 1);
+        expect(b.max.y).toBeCloseTo(HEDGE_HEIGHT_M, 1);
     });
     it("APP-003: une clôture en planches, section après section ; lignes nulles ou d'un point ignorées ; sections plafonnées", () => {
         const fence = partsAlong([line(6, 2 * FENCE_STEP_M), { points: [{ x: 1, z: 1 }] }, { points: [{ x: 3, z: 3 }, { x: 3, z: 3 }] }], "fence", FENCE_STEP_M, route);

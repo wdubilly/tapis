@@ -27,12 +27,12 @@ describe("végétation régionale (gen-07)", () => {
             { essences: { feuillu: 0 }, jardinieres: 1, buissons: 1 }, { essences: { feuillu: Infinity }, jardinieres: 1, buissons: 1 },
             { essences: { feuillu: 1 }, jardinieres: -1, buissons: 1 }, { essences: { feuillu: 1 }, jardinieres: 1, buissons: 5 }, { essences: { feuillu: 1 }, jardinieres: "1", buissons: 1 }])
             expect(readVegetation(bad)).toBeUndefined();
-        expect(ESSENCES).toEqual(["feuillu", "palmier"]);
+        expect(ESSENCES).toEqual(["feuillu", "palmier", "cypres"]);
     });
     it("APP-003: les essences viennent de la région du lieu, avec repli sur « ailleurs », puis sur le moteur ; aucune n'est écrite par ville", () => {
         expect(vegetationOf(DOHA).essences).toEqual({ palmier: 3, feuillu: 1 });
         expect(vegetationOf(PUNE).essences).toEqual({ feuillu: 4, palmier: 1 });
-        expect(vegetationOf(ROME).essences).toEqual({ feuillu: 5, palmier: 1 });
+        expect(vegetationOf(ROME).essences).toEqual({ feuillu: 5, palmier: 1, cypres: 2 });
         expect(vegetationOf(PARIS)).toEqual(RECIPE.regions.ailleurs.vegetation.value);
         const base = { palette: RECIPE.regions.ailleurs.palette, facadeSet: RECIPE.regions.ailleurs.facadeSet, figurants: RECIPE.regions.ailleurs.figurants };
         const bare = readRecipe({ regions: { ailleurs: base } });
@@ -92,4 +92,11 @@ describe("végétation régionale (gen-07)", () => {
         expect(kinds(buildPackTrees(street, pack, { palmier: 1, feuillu: 1 }))).toHaveLength(1);
         expect(GROVE_M).toBe(50);
     });
+    it("APP-003: les cyprès s'ajoutent au pack quand la région en veut, seuls ou avec les palmiers", async () => {
+        const pack = await testPack();
+        expect(regionalPack(pack, { feuillu: 1, cypres: 1 }).variants.map((v) => v.essence ?? "feuillu")).toEqual(["feuillu", "feuillu", "feuillu", "cypres", "cypres"]);
+        expect(regionalPack(pack, { palmier: 1, cypres: 1 }).variants.filter((v) => v.essence === "cypres")).toHaveLength(2);
+        expect(regionalPack(undefined, { cypres: 1 }).variants[0].name).toBe("feuillu-simple");
+    });
 });
+

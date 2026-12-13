@@ -81,8 +81,7 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - (fait) Feux tricolores relevés (`highway=traffic_signals`) et panneaux selon leur genre (stop, danger, sinon plaque de rue), ramenés de l'axe au bord de la chaussée, face aux voitures.
 - Les feux ne s'allument pas encore la nuit (ni rouge ni vert) ; les panneaux d'interdiction (ronds) n'ont pas de modèle.
 - (fait) Kenney Suburban : clôtures en planches le long des `barrier=fence` relevées (180 dans les sept villes), haies faites des buissons de sa jardinière, jardinière garnie.
-- Les buissons des haies sont gros et ronds : une haie taillée (bloc arrondi, plus bas) ferait plus jardin à la française.
-- Kenney Suburban a deux arbres élancés (cyprès) : une essence pour l'Italie et le Caucase.
+- (fait) Haie taillée (90 cm, arêtes arrondies) ; cyprès Kenney, nouvelle essence pour l'Italie et le Caucase.
 - Kenney City Kit (Roads) a aussi des cônes et barrières de chantier, une benne : à placer par règle.
 
 ## Figurants

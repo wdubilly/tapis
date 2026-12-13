@@ -4,7 +4,7 @@
 import { IcosahedronGeometry, Mesh } from "three";
 import { partsAlong } from "./along-lines.js";
 import { skin } from "./skin.js";
-import { colored, mergeParts } from "./furniture.js";
+import { HEDGE_LENGTH_M, colored, mergeParts } from "./furniture.js";
 import { hash32, seededRandom } from "./facade-seed.js";
 import { footprintOf, nearBuilding, onOtherRoad, roadSeed } from "./lamp-rule.js";
 import { closest } from "./near-route.js";
@@ -81,9 +81,9 @@ export function bushSpots(areas, route, density) {
 }
 /** Une jardinière (modèle de l'habillage : celle du pack Kenney Suburban, garnie de buissons), dans l'axe de la rue. */
 const planterParts = ({ x, z, yaw }) => skin().furniture("planter").map((g) => g.rotateY(yaw).translate(x, 0, z));
-/** Une section de haie (les buissons de la jardinière Kenney, amincis) tous les HEDGE_STEP_M ; une section de clôture tous les FENCE_STEP_M. */
-export const HEDGE_STEP_M = 2.2;
-export const HEDGE_DEPTH = 0.45;
+/** Une section de haie taillée (furniture.js) tous les HEDGE_STEP_M ; une section de clôture tous les FENCE_STEP_M. */
+export const HEDGE_STEP_M = HEDGE_LENGTH_M;
+export const HEDGE_DEPTH = 1;
 export const FENCE_STEP_M = 2.46;
 /** Un buisson : une boule aplatie, de taille tirée de sa position. */
 const bushPart = ({ x, z }) => colored(new IcosahedronGeometry(0.45 + (hash32(Math.round(x * 10) ^ Math.round(z * 10)) % 30) / 100, 0), 0x467f33).scale(1, 0.75, 1).translate(x, 0.3, z);

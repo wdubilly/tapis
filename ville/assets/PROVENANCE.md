@@ -142,7 +142,8 @@ sans texture, comme le reste du style stylisé). Recette : banc `Bench` et poube
 `TrashCanLid` (taille d'origine, centrés) ; lampadaire `light-curved.glb` (4,5 m, pied du mât à l'origine, tourné d'un demi-tour
 pour que le bras se tende vers +Z) ; panneaux `road-sign-street.glb`, `road-sign-stop.glb`, `road-sign-warning.glb` (2,4 m,
 pied à l'origine) ; feu `traffic-light.glb` (3,4 m, pied à l'origine) ; de Kenney City Kit (Suburban) 1.x : clôture `fence.glb` (1,4 m), jardinière
-`planter.glb` (0,8 m) et haie (`planter.glb`, faces vertes seulement : ses buissons, 1,2 m). Le fichier pèse 140 Ko environ.
+`planter.glb` (0,8 m) ; cyprès `tree-small.glb` (7 m) et `tree-large.glb` (10 m), pied à l'origine. Le fichier pèse 140 Ko environ.
+La haie taillée est produite par code (`furniture.js`, boîte aux arêtes arrondies) : rien à attribuer.
 
 | | Banc, poubelle | Lampadaire, panneaux, feu |
 |---|---|---|
