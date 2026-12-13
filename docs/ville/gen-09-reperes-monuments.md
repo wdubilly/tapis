@@ -1,6 +1,6 @@
 # Chantier : repères — monuments, lieux de culte, tours en treillis, bâtiments remarquables
 
-**Statut** : cadré le 2026-11-07.
+**Statut** : fait le 2026-12-13 dans Treadtrek (incréments 2, 3 et 4) ; reste l'essai sur téléphone [human].
 **Risque** : HIGH
 **Maturité** : à préciser
 **Intention** : `docs/intentions/recette-visuelle-promenade.md` (rang 5, « Repères » ; fiche d'ensemble `docs/ville/generateur.md`)
@@ -77,6 +77,14 @@ Intentions reprises : `docs/intentions/facades-textures-monuments.md`, `docs/int
 - 2026-11-07 : les repères entrent dans la recette (périmètre élargi à tous les composants graphiques), au rang 5.
 - 2026-11-07 : relevé et ajouté sont distingués par un champ d'origine dans les données.
 
+- 2026-12-13 (Treadtrek, agent, demandeur absent ; à revoir s'il le souhaite) :
+  - **formes produites par code**, aucun modèle glTF : rien à télécharger, aucune licence à suivre (comme les palmiers) ;
+  - **tours en treillis** : dessinées entièrement par règle (montants, ceintures, croisillons), jamais extrudées ;
+  - **noms** : gardés dans l'extrait pour les repères seuls (français, sinon anglais, sinon local), montrés sur une plaque au
+    sol à côté du chemin, 6 au plus, à moins de 60 m ;
+  - **hauteurs** : pas de plafond ; un repère sans hauteur relevée reçoit celle de sa sorte (minaret 25 m, église 14 m…) ;
+  - la région choisit la forme des églises (recette, champ `reperes` : coupole en Italie, clocher ailleurs).
+
 ## 5. Points à décider
 
 - [decision] Tours en treillis : géométrie produite par règle, modèle glTF ou exclusion de l'extraction
@@ -96,6 +104,12 @@ Intentions reprises : `docs/intentions/facades-textures-monuments.md`, `docs/int
 
 ## 7. Reprise
 
-- **Dernier état (2026-11-07)** : cadrage seul, aucun code.
-- **Travail non commité** : la fiche.
-- **Prochaine étape** : [human] trancher les points de la section 5, puis passer la maturité à « prêt ».
+- **Dernier état (2026-12-13)** : fait, branche `ville-3d`.
+  - Extraction : `tools/ville/osm-landmarks.ts` (balises → sorte de repère), `osm-feature.ts` ; un lieu de culte noté en point
+    marque le bâtiment qui le contient. Les **bâtiments en relation** sont lus aussi, cours comprises (Shaniwar Wada, musée
+    d'Art islamique, palais romains : absents jusque-là).
+  - Rendu : `ville/js/city/landmarks.js` (règle, 80 repères au plus, un maillage) et `landmark-shapes.js` (formes). Un repère
+    n'a ni vitrine ni auvent ; une sorte inconnue garde l'extrusion.
+  - Origine : tout est relevé, sauf le minaret ajouté à une mosquée qui n'en a aucun à moins de 70 m.
+  - Vérifié par captures : remparts et temples de Pune, obélisques et coupoles de Rome.
+- **Prochaine étape** : [human] juger les formes sur téléphone.

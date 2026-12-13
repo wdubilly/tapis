@@ -1,6 +1,6 @@
 # Chantier : eau et paysage — mer, quais, berges, parcs, horizon
 
-**Statut** : cadré le 2026-11-07.
+**Statut** : fait le 2026-12-13 dans Treadtrek (incréments 1, 2 et 4) ; reste l'essai sur téléphone [human].
 **Risque** : HIGH
 **Maturité** : à préciser
 **Intention** : `docs/intentions/recette-visuelle-promenade.md` (rang 5, « Eau et paysage » ; fiche d'ensemble `docs/ville/generateur.md`)
@@ -73,6 +73,12 @@ grassland`, `landuse` et `leisure` (surfaces vertes, `ville/js/city/vegetation.j
 - 2026-11-07 : **une seule réextraction OSM** pour tous les nouveaux champs, faite par le premier des chantiers
   `gen-03`, `gen-04`, `gen-06`, `gen-10` lancé.
 
+- 2026-12-13 (Treadtrek, agent, demandeur absent ; à revoir s'il le souhaite) :
+  - **eau** : nappe plate à la teinte de la région (recette, champ `eau`), clapot léger dessiné par le shader ;
+  - **au loin** : fondue dans le brouillard de la scène, sans horizon ajouté ;
+  - **bords** : jetées, quais et plages lus d'OpenStreetMap ; margelle ajoutée par règle à moins de 150 m du parcours ;
+  - les garde-fous du casque (`APP-001`, incrément 3) sont sans objet dans Treadtrek ; la margelle évite tout de même le chemin.
+
 ## 5. Points à décider
 
 - [decision] Forme de l'eau : plan plat teinté, ou bande de rive seulement ; quelle couleur par région.
@@ -89,6 +95,10 @@ grassland`, `landuse` et `leisure` (surfaces vertes, `ville/js/city/vegetation.j
 
 ## 7. Reprise
 
-- **Dernier état (2026-11-07)** : cadrage seul, aucun code.
-- **Travail non commité** : la fiche.
-- **Prochaine étape** : [human] trancher les points de la section 5, puis passer la maturité à « prêt ».
+- **Dernier état (2026-12-13)** : fait, branche `ville-3d`.
+  - Extraction : `tools/ville/osm-water.ts` et `osm-rings.ts` (mer reconstruite depuis le trait de côte, îles ôtées, découpe à
+    l'emprise ; rivières en relation). L'eau couverte ou intermittente est écartée.
+  - Rendu : `ville/js/city/water.js` (nappe, jetées, margelles) ; un petit bassin est surélevé, au-dessus du pavage de sa place.
+  - Poids des extraits : souk 277 Ko, Pune 693, FC Road 621, Corniche 1421, Rome 1981 (avant compression).
+  - Vérifié par captures : le golfe depuis la Corniche, bassins du souk.
+- **Prochaine étape** : [human] juger la Corniche sur téléphone.

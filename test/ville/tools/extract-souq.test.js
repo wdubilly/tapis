@@ -57,7 +57,7 @@ describe("extraction du souk depuis OpenStreetMap", () => {
         expect(query).toContain('way["barrier"="hedge"](25.284,51.529,25.29,51.538)');
         expect(query).toContain('way["leisure"~"^(park|garden|playground|pitch|common)$"](25.284');
         expect(query).toContain('way["landuse"~"');
-        expect(query).toContain('way["natural"~"^(wood|scrub|grassland)$"]');
+        expect(query).toContain('way["natural"~"^(wood|scrub|grassland|beach|sand)$"]');
     });
     it("APP-003: interroge bâtiments et voies dans le cadre du quartier", () => {
         const query = buildQuery();

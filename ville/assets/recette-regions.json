@@ -1,6 +1,8 @@
 {
   "regions": {
     "ailleurs": {
+      "reperes": { "value": { "eglise": "clocher" }, "origin": "regle" },
+      "eau": { "value": 5211808, "origin": "regle" },
       "vegetation": {"value":{"essences":{"feuillu":1},"jardinieres":0.5,"buissons":1},"origin":"regle"},
       "palette": {"value":{"ground":9079428,"road":4737096,"buildings":[13617340,12432548,14538440,11116690]},"origin":"regle"},
       "facadeSet": {"value":"base","origin":"regle"},
@@ -8,6 +10,7 @@
       "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1,"trottoir":1,"voie-pietonne":2},"poids":{"berline":4,"4x4":1,"taxi":1,"utilitaire":1,"deux-roues":1,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
     "golfe": {
+      "eau": { "value": 4170669, "origin": "regle" },
       "vegetation": {"value":{"essences":{"palmier":3,"feuillu":1},"jardinieres":1,"buissons":0.5},"origin":"regle"},
       "palette": {"value":{"ground":11047275,"road":6181958,"buildings":[14929829,13808780,13212267,15720640]},"origin":"regle"},
       "facadeSet": {"value":"golfe","origin":"regle"},
@@ -15,13 +18,16 @@
       "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1.2,"trottoir":1.5,"voie-pietonne":2.5},"poids":{"berline":4,"4x4":4,"taxi":2,"utilitaire":1,"deux-roues":1,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
     "inde": {
+      "eau": { "value": 7176028, "origin": "regle" },
       "vegetation": {"value":{"essences":{"feuillu":4,"palmier":1},"jardinieres":1.5,"buissons":1},"origin":"regle"},
       "palette": {"value":{"ground":10127992,"road":5196357,"buildings":[11883580,13138010,14262906,10503730]},"origin":"regle"},
       "facadeSet": {"value":"inde","origin":"regle"},
       "sols": {"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"},
       "figurants": {"value":{"conduite":"gauche","densites":{"chaussee":2,"trottoir":2,"voie-pietonne":3},"poids":{"berline":2,"taxi":1,"utilitaire":1,"deux-roues":6,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
-    "italie": {"facadeSet":{"value":"italie","origin":"regle"},"vegetation":{"value":{"essences":{"feuillu":5,"palmier":1},"jardinieres":1,"buissons":0.5},"origin":"regle"}},
+    "italie": {
+      "reperes": { "value": { "eglise": "coupole" }, "origin": "regle" },
+      "eau": { "value": 7311224, "origin": "regle" },"facadeSet":{"value":"italie","origin":"regle"},"vegetation":{"value":{"essences":{"feuillu":5,"palmier":1},"jardinieres":1,"buissons":0.5},"origin":"regle"}},
     "caucase": {"facadeSet":{"value":"caucase","origin":"regle"}},
     "france-nord": {"facadeSet":{"value":"france-nord","origin":"regle"}}
   },

@@ -39,6 +39,12 @@ Relancer (depuis `app/`, l'archive étant hors du dépôt) :
 
 Produits par code (`ville/js/city/palm.js`, `ville/js/city/planters.js`), sans modèle tiers ni texture : rien à attribuer.
 
+# Repères et eau
+
+Coupoles, minarets, clochers, flèches, créneaux, treillis, obélisques, fontaines, nappes d'eau et margelles sont produits par
+code (`ville/js/city/landmark-shapes.js`, `water.js`) : aucun fichier embarqué, aucune licence. Leur place, leur sorte et leur
+nom viennent d'OpenStreetMap (© contributeurs, ODbL) ; seul le minaret d'une mosquée qui n'en a pas de relevé est ajouté.
+
 # Provenance des matériaux locaux du souk (`materials/`)
 
 Les textures de `materials/doha-souq-waqif.json` viennent d'ambientCG, sous licence **CC0 1.0** (domaine public :

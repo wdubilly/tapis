@@ -5,7 +5,7 @@ export const NO_GRAIN = -1;
 /** Côté d'un pavé, en mètres. */
 export const COBBLE_M = 0.3;
 const VERTEX_DECL = "attribute float surfaceKind;\nvarying float vSurfaceKind;\nvarying vec2 vGround;\n#include <common>";
-const VERTEX_SET = "#include <begin_vertex>\nvSurfaceKind = surfaceKind;\nvGround = (modelMatrix * vec4(transformed, 1.0)).xz;";
+const VERTEX_SET = "#include <begin_vertex>\nvSurfaceKind = surfaceKind;\nvGround = transformed.xz;";
 const FRAGMENT_DECL = "varying float vSurfaceKind;\nvarying vec2 vGround;\n#include <common>";
 /** Le détail s'efface avec la distance (fwidth) : pas de moiré, et le profil « performance » le coupe tout à fait. */
 const grain = (detail) => `#include <color_fragment>

@@ -21,7 +21,10 @@ export function loadSouq(extract, loop, palette) {
         ...(f.properties.building ? { kind: f.properties.building } : {}),
         ...(f.properties.levels ? { levels: f.properties.levels } : {}),
         ...(f.properties.usage ? { usage: f.properties.usage } : {}),
+        ...(f.properties.landmark ? { landmark: f.properties.landmark } : {}),
+        ...(f.properties.name ? { name: f.properties.name } : {}),
         footprint: f.geometry.coordinates[0].map(local),
+        ...(f.geometry.coordinates.length > 1 ? { holes: f.geometry.coordinates.slice(1).map((r) => r.map(local)) } : {}),
         heightM: f.properties.heightM,
         ...tints(f.properties),
         ...(f.properties.roofShape === "gabled" ? { roofShape: "gabled" } : {}),
@@ -48,5 +51,14 @@ export function loadSouq(extract, loop, palette) {
     const props = extract.features
         .filter((f) => ["tree", "lamp", "bench", "bin", "sign"].includes(f.properties.kind))
         .map((f) => ({ kind: f.properties.kind, source: "osm", at: local(f.geometry.coordinates) }));
-    return { origin, route: createPath(loop.geometry.coordinates.map(local)), buildings, roads, props, areas, hedges, palette };
+    const landmarks = extract.features
+        .filter((f) => f.properties.kind === "landmark")
+        .map(({ properties: p, geometry }) => ({ kind: p.landmark, heightM: p.heightM, radiusM: p.radiusM, at: local(geometry.coordinates), ...(p.name ? { name: p.name } : {}) }));
+    const water = extract.features
+        .filter((f) => f.properties.kind === "water")
+        .map((f) => ({ kind: f.properties.water, rings: f.geometry.coordinates.map((r) => r.map(local)) }));
+    const piers = extract.features
+        .filter((f) => f.properties.kind === "pier")
+        .map(({ geometry: g }) => ({ closed: g.type === "Polygon", points: (g.type === "Polygon" ? g.coordinates[0] : g.coordinates).map(local) }));
+    return { origin, route: createPath(loop.geometry.coordinates.map(local)), buildings, roads, props, areas, hedges, landmarks, water, piers, palette };
 }

@@ -54,7 +54,9 @@ ville apparaît dans l'appli quand elle est ajoutée à `VILLES` de `src/villes.
 | gen-07 végétation régionale | fait le 2026-12-13 (palmiers par code, jardinières, buissons) ; essai sur téléphone à faire |
 | (carnet) | pistes d'amélioration par étape : `ameliorations.md` |
 | gen-08 Pune Vieille ville avec le même moteur | fait le 2026-12-13 (matériaux par la commande, index en données, test sans code par ville) ; essai sur téléphone à faire |
-| gen-09 à gen-13 (repères, eau, vie, catalogue, ambiance) | cadrés le 2026-11-07, aucun code |
+| gen-09 repères (temples, mosquées, églises, tours, forts, fontaines) | fait le 2026-12-13 (formes par code, bâtiments en relation lus) ; essai sur téléphone à faire |
+| gen-10 eau (mer, rivières, bassins, jetées, plages) | fait le 2026-12-13 ; essai sur téléphone à faire |
+| gen-11 à gen-13 (vie, catalogue, ambiance) | cadrés le 2026-11-07, aucun code |
 
 Les fiches gardent leur forme d'origine (besoin, critères, décisions, incréments, reprise) ; la section « Reprise » de
 chacune dit le dernier état. Les jugements « au casque » deviennent des essais sur téléphone, par l'utilisateur.

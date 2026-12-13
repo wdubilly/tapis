@@ -11,6 +11,7 @@ const AREA_COLOURS = {
     park: new Color(0x5fa34a),
     garden: new Color(0x8cc063),
     wood: new Color(0x3f7f3a),
+    beach: new Color(0xe6d3a3),
 };
 const HEDGE_COLOUR = new Color(0x2f6b2f);
 const HEDGE_TOP_COLOUR = new Color(0x3f8a3a);

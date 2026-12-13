@@ -1,6 +1,7 @@
 import { regionOf } from "./facade-family.js";
 import data from "../../assets/recette-regions.json" with { type: "json" };
 import { DEFAULT_VEGETATION, readVegetation } from "./vegetation-region.js";
+import { DEFAULT_REPERES, DEFAULT_WATER, readReperes, readWater } from "./region-style.js";
 const isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 const isColour = (v) => Number.isInteger(v) && v >= 0 && v <= 0xffffff;
 function readElement(raw, where, readValue) {
@@ -45,6 +46,10 @@ function readEntry(raw, where) {
         entry.sols = readElement(raw.sols, `${where}.sols`, readSols);
     if (raw.vegetation !== undefined)
         entry.vegetation = readElement(raw.vegetation, `${where}.vegetation`, readVegetation);
+    if (raw.reperes !== undefined)
+        entry.reperes = readElement(raw.reperes, `${where}.reperes`, readReperes);
+    if (raw.eau !== undefined)
+        entry.eau = readElement(raw.eau, `${where}.eau`, readWater);
     return entry;
 }
 /** Lit et valide une recette : refuse un champ mal formé, une origine inconnue ou une région « ailleurs » incomplète. */
@@ -73,8 +78,8 @@ export function recipeFor(file, region, district) {
     const own = file.regions[hood?.region ?? region];
     const pick = (key) => (hood?.[key] ?? own?.[key] ?? file.regions.ailleurs[key]);
     const sols = hood?.sols ?? own?.sols ?? file.regions.ailleurs.sols;
-    const vegetation = hood?.vegetation ?? own?.vegetation ?? file.regions.ailleurs.vegetation ?? { value: DEFAULT_VEGETATION, origin: "regle" };
-    return { palette: pick("palette"), facadeSet: pick("facadeSet"), figurants: pick("figurants"), ...(sols ? { sols } : {}), vegetation };
+    const orElse = (key, value) => pick(key) ?? { value, origin: "regle" };
+    return { palette: pick("palette"), facadeSet: pick("facadeSet"), figurants: pick("figurants"), ...(sols ? { sols } : {}), vegetation: orElse("vegetation", DEFAULT_VEGETATION), reperes: orElse("reperes", DEFAULT_REPERES), eau: orElse("eau", DEFAULT_WATER) };
 }
 /** Le quartier dont l'emprise contient l'origine (le premier du fichier), s'il y en a un : aucun nom de quartier n'est dans le code. */
 export function districtAt(file, origin) {
@@ -124,6 +129,11 @@ export const RECIPE = loadRecipe(data);
 export const paletteOf = (origin) => recipeFor(RECIPE, regionOf(origin), districtAt(RECIPE, origin)).palette.value;
 /** La végétation du lieu (essences, jardinières, buissons, gen-07) : quartier, région, « ailleurs », sinon le repli du moteur. */
 export const vegetationOf = (origin) => recipeFor(RECIPE, regionOf(origin), districtAt(RECIPE, origin)).vegetation.value;
+/** La forme des repères et la teinte de l'eau du lieu (gen-09, gen-10), au même repli. */
+export function styleOf(origin) {
+    const { reperes, eau } = recipeFor(RECIPE, regionOf(origin), districtAt(RECIPE, origin));
+    return { reperes: reperes.value, eau: eau.value };
+}
 /** La région d'un lieu et, s'il tombe dans l'emprise d'un quartier de la recette, ce quartier : façades et matériaux en lisent la surcharge. */
 export function placeOf(origin) {
     const district = districtAt(RECIPE, origin);

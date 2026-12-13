@@ -59,11 +59,31 @@ function plate(doc, label) {
     mesh.position.set(label.at.x, PLATE_LIFT_M, label.at.z);
     return mesh;
 }
-export function buildStreetLabels(doc, roads, route) {
+/** Les repères nommés (gen-09) : au plus MAX_LANDMARK_NAMES plaques, au bord du parcours, du côté du repère, les plus proches d'abord. */
+export const MAX_LANDMARK_NAMES = 6;
+const SIGN_OFFSET_M = 4.5;
+export function pickLandmarkLabels(signs, route) {
+    const seen = new Set();
+    return signs.map(({ name, at }) => {
+        const near = route.points.map((p, j) => ({ j, d: Math.hypot(p.x - at.x, p.z - at.z) })).reduce((a, b) => (b.d < a.d ? b : a));
+        const p = route.points[near.j];
+        const walk = directionAt(route.points, near.j);
+        const length = Math.hypot(walk.x, walk.z) || 1;
+        // La droite du marcheur : le texte se lit en marchant, la plaque est à côté du chemin, jamais dessus.
+        const right = { x: -walk.z / length, z: walk.x / length };
+        const side = (at.x - p.x) * right.x + (at.z - p.z) * right.z < 0 ? -SIGN_OFFSET_M : SIGN_OFFSET_M;
+        return { text: name, d: near.d, at: { x: p.x + right.x * side, z: p.z + right.z * side }, direction: right };
+    })
+        .filter((l) => l.d <= MAX_NAME_DISTANCE_M)
+        .sort((a, b) => a.d - b.d)
+        .filter((l) => !seen.has(l.text) && seen.add(l.text))
+        .slice(0, MAX_LANDMARK_NAMES);
+}
+export function buildStreetLabels(doc, roads, route, signs = []) {
     const group = new Group();
     group.name = "noms-de-rues";
     // `add()` sans argument est une erreur pour three.js : on ajoute plaque par plaque (aucune plaque sur un réseau vide).
-    for (const label of pickStreetLabels(roads, route))
+    for (const label of [...pickStreetLabels(roads, route), ...pickLandmarkLabels(signs, route)])
         group.add(plate(doc, label));
     return group;
 }

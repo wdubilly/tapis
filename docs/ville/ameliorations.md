@@ -20,7 +20,15 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - Les trois textures CC0 sont les mêmes partout : des textures propres à chaque région (latérite, brique, marbre) distingueraient mieux les villes.
 - Le test « sans code par ville » écarte quelques mots génériques à la main : une liste tirée du catalogue serait plus sûre.
 
-## gen-09 : repères (début du relevé, 2026-12-13)
-- Les extraits gardent déjà la balise `building` : mosquées (souk 4, Corniche 3), temples (Pune 3+1), églises (Rome 78, basiliques 3), tours (Corniche 4).
-  Une règle de forme (coupole, minaret, clocher, treillis) peut donc partir des données actuelles, sans réextraction.
-- `amenity=place_of_worship` et `name` ne sont pas extraits : il faudra une réextraction (une seule pour gen-09 et gen-10).
+## gen-09 : repères
+- Formes génériques : le Panthéon, le musée d'Art islamique ou le Fanar (minaret en spirale) ne se reconnaissent qu'à leur place.
+  Des modèles glTF CC0 pour 5 à 10 monuments choisis changeraient tout ; le champ `landmark` suffit pour les brancher.
+- Sans hauteur relevée, une maison de Rome fait 7 m (vraies : 15 à 18 m). Une hauteur par défaut **par région** rendrait les rues plus justes.
+- `building:part` (volumes détaillés d'OpenStreetMap) n'est pas lu : c'est ce qui donnerait les vraies silhouettes.
+- Les plaques de noms sont couchées au sol, héritées du casque ; debout, ou en légende dans l'appli, elles se liraient mieux.
+
+## gen-10 : eau et paysage
+- Les ruisseaux et canaux notés en simple ligne (`waterway`) ne sont pas dessinés.
+- La mer s'arrête au bord de l'extrait ; le brouillard le cache, sauf depuis un bord très proche.
+- Une place piétonne est dessinée comme une rue large, en dents de scie : lire `area=yes` donnerait de vraies places (Navone).
+- Une ligne de gratte-ciel lointains (West Bay) manque à l'horizon de la Corniche : emprise plus large, bâtiments hauts seulement.

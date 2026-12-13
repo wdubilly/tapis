@@ -20,6 +20,7 @@ export async function startWalk(box, itinerary) {
     const [souq, trees] = await Promise.all([loadCity(itinerary), preloadTrees(loadBundledTreePack)]);
     const live = createLiveCity(doc, souq, { ...(trees.pack && { trees: trees.pack }), materials: await localMaterialsFor(itinerary, textureLoader(doc)) });
     const { scene, camera, city } = live;
+    live.label.mesh.visible = false; // la mention © OpenStreetMap est déjà écrite dans le cadre (views/run.html), pas sur le chemin
     const ambience = startAmbience({ scene, target: "ecran", fog: true, soundPct: 0, now: () => new Date(), window: win });
     live.apply({ ...DEFAULT_PREFERENCES, traffic: true }, ambience.daylight.night);
     const renderer = new WebGLRenderer({ antialias: true });

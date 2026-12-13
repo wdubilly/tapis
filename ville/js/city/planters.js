@@ -59,11 +59,11 @@ export function planterSpots(roads, buildings, props, route, density) {
     }
     return kept;
 }
-/** Les buissons : quelques-uns par jardin, parc ou pelouse (pas dans les bois), tirés dans la surface, au plus MAX_BUSHES. */
+/** Les buissons : quelques-uns par jardin, parc ou pelouse (ni dans les bois, ni sur les plages), tirés dans la surface, au plus MAX_BUSHES. */
 export function bushSpots(areas, route, density) {
     const per = Math.round(BUSHES_PER_AREA * density);
     const spots = [];
-    for (const area of closest(areas.filter((a) => a.kind !== "wood" && a.ring.length >= 4), route, per === 0 ? 0 : MAX_BUSHES, (a) => a.ring[0])) {
+    for (const area of closest(areas.filter((a) => a.kind !== "wood" && a.kind !== "beach" && a.ring.length >= 4), route, per === 0 ? 0 : MAX_BUSHES, (a) => a.ring[0])) {
         const ring = footprintOf({ footprint: area.ring.slice(0, -1) });
         const [x0, z0, x1, z1] = ring.box;
         const random = seededRandom(hash32(Math.imul(Math.round(area.ring[0].x * 10), 73856093) ^ Math.round(area.ring[0].z * 10)));

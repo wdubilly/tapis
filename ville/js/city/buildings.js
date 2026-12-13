@@ -1,6 +1,6 @@
 // Les bâtiments OpenStreetMap, extrudés puis fusionnés en un seul maillage, chacun dans l'un des tons de la palette : peu d'appels de dessin,
 // pour tenir 72 images par seconde sur le Quest 3.
-import { BufferGeometry, Color, ExtrudeGeometry, Float32BufferAttribute, Shape, Vector2 } from "three";
+import { BufferGeometry, Color, ExtrudeGeometry, Float32BufferAttribute, Path, Shape, ShapeUtils, Vector2 } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { addFacades } from "./facades.js";
 import { closest } from "./near-route.js";
@@ -19,7 +19,11 @@ const isRoof = (normalY) => normalY > 0.5;
 function extrude(building, tone, noWindows) {
     // ExtrudeGeometry pousse le contour (x, y) le long de +Z ; la rotation couche cet axe sur +Y.
     // Le contour est donc posé en (x, -z), pour que le monde garde son z vers le sud.
-    const shape = new Shape(building.footprint.map((p) => new Vector2(p.x, -p.z)));
+    const outer = building.footprint.map((p) => new Vector2(p.x, -p.z));
+    // ExtrudeGeometry n'oriente les murs des cours que si le contour tourne dans le sens direct.
+    const shape = new Shape(building.holes && ShapeUtils.isClockWise(outer) ? outer.reverse() : outer);
+    // Les cours d'un bâtiment en relation OpenStreetMap (un fort, un palais) restent à ciel ouvert.
+    shape.holes = (building.holes ?? []).map((ring) => new Path(ring.map((p) => new Vector2(p.x, -p.z))));
     const geometry = new ExtrudeGeometry(shape, { depth: building.heightM, bevelEnabled: false });
     geometry.rotateX(-Math.PI / 2);
     // Couleur par sommet (teinte, toit à part, ombrage vers le pied) : tous les bâtiments restent dans un seul maillage.
@@ -40,7 +44,9 @@ function extrude(building, tone, noWindows) {
     return { geometry, wall, roof };
 }
 /** Un contour d'au moins trois sommets distincts (le dernier répète le premier) a un volume. */
-const hasVolume = (building) => building.footprint.length >= 4 && building.heightM > 0;
+const hasVolume = (building) => building.footprint.length >= 4 && building.heightM > 0 && !DRAWN_APART.has(building.landmark);
+/** Une tour en treillis ou un obélisque n'est jamais un bloc plein : `landmarks.js` les dessine entièrement (gen-09). */
+const DRAWN_APART = new Set(["treillis", "obelisque"]);
 /**
  * Tous les bâtiments en un seul maillage : murs et toits plats extrudés, puis, pour les plus proches du parcours, les toits à
  * deux pans (`roof:shape`), les auvents (budgets de roofs.ts) et les façades procédurales (APP-008, budgets de facades.ts).
@@ -50,11 +56,11 @@ export function buildBuildingsGeometry(buildings, tones, route, facades = { deta
     const colors = tones.map((hex) => new Color(hex));
     const solid = buildings.filter(hasVolume);
     const gabled = new Set(closest(solid.filter((b) => b.roofShape === "gabled"), route, MAX_GABLED_ROOFS, (b) => b.footprint[0]));
-    const awned = new Set(closest(solid, route, MAX_AWNINGS, (b) => b.footprint[0]));
+    const awned = new Set(closest(solid.filter((b) => b.landmark === undefined), route, MAX_AWNINGS, (b) => b.footprint[0]));
     const extra = newSoup();
     const detailed = addFacades(extra, solid, { ...facades, route, footLight: FOOT_LIGHT });
     const parts = solid.map((b) => {
-        const { geometry, wall, roof } = extrude(b, colors[toneIndex(b, colors.length)], detailed.has(b));
+        const { geometry, wall, roof } = extrude(b, colors[toneIndex(b, colors.length)], detailed.has(b) || b.landmark !== undefined);
         if (gabled.has(b))
             addGabledRoof(extra, b, roof, wall);
         if (awned.has(b))
