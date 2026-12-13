@@ -6,9 +6,9 @@ import { APP, verdict, version } from '../tools/check-version.mjs';
 test('version : lue dans config.js (3 chiffres)', () => {
   assert.deepEqual(version("export const APP_V = '1.1.12';"), [1, 1, 12]); assert.equal(version('rien'), null);
 });
-test('fichiers de l\'appli : code, écrans, styles, service worker ; pas la présentation, la doc ni les tests', () => {
-  for (const f of ['src/nav.js', 'views/reg.html', 'css/app.css', 'app.html', 'sw.js', 'fonts/inter.woff2']) assert.ok(APP.test(f), f);
-  for (const f of ['index.html', 'en/index.html', 'css/site.css', 'README.md', 'AGENTS.md', 'test/nav.test.js', 'tools/build.mjs', 'netlify.toml']) assert.ok(!APP.test(f), f);
+test('fichiers de l\'appli : code, écrans, styles, service worker, randonnées d\'exemple, ville 3D ; pas la présentation, la doc, les outils ni les tests', () => {
+  for (const f of ['src/nav.js', 'views/reg.html', 'css/app.css', 'app.html', 'sw.js', 'fonts/inter.woff2', 'gpx/vidauban-thoronet.gpx', 'ville/js/city/souq.js', 'ville/data/souq-waqif.json']) assert.ok(APP.test(f), f);
+  for (const f of ['index.html', 'en/index.html', 'css/site.css', 'README.md', 'AGENTS.md', 'test/nav.test.js', 'tools/build.mjs', 'tools/ville/osm-tags.ts', 'test/ville/city/souq.test.js', 'netlify.toml']) assert.ok(!APP.test(f), f);
 });
 test('verdict : appli modifiée → numéro plus grand exigé ; sinon rien à dire', () => {
   assert.equal(verdict(['README.md', 'index.html'], [1, 1, 12], [1, 1, 12]), '');   // présentation ou doc seules

@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 // fichiers qui changent l'appli (pas la présentation, la doc ni les tests)
-export const APP = /^(src\/|views\/|css\/(?!site\.css)|app\.html$|sw\.js$|manifest\.webmanifest$|fonts\/|music\/)/;
+export const APP = /^(src\/|views\/|css\/(?!site\.css)|app\.html$|sw\.js$|manifest\.webmanifest$|fonts\/|music\/|gpx\/|ville\/)/;
 export const version = text => text.match(/APP_V = '(\d+)\.(\d+)\.(\d+)'/)?.slice(1).map(Number) ?? null;
 const newer = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
 // verdict : '' si tout va bien, sinon le message d'erreur

@@ -1,0 +1,136 @@
+import { regionOf } from "./facade-family.js";
+import data from "../../assets/recette-regions.json" with { type: "json" };
+const isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+const isColour = (v) => Number.isInteger(v) && v >= 0 && v <= 0xffffff;
+function readElement(raw, where, readValue) {
+    if (!isObject(raw))
+        throw new Error(`${where} : élément attendu`);
+    if (raw.origin !== "releve" && raw.origin !== "regle")
+        throw new Error(`${where} : origine absente ou inconnue`);
+    const value = readValue(raw.value);
+    if (value === undefined)
+        throw new Error(`${where} : valeur invalide`);
+    const source = typeof raw.source === "string" && raw.source !== "" ? raw.source : undefined;
+    if (raw.origin === "releve" && source === undefined)
+        throw new Error(`${where} : un élément relevé nomme sa source`);
+    return source === undefined ? { value, origin: raw.origin } : { value, origin: raw.origin, source };
+}
+const readPalette = (v) => isObject(v) && isColour(v.ground) && isColour(v.road) && Array.isArray(v.buildings) && v.buildings.length > 0 && v.buildings.every(isColour)
+    ? { ground: v.ground, road: v.road, buildings: v.buildings }
+    : undefined;
+const readSetting = (v) => (isObject(v) && (v.conduite === "droite" || v.conduite === "gauche") ? v : undefined);
+const SURFACES = new Set(["asphalt", "pave", "terre"]);
+const readSols = (v) => isObject(v) && Object.values(v).length > 0 && Object.values(v).every((s) => typeof s === "string" && SURFACES.has(s)) ? v : undefined;
+const readName = (v) => (typeof v === "string" && v !== "" ? v : undefined);
+function readBounds(raw, where) {
+    if (!isObject(raw) || ![raw.south, raw.west, raw.north, raw.east].every((n) => typeof n === "number" && Number.isFinite(n)))
+        throw new Error(`${where} : emprise invalide`);
+    const b = raw;
+    if (b.south > b.north || b.west > b.east)
+        throw new Error(`${where} : emprise invalide`);
+    return { south: b.south, west: b.west, north: b.north, east: b.east };
+}
+function readEntry(raw, where) {
+    if (!isObject(raw))
+        throw new Error(`${where} : entrée attendue`);
+    const entry = {};
+    if (raw.palette !== undefined)
+        entry.palette = readElement(raw.palette, `${where}.palette`, readPalette);
+    if (raw.facadeSet !== undefined)
+        entry.facadeSet = readElement(raw.facadeSet, `${where}.facadeSet`, readName);
+    if (raw.figurants !== undefined)
+        entry.figurants = readElement(raw.figurants, `${where}.figurants`, readSetting);
+    if (raw.sols !== undefined)
+        entry.sols = readElement(raw.sols, `${where}.sols`, readSols);
+    return entry;
+}
+/** Lit et valide une recette : refuse un champ mal formé, une origine inconnue ou une région « ailleurs » incomplète. */
+export function readRecipe(raw) {
+    if (!isObject(raw) || !isObject(raw.regions))
+        throw new Error("recette : regions attendu");
+    const regions = {};
+    for (const [name, entry] of Object.entries(raw.regions))
+        regions[name] = readEntry(entry, `regions.${name}`);
+    const fallback = regions.ailleurs;
+    if (!fallback?.palette || !fallback.facadeSet || !fallback.figurants)
+        throw new Error("recette : « ailleurs » doit porter tous les champs");
+    const districts = {};
+    for (const [name, entry] of Object.entries(isObject(raw.districts) ? raw.districts : {})) {
+        const region = isObject(entry) ? entry.region : undefined;
+        if (region !== undefined && typeof region !== "string")
+            throw new Error(`districts.${name} : région invalide`);
+        const bounds = isObject(entry) && entry.bounds !== undefined ? readBounds(entry.bounds, `districts.${name}.bounds`) : undefined;
+        districts[name] = { ...readEntry(entry, `districts.${name}`), ...(region === undefined ? {} : { region }), ...(bounds === undefined ? {} : { bounds }) };
+    }
+    return { regions: regions, districts };
+}
+/** La recette d'un lieu : chaque champ vient du quartier s'il le porte, sinon de sa région, sinon d'« ailleurs » (sans erreur). */
+export function recipeFor(file, region, district) {
+    const hood = district === undefined ? undefined : file.districts[district];
+    const own = file.regions[hood?.region ?? region];
+    const pick = (key) => (hood?.[key] ?? own?.[key] ?? file.regions.ailleurs[key]);
+    const sols = hood?.sols ?? own?.sols ?? file.regions.ailleurs.sols;
+    return { palette: pick("palette"), facadeSet: pick("facadeSet"), figurants: pick("figurants"), ...(sols ? { sols } : {}) };
+}
+/** Le quartier dont l'emprise contient l'origine (le premier du fichier), s'il y en a un : aucun nom de quartier n'est dans le code. */
+export function districtAt(file, origin) {
+    const [lon, lat] = origin;
+    return Object.entries(file.districts).find(([, d]) => d.bounds && lat >= d.bounds.south && lat <= d.bounds.north && lon >= d.bounds.west && lon <= d.bounds.east)?.[0];
+}
+const works = (read) => {
+    try {
+        read();
+        return true;
+    }
+    catch {
+        return false;
+    }
+};
+/**
+ * Lecture tolérante de la recette embarquée : un champ, une emprise ou une entrée de région ou de quartier illisible est écarté et
+ * la ville retombe sur le niveau au-dessus, jusqu'à « ailleurs » (APP-012) ; « ailleurs » reste exigé, son absence fait échouer.
+ */
+export function loadRecipe(raw) {
+    if (!isObject(raw) || !isObject(raw.regions))
+        return readRecipe(raw);
+    const clean = (entries, where) => {
+        const out = {};
+        for (const [name, entry] of Object.entries(isObject(entries) ? entries : {})) {
+            if (name === "ailleurs" && where === "regions") {
+                out[name] = entry;
+                continue;
+            }
+            if (!isObject(entry))
+                continue;
+            const kept = {};
+            for (const [key, value] of Object.entries(entry)) {
+                const ok = key === "region" ? typeof value === "string" : key === "bounds" ? works(() => readBounds(value, key)) : works(() => readEntry({ [key]: value }, key));
+                if (ok)
+                    kept[key] = value;
+            }
+            out[name] = kept;
+        }
+        return out;
+    };
+    return readRecipe({ regions: clean(raw.regions, "regions"), districts: clean(raw.districts, "districts") });
+}
+/** La recette des régions, lue une fois de `app/assets/recette-regions.json`, avec écart des éléments illisibles (`loadRecipe`). */
+export const RECIPE = loadRecipe(data);
+/** La palette du sol, des voies et des bâtiments du quartier de l'origine, sinon de sa région, lue de la recette ; « ailleurs » en repli. */
+export const paletteOf = (origin) => recipeFor(RECIPE, regionOf(origin), districtAt(RECIPE, origin)).palette.value;
+/** La région d'un lieu et, s'il tombe dans l'emprise d'un quartier de la recette, ce quartier : façades et matériaux en lisent la surcharge. */
+export function placeOf(origin) {
+    const district = districtAt(RECIPE, origin);
+    return district === undefined ? { region: regionOf(origin) } : { region: regionOf(origin), district };
+}
+/** La clé du réglage des figurants d'un lieu : son quartier s'il en a un, sinon sa région (la table ci-dessous porte les deux). */
+export const figurantsKeyOf = (origin) => districtAt(RECIPE, origin) ?? regionOf(origin);
+/** La table des figurants lue de la recette, une entrée par région et par quartier, repli de champ comme pour les palettes. */
+export function figurantsTable(file) {
+    const table = {};
+    for (const name of Object.keys(file.regions))
+        table[name] = recipeFor(file, name).figurants.value;
+    for (const [name, d] of Object.entries(file.districts))
+        table[name] = recipeFor(file, d.region ?? "ailleurs", name).figurants.value;
+    return table;
+}

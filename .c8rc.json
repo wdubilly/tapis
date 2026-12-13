@@ -2,11 +2,13 @@
   "all": true,
   "src": [
     "src",
-    "sw.js"
+    "sw.js",
+    "ville/js"
   ],
   "include": [
     "src/**/*.js",
-    "sw.js"
+    "sw.js",
+    "ville/js/**/*.js"
   ],
   "exclude": [
     "test/**",
