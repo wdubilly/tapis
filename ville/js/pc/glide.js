@@ -1,0 +1,39 @@
+// Une marche continue : la séance donne la distance une fois par seconde, l'écran se dessine trente à soixante fois. Entre deux
+// mesures, la ville avance à la vitesse mesurée ; aux angles, le regard tourne peu à peu au lieu de pivoter d'un bloc.
+import { headingAt } from "../route/path.js";
+/** Au-delà, ce n'est plus un pas mais un saut (reprise d'une séance) : la ville s'y place aussitôt. */
+export const JUMP_M = 15;
+/** Sans nouvelle mesure depuis ce temps, le marcheur est arrêté. */
+export const STALE_S = 2.5;
+/** Temps de rattrapage d'un écart de distance, et de rotation vers le nouveau cap, en secondes. */
+const CATCH_UP_S = 1.2;
+const TURN_S = 0.6;
+const ease = (dt, seconds) => 1 - Math.exp(-dt / seconds);
+const angleOf = ({ x, z }) => Math.atan2(x, -z);
+/** `target(d, t)` : une mesure ; `at(t)` : la distance et le cap (radians) à dessiner, t en secondes. */
+export function createGlide(route) {
+    let last = { d: 0, t: -Infinity }, speed = 0, shown = 0, angle = angleOf(headingAt(route, 0)), drawn;
+    return {
+        target: (d, t) => {
+            const dt = t - last.t;
+            speed = dt > 0 && dt < STALE_S ? Math.max(0, d - last.d) / dt : 0;
+            if (Math.abs(d - shown) > JUMP_M) {
+                shown = d;
+                angle = angleOf(headingAt(route, d));
+            }
+            last = { d, t };
+        },
+        at: (t) => {
+            const dt = Math.min(0.25, t - (drawn ?? t));
+            drawn = t;
+            const age = t - last.t;
+            const moving = age < STALE_S ? speed : 0;
+            const expected = last.d + moving * Math.min(age, STALE_S);
+            shown += moving * dt + (expected - shown - moving * dt) * ease(dt, CATCH_UP_S);
+            const wanted = angleOf(headingAt(route, shown));
+            const gap = Math.atan2(Math.sin(wanted - angle), Math.cos(wanted - angle));
+            angle += gap * ease(dt, TURN_S);
+            return { distanceM: shown, angle };
+        },
+    };
+}

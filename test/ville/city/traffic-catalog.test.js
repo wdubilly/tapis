@@ -18,7 +18,6 @@ const edited = (...edits) => {
 describe("catalogue des figurants", () => {
     it("APP-014: le catalogue embarqué se lit : types, lieux et régions, golfe réglé, inde à gauche, ailleurs par défaut", () => {
         const catalogue = readCatalogue(bundled);
-        expect(catalogue.itineraires).toEqual(["doha-souq-waqif"]);
         expect(Object.values(catalogue.types).map((t) => t.lieu)).toEqual(expect.arrayContaining(["chaussee", "trottoir", "voie-pietonne"]));
         expect(regionSetting(catalogue, "golfe").conduite).toBe("droite");
         expect(regionSetting(catalogue, "inde").conduite).toBe("gauche");
@@ -34,7 +33,7 @@ describe("catalogue des figurants", () => {
         const refused = (reason, ...edits) => {
             expect(() => readCatalogue(edited(...edits))).toThrow(reason);
         };
-        expect(() => readCatalogue(null)).toThrow("itinéraires illisibles");
+        expect(() => readCatalogue(null)).toThrow("classes de voie illisibles");
         refused("classes de voie illisibles", [["lieux"]]);
         refused("type taxi : aucun modèle", [["types", "taxi", "modeles"], []]);
         refused("type taxi : aucun modèle", [["types", "taxi"], 3]);

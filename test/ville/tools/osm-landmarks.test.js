@@ -13,7 +13,7 @@ describe("repères lus d'OpenStreetMap (gen-09)", () => {
             [{ man_made: "tower", "tower:type": "defensive" }, "tour-fort"], [{ man_made: "tower", "tower:construction": "lattice" }, "treillis"],
             [{ man_made: "mast", "tower:type": "communication" }, "treillis"], [{ man_made: "communications_tower" }, "treillis"], [{ man_made: "mast", "tower:type": "lighting" }, undefined],
             [{ man_made: "tower", building: "church" }, "eglise"], [{ man_made: "obelisk" }, "obelisque"], [{ memorial: "obelisk" }, "obelisque"], [{ amenity: "fountain" }, "fontaine"],
-            [{ building: "yes", historic: "fort" }, "fort"], [{ building: "yes", historic: "castle" }, "fort"], [{ historic: "fort" }, undefined],
+            [{ building: "yes", historic: "fort" }, "fort"], [{ building: "yes", historic: "castle" }, "fort"], [{ historic: "fort" }, undefined], [{ building: "castle" }, "fort"], [{ building: "castle", castle_type: "palace" }, undefined], [{ building: "yes", historic: "castle", tourism: "museum" }, undefined],
             [{ building: "yes" }, undefined], [{ amenity: "place_of_worship" }, undefined], [{ building: "tower" }, undefined],
         ];
         for (const [tags, kind] of cases)

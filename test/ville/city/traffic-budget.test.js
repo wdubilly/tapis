@@ -1,5 +1,5 @@
 import { Window } from "happy-dom";
-import { InstancedMesh, Mesh } from "three";
+import { InstancedMesh, Mesh, PerspectiveCamera } from "three";
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { settingsOf, sceneOptionsOf } from "../../../ville/js/render/profiles.js";
 import { withCanvasContext } from "../doubles/canvas-double.js";
@@ -35,6 +35,10 @@ describe("budgets de rendu de la ville vivante", () => {
         const without = measure(createSouqScene(page(), cityFor("doha-souq-waqif"), { ...options, traffic: false }).osm);
         const scene = createSouqScene(page(), cityFor("doha-souq-waqif"), { ...options, traffic: true });
         await scene.trafficReady;
+        // la foule se compose autour du marcheur avant chaque image
+        const camera = new PerspectiveCamera();
+        for (const mesh of scene.osm.getObjectByName("figurants").children)
+            mesh.onBeforeRender({}, {}, camera);
         const withTraffic = measure(scene.osm);
         const added = { calls: withTraffic.calls - without.calls, triangles: withTraffic.triangles - without.triangles };
         expect(added.calls).toBeGreaterThan(0);

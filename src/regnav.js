@@ -7,14 +7,16 @@ import { leaveSub, toUrl } from './router.js';
 import { set } from './store.js';
 import { inSpd, sU } from './units.js';
 
-export const PAGES = ['profil', 'coach', 'tapis', 'langue', 'apparence', 'donnees', 'apropos'];
+export const PAGES = ['profil', 'coach', 'tapis', 'ville', 'langue', 'apparence', 'donnees', 'apropos'];
 const UIN = {energique:'Énergique', nature:'Nature'};
+const QUA = {performance:'Image légère', qualite:'Belle image'};
 const num = n => n.toLocaleString(L.loc);
 const SUM = {
   profil: () => [set.name, set.age > 0 && t('{n} ans', {n: set.age}), set.weight > 0 && t('{n} kg', {n: set.weight}),
     !(set.age > 0 && set.sex && set.height > 0) && t('à compléter')].filter(Boolean).join(' · '),
   coach: () => t(set.voice ? 'Coach vocal activé' : 'Coach vocal coupé') + ' · ' + (set.cd > 0 ? t('départ dans {n} s', {n: set.cd}) : t('départ immédiat')),
   tapis: () => t('{a} à {b} {u} · pente {i} % max', {a: num(inSpd(set.smin)), b: num(inSpd(set.smax)), u: sU(), i: set.imax}),
+  ville: () => [t(QUA[set.cityQ] || 'Image équilibrée'), set.cityW === 'pluie' && t('pluie'), t(set.cityS > 0 ? 'avec les sons' : 'sans les sons')].filter(Boolean).join(' · '),
   langue: () => (L.lang === 'en' ? 'English' : 'Français') + ' · ' + sU(),
   apparence: () => t(UIN[set.ui] || 'Sombre'),
   donnees: () => set.lastBackup ? t('Dernier export :') + ' ' + new Date(set.lastBackup).toLocaleDateString(L.loc) : t('Jamais exporté'),

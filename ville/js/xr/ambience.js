@@ -4,6 +4,7 @@ import { Color, DirectionalLight, Fog, HemisphereLight } from "three";
 import { STREET_LIGHTS_NAME } from "../city/street-lights.js";
 import { daylightNow } from "../render/daylight.js";
 import { fogFor, fogSummary } from "../render/fog.js";
+import { RAIN_RANGE_M, overcastOf } from "../render/weather.js";
 import { soundGain, startAmbienceSound } from "./ambience-sound.js";
 /** Règle les lumières déjà posées dans la scène sur la lumière du moment, et allume les lanternes la nuit. */
 function applyLights(scene, daylight) {
@@ -27,21 +28,21 @@ function applyLights(scene, daylight) {
 }
 /** Applique l'ambiance à la scène et démarre le son choisi ; `stop` coupe le son. */
 export function startAmbience(options) {
-    const daylight = daylightNow(options.now);
+    const daylight = options.overcast ? overcastOf(daylightNow(options.now)) : daylightNow(options.now);
     const lanterns = applyLights(options.scene, daylight);
     // Au casque, aucun ciel n'est posé : le fond est le passthrough, donc le réel (APP-001).
     options.scene.background = options.target === "ecran" ? new Color(daylight.skyColor) : null;
-    let sound = startAmbienceSound(options.window, options.soundPct);
+    let sound = startAmbienceSound(options.window, options.soundPct, options.sounds);
     let volume = options.soundPct;
     const ambience = {
         daylight, fog: null, lanterns, summary: "",
         stop: () => { sound.stop(); },
         update: (enabled, soundPct) => {
-            ambience.fog = enabled ? fogFor(options.target, daylight.fogColor) : null;
+            ambience.fog = enabled ? fogFor(options.target, daylight.fogColor, options.overcast ? RAIN_RANGE_M : undefined) : null;
             options.scene.fog = ambience.fog ? new Fog(ambience.fog.color, ambience.fog.near, ambience.fog.far) : null;
             if (volume !== soundPct) {
                 sound.stop();
-                sound = startAmbienceSound(options.window, soundPct);
+                sound = startAmbienceSound(options.window, soundPct, options.sounds);
                 volume = soundPct;
             }
             ambience.summary = `${fogSummary(ambience.fog)} · sons ${String(Math.round(soundGain(soundPct) * 100))} %`;

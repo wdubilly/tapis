@@ -11,6 +11,10 @@ export interface CityDescription {
   itinerary: string;
   /** Le titre de la carte d'accueil (par défaut le nom) et la ligne qui situe la balade sous ce titre. */
   label: string;
+  /** Le titre en anglais (par défaut le même). */
+  labelEn: string;
+  /** La longueur de la boucle (km), écrite par la commande. */
+  lengthKm?: number;
   place: string;
   name: string;
   bbox: { south: number; west: number; north: number; east: number };

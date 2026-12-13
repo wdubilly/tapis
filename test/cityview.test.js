@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done, flush } from './helpers/setup.js';
 import { Ct } from '../src/cityview.js';
+import { bindCity } from '../src/bind-city.js';
 import { Vd } from '../src/video.js';
 import { live } from '../src/live.js';
 import { run } from '../src/runstate.js';
@@ -13,7 +14,7 @@ import { ui } from '../src/display.js';
 const realOpen = Ct.open;
 const opened = [];
 const walker = city => { const w = {city, at: [], stopped: 0, walk: d => w.at.push(d), stop: () => { w.stopped++; }}; opened.push(w); return w; };
-const engine = {startWalk: async (box, city) => walker(city)};
+const engine = {startWalk: async (box, city, opts) => Object.assign(walker(city), {opts})};
 const prog = (o = {}) => ({id: 'v1', name: 'Souk', theme: 'ville', city: 'doha-souq-waqif', steps: [{d: 300, s: 3.5, i: 0, say: ''}, {d: 600, s: 4.5, i: 0, say: ''}], ...o});
 const init = async () => { const e = await setup(); opened.length = 0; Object.assign(Ct, {p: null, walk: null, open: async () => engine}); return e; };
 
@@ -39,6 +40,13 @@ test('moteur 3D introuvable (hors ligne, WebGL absent) : retour à l\'illustrati
   assert.equal(Ct.p, null); assert.equal(e.el('citybox').hidden, true); assert.equal(e.el('vwrap').hidden, true); assert.equal(e.el('scnWrap').hidden, false);
   e.el('vwrap').hidden = false; e.el('mapbox').hidden = false; Ct.fail(); assert.equal(e.el('vwrap').hidden, false);
   Ct.load(prog()); Ct.load(null); await flush(); await flush(); assert.equal(e.el('vwrap').hidden, false); done();   // échec d'une ville déjà quittée : ignoré
+});
+test('réglages de la ville : transmis au moteur ; changés pendant la séance, la ville est refaite', async () => {
+  const e = await init(); bindCity(); assert.equal(e.el('cvq').value, 'equilibre'); assert.equal(e.el('cvs').value, '0');
+  e.el('cvw').onchange({target: {value: 'pluie'}}); assert.equal(opened.length, 0);   // aucune ville ouverte : rien à refaire
+  Ct.load(prog()); await flush(); await flush(); assert.deepEqual(opened[0].opts, {quality: 'equilibre', light: 'reel', rain: true, sound: 0});
+  e.el('cvs').onchange({target: {value: '40'}}); await flush(); await flush(); assert.equal(opened[0].stopped, 1); assert.equal(opened[1].opts.sound, 40);
+  assert.match(e.storage.getItem('tapis.settings.v1'), /"cityS":40/); Ct.load(null); done();
 });
 test('affichage de la séance : la ville suit la distance du tapis (FTMS) ou celle calculée', async () => {
   const e = await init(); ctx.progs = [prog()]; e.el('psel').value = 'v1'; Ct.load(prog()); await flush(); await flush();

@@ -18,9 +18,9 @@ export function fogFar(nearM, rangeM, cap) {
 export function fogFactorAt(distanceM, fog) {
     return Math.min(1, Math.max(0, (distanceM - fog.near) / (fog.far - fog.near)));
 }
-/** Le brouillard d'une cible : au casque, son voile ne peut pas dépasser le plafond, quelle que soit la distance. */
-export function fogFor(target, color) {
-    return { color, near: FOG_START_M, far: fogFar(FOG_START_M, VIEW_RANGE_M, FOG_MAX[target]) };
+/** Le brouillard d'une cible : au casque, son voile ne peut pas dépasser le plafond, quelle que soit la distance ; `rangeM` plus court : la pluie. */
+export function fogFor(target, color, rangeM = VIEW_RANGE_M) {
+    return { color, near: FOG_START_M, far: fogFar(FOG_START_M, rangeM, FOG_MAX[target]) };
 }
 /** Le voile le plus fort que la cible puisse appliquer, en pour cent : lu sur la page par l'e2e. */
 export function fogSummary(fog) {

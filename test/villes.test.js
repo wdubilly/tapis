@@ -4,6 +4,7 @@ import { setup, done, flush } from './helpers/setup.js';
 import { mkProg } from './helpers/prog.js';
 import { bindEditor } from '../src/bind-editor.js';
 import { renderList } from '../src/editor.js';
+import { L } from '../src/i18n.js';
 import { run } from '../src/runstate.js';
 import { ctx } from '../src/store.js';
 import { VILLES, villeProg } from '../src/villes.js';
@@ -15,9 +16,9 @@ const btn = city => ({target: {closest: s => s === 'button[data-city]' && city ?
 test('villes en 3D sous « Mes parcours » : une carte par ville du moteur (ville/data/villes.json), avec la longueur de sa boucle', async () => {
   const e = await init(); renderList(); const h = e.el('pvils').innerHTML;
   assert.equal(h.match(/class="card pitem"/g).length, VILLES().length);
-  assert.match(h, /<b>Doha, souk Waqif<\/b><span>Ville en 3D · boucle de 1,5 km<\/span>/); assert.match(h, /data-city="rome">Choisir/);
-  const known = new Set(Object.values((await import('../ville/data/villes.json', {with: {type: 'json'}})).default).map(v => v.itinerary));
-  for (const [id] of VILLES()) assert.ok(known.has(id), id);
+  assert.match(h, /<b>Doha, souk Waqif<\/b><span>Ville en 3D · boucle de \d,\d km<\/span>/); assert.match(h, /data-city="rome">Choisir/);
+  for (const [id, n, km] of VILLES()) { assert.ok(id && n && km > .5, id); }
+  L.lang = 'en'; assert.ok(VILLES().some(v => v[1] === 'Doha, Souq Waqif')); L.lang = 'fr';
   done();
 });
 test('choisir une ville : son parcours plat (créé une seule fois, supprimable) est choisi pour la séance', async () => {

@@ -1,0 +1,33 @@
+// La foule suit le marcheur (gen-11, APP-014) : la ville prévoit des figurants tout le long du parcours, mais seuls les plus proches
+// sont dessinés, dans le plafond du profil. Une rue est vivante où qu'on soit, sans coûter plus cher qu'une seule rue.
+import { poseAt } from "./traffic-motion.js";
+/** Au-delà, un figurant est trop petit pour compter ; il apparaît en grandissant sur FADE_IN_M. */
+export const CROWD_RADIUS_M = 130;
+const FADE_IN_M = 12;
+/** Un figurant prévu par tranche de parcours : le plafond du profil vaut pour ce que l'on voit, pas pour toute la boucle. */
+export const poolCaps = (caps, lengthM) => {
+    const times = Math.max(1, Math.ceil(lengthM / (2 * CROWD_RADIUS_M)));
+    return { vehicles: caps.vehicles * times, pedestrians: caps.pedestrians * times };
+};
+/** Deux maillages d'une même image demandent la foule à quelques millisecondes près : elle n'est calculée qu'une fois. */
+const SAME_FRAME_S = 0.004;
+/** `at(t, user)` : par modèle, les figurants à dessiner et leur pose. */
+export function createCrowd(agents, caps) {
+    let last;
+    return {
+        at: (t, user) => {
+            if (last && Math.abs(t - last.t) < SAME_FRAME_S && last.x === user.x && last.z === user.z)
+                return last.byModel;
+            const near = agents
+                .map((agent) => { const pose = poseAt(agent, t, user); return { agent, pose, d: Math.hypot(pose.x - user.x, pose.z - user.z) }; })
+                .filter(({ pose, d }) => pose.grow > 0 && d < CROWD_RADIUS_M)
+                .sort((a, b) => a.d - b.d);
+            const onRoad = ({ agent }) => agent.lieu === "chaussee";
+            const byModel = new Map();
+            for (const one of [...near.filter(onRoad).slice(0, caps.vehicles), ...near.filter((n) => !onRoad(n)).slice(0, caps.pedestrians)])
+                byModel.set(one.agent.model, [...(byModel.get(one.agent.model) ?? []), { ...one, grow: one.pose.grow * Math.min(1, (CROWD_RADIUS_M - one.d) / FADE_IN_M) }]);
+            last = { t, x: user.x, z: user.z, byModel };
+            return byModel;
+        },
+    };
+}

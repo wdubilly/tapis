@@ -7,7 +7,8 @@ export const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(
 export const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 export const DEFAULTS = {name:'', ui:'sombre', cd:3, smin:1, smax:12, imax:15, beep:true, voice:true, voiceName:'', rate:1, weight:70, load:0, sex:'', age:'', height:'',
-  kcalM:'marche', diag:false, zone:'', hrmax:'', zlo:'', zhi:'', goalKm:'', goalDp:'', mtempo:false};
+  kcalM:'marche', diag:false, zone:'', hrmax:'', zlo:'', zhi:'', goalKm:'', goalDp:'', mtempo:false,
+  cityQ:'equilibre', cityL:'reel', cityW:'sec', cityS:0};   // ville en 3D : image, lumière, temps, volume des sons (0 à 100)
 export const set = {};
 // état partagé entre les modules (les objets ne sont jamais remplacés, seulement leurs champs)
 export const ctx = {progs:[], hist:[], plan:null, media:[], dev:null, btDevice:null, userDisc:false, reconnecting:false,

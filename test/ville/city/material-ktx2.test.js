@@ -41,7 +41,7 @@ describe("textures KTX2 des matériaux locaux", () => {
         expect(textures("data:image/jpeg;base64,AAAA").image.ownerDocument).toBe(doc);
         expect(make).not.toHaveBeenCalled();
         textures(`${KTX2}AAAA`);
-        textures(`${KTX2}BBBB`);
+        textureLoader(doc, make)(`${KTX2}BBBB`); // une autre ville : le même chargeur
         expect(make).toHaveBeenCalledExactlyOnceWith(doc);
         expect(parse).toHaveBeenCalledTimes(2);
     });

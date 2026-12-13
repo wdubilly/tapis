@@ -1,5 +1,6 @@
 // Les sons d'ambiance (APP-011) : coupés par défaut, jamais joués sans un choix de l'utilisateur, et d'un volume
 // plafonné pour ne jamais couvrir les bruits du réel (tapis, pièce, personne qui appelle) — risque de chute.
+import { BEAT_S, VOICES, dueVoices } from "./ambience-voices.js";
 /** Gain maximal du murmure de ville, même à 100 % : il reste derrière les bruits du réel. */
 export const MAX_SOUND_GAIN = 0.2;
 /** Longueur du murmure bouclé, en secondes. */
@@ -24,8 +25,8 @@ function murmur(context) {
     }
     return buffer;
 }
-/** Démarre le son d'ambiance ; volume nul ou navigateur sans audio : aucun contexte n'est même ouvert. */
-export function startAmbienceSound(win, volumePct) {
+/** Démarre le son d'ambiance, murmure et sons du lieu (`sounds`, par minute) ; volume nul ou navigateur sans audio : aucun contexte n'est même ouvert. */
+export function startAmbienceSound(win, volumePct, sounds = {}, random = Math.random) {
     const gain = soundGain(volumePct);
     if (gain <= 0 || !win?.AudioContext)
         return SILENT;
@@ -38,8 +39,14 @@ export function startAmbienceSound(win, volumePct) {
     source.loop = true;
     source.connect(volume);
     source.start();
+    const beat = win.setInterval(() => { for (const name of dueVoices(sounds, random)) VOICES[name](context, volume, random); }, BEAT_S * 1000);
+    // Un navigateur ne laisse sonner qu'après un geste : le premier toucher de la page réveille le son.
+    const wake = () => { void context.resume(); };
+    win.addEventListener("pointerdown", wake);
     return {
         stop: () => {
+            win.clearInterval(beat);
+            win.removeEventListener("pointerdown", wake);
             source.stop();
             void context.close();
         },

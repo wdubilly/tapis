@@ -1,6 +1,6 @@
 # Chantier : effets d'ambiance — météo, reflets, grosses ombres
 
-**Statut** : cadré le 2026-11-07.
+**Statut** : fait le 2026-12-13 dans Treadtrek (incréments 2 et 4) ; restent les mesures et l'essai sur téléphone [human].
 **Risque** : HIGH
 **Maturité** : à préciser
 **Intention** : `docs/intentions/recette-visuelle-promenade.md` (rang 7, dernier ; fiche d'ensemble `docs/ville/generateur.md`)
@@ -73,6 +73,13 @@ n'ont jamais été jugées au casque (`docs/intentions/essai-casque-eclairage-am
 - 2026-11-07 : en cas de conflit, la sécurité l'emporte ; l'effet est réduit ou désactivable.
 - 2026-11-03 : voile plafonné à 0,15, aucun ciel posé (`APP-011`).
 
+- 2026-12-13 (Treadtrek, agent, demandeur absent ; à revoir s'il le souhaite) :
+  - **effets** : pluie (gouttes, ciel couvert, sol mouillé aux flaques couleur de ciel) et ombres portées du soleil ;
+  - **choix** : dans l'appli, Réglages › Ville en 3D (image, lumière, temps, sons) ; par défaut temps sec et heure du téléphone ;
+  - **profils** : ombres en « Belle » image seulement ; gouttes réduites et sol sec en image « Légère » ;
+  - **reflets** : simulés par la couleur du ciel, sans second rendu de la scène ;
+  - les garde-fous du casque (`APP-001`, incrément 3) sont sans objet dans Treadtrek.
+
 ## 5. Points à décider
 
 - [decision] Quels effets d'abord, et lesquels abandonner si le budget mesuré ne tient pas.
@@ -91,6 +98,8 @@ n'ont jamais été jugées au casque (`docs/intentions/essai-casque-eclairage-am
 
 ## 7. Reprise
 
-- **Dernier état (2026-11-07)** : cadrage seul, aucun code.
-- **Travail non commité** : la fiche.
-- **Prochaine étape** : [human] trancher la section 5 ; ce chantier vient après gen-09 à gen-12.
+- **Dernier état (2026-12-13)** : fait, branche `ville-3d`.
+  - Code : `ville/js/render/weather.js` (pluie), `shadows.js` (ombres, soleil accroché à la ville), `daylight.js` (`clockFor`).
+  - Un seul profil graphique est construit (au lieu de trois) : chargement de Rome de 4,9 s à 2 s sur le PC de développement.
+  - Aucune mesure sur un vrai téléphone : ni images par seconde, ni chauffe, ni batterie.
+- **Prochaine étape** : [human] mesurer sur téléphone les trois qualités d'image, avec et sans pluie.

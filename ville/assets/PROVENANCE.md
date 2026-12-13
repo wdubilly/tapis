@@ -79,9 +79,14 @@ défaut, de la palette de la région (`APP-008`) : la bibliothèque porte, pour 
 tracé, auteur, licence, lien). Les photos ne sont jamais embarquées ; l'inventaire `<itinéraire>-photos.json` n'en garde que
 les liens, auteurs et licences. Panoramax publie ses photos sous licence ouverte indiquée par photo ; Mapillary sous CC BY-SA 4.0.
 
-Bibliothèques embarquées (liste dans `materials/index.json`, tenue par la commande) : souk Waqif (couleurs provisoires),
-Rome (couleurs relevées sur photos), Pune Vieille ville (2026-12-13, Treadtrek : aucune photo Panoramax à moins de 30 m du
-tracé, Mapillary non interrogé faute de jeton ; couleurs provisoires de la région « inde »).
+Bibliothèques embarquées (liste dans `materials/index.json`, tenue par la commande), régénérées le 2026-12-13 : couleurs relevées
+sur photos pour Rome, Paris et FC Road (photos citées dans `<itinéraire>-photos.json`) ; provisoires, tirées de la région, pour
+le souk, la Corniche, la Vieille ville de Pune et Erevan (aucune photo exploitable à moins de 1 km).
+
+# Rickshaw, sons, pluie
+
+Le rickshaw (`ville/js/city/traffic-shapes.js`), les sons de rue (`ville/js/xr/ambience-voices.js`) et la pluie
+(`ville/js/render/weather.js`) sont produits par code : aucun fichier embarqué, aucune licence.
 
 # Provenance des figurants : véhicules et piétons (`figurants.json`)
 

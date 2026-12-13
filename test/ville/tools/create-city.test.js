@@ -127,14 +127,16 @@ describe("commande unique de création d'une ville (hors casque)", () => {
         expect(lines).toContain("- #aabbcc (50 %) — origine non dite");
         expect(lines).toContain("retenues à moins de 100 m du tracé");
     });
-    it("APP-003: rejoue une ville du catalogue sans le réécrire, et décrit une nouvelle ville dans le catalogue", async () => {
+    it("APP-003: rejoue une ville du catalogue sans toucher aux autres, longueur de boucle à jour, et décrit une nouvelle ville dans le catalogue", async () => {
         const disk = memory({ "data/villes.json": CATALOG });
         await main(["souq"], deps(disk, network()));
-        expect(disk.files["data/villes.json"]).toBe(CATALOG);
+        const [before, after] = [JSON.parse(CATALOG), JSON.parse(disk.files["data/villes.json"])];
+        expect(Number.isFinite(after.souq.lengthKm)).toBe(true);
+        expect({ ...after, souq: { ...after.souq, lengthKm: before.souq.lengthKm } }).toEqual(before);
         expect(Object.keys(disk.files)).toContain("data/souq-waqif-boucle.json");
         const fresh = memory({ "data/villes.json": CATALOG });
         await main(["essai", "--nom", "Essai", "--emprise", "49.99,9.99,50.01,10.01", "--depart", "50,10", "--arrivee", "50,10.002"], deps(fresh, network()));
-        expect(JSON.parse(fresh.files["data/villes.json"])).toMatchObject({ essai: { itinerary: "essai", file: "data/essai.json" }, souq: { itinerary: "doha-souq-waqif" } });
+        expect(JSON.parse(fresh.files["data/villes.json"])).toMatchObject({ essai: { itinerary: "essai", file: "data/essai.json", label: "Essai", labelEn: "Essai" }, souq: { itinerary: "doha-souq-waqif" } });
         await expect(main(["inconnue"], deps(fresh, network()))).rejects.toThrow("n'est pas décrite");
     });
     it("SEC-007: lit le jeton Mapillary dans l'environnement seulement, et attend entre deux recherches", async () => {

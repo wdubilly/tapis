@@ -3,6 +3,7 @@
 // retour à l'illustration du parcours.
 import { $ } from './dom.js';
 import { t } from './i18n.js';
+import { set } from './store.js';
 
 export const Ct = {
   p:null, walk:null, n:0,
@@ -14,11 +15,13 @@ export const Ct = {
     $('citybox').hidden = !c;
     if (!c) return;
     $('citymsg').textContent = t('Chargement de la ville…'); $('citymsg').hidden = false;
-    this.open().then(m => m.startWalk($('citybox'), c.city)).then(w => {
+    this.open().then(m => m.startWalk($('citybox'), c.city, {quality:set.cityQ, light:set.cityL, rain:set.cityW === 'pluie', sound:set.cityS})).then(w => {
       if (n !== this.n) return w.stop();
       this.walk = w; $('citymsg').hidden = true;
     }, () => { if (n === this.n) this.fail(); });
   },
+  // réglages changés (Réglages › Ville en 3D) : la ville ouverte est refaite, la distance revient à la seconde suivante
+  reload() { const p = this.p; if (p) { this.load(null); this.load(p); } },
   // pas de ville : retour à l'illustration, si rien d'autre n'occupe le cadre
   fail() {
     this.p = null; $('citybox').hidden = true;

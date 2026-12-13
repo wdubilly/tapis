@@ -60,9 +60,9 @@ const landmarkTags = (tags: Record<string, string>): { landmark?: Landmark; name
 };
 
 /** Un temple garde la hauteur d'une maison s'il n'en dit rien : sa flèche est posée sur le toit par le rendu. */
-const buildingProperties = (tags: Record<string, string>): ExtractFeature["properties"] => {
+const buildingProperties = (tags: Record<string, string>, houseM: number): ExtractFeature["properties"] => {
   const landmark = landmarkTags(tags);
-  const tower = landmark.landmark !== undefined && landmark.landmark !== "temple" ? landmarkHeightM(landmark.landmark) : undefined;
+  const tower = landmark.landmark !== undefined && landmark.landmark !== "temple" ? landmarkHeightM(landmark.landmark) : houseM;
   return { kind: "building", heightM: buildingHeightM(tags, tower), ...kindOf(tags), ...buildingLook(tags), ...roofOf(tags), ...landmark };
 };
 
@@ -86,10 +86,10 @@ function centreOf(line: readonly Pt[]): { at: Pt; radiusM: number } {
 }
 
 /** Les bâtiments d'une relation : un par contour extérieur, le premier avec ses cours. */
-export function relationBuildings(relation: OverpassWay): ExtractFeature[] {
+export function relationBuildings(relation: OverpassWay, houseM = DEFAULT_HEIGHT_M): ExtractFeature[] {
   if (relation.tags?.["building"] === undefined) return [];
   const { outer, inner } = relationRings(relation);
-  const properties = buildingProperties(relation.tags);
+  const properties = buildingProperties(relation.tags, houseM);
   return outer.map((ring, i) => ({
     type: "Feature", id: relation.id * 1000 + i, properties: { ...properties },
     geometry: { type: "Polygon", coordinates: [ring, ...(i === 0 ? inner : [])].map((r) => r.map((p) => p.map(round6))) },
@@ -113,7 +113,8 @@ const roofOf = (tags: Record<string, string>): { roofShape?: "gabled" } => {
   return shape ? { roofShape: shape } : {};
 };
 
-export function feature(way: OverpassWay): ExtractFeature | undefined {
+/** L'entité d'un objet ; `houseM` : la hauteur d'une maison de la région, quand rien ne la dit. */
+export function feature(way: OverpassWay, houseM = DEFAULT_HEIGHT_M): ExtractFeature | undefined {
   const tags = way.tags ?? {};
   const prop = way.type === "node" ? propKind(tags) : undefined;
   if (way.type === "node") {
@@ -128,7 +129,7 @@ export function feature(way: OverpassWay): ExtractFeature | undefined {
     return {
       type: "Feature",
       id: way.id,
-      properties: buildingProperties(tags),
+      properties: buildingProperties(tags, houseM),
       geometry: { type: "Polygon", coordinates: [line] },
     };
   }

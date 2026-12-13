@@ -2,6 +2,7 @@
 // une forme par règle (`landmark-shapes.js`), réglée par la région (recette, champ `reperes`). Un seul maillage, les plus proches
 // du parcours d'abord ; sans forme ni place, le bâtiment garde son extrusion.
 import { Mesh, ShapeUtils, Vector2 } from "three";
+import { toneIndex } from "./buildings.js";
 import { wallsOf } from "./facades.js";
 import { mergeParts } from "./furniture.js";
 import { nearBuilding, footprintOf } from "./lamp-rule.js";
@@ -33,7 +34,8 @@ export function heartOf(footprint) {
     return { at, room: insetOf(at, footprint) };
 }
 const moved = (parts, { x, z }, y = 0) => parts.map((g) => g.translate(x, y, z));
-const wallHex = (b) => b.wall ?? 0xcdb48a;
+/** La teinte d'un mur, la même que son bâtiment : relevée, sinon tirée de la palette de la ville. */
+const wallHex = (b, tones) => b.wall ?? tones[toneIndex(b, tones.length)];
 /** Les formes posées sur un bâtiment repère. */
 function onBuilding(b, ctx) {
     const { at, room } = heartOf(b.footprint);
@@ -42,7 +44,7 @@ function onBuilding(b, ctx) {
     const near = distanceToLine(at, ctx.route.points) < DETAIL_DISTANCE_M;
     const walls = near ? wallsOf(b.footprint, ctx.route) : [];
     const windows = walls.flatMap((w) => shape.tallWindows(w, top));
-    const crest = walls.flatMap((w) => shape.battlements(w, top, wallHex(b)));
+    const crest = walls.flatMap((w) => shape.battlements(w, top, wallHex(b, ctx.tones)));
     const forms = {
         mosquee: () => {
             const alone = !ctx.minarets.some((m) => distance(m, at) < MINARET_SEARCH_M);
@@ -86,7 +88,7 @@ export function buildLandmarks(souq, reperes) {
     const points = souq.landmarks ?? [];
     const anchor = (l) => l.at ?? l.footprint[0];
     const minarets = [...buildings, ...points].filter((l) => l.landmark === "minaret" || l.kind === "minaret").map(anchor);
-    const ctx = { route: souq.route, reperes, minarets, walls: souq.buildings.map(footprintOf) };
+    const ctx = { tones: souq.palette.buildings, route: souq.route, reperes, minarets, walls: souq.buildings.map(footprintOf) };
     const counts = {};
     const parts = closest([...buildings, ...points], souq.route, MAX_LANDMARKS, anchor).flatMap((l) => {
         const own = l.at ? standing(l, ctx) : onBuilding(l, ctx);

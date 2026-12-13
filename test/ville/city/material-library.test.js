@@ -18,15 +18,15 @@ describe("bibliothèque de matériaux locaux", () => {
         image.dispatchEvent(new doc.defaultView.Event("load"));
         expect(texture.version).toBe(before + 1);
     });
-    it("APP-012: les quartiers de l'index (souk, Pune Vieille ville, Rome) ont une bibliothèque lisible, dans le budget de mémoire ; le souk a des couleurs provisoires", async () => {
-        expect(CATALOG.filter((c) => hasLocalMaterials(c.itinerary)).map((c) => c.itinerary)).toEqual(["pune-vieille-ville", "doha-souq-waqif", "rome"]);
+    it("APP-012: toutes les villes du catalogue ont une bibliothèque lisible, dans le budget de mémoire ; le souk a des couleurs provisoires", async () => {
+        expect(CATALOG.filter((c) => !hasLocalMaterials(c.itinerary))).toEqual([]);
         for (const id of LIBRARY_INDEX)
             expect(textureBytes((await localMaterialsFor(id, () => new Texture())).library)).toBeLessThanOrEqual(MAX_TEXTURE_BYTES);
         const local = await localMaterialsFor("doha-souq-waqif", () => new Texture());
         expect(local?.library.provisional).toBe(true);
         expect(local?.library.materials.map((m) => m.id)).toEqual(["enduit", "pierre", "bois"]);
         expect(textureBytes(local?.library)).toBeLessThanOrEqual(MAX_TEXTURE_BYTES);
-        expect(await localMaterialsFor("pune-fc-road")).toBeUndefined();
+        expect(await localMaterialsFor("ville-sans-bibliotheque")).toBeUndefined();
         expect(hasLocalMaterials("toString")).toBe(false);
     });
     it("APP-012: les textures du souk sont des KTX2 de 512 px embarqués, compressés en mémoire graphique, sous le budget de 4 Mo", async () => {
@@ -82,7 +82,7 @@ const at = (group, name) => group[name] ?? {};
 const copy = () => JSON.parse(JSON.stringify(recipeData));
 describe("repli des matériaux par région, en données", () => {
     it("APP-012: un quartier sans bibliothèque reçoit la palette de sa région, une région sans jeu propre celle d'« ailleurs »", () => {
-        expect(hasLocalMaterials("pune-fc-road")).toBe(false);
+        expect(hasLocalMaterials("ville-sans-bibliotheque")).toBe(false);
         expect(recipeFor(RECIPE, "inde", "pune-vieille-ville").palette.value).toEqual(RECIPE.regions["inde"]?.palette?.value);
         expect(paletteOf([73.857, 18.517])).toEqual(RECIPE.regions["inde"]?.palette?.value);
         expect(paletteOf([2.35, 48.85])).toEqual(RECIPE.regions["ailleurs"].palette.value);

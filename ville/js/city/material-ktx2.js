@@ -38,8 +38,14 @@ export function ktx2Texture(loader, url, fail = (m) => { console.error(m); }) {
     }, (error) => { fail(`texture KTX2 illisible : ${String(error)}`); });
     return texture;
 }
-/** Le chargeur de textures de l'accueil : KTX2 transcodé (chargeur créé à la première texture), JPEG par une image du document. */
+/** Un seul chargeur KTX2 par page : changer de ville ou de réglage ne relance ni transcodeur ni contexte graphique. */
+const LOADERS = new WeakMap();
+/** Le chargeur de textures de la page : KTX2 transcodé (chargeur créé à la première texture), JPEG par une image du document. */
 export function textureLoader(doc, make = createKtx2Loader) {
-    let ktx2;
-    return (url) => (url.startsWith(KTX2) ? ktx2Texture((ktx2 ??= make(doc)), url) : documentTexture(doc, url));
+    const ktx2 = () => {
+        if (!LOADERS.has(doc))
+            LOADERS.set(doc, make(doc));
+        return LOADERS.get(doc);
+    };
+    return (url) => (url.startsWith(KTX2) ? ktx2Texture(ktx2(), url) : documentTexture(doc, url));
 }

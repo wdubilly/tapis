@@ -1,16 +1,16 @@
 // Promenades en ville 3D (moteur repris de drwil_walk, dossier ville/) : les villes proposées sous « Mes parcours », et le parcours
 // créé au choix : plat, la ville défile de la distance marchée sur le tapis (la boucle recommence tant que la séance dure).
+import catalog from '../ville/data/villes.json' with { type: 'json' };
 import { mkStep } from './courses.js';
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
 import { n1 } from './format.js';
-import { t } from './i18n.js';
+import { L, t } from './i18n.js';
 import { ctx, saveProgs } from './store.js';
 import { dU, dst } from './units.js';
 
-// itinéraire (ville/data/villes.json), nom, longueur de la boucle (km)
-export const VILLES = () => [['doha-souq-waqif', t('Doha, souk Waqif'), 1.45], ['doha-corniche', t('Doha, la Corniche'), 4.08],
-  ['pune-vieille-ville', t('Pune, vieille ville'), 1.5], ['pune-fc-road', t('Pune, FC Road'), 3.53], ['rome', t('Rome, centre historique'), 3.11]];
+// itinéraire, nom dans la langue de l'appli, longueur de la boucle (km) : lus du catalogue, où `npm run city` ajoute une ville
+export const VILLES = () => Object.values(catalog).map(c => [c.itinerary, L.lang === 'en' ? c.labelEn : c.label, c.lengthKm]);
 const card = ([id, n, km]) => '<div class="card pitem"><div class="scene vil"><div class="cap"><b>' + n + '</b><span>' +
   t('Ville en 3D · boucle de {d}', {d: n1(dst(km)) + ' ' + dU()}) + '</span></div></div>' +
   '<div class="row"><button class="pri grow" data-city="' + id + '">' + t('Choisir') + '</button></div></div>';

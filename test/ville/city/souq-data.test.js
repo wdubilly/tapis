@@ -48,7 +48,7 @@ describe("données du souk", () => {
     });
     it("APP-003: les extraits versionnés portent les arbres, et les bâtiments leurs balises lisibles", () => {
         const { props } = cityFor("doha-souq-waqif");
-        expect(props.filter((q) => q.kind === "tree").length).toBeGreaterThan(100);
+        expect(props.filter((q) => q.kind === "tree").length).toBeGreaterThan(50);
         expect(props.some((q) => q.kind === "bench")).toBe(true);
         expect(cityFor("pune-vieille-ville").buildings.some((b) => b.wall !== undefined)).toBe(true);
     });

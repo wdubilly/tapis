@@ -47,3 +47,8 @@ export function daylightAt(hour) {
 export function daylightNow(now) {
     return daylightAt(hourOfDay(now()));
 }
+/** L'heure qui éclaire la ville : celle du téléphone (« reel »), ou un plein jour ou une nuit choisis par l'utilisateur. */
+export function clockFor(light, date) {
+    const hour = { jour: 10, nuit: 22 }[light];
+    return hour === undefined ? date : new Date(2000, 0, 1, hour);
+}

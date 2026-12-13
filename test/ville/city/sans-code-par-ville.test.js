@@ -8,10 +8,10 @@ import catalog from "../../../ville/data/villes.json" with { type: "json" };
 
 const ROOT = new URL("../../../ville/js/", import.meta.url).pathname;
 const files = (dir) => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? files(join(dir, n)) : n.endsWith(".js") ? [join(dir, n)] : []));
-/** Mots des étiquettes qui ne nomment pas un lieu (« Pune Vieille ville », « Rome centro storico », « FC Road »). */
-const GENERIC = new Set(["ville", "vieille", "road", "centro", "storico"]);
+/** Mots des étiquettes qui ne nomment pas un lieu (« Pune, vieille ville », « Rome, centre historique », « FC Road »). */
+const GENERIC = new Set(["ville", "vieille", "road", "centre", "historique"]);
 /** Les mots qui désignent une ville : identifiant, nom de fichier, mots propres de plus de trois lettres de l'étiquette. */
-export const cityWords = (entries) => [...new Set(entries.flatMap((c) => [c.itinerary, c.file.replace(/^data\/|\.json$/g, ""), ...c.label.toLowerCase().split(/\s+/).filter((w) => w.length > 3 && !GENERIC.has(w))]))];
+export const cityWords = (entries) => [...new Set(entries.flatMap((c) => [c.itinerary, c.file.replace(/^data\/|\.json$/g, ""), ...c.label.toLowerCase().split(/[^\p{L}-]+/u).filter((w) => w.length > 3 && !GENERIC.has(w))]))];
 /** Les chaînes d'un source, sans les commentaires ni les chemins d'import. */
 export function literals(source) {
     const code = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/^\s*(import|export) .* from ["'][^"']+["'];?$/gm, "").replace(/import\(["'`][^"'`]+["'`]/g, "");

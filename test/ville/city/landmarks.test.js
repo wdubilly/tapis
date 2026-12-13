@@ -4,13 +4,13 @@ import { buildBuildingsGeometry } from "../../../ville/js/city/buildings.js";
 import { CATALOG, loadCity } from "../../../ville/js/city/cities.js";
 import { detailedPlans } from "../../../ville/js/city/facades.js";
 import { MAX_LANDMARKS, buildLandmarks, heartOf, landmarkSigns } from "../../../ville/js/city/landmarks.js";
-import { DEFAULT_REPERES, DEFAULT_WATER, readReperes, readWater } from "../../../ville/js/city/region-style.js";
+import { DEFAULT_REPERES, DEFAULT_WATER, readHeight, readReperes, readWater } from "../../../ville/js/city/region-style.js";
 import { MAX_LANDMARK_NAMES, pickLandmarkLabels } from "../../../ville/js/city/street-names.js";
 import { styleOf } from "../../../ville/js/city/region-palette.js";
 const route = createPath([{ x: 0, z: 0 }, { x: 0, z: -200 }]);
 const square = (x, z, d = 10) => [{ x, z }, { x: x + d, z }, { x: x + d, z: z - d }, { x, z: z - d }, { x, z }];
 const building = (landmark, x, z, more = {}) => ({ landmark, heightM: 10, footprint: square(x, z), ...more });
-const build = (buildings, landmarks, reperes = DEFAULT_REPERES) => buildLandmarks({ route, buildings, ...(landmarks ? { landmarks } : {}) }, reperes);
+const build = (buildings, landmarks, reperes = DEFAULT_REPERES) => buildLandmarks({ route, buildings, palette: { buildings: [0xcdb48a] }, ...(landmarks ? { landmarks } : {}) }, reperes);
 const top = (mesh) => { mesh.geometry.computeBoundingBox(); return mesh.geometry.boundingBox.max.y; };
 describe("repères de la ville (gen-09)", () => {
     it("APP-008: chaque sorte de bâtiment repère reçoit sa forme au-dessus de son toit, les autres rien", () => {
@@ -30,7 +30,7 @@ describe("repères de la ville (gen-09)", () => {
         expect(color(building("fort", 5, -20, { wall: 0x000000 }))).toBe(0);
         expect(color(building("fort", 5, -20))).toBeGreaterThan(0);
         expect(styleOf([12.47, 41.89]).reperes).toEqual({ eglise: "coupole" });
-        expect(styleOf([2.35, 48.85])).toEqual({ reperes: { eglise: "clocher" }, eau: 0x4f86a0 });
+        expect(styleOf([2.35, 48.85])).toMatchObject({ reperes: { eglise: "clocher" }, eau: 0x4f86a0 });
     });
     it("APP-008: un minaret est ajouté par la règle seulement si l'extrait n'en relève aucun près de la mosquée", () => {
         const mosque = building("mosquee", 5, -20);
@@ -101,5 +101,7 @@ describe("noms et réglages des repères", () => {
     it("APP-012: un réglage de région illisible est refusé, le repli du moteur reste", () => {
         expect([{ eglise: "coupole" }, { eglise: "pagode" }, null, 3].map(readReperes)).toEqual([{ eglise: "coupole" }, undefined, undefined, undefined]);
         expect([DEFAULT_WATER, -1, 0x1000000, "bleu"].map(readWater)).toEqual([DEFAULT_WATER, undefined, undefined, undefined]);
+        expect([15, 2, 61, "haut"].map(readHeight)).toEqual([15, undefined, undefined, undefined]);
+        expect(styleOf([2.35, 48.85]).hauteur).toBeGreaterThan(styleOf([51.53, 25.28]).hauteur);
     });
 });

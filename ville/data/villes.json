@@ -1,52 +1,86 @@
 {
-  "pune": {
-    "itinerary": "pune-vieille-ville",
-    "label": "Pune Vieille ville",
-    "place": "Shaniwar Wada, temple Dagdusheth Ganpati",
-    "name": "Vieille ville de Pune",
-    "bbox": {"south":18.5125,"west":73.852,"north":18.5215,"east":73.8615},
-    "userAgent": "drwil_walk/0.1 (extraction OpenStreetMap de la Vieille ville de Pune)",
-    "file": "data/pune-vieille-ville.json",
-    "route": {"points":[[18.51941,73.855338],[18.516359,73.855958]],"return":"boucle"}
-  },
-  "fc-road": {
-    "itinerary": "pune-fc-road",
-    "label": "Pune FC Road",
-    "place": "Ferguson College Road",
-    "name": "FC Road à Pune",
-    "bbox": {"south":18.513,"west":73.838,"north":18.531,"east":73.848},
-    "userAgent": "drwil_walk/0.1 (extraction OpenStreetMap de FC Road à Pune)",
-    "file": "data/pune-fc-road.json",
-    "route": {"points":[[18.529658,73.843611],[18.514942,73.842331]],"return":"aller-retour"}
-  },
-  "corniche": {
-    "itinerary": "doha-corniche",
-    "label": "Doha Corniche",
-    "place": "Musée d'art islamique, West Bay",
-    "name": "Corniche de Doha",
-    "bbox": {"south":25.292,"west":51.515,"north":25.328,"east":51.545},
-    "userAgent": "drwil_walk/0.1 (extraction OpenStreetMap de la Corniche de Doha)",
-    "file": "data/doha-corniche.json",
-    "route": {"points":[[25.293429,51.537301],[25.297356,51.521196]],"return":"aller-retour"}
-  },
   "souq": {
     "itinerary": "doha-souq-waqif",
-    "label": "Doha Souq Waqif",
+    "label": "Doha, souk Waqif",
+    "labelEn": "Doha, Souq Waqif",
     "place": "Le souk et ses ruelles, de la place Al Koot aux écuries",
     "name": "Souk Waqif à Doha",
     "bbox": {"south":25.284,"west":51.529,"north":25.29,"east":51.538},
-    "userAgent": "drwil_walk/0.1 (extraction OpenStreetMap du quartier de Souq Waqif)",
+    "userAgent": "city-extract/0.1",
     "file": "data/souq-waqif.json",
-    "route": {"points":[[25.2869,51.5312],[25.2878,51.5336],[25.28949,51.53397],[25.28953,51.53062]],"return":"boucle"}
+    "route": {"points":[[25.2869,51.5312],[25.2878,51.5336],[25.28949,51.53397],[25.28953,51.53062]],"return":"boucle"},
+    "lengthKm": 1.52
+  },
+  "corniche": {
+    "itinerary": "doha-corniche",
+    "label": "Doha, la Corniche",
+    "labelEn": "Doha, the Corniche",
+    "place": "Musée d'art islamique, West Bay",
+    "name": "Corniche de Doha",
+    "bbox": {"south":25.292,"west":51.515,"north":25.328,"east":51.545},
+    "userAgent": "city-extract/0.1",
+    "file": "data/doha-corniche.json",
+    "route": {"points":[[25.293429,51.537301],[25.297356,51.521196]],"return":"aller-retour"},
+    "lengthKm": 4.07
+  },
+  "pune": {
+    "itinerary": "pune-vieille-ville",
+    "label": "Pune, vieille ville",
+    "labelEn": "Pune, old city",
+    "place": "Shaniwar Wada, temple Dagdusheth Ganpati",
+    "name": "Vieille ville de Pune",
+    "bbox": {"south":18.5125,"west":73.852,"north":18.5215,"east":73.8615},
+    "userAgent": "city-extract/0.1",
+    "file": "data/pune-vieille-ville.json",
+    "route": {"points":[[18.51941,73.855338],[18.516359,73.855958]],"return":"boucle"},
+    "lengthKm": 1.67
+  },
+  "fc-road": {
+    "itinerary": "pune-fc-road",
+    "label": "Pune, FC Road",
+    "labelEn": "Pune, FC Road",
+    "place": "Ferguson College Road",
+    "name": "FC Road à Pune",
+    "bbox": {"south":18.513,"west":73.838,"north":18.531,"east":73.848},
+    "userAgent": "city-extract/0.1",
+    "file": "data/pune-fc-road.json",
+    "route": {"points":[[18.529658,73.843611],[18.514942,73.842331]],"return":"aller-retour"},
+    "lengthKm": 3.55
   },
   "rome": {
     "itinerary": "rome",
-    "label": "Rome centro storico",
+    "label": "Rome, centre historique",
+    "labelEn": "Rome, historic centre",
     "place": "Campo de' Fiori, place Navona, Panthéon, fontaine de Trevi",
     "name": "Rome centro storico",
     "bbox": {"south":41.893,"west":12.468,"north":41.904,"east":12.487},
-    "userAgent": "drwil_walk/0.1 (extraction OpenStreetMap de Rome centro storico)",
+    "userAgent": "city-extract/0.1",
     "file": "data/rome.json",
-    "route": {"points":[[41.8956,12.4722],[41.8992,12.4731],[41.8986,12.4769],[41.9009,12.4833]],"return":"boucle"}
+    "route": {"points":[[41.8956,12.4722],[41.8992,12.4731],[41.8986,12.4769],[41.9009,12.4833]],"return":"boucle"},
+    "lengthKm": 3.11
+  },
+  "paris": {
+    "itinerary": "paris",
+    "label": "Paris, la Cité et le Louvre",
+    "labelEn": "Paris, the Cité and the Louvre",
+    "place": "Notre-Dame, Pont Neuf, Louvre, quais de Seine",
+    "name": "Île de la Cité et Louvre à Paris",
+    "bbox": {"south":48.85,"west":2.332,"north":48.863,"east":2.354},
+    "userAgent": "city-extract/0.1",
+    "file": "data/paris.json",
+    "route": {"points":[[48.8536,2.3484],[48.8573,2.3414],[48.8607,2.3365]],"return":"boucle"},
+    "lengthKm": 3.44
+  },
+  "erevan": {
+    "itinerary": "erevan",
+    "label": "Erevan, le centre",
+    "labelEn": "Yerevan, city centre",
+    "place": "Place de la République, opéra, Cascade",
+    "name": "Centre d'Erevan",
+    "bbox": {"south":40.1745,"west":44.505,"north":40.193,"east":44.522},
+    "userAgent": "city-extract/0.1",
+    "file": "data/erevan.json",
+    "route": {"points":[[40.1777,44.5126],[40.1858,44.5152],[40.1903,44.5155]],"return":"boucle"},
+    "lengthKm": 3.59
   }
 }

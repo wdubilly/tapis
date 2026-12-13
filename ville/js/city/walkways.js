@@ -17,7 +17,7 @@ const CROSSING_WIDTH_M = 3;
 const SIDEWALK_LIFT_M = 0.06;
 const STRIPE_LIFT_M = 0.08;
 const ROUTE_EDGE_LIFT_M = 0.1;
-const ROUTE_CORE_LIFT_M = 0.11;
+const ROUTE_CORE_LIFT_M = 0.14;
 const ROUTE_EDGE_WIDTH_M = 2;
 const ROUTE_CORE_WIDTH_M = 1.2;
 const segments = (points) => points.slice(1).map((b, i) => [points[i], b]);

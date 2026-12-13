@@ -5,11 +5,12 @@ import { headingAt, pointAt } from "../route/path.js";
 import { createAttributionLabel } from "./attribution.js";
 import { FOOT_LIGHT, buildBuildingsGeometry } from "./buildings.js";
 import { placeOf, styleOf, vegetationOf } from "./region-palette.js";
+import { openPassages, routePassages } from "./passages.js";
 import { buildLandmarks, landmarkSigns } from "./landmarks.js";
 import { buildWater } from "./water.js";
 import { buildPlanters } from "./planters.js";
 import { MAX_LOCAL_MATERIALS } from "./material-library.js";
-import { buildLocalMaterials } from "./material-mesh.js";
+import { LOCAL_MATERIALS_NAME, buildLocalMaterials } from "./material-mesh.js";
 import { generateLamps } from "./lamp-rule.js";
 import { alignedTrees } from "./tree-instances.js";
 import { buildFurniture, buildTrees } from "./props.js";
@@ -38,6 +39,7 @@ export function createSouqScene(doc, souq, options = {}) {
     const city = new Group();
     city.name = "ville";
     const ground = new Mesh(new PlaneGeometry(GROUND_SIZE_M, GROUND_SIZE_M), toonMaterial({ color: new Color(souq.palette.ground) }));
+    ground.name = "sol";
     ground.rotation.x = -Math.PI / 2;
     const marks = buildWalkways(souq.roads, souq.route);
     if (options.markings !== false)
@@ -86,6 +88,9 @@ export function createSouqScene(doc, souq, options = {}) {
     const traffic = options.traffic === true ? buildTraffic(doc, souq, { caps, catalogue: bundledCatalogue, loadModels: options.trafficModels ?? loadBundledModels }) : undefined;
     if (traffic)
         osm.add(traffic.group);
+    const passages = routePassages(souq.buildings, souq.route);
+    for (const name of ["batiments", "reperes", LOCAL_MATERIALS_NAME])
+        osm.getObjectByName(name)?.traverse((o) => { if (o instanceof Mesh) openPassages(o.material, passages); });
     city.add(osm);
     const label = createAttributionLabel(doc);
     const world = new Group();
@@ -119,12 +124,12 @@ export function setCityOpacity(world, opacity, zonePlanes) {
         mat.clipIntersection = true;
     });
 }
-/** Amène le point du parcours atteint à `distanceM` sous les pieds de l'utilisateur, le nez dans le sens de la marche. */
-export function placeOnRoute(city, route, distanceM) {
+/** Amène le point du parcours atteint à `distanceM` sous les pieds de l'utilisateur, le nez dans le sens de la marche (ou au cap `turned`, en radians). */
+export function placeOnRoute(city, route, distanceM, turned) {
     const at = pointAt(route, distanceM);
     const heading = headingAt(route, distanceM);
     // Rotation autour de Y qui envoie la direction de marche sur -Z (devant l'utilisateur).
-    const angle = Math.atan2(heading.x, -heading.z);
+    const angle = turned ?? Math.atan2(heading.x, -heading.z);
     city.rotation.y = angle;
     city.position.set(-(at.x * Math.cos(angle) + at.z * Math.sin(angle)), 0, -(-at.x * Math.sin(angle) + at.z * Math.cos(angle)));
 }

@@ -9,7 +9,9 @@ import { catalogText, parseCityArgs } from "./city-args.ts";
 import { labelOf, providedLabel, regionColours, sourcedColours, type PhotoImage } from "./city-colours.ts";
 import { areaFor } from "./materials-areas.ts";
 import { DISK, download, readPhoto, writeLibrary, type Colours, type Files } from "./materials-run.ts";
+import { distanceM, type LonLat } from "../../ville/js/route/geo.js";
 import { searchPhotos, type PhotoSearch } from "./photo-search.ts";
+import { pruneText } from "./prune.ts";
 import { loopOf, loopText } from "./route-loop.ts";
 
 export interface Disk extends Files {
@@ -66,23 +68,26 @@ export function reportOf(city: CityDescription, search: PhotoSearch, colours: Co
 }
 
 /** Crée la ville : extrait, boucle, photos, couleurs, textures et bibliothèque ; rend le rapport. Rien n'est écrit tant que tout n'est pas prêt. */
-export async function createCity(deps: Deps, city: CityDescription, photosDir?: string, extra: Record<string, string> = {}): Promise<string> {
+export async function createCity(deps: Deps, city: CityDescription, photosDir?: string, catalogOf?: (city: CityDescription) => string): Promise<string> {
   const { disk } = deps;
   const staged: Record<string, string> = {};
   const text = await extractCity(deps.fetchFn, city);
-  staged[city.file] = text;
   const { points, return: back } = city.route;
   const loop = loopOf(JSON.parse(text) as Parameters<typeof loopOf>[0], points, back);
+  staged[city.file] = pruneText(text, loop);
   staged[loopFileOf(city)] = loopText(city.name, points, back, city.file, loop);
+  const lengthKm = Math.round(loop.slice(1).reduce((sum, p, i) => sum + distanceM(loop[i] as LonLat, p), 0) / 10) / 100;
+  if (catalogOf) staged[CATALOG] = catalogOf({ ...city, lengthKm });
   const area = areaFor(city);
   const search = await searchPhotos(deps.fetchFn, loop, city.userAgent, deps.token, deps.pause);
   staged[area.photos] = `${JSON.stringify(search.photos, null, 1)}\n`;
   const lost: string[] = [];
   const colours = await coloursFor(deps, city, search, photosDir, lost);
   await writeLibrary(deps.fetchFn, city.itinerary, area, colours, { ...disk, write: (path, content) => { staged[path] = content; } });
-  const all = { ...extra, ...staged };
-  for (const [path, content] of Object.entries(all)) disk.write(path, content);
-  const written = Object.entries(all).map(([path, content]) => `${path} (${String(Math.round(Buffer.byteLength(content) / 1024))} Ko)`);
+  // Sur une ligne, sauf le catalogue, relu à la main : les données d'une ville ne comptent pas comme du code.
+  for (const [path, content] of Object.entries(staged)) if (path !== CATALOG) staged[path] = `${JSON.stringify(JSON.parse(content))}\n`;
+  for (const [path, content] of Object.entries(staged)) disk.write(path, content);
+  const written = Object.entries(staged).map(([path, content]) => `${path} (${String(Math.round(Buffer.byteLength(content) / 1024))} Ko)`);
   return reportOf(city, search, colours, written, lost);
 }
 
@@ -91,14 +96,14 @@ export const realDeps = (env: Record<string, string | undefined>): Deps => ({
   fetchFn: fetch, disk: REAL_DISK, token: env["MAPILLARY_TOKEN"], pause: () => new Promise((resolve) => setTimeout(resolve, PAUSE_MS)),
 });
 
-/** Le point d'entrée de `npm run city` : lit les options, crée la ville, puis écrit l'entrée du catalogue si elle change ; sur échec, rien n'est écrit. */
+/** Le point d'entrée de `npm run city` : lit les options, crée la ville, et écrit son entrée du catalogue (longueur de la boucle comprise) ; sur échec, rien n'est écrit. */
 export async function main(argv: readonly string[], deps: Deps): Promise<string> {
   const catalog = JSON.parse(deps.disk.read(CATALOG)) as Record<string, CityDescription>;
   const request = parseCityArgs(argv, catalog);
-  const extra = request.described ? { [CATALOG]: catalogText({ ...catalog, [request.key]: request.city }) } : {};
+  const catalogOf = (city: CityDescription): string => catalogText({ ...catalog, [request.key]: city });
   const started = Date.now();
   try {
-    const report = await createCity(deps, request.city, request.photosDir, extra);
+    const report = await createCity(deps, request.city, request.photosDir, catalogOf);
     return `${report}\n\nDurée : ${String(Math.round((Date.now() - started) / 1000))} s`;
   } catch (error) {
     throw new Error(`création de ville interrompue, rien n'a été écrit : ${causeOf(error)}`, { cause: error });

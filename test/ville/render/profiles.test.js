@@ -11,7 +11,7 @@ describe("profils graphiques", () => {
     });
     it("APP-006: chaque profil règle les mêmes réglages de rendu, dans les plafonds des données", () => {
         for (const { settings } of PROFILES) {
-            expect(Object.keys(settings).sort()).toEqual(["facades", "fog", "markings", "maxFurniture", "maxGeneratedLamps", "maxPedestrians", "maxTrees", "maxVehicles", "outlines", "pixelRatio", "richCity", "xrScale"]);
+            expect(Object.keys(settings).sort()).toEqual(["facades", "fog", "markings", "maxFurniture", "maxGeneratedLamps", "maxPedestrians", "maxTrees", "maxVehicles", "outlines", "pixelRatio", "rainDrops", "richCity", "shadows", "wetGround", "xrScale"]);
             expect(settings.maxTrees).toBeLessThanOrEqual(MAX_TREES);
             expect(settings.maxFurniture).toBeLessThanOrEqual(MAX_FURNITURE);
             expect(settings.maxGeneratedLamps).toBeLessThanOrEqual(MAX_GENERATED_LAMPS);
@@ -51,7 +51,7 @@ describe("profils graphiques", () => {
         expect(appliedPixelRatio(quality, 1)).toBe(1);
         expect(appliedPixelRatio(quality, 0.25)).toBe(0.5);
         expect(appliedPixelRatio(quality, Number.NaN)).toBe(1);
-        expect(appliedPixelRatio(settingsOf("performance"), 2)).toBe(0.75);
+        expect(appliedPixelRatio(settingsOf("performance"), 2)).toBe(1);
     });
     it("APP-008: le profil règle le détail des façades : réduit en performance, complet ailleurs, jamais sans le repli", () => {
         expect(PROFILES.map((p) => [p.id, p.settings.facades])).toEqual([["performance", "reduced"], ["equilibre", "full"], ["qualite", "full"]]);

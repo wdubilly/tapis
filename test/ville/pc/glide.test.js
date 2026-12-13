@@ -1,0 +1,42 @@
+import { describe, expect, it } from "../../helpers/vitest.js";
+import { createPath } from "../../../ville/js/route/path.js";
+import { JUMP_M, createGlide } from "../../../ville/js/pc/glide.js";
+const route = createPath([{ x: 0, z: 0 }, { x: 0, z: -100 }, { x: 100, z: -100 }], false);
+/** Dessine de `from` à `to` (s), soixante fois par seconde, avec une mesure par seconde à `speed` m/s. */
+function run(glide, from, to, speed, start = 0) {
+    const out = [];
+    for (let i = Math.round(from * 60); i <= to * 60; i++) {
+        if (i % 60 === 0 && speed !== null)
+            glide.target(start + speed * (i / 60 - from), i / 60);
+        out.push(glide.at(i / 60));
+    }
+    return out;
+}
+describe("marche continue dans la ville", () => {
+    it("avance sans à-coup entre deux mesures, à la vitesse du tapis", () => {
+        const steps = run(createGlide(route), 0, 12, 1.25).map((s) => s.distanceM);
+        const moves = steps.slice(1).map((d, i) => d - steps[i]).slice(5 * 60);
+        expect(Math.min(...moves)).toBeGreaterThan(0.015);
+        expect(Math.max(...moves)).toBeLessThan(0.027);
+        expect(Math.abs(steps.at(-1) - 15)).toBeLessThan(0.5);
+    });
+    it("s'arrête quand les mesures cessent, et ne recule pas", () => {
+        const glide = createGlide(route);
+        run(glide, 0, 5, 1.25);
+        const after = run(glide, 5, 12, null).map((s) => s.distanceM);
+        expect(after.at(-1) - after.at(-60)).toBeLessThan(0.02);
+        expect(after.at(-1)).toBeLessThan(10);
+    });
+    it("une reprise de séance place la ville d'un coup ; un angle de rue se prend en douceur", () => {
+        const glide = createGlide(route);
+        glide.at(0);
+        glide.target(85, 1);
+        expect(85).toBeGreaterThan(JUMP_M);
+        expect(glide.at(1).distanceM).toBeCloseTo(85);
+        expect(glide.at(1).angle).toBeCloseTo(0);
+        const turn = run(glide, 2, 26, 1.25, 85).map((s) => s.angle);
+        const moves = turn.slice(1).map((a, i) => Math.abs(a - turn[i]));
+        expect(Math.max(...moves)).toBeLessThan(0.06);
+        expect(turn.at(-1)).toBeCloseTo(Math.PI / 2, 1);
+    });
+});

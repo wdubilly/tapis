@@ -39,7 +39,7 @@ describe("villes des itinéraires", () => {
     it("APP-003: la Corniche de Doha affiche les bâtiments de son extrait OpenStreetMap versionné", () => {
         const inFile = corniche.extract.features.filter((f) => f.properties.kind === "building");
         const { buildings } = cityFor("doha-corniche");
-        expect(inFile.length).toBeGreaterThan(500);
+        expect(inFile.length).toBeGreaterThan(50); // extrait allégé à ce qui se voit du parcours (gen-12)
         expect(buildings).toHaveLength(inFile.length);
         expect(buildings.every((b) => b.footprint.length >= 4 && b.heightM > 0)).toBe(true);
         expect(corniche.extract.attribution).toContain(OSM_ATTRIBUTION);
@@ -59,7 +59,7 @@ describe("villes des itinéraires", () => {
     it("APP-003: FC Road affiche les bâtiments de son extrait OpenStreetMap versionné", () => {
         const inFile = fcRoad.extract.features.filter((f) => f.properties.kind === "building");
         const { buildings } = cityFor("pune-fc-road");
-        expect(inFile.length).toBeGreaterThan(500);
+        expect(inFile.length).toBeGreaterThan(50); // extrait allégé à ce qui se voit du parcours (gen-12)
         expect(buildings).toHaveLength(inFile.length);
         expect(buildings.every((b) => b.footprint.length >= 4 && b.heightM > 0)).toBe(true);
         expect(fcRoad.extract.attribution).toContain(OSM_ATTRIBUTION);

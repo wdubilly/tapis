@@ -35,15 +35,13 @@ function region(name, raw, types) {
 export function readCatalogue(raw) {
     const c = isRecord(raw) ? raw : {};
     const lieux = isRecord(c["lieux"]) ? c["lieux"] : {};
-    if (!isStrings(c["itineraires"]))
-        throw new Error("catalogue : itinéraires illisibles");
     if (!isStrings(lieux["chaussee"]) || !isStrings(lieux["voie-pietonne"]))
         throw new Error("catalogue : classes de voie illisibles");
     const types = Object.fromEntries(Object.entries(isRecord(c["types"]) ? c["types"] : {}).map(([k, v]) => [k, figureType(k, v)]));
     const regions = Object.fromEntries(Object.entries(isRecord(c["regions"]) ? c["regions"] : {}).map(([k, v]) => [k, region(k, v, types)]));
     if (!regions[DEFAULT_REGION])
         throw new Error(`catalogue : région « ${DEFAULT_REGION} » absente`);
-    return { itineraires: c["itineraires"], lieux: { chaussee: lieux["chaussee"], "voie-pietonne": lieux["voie-pietonne"] }, types, regions };
+    return { lieux: { chaussee: lieux["chaussee"], "voie-pietonne": lieux["voie-pietonne"] }, types, regions };
 }
 /** Le réglage d'une région, ou celui d'`ailleurs` pour une région que la table ne règle pas. */
 export const regionSetting = (catalogue, name) => catalogue.regions[name] ?? catalogue.regions[DEFAULT_REGION];

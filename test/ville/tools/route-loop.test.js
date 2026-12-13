@@ -68,18 +68,16 @@ describe("tracé de boucle d'une ville (hors casque)", () => {
     });
     describe("les itinéraires du catalogue, rejoués depuis leurs entrées de data/villes.json", () => {
         const read = (path) => JSON.parse(readFileSync(new URL(`../../../ville/${path}`, import.meta.url), "utf8"));
-        // Les bornes de longueur sont celles des tests de chaque boucle versionnée (cities.test.ts).
-        const bounds = { souq: [1200, 1800], pune: [1200, 1800], corniche: [3500, 4500], "fc-road": [3000, 4000], rome: [2500, 3800] };
-        it.each(Object.entries(CITIES))("APP-002: %s — une boucle qui part et revient au départ, sur des sommets de voies de l'extrait", (key, city) => {
+        it.each(Object.entries(CITIES))("APP-002: %s — une boucle qui part et revient au départ, sur des sommets de voies de l'extrait", (_key, city) => {
             const file = read(city.file);
             const loop = loopOf(file, city.route.points, city.route.return);
             const vertices = new Set(file.features.flatMap((f) => (f.properties.kind === "highway" ? (f.geometry.coordinates).map((p) => p.join(",")) : [])));
             expect(loop.filter((p) => !vertices.has(p.join(",")))).toEqual([]);
             expect(loop[0]).toEqual(loop[loop.length - 1]);
-            expect(length(loop)).toBeGreaterThan(bounds[key][0]);
-            expect(length(loop)).toBeLessThan(bounds[key][1]);
-            const kept = read(loopFileOf(city)).geometry.coordinates;
-            expect(distanceM(loop[0], kept[0])).toBeLessThan(5);
+            // la boucle versionnée est celle de la commande, et sa longueur est celle que l'appli affiche ; l'extrait allégé la garde
+            expect(read(loopFileOf(city)).geometry.coordinates).toEqual(loop);
+            expect(length(loop) / 1000).toBeCloseTo(city.lengthKm, 1);
+            expect(length(loop)).toBeGreaterThan(1000);
         });
     });
 });

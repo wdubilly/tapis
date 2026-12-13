@@ -1,6 +1,6 @@
 # Chantier : catalogue — régénérer les quatre itinéraires par la commande, puis ajouter des villes
 
-**Statut** : cadré le 2026-11-07.
+**Statut** : fait le 2026-12-13 dans Treadtrek (incréments 1 à 4) ; reste l'essai sur téléphone [human].
 **Risque** : HIGH
 **Maturité** : à préciser
 **Intention** : `docs/intentions/recette-visuelle-promenade.md` (rang 6, « Catalogue » ; fiche d'ensemble `docs/ville/generateur.md`)
@@ -82,6 +82,13 @@ gen-01 à gen-08 : la régénération doit appliquer tous les composants de la r
 - 2026-11-05 : une ville est complète avec la palette de repli et la ville vivante `ailleurs`.
 - 2026-11-05 : la génération reste la commande sur le PC de développement.
 
+- 2026-12-13 (Treadtrek, agent, demandeur absent ; à revoir s'il le souhaite) :
+  - **villes ajoutées** : Paris (Cité et Louvre) et Erevan (centre), dont les façades régionales existaient déjà ;
+  - **poids** : la commande ne garde que ce qui se voit du parcours (`tools/ville/prune.ts`) ; plafond de test relu à 3 Mo ;
+  - **catalogue seule source** : titres français et anglais, longueur de boucle écrits par la commande, lus par l'appli ;
+  - **hauteur par défaut** d'une maison par région (recette, champ `hauteur` : 18 m en France du Nord, 15 en Italie, 12 au Caucase) ;
+  - les requêtes portent un nom générique (`city-extract/0.1`), ni personne ni projet.
+
 ## 5. Points à décider
 
 - [decision] Quelles villes ajouter, dans quel ordre (Rome, Erevan, Paris… `docs/intentions/villes-a-parcourir.md`).
@@ -98,6 +105,9 @@ gen-01 à gen-08 : la régénération doit appliquer tous les composants de la r
 
 ## 7. Reprise
 
-- **Dernier état (2026-11-07)** : cadrage seul, aucun code.
-- **Travail non commité** : la fiche.
-- **Prochaine étape** : [human] attendre gen-01 à gen-11 et trancher la section 5.
+- **Dernier état (2026-12-13)** : fait, branche `ville-3d`. Les sept villes sortent de `npm run city -- <identifiant>` seul.
+  - Overpass refuse souvent la première demande (502, serveur plein) : relancer ; rien n'est écrit en cas d'échec.
+  - Extraits (avant → après allègement) : Corniche 1421 → 279 Ko, Rome 1983 → 1356, Paris 4404 → 2638, Erevan 1271 (allégé).
+  - Couleurs relevées sur photos : FC Road, Rome, Paris ; provisoires : souk, Corniche, Pune, Erevan.
+  - Tests communs joués sur tout le catalogue : extrait, boucle rejouée, façades, mobilier, repères, matériaux.
+- **Prochaine étape** : [human] juger chaque ville sur téléphone ; choisir les villes suivantes.

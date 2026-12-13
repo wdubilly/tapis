@@ -39,7 +39,7 @@ export const EN_VIEWS2 = {
   'Moins vite': 'Slower', 'Plus vite': 'Faster', 'Moins de pente': 'Less incline', 'Plus de pente': 'More incline', 'Démarrer ou pause': 'Start or pause', 'Stop': 'Stop',
   'Choisir la playlist et le morceau': 'Choose the playlist and track', 'Morceau précédent': 'Previous track', 'Musique': 'Music',
   'Mettre la musique en pause': 'Pause the music', 'Morceau suivant': 'Next track', 'Volume de la musique': 'Music volume',
-  'Lest (kg)': 'Load (kg)', 'Zone cardio': 'Heart rate zone', 'Musique': 'Music', 'Vidéo du parcours': 'Route video', '🔇 Son': '🔇 Sound',
+  'Lest (kg)': 'Load (kg)', 'Zone cardio': 'Heart rate zone', 'Vidéo du parcours': 'Route video', '🔇 Son': '🔇 Sound',
   'Temps restant': 'Time left', 'Écoulé': 'Elapsed', 'Distance': 'Distance', 'Dénivelé': 'Climb', 'Pas': 'Steps', 'Calories': 'Calories',
   'Cœur': 'Heart', 'Étape': 'Step', 'de l\'étape': 'of step', 'Vitesse': 'Speed', 'cible –': 'target –', 'Inclinaison': 'Incline',
   'Choisis un parcours puis appuie sur Démarrer.': 'Choose a route, then press Start.',
@@ -47,5 +47,9 @@ export const EN_VIEWS2 = {
     'Always keep the treadmill safety key attached. The app Stop button does not replace the physical emergency stop.',
   'Démarrer': 'Start',
   'Ville en 3D': 'City in 3D', 'Une vraie ville en 3D : elle avance au rythme du tapis.': 'A real city in 3D: it moves at the treadmill\'s pace.',
+  'Image': 'Picture', 'Légère (téléphone modeste)': 'Light (modest phone)', 'Équilibrée': 'Balanced', 'Belle (ombres, plus de détails)': 'Beautiful (shadows, more detail)',
+  'Lumière': 'Light', 'Comme chez toi, à l\'heure du téléphone': 'Like at home, by phone time', 'Toujours de jour': 'Always daytime', 'Toujours de nuit': 'Always night',
+  'Temps': 'Weather', 'Sec': 'Dry', 'Pluie': 'Rain', 'Sons de la rue': 'Street sounds', 'Coupés': 'Off', 'Discrets': 'Quiet', 'Présents': 'Present',
+  'Si l\'image saccade ou si le téléphone chauffe, choisis l\'image légère.': 'If the picture stutters or the phone gets hot, choose the light picture.',
   'Promenades en ville 3D': '3D city walks', '© OpenStreetMap': '© OpenStreetMap',
 };

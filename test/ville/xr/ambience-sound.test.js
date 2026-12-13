@@ -20,7 +20,7 @@ function fakeWindow() {
         },
         close: () => { calls.closed += 1; return Promise.resolve(); },
     };
-    const win = { AudioContext: function AudioContextDouble() { return context; } };
+    const win = { AudioContext: function AudioContextDouble() { return context; }, setInterval: () => 1, clearInterval: () => undefined, addEventListener: () => undefined, removeEventListener: () => undefined };
     return { win, calls };
 }
 describe("sons d'ambiance", () => {

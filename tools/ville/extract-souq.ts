@@ -1,6 +1,7 @@
 // Extraction du quartier de Souq Waqif (et, via `extract`, de tout autre quartier : voir cities.ts) depuis OpenStreetMap (Overpass) : bâtiments et voies, en GeoJSON.
 // Relançable : `npm run extract` réécrit data/souq-waqif.json. Le casque, lui, ne fait aucun appel réseau :
 // il ne lit que ce fichier versionné. Données © contributeurs OpenStreetMap, licence ODbL.
+import { styleOf } from "../../ville/js/city/region-palette.js";
 import { feature, relationBuildings, worshipSpots, type ExtractFeature, type OverpassWay } from "./osm-feature.ts";
 import { placeWorship } from "./osm-landmarks.ts";
 import { LAND_WAYS } from "./osm-tags.ts";
@@ -11,7 +12,7 @@ export { DEFAULT_HEIGHT_M, buildingHeightM } from "./osm-feature.ts";
 export const BBOX = { south: 25.284, west: 51.529, north: 25.29, east: 51.538 };
 export const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
 /** Overpass refuse (406) les requêtes sans identification. */
-export const USER_AGENT = "drwil_walk/0.1 (extraction OpenStreetMap du quartier de Souq Waqif)";
+export const USER_AGENT = "city-extract/0.1";
 export interface OverpassResponse {
   osm3s?: { timestamp_osm_base?: string };
   elements: OverpassWay[];
@@ -34,7 +35,8 @@ export function buildQuery(bbox = BBOX): string {
 
 /** Le fichier : une entité par ligne, pour que les diffs de Git restent lisibles. */
 export function toGeoJsonText(osm: OverpassResponse, bbox = BBOX): string {
-  const own = osm.elements.flatMap((e): ExtractFeature[] => (e.type === "relation" ? relationBuildings(e) : [feature(e) ?? []].flat()));
+  const houseM = styleOf([bbox.west, bbox.south]).hauteur;
+  const own = osm.elements.flatMap((e): ExtractFeature[] => (e.type === "relation" ? relationBuildings(e, houseM) : [feature(e, houseM) ?? []].flat()));
   const features = [...own, ...placeWorship(own, worshipSpots(osm.elements)), ...waterFeatures(osm.elements, bbox)].map((f) => ({ type: "Feature", ...f }));
   const head = JSON.stringify({
     type: "FeatureCollection",

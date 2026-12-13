@@ -40,20 +40,31 @@ describe("ville vivante dans la scène", () => {
         const meshes = meshesOf(scene);
         expect(meshes.length).toBeGreaterThan(1);
         expect(new Set(meshes.map((m) => m.geometry)).size).toBe(meshes.length);
-        expect(meshes.reduce((sum, m) => sum + m.count, 0)).toBe(12);
-        expect(doc.getElementById("app")?.dataset["figurants"]).toBe("5 véhicules · 7 piétons");
+        const shown = (z) => {
+            const camera = new PerspectiveCamera();
+            camera.position.z = z;
+            camera.updateMatrixWorld();
+            for (const m of meshes) render(m, camera);
+            return meshes.reduce((sum, m) => sum + m.count, 0);
+        };
+        expect(meshes.reduce((sum, m) => sum + m.count, 0)).toBe(0);
+        // autour du marcheur, le plafond du profil, où qu'il soit sur la boucle ; plus loin que la ville, personne
+        for (const z of [-150, -300, -450]) {
+            expect(shown(z)).toBeGreaterThan(3);
+            expect(shown(z)).toBeLessThanOrEqual(12);
+        }
+        expect(shown(5000)).toBe(0);
+        expect(doc.getElementById("app")?.dataset["figurants"]).toMatch(/^\d+ véhicules · \d+ piétons$/);
     });
-    it("APP-014: décochée, hors des itinéraires listés ou sans accueil, la scène n'en contient aucun", async () => {
+    it("APP-014: décochée, la scène n'en contient aucun ; cochée, toute ville a les siens, page d'accueil du casque ou pas (gen-11)", async () => {
         for (const doc of [page(), withCanvasContext(new Window().document)]) {
             const scene = createSouqScene(doc, souq);
             await scene.trafficReady;
             expect(scene.osm.getObjectByName("figurants")).toBeUndefined();
         }
-        const elsewhere = page("pune-vieille-ville");
-        const scene = createSouqScene(elsewhere, souq, { traffic: true });
+        const scene = createSouqScene(withCanvasContext(new Window().document), { ...souq, origin: [73.857, 18.517] }, { traffic: true });
         await scene.trafficReady;
-        expect(meshesOf(scene)).toEqual([]);
-        expect(elsewhere.getElementById("app")?.dataset["figurants"]).toBe("aucun : itinéraire hors du catalogue");
+        expect(meshesOf(scene).length).toBeGreaterThan(1);
     });
     it("APP-014: un fichier de modèles illisible est refusé avec sa raison, la ville reste sans figurant", async () => {
         const doc = page();
@@ -65,19 +76,19 @@ describe("ville vivante dans la scène", () => {
         await thrown.ready;
         const quiet = buildTraffic(withCanvasContext(new Window().document), souq, { caps: { vehicles: 1, pedestrians: 1 }, catalogue: bundledCatalogue, loadModels: loadBundledModels });
         await quiet.ready;
-        expect(quiet.group.children).toEqual([]);
+        expect(quiet.group.children.length).toBeGreaterThan(0);
     });
     it("APP-014: avant chaque image ils avancent, et près de l'utilisateur ils sont retirés de l'image ; le fondu de la ville s'y applique", async () => {
         let t = 0;
         const doc = page();
         const traffic = buildTraffic(doc, souq, { caps: { vehicles: 3, pedestrians: 3 }, catalogue: bundledCatalogue, loadModels: loadBundledModels, now: () => t });
         await traffic.ready;
-        const mesh = traffic.group.children[0];
         const matrix = new Matrix4();
         const camera = new PerspectiveCamera();
-        camera.position.set(1000, 0, 1000);
+        camera.position.set(0, 0, -300);
         camera.updateMatrixWorld();
-        render(mesh, camera);
+        for (const m of traffic.group.children) render(m, camera);
+        const mesh = traffic.group.children.find((m) => m.count > 0);
         mesh.getMatrixAt(0, matrix);
         const start = new Vector3().setFromMatrixPosition(matrix);
         t = 2;
@@ -85,13 +96,15 @@ describe("ville vivante dans la scène", () => {
         mesh.getMatrixAt(0, matrix);
         expect(new Vector3().setFromMatrixPosition(matrix).distanceTo(start)).toBeGreaterThan(0.5);
         expect(mesh.instanceMatrix.version).toBeGreaterThan(0);
-        // L'utilisateur juste sur le figurant : il est retiré de l'image (échelle nulle).
+        // L'utilisateur juste sur le figurant : il est retiré de l'image.
         const at = new Vector3().setFromMatrixPosition(matrix);
         camera.position.copy(at);
         camera.updateMatrixWorld();
         render(mesh, camera);
-        mesh.getMatrixAt(0, matrix);
-        expect(new Vector3().setFromMatrixScale(matrix).length()).toBe(0);
+        for (let i = 0; i < mesh.count; i++) {
+            mesh.getMatrixAt(i, matrix);
+            expect(new Vector3().setFromMatrixPosition(matrix).distanceTo(at)).toBeGreaterThan(9);
+        }
         const scene = createSouqScene(page(), souq, { traffic: true });
         await scene.trafficReady;
         setCityOpacity(scene.world, 0.4, [new Plane()]);

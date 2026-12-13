@@ -106,6 +106,12 @@ describe("lampadaires produits par règle", () => {
         const crossing = street("service", 3, { points: [{ x: 100, z: -40 }, { x: 100, z: 40 }] });
         const withCrossing = generateLamps([main, crossing], [], [], route);
         expect(withCrossing.every((l) => Math.abs(l.at.x - 100) >= 1.5 || Math.abs(l.at.z) > 3)).toBe(true);
+        // un sommet répété dans l'extrait ne donne ni direction ni mât illisible
+        const doubled = street("tertiary", 4, { points: [{ x: 200, z: 0 }, { x: 200, z: 0 }, { x: 200, z: -120 }] });
+        expect(generateLamps([doubled, street("tertiary", 6, { points: [{ x: 900, z: 0 }, { x: 200, z: 0 }] })], [], [], route).every((l) => Number.isFinite(l.at.x + l.at.z))).toBe(true);
+        // un carrefour au bout d'une voie : la direction est celle d'où l'on vient
+        const ending = street("tertiary", 5, { points: [{ x: 200, z: -120 }, { x: 200, z: 0 }] });
+        expect(generateLamps([ending, main], [], [], route).some((l) => Math.hypot(l.at.x - 200, l.at.z) < 8)).toBe(true);
         expect(onOtherRoad({ x: 100, z: 0 }, main, [main, crossing])).toBe(true);
         expect(onOtherRoad({ x: 100, z: 0 }, crossing, [crossing])).toBe(false);
     });

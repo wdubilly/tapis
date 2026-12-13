@@ -1,6 +1,6 @@
 # Chantier : vie — piétons animés, modèles régionaux, régions réglées, sons locaux
 
-**Statut** : cadré le 2026-11-07.
+**Statut** : fait le 2026-12-13 dans Treadtrek (incréments 2 à 5) ; reste l'essai sur téléphone [human].
 **Risque** : HIGH
 **Maturité** : à préciser
 **Intention** : `docs/intentions/recette-visuelle-promenade.md` (rang 5, « Vie » ; fiche d'ensemble `docs/ville/generateur.md`)
@@ -84,6 +84,13 @@ Intentions reprises : `docs/intentions/pietons-animes.md`, `docs/intentions/vill
 - 2026-11-07 : piétons animés, régions et sons locaux entrent dans la recette (rang 5).
 - 2026-11-05 : catalogue et table par région sont des données ; `ailleurs` est acceptée comme défaut.
 
+- 2026-12-13 (Treadtrek, agent, demandeur absent ; à revoir s'il le souhaite) :
+  - **figurants partout** : la liste `itineraires` du catalogue est supprimée ; elle empêchait tout figurant hors du casque ;
+  - **animation** : jambes et bras balancés par le shader d'après la distance parcourue, sans squelette ;
+  - **modèles régionaux** : rickshaw produit par code (aucune licence), type et poids en données ;
+  - **foule** : réserve de figurants sur toute la boucle, seuls les plus proches du marcheur sont dessinés, dans le plafond du profil ;
+  - **sons** : produits par code (klaxon, sonnette, cloche, oiseau), fréquences par région (recette, champ `sons`), coupés par défaut.
+
 ## 5. Points à décider
 
 - [decision] Technique d'animation : texture lue par le shader, poses alternées par instance, ou squelette ; mesurée au casque.
@@ -103,6 +110,10 @@ Intentions reprises : `docs/intentions/pietons-animes.md`, `docs/intentions/vill
 
 ## 7. Reprise
 
-- **Dernier état (2026-11-07)** : cadrage seul, aucun code.
-- **Travail non commité** : la fiche.
-- **Prochaine étape** : [human] trancher les points de la section 5, puis passer la maturité à « prêt ».
+- **Dernier état (2026-12-13)** : fait, branche `ville-3d`.
+  - Figurants : `traffic.js`, `crowd.js` (foule), `walk-cycle.js` (marche), `traffic-shapes.js` (rickshaw).
+  - Sons : `ville/js/xr/ambience-voices.js` ; réglage dans l'appli, Réglages › Ville en 3D. Jamais écoutés par une personne.
+  - Régions réglées : golfe, inde, italie, france-nord, ailleurs (le caucase suit « ailleurs » pour les figurants).
+  - Marche continue (`ville/js/pc/glide.js`) : la distance arrive une fois par seconde, la ville avance entre deux mesures.
+  - Passages (`ville/js/city/passages.js`) : un porche s'ouvre là où le parcours traverse un bâtiment.
+- **Prochaine étape** : [human] juger la foule et écouter les sons sur téléphone.

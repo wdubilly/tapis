@@ -43,7 +43,8 @@ npm run materials:library -- <identifiant>      # bibliothèque de matériaux à
 
 Elles s'exécutent dans `ville/` : les chemins `data/…` et `assets/…` des commandes y désignent `ville/data` et `ville/assets`.
 Une bibliothèque de matériaux s'active seule (index `ville/assets/materials/index.json`, tenu par la commande). Une nouvelle
-ville apparaît dans l'appli quand elle est ajoutée à `VILLES` de `src/villes.js` (nom affiché, longueur).
+ville apparaît dans l'appli sans code : `src/villes.js` lit le catalogue (`--libelle`, `--libelle-en`, longueur de la boucle).
+Overpass répond souvent « serveur plein » (502) : relancer la commande ; en cas d'échec, rien n'est écrit.
 
 ## Où on en est
 
@@ -56,7 +57,9 @@ ville apparaît dans l'appli quand elle est ajoutée à `VILLES` de `src/villes.
 | gen-08 Pune Vieille ville avec le même moteur | fait le 2026-12-13 (matériaux par la commande, index en données, test sans code par ville) ; essai sur téléphone à faire |
 | gen-09 repères (temples, mosquées, églises, tours, forts, fontaines) | fait le 2026-12-13 (formes par code, bâtiments en relation lus) ; essai sur téléphone à faire |
 | gen-10 eau (mer, rivières, bassins, jetées, plages) | fait le 2026-12-13 ; essai sur téléphone à faire |
-| gen-11 à gen-13 (vie, catalogue, ambiance) | cadrés le 2026-11-07, aucun code |
+| gen-11 vie (figurants partout, marche, rickshaws, foule, sons) | fait le 2026-12-13 ; essai et écoute sur téléphone à faire |
+| gen-12 catalogue (sept villes par la seule commande, Paris et Erevan ajoutées) | fait le 2026-12-13 ; essai sur téléphone à faire |
+| gen-13 ambiance (pluie, ombres, lumière, qualité d'image) | fait le 2026-12-13 ; mesures sur téléphone à faire |
 
 Les fiches gardent leur forme d'origine (besoin, critères, décisions, incréments, reprise) ; la section « Reprise » de
 chacune dit le dernier état. Les jugements « au casque » deviennent des essais sur téléphone, par l'utilisateur.

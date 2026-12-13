@@ -3,13 +3,14 @@
 Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; chaque ligne est une piste, pas une décision.
 
 ## Étape 1 : moteur importé (1.3.0)
-- Fluidité non mesurée sur téléphone : relever images par seconde et poids chargé par ville.
+- Fluidité non mesurée sur téléphone : relever images par seconde, chauffe et batterie. C'est la priorité avant toute autre piste.
+- Le large ruban jaune et noir du parcours vient du casque (sécurité) : sur un écran, un trait fin suffirait et laisserait voir la rue.
 - `walk.js` est le seul fichier hors couverture : un test de fumée en navigateur (capture comparée) le garderait honnête.
-- La ville affiche l'heure réelle du lieu : la nuit, l'image est sombre ; un réglage « toujours de jour » aiderait.
+- (fait en gen-13) La lumière suit l'heure du téléphone, donc sombre le soir : réglage « Toujours de jour ».
 
 ## Étape 2 : commandes de fabrication
 - `npm run city` dépend d'Overpass, Panoramax et ambientCG : un mode hors ligne (réponses mises en cache) rendrait les essais reproductibles.
-- La liste `VILLES` de `src/villes.js` double le catalogue `ville/data/villes.json` : la lire du catalogue supprimerait ce dernier geste à la main.
+- (fait en gen-12) La liste des villes de l'appli est lue du catalogue.
 
 ## gen-07 : végétation régionale
 - Palmiers faits par code (téléchargement Kenney refusé) : un pack CC0 de palmiers, fourni à la main, serait plus crédible.
@@ -23,7 +24,7 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 ## gen-09 : repères
 - Formes génériques : le Panthéon, le musée d'Art islamique ou le Fanar (minaret en spirale) ne se reconnaissent qu'à leur place.
   Des modèles glTF CC0 pour 5 à 10 monuments choisis changeraient tout ; le champ `landmark` suffit pour les brancher.
-- Sans hauteur relevée, une maison de Rome fait 7 m (vraies : 15 à 18 m). Une hauteur par défaut **par région** rendrait les rues plus justes.
+- (fait en gen-12) Hauteur par défaut d'une maison réglée par région.
 - `building:part` (volumes détaillés d'OpenStreetMap) n'est pas lu : c'est ce qui donnerait les vraies silhouettes.
 - Les plaques de noms sont couchées au sol, héritées du casque ; debout, ou en légende dans l'appli, elles se liraient mieux.
 
@@ -32,3 +33,23 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - La mer s'arrête au bord de l'extrait ; le brouillard le cache, sauf depuis un bord très proche.
 - Une place piétonne est dessinée comme une rue large, en dents de scie : lire `area=yes` donnerait de vraies places (Navone).
 - Une ligne de gratte-ciel lointains (West Bay) manque à l'horizon de la Corniche : emprise plus large, bâtiments hauts seulement.
+
+## gen-11 : vie, piétons, sons
+- Les personnages du pack sont trapus, à grosse tête : des silhouettes plus réalistes, habillées selon la région, changeraient le ton.
+- Les sons sont synthétiques et sans direction : des enregistrements CC0 placés à gauche ou à droite seraient plus crédibles.
+- Les figurants traversent les passants et les carrefours sans s'arrêter : feux, files et priorités manquent.
+- À ajouter en données : vélos, bus, tramway, animaux, étals de marché.
+
+## gen-12 : catalogue et régénération
+- Overpass refuse une demande sur deux aux heures chargées : la commande devrait réessayer seule, avec une attente croissante.
+- Paris pèse 2,6 Mo (0,4 Mo compressé) : découper l'extrait en tronçons chargés en marchant permettrait de longues promenades.
+- Quatre villes sur sept n'ont pas leurs vraies couleurs, faute de photos : un jeton Mapillary réglerait la plupart des cas.
+- Chaque carte de ville montre la même silhouette : une vignette capturée par la commande distinguerait les villes.
+- Le parcours est plat : la pente réelle (relief déjà lu pour les randonnées) piloterait l'inclinaison du tapis, à Erevan surtout.
+- Autour de Notre-Dame, le parcours passe du côté des tours sans la nef en vue : choisir les étapes pour leurs points de vue.
+
+## gen-13 : effets et ambiance
+- La qualité d'image se choisit à la main : la mesurer au premier lancement la réglerait seule.
+- Pas de bruit de pluie, pas de gouttes au sol ; la pluie est tout ou rien (bruine, averse, brouillard, neige à prévoir).
+- Les ombres s'arrêtent à 45 m et n'existent ni la nuit ni sous la pluie ; les lampadaires n'éclairent pas les passants.
+- Les textures des murs arrivent une seconde après la ville : le mur est noir entre-temps, sa teinte unie serait mieux.

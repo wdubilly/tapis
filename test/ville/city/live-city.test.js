@@ -11,6 +11,11 @@ const souq = {
     palette: { ground: 0x808080, road: 0x202020, buildings: [0xffffff] },
 };
 describe("ville préparée pour les préférences en marche", () => {
+    it("APP-006: sur téléphone, seul le profil demandé est construit", () => {
+        const doc = withCanvasContext(new Window().document);
+        expect(createLiveCity(doc, souq, { only: "performance" }).city.children).toHaveLength(1);
+        expect(createLiveCity(doc, souq).city.children).toHaveLength(3);
+    });
     it("APP-006 APP-014: garde les variantes et le parcours, même sans figurants", async () => {
         const doc = withCanvasContext(new Window().document);
         const city = createLiveCity(doc, souq);

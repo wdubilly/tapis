@@ -15,15 +15,18 @@ describe("lecture des options de la commande de création de ville", () => {
         expect(request.city).toEqual({
             itinerary: "oslo",
             label: "Essai",
+            labelEn: "Essai",
             place: "Itinéraire à pied : Essai",
             name: "Essai",
             bbox: { south: 49.99, west: 9.99, north: 50.01, east: 10.01 },
-            userAgent: "drwil_walk/0.1 (extraction OpenStreetMap de Essai)",
+            userAgent: "city-extract/0.1",
             file: "data/oslo.json",
             route: { points: [[50, 10], [50.001, 10.001], [50, 10.002]], return: "boucle" },
         });
         const titled = parseCityArgs(["oslo", ...NEW, "--libelle", "Rome antique", "--lieu", "Le Forum"], CITIES).city;
         expect(titled).toMatchObject({ label: "Rome antique", place: "Le Forum", name: "Essai" });
+        expect(titled.labelEn).toBe("Rome antique"); // sans titre anglais, le même
+        expect(parseCityArgs(["souq", "--libelle-en", "The souq"], CITIES).city.labelEn).toBe("The souq");
         expect(parseCityArgs(["oslo", ...NEW], CITIES).city.route).toEqual({ points: [[50, 10], [50, 10.002]], return: "aller-retour" });
     });
     it("change une option d'une ville décrite et garde le reste (fichier, identification, étapes)", () => {

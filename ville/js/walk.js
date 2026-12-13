@@ -6,25 +6,38 @@ import { loadCity } from "./city/cities.js";
 import { createLiveCity } from "./city/live-city.js";
 import { localMaterialsFor } from "./city/material-library.js";
 import { textureLoader } from "./city/material-ktx2.js";
+import { styleOf } from "./city/region-palette.js";
 import { placeOnRoute } from "./city/souq.js";
 import { loadBundledTreePack } from "./city/tree-assets.js";
+import { createGlide } from "./pc/glide.js";
 import { EYE_HEIGHT_M, NO_LOOK, lookOrientation, turn } from "./pc/look.js";
-import { appliedPixelRatio, settingsOf } from "./render/profiles.js";
+import { clockFor } from "./render/daylight.js";
+import { FALLBACK_PROFILE, appliedPixelRatio, isProfileId, settingsOf } from "./render/profiles.js";
+import { aimSun, castShadows } from "./render/shadows.js";
+import { applyRain } from "./render/weather.js";
 import { DEFAULT_PREFERENCES } from "./ui/preferences.js";
 import { startAmbience } from "./xr/ambience.js";
 import { preloadTrees } from "./xr/trees-load.js";
 
-/** Ouvre la ville dans `box` ; rend `{ lengthM, walk(distanceM), stop() }`. */
-export async function startWalk(box, itinerary) {
+/**
+ * Ouvre la ville dans `box` ; rend `{ lengthM, walk(distanceM), stop() }`. `sound` : volume des sons du lieu, 0 à 100 ;
+ * `light` : « reel » (l'heure du téléphone), « jour » ou « nuit » ; `rain` : pluie ; `quality` : un profil de `profiles.js`.
+ */
+export async function startWalk(box, itinerary, { sound = 0, light = "reel", rain = false, quality = FALLBACK_PROFILE } = {}) {
     const doc = box.ownerDocument, win = doc.defaultView;
+    const profile = isProfileId(quality) ? quality : FALLBACK_PROFILE, settings = settingsOf(profile);
     const [souq, trees] = await Promise.all([loadCity(itinerary), preloadTrees(loadBundledTreePack)]);
-    const live = createLiveCity(doc, souq, { ...(trees.pack && { trees: trees.pack }), materials: await localMaterialsFor(itinerary, textureLoader(doc)) });
+    const live = createLiveCity(doc, souq, { only: profile, ...(trees.pack && { trees: trees.pack }), materials: await localMaterialsFor(itinerary, textureLoader(doc)) });
     const { scene, camera, city } = live;
     live.label.mesh.visible = false; // la mention © OpenStreetMap est déjà écrite dans le cadre (views/run.html), pas sur le chemin
-    const ambience = startAmbience({ scene, target: "ecran", fog: true, soundPct: 0, now: () => new Date(), window: win });
-    live.apply({ ...DEFAULT_PREFERENCES, traffic: true }, ambience.daylight.night);
+    const ambience = startAmbience({ scene, target: "ecran", fog: true, soundPct: sound, sounds: styleOf(souq.origin).sons, overcast: rain, now: () => clockFor(light, new Date()), window: win });
+    live.apply({ ...DEFAULT_PREFERENCES, profile, traffic: true }, ambience.daylight.night);
     const renderer = new WebGLRenderer({ antialias: true });
-    renderer.setPixelRatio(appliedPixelRatio(settingsOf(DEFAULT_PREFERENCES.profile), win.devicePixelRatio));
+    renderer.setPixelRatio(appliedPixelRatio(settings, win.devicePixelRatio));
+    if (rain)
+        applyRain(scene, settings, ambience.daylight.skyColor);
+    if (settings.shadows && !rain && !ambience.daylight.night)
+        castShadows(scene, renderer);
     renderer.domElement.className = "citycv";
     box.append(renderer.domElement);
     const resize = () => {
@@ -37,7 +50,8 @@ export async function startWalk(box, itinerary) {
     sizes.observe(box);
     resize();
     camera.position.set(0, EYE_HEIGHT_M, 0);
-    let look = NO_LOOK, drag = null, distanceM = 0;
+    let look = NO_LOOK, drag = null;
+    const glide = createGlide(souq.route), seconds = () => performance.now() / 1000;
     const cv = renderer.domElement;
     cv.onpointerdown = (e) => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); };
     cv.onpointermove = (e) => { if (!drag) return; look = turn(look, e.clientX - drag[0], e.clientY - drag[1]); drag = [e.clientX, e.clientY]; };
@@ -46,18 +60,21 @@ export async function startWalk(box, itinerary) {
     renderer.setAnimationLoop(() => {
         const q = lookOrientation(look);
         camera.quaternion.set(q.x, q.y, q.z, q.w);
-        placeOnRoute(city, souq.route, distanceM);
+        const { distanceM, angle } = glide.at(seconds());
+        placeOnRoute(city, souq.route, distanceM, angle);
+        aimSun(scene, ambience.daylight.sun, angle);
         renderer.render(scene, camera);
     });
     return {
         lengthM: souq.route.lengthM,
-        walk: (d) => { distanceM = d; },
+        walk: (d) => { glide.target(d, seconds()); },
         stop: () => {
             renderer.setAnimationLoop(null);
             sizes.disconnect();
             ambience.stop();
             cv.remove();
             renderer.dispose();
+            renderer.forceContextLoss(); // la mémoire graphique est rendue tout de suite
             live.dispose();
         },
     };

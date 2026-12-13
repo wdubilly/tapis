@@ -34,6 +34,8 @@ const SHELL = [
   './src/bind-media.js',
   './src/bind-profile.js',
   './src/bind-run.js',
+  './ville/data/villes.json',
+  './src/bind-city.js',
   './src/bind-voice.js',
   './src/bpm.js',
   './src/cityview.js',

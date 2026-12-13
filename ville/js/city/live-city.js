@@ -1,9 +1,12 @@
 import { Mesh, Line } from "three";
 import { PROFILES, sceneOptionsOf } from "../render/profiles.js";
 import { createSouqScene } from "./souq.js";
-/** Prépare les variantes avant la marche : changer un profil ne fabrique aucune géométrie et conserve la ville et son parcours. */
+/**
+ * Prépare les variantes avant la marche : changer un profil ne fabrique aucune géométrie et conserve la ville et son parcours.
+ * `options.only` (téléphone) : un seul profil est construit, trois fois moins de mémoire et d'attente.
+ */
 export function createLiveCity(doc, souq, options = {}) {
-    const variants = PROFILES.map((profile) => ({
+    const variants = PROFILES.filter((p) => options.only === undefined || p.id === options.only).map((profile) => ({
         profile,
         view: createSouqScene(doc, souq, { ...options, ...sceneOptionsOf(profile.settings), traffic: true, liveLamps: true }),
     }));

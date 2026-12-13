@@ -11,10 +11,14 @@ export const landmarkHeightM = (kind: Landmark): number | undefined => DEFAULT_H
 
 const BUILDINGS: Record<string, Landmark> = {
   mosque: "mosquee", church: "eglise", cathedral: "eglise", basilica: "eglise", chapel: "eglise", temple: "temple", shrine: "temple",
-  bell_tower: "clocher", campanile: "clocher", minaret: "minaret", castle: "fort", fort: "fort",
+  bell_tower: "clocher", campanile: "clocher", minaret: "minaret", fort: "fort",
 };
 const RELIGIONS: Record<string, Landmark> = { muslim: "mosquee", christian: "eglise", hindu: "temple", jain: "temple", buddhist: "temple", sikh: "temple" };
 const TOWERS: Record<string, Landmark> = { minaret: "minaret", bell_tower: "clocher", defensive: "tour-fort", watchtower: "tour-fort", communication: "treillis", radio: "treillis" };
+
+/** Un château qui n'est pas une forteresse (palais, manoir) n'a pas de créneaux. */
+const PALACES = new Set(["palace", "stately", "manor", "palace;fortress", "residenz", "shiro"]);
+const isFort = (tags: Tags): boolean => tags["building"] !== undefined && (tags["historic"] === "fort" || ((tags["historic"] === "castle" || tags["building"] === "castle") && !PALACES.has(tags["castle_type"] ?? "") && tags["building"] !== "palace" && tags["tourism"] !== "museum"));
 
 /** Le lieu de culte d'un objet `amenity=place_of_worship`, par sa religion ; rien si elle est absente ou sans forme prévue. */
 export const worshipOf = (tags: Tags): Landmark | undefined => (tags["amenity"] === "place_of_worship" ? RELIGIONS[tags["religion"] ?? ""] : undefined);
@@ -30,7 +34,7 @@ export function landmarkOf(tags: Tags): Landmark | undefined {
     if (tower) return tower;
   }
   if (tags["amenity"] === "fountain") return "fontaine";
-  if (tags["building"] !== undefined && (tags["historic"] === "fort" || tags["historic"] === "castle")) return "fort";
+  if (isFort(tags)) return "fort";
   return worshipOf(tags) ?? BUILDINGS[(tags["building"] ?? "").trim().toLowerCase()];
 }
 
