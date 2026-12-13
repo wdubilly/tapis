@@ -1,12 +1,16 @@
-// Réglages › Ville en 3D : qualité de l'image, lumière, pluie et sons de la ville. Une ville déjà ouverte est rechargée avec ses nouveaux réglages.
+// Réglages de la ville en 3D : qualité de l'image, lumière et pluie, dans Réglages › Ville en 3D et, pendant le parcours, dans le
+// panneau ⚙ du lecteur (les deux restent d'accord). Une ville déjà ouverte est rechargée avec ses nouveaux réglages.
+// Les sons de la ville, synthétisés, ont été retirés : un souffle de bruit gâchait plus qu'il n'apportait.
 import { Ct } from './cityview.js';
 import { $ } from './dom.js';
 import { saveSet, set } from './store.js';
 
-const FIELDS = {cvq:'cityQ', cvl:'cityL', cvw:'cityW', cvs:'cityS'};
+const FIELDS = {cityQ: ['cvq', 'rcq'], cityL: ['cvl', 'rcl'], cityW: ['cvw', 'rcw']};
 export function bindCity() {
-  for (const [id, k] of Object.entries(FIELDS)) {
-    $(id).value = String(set[k]);
-    $(id).onchange = e => { set[k] = k === 'cityS' ? +e.target.value : e.target.value; saveSet(); Ct.reload(); };
+  for (const [k, ids] of Object.entries(FIELDS)) for (const id of ids) {
+    $(id).value = set[k];
+    $(id).onchange = e => { set[k] = e.target.value; for (const other of ids) $(other).value = set[k]; saveSet(); Ct.reload(); };
   }
+  $('cset').onclick = () => { $('cpanel').hidden = !$('cpanel').hidden; };
+  $('cpx').onclick = () => { $('cpanel').hidden = true; };
 }

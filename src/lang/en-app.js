@@ -18,7 +18,8 @@ export const EN_APP = {
   'L\'envoi a échoué (hors ligne ?). Réessaie plus tard.': 'Sending failed (offline?). Try again later.',
   'Nouveau : Réglages › Tapis et sécurité, « Test de compatibilité de mon tapis » : il vérifie ton tapis sans le démarrer et envoie le rapport au développeur si tu veux.': 'New: Settings › Treadmill and safety, “My treadmill compatibility test”: it checks your treadmill without starting it and sends the report to the developer if you want.',
   'Nouveau réglage : ta vitesse de départ préférée (Réglages › Profil). Tous les parcours partent à cette vitesse et gardent leurs écarts.': 'New setting: your preferred starting speed (Settings › Profile). Every route starts at this speed and keeps its differences.',
-  'Pendant la promenade en ville, une petite carte montre la boucle, où tu en es, et le nom de la rue.': 'During the city walk, a small map shows the loop, where you are, and the street name.',
+  'Pendant la promenade en ville, une petite carte montre la boucle, les rues autour, où tu en es et le nom de la rue. Le bouton ⚙ sous la carte règle l\'image, la lumière et la pluie sans quitter la séance.': 'During the city walk, a small map shows the loop, the streets around, where you are and the street name. The ⚙ button under the map sets picture, light and rain without leaving the session.',
+  'La musique part en Aléatoire par défaut (toutes les playlists mélangées), tant que tu n\'as pas choisi la tienne.': 'Music starts on Shuffle by default (all playlists mixed), until you pick your own.',
   'Si le tapis est déjà connecté à un autre téléphone ou piloté par une autre appli, l\'onglet Tapis le dit.': 'If the treadmill is already connected to another phone or controlled by another app, the Treadmill tab tells you.',
   'Connexion refusée. Le tapis est peut-être déjà connecté à un autre téléphone ou à une autre appli : déconnecte-le là-bas, puis réessaie.': 'Connection refused. The treadmill may already be connected to another phone or app: disconnect it there, then try again.',
   'Le tapis est déjà piloté par un autre appareil ou une autre appli (appli du fabricant, Kinomap, Zwift…). Ferme-la pour que Treadtrek puisse régler la vitesse et la pente.': 'The treadmill is already controlled by another device or app (the maker\'s app, Kinomap, Zwift…). Close it so Treadtrek can set the speed and incline.',
@@ -166,8 +167,8 @@ export const EN_APP = {
   '{d} · D+ {m} m': '{d} · +{m} m climb', '≈ {h} à pied': '≈ {h} on foot', 'Voir la carte': 'View the map',
   'Nouveau : marche dans une vraie ville en 3D (Doha, Pune, Rome, Paris, Erevan). Elle avance au rythme du tapis ; glisse le doigt pour regarder autour, double appui pour revenir droit devant. Tuile « Ville en 3D ».':
     'New: walk through a real city in 3D (Doha, Pune, Rome, Paris, Yerevan). It moves at the treadmill\'s pace; swipe to look around, double-tap to face forward again. « City in 3D » tile.',
-  'Temples, minarets, coupoles, fleuves et bord de mer sont à leur vraie place, et les rues sont animées. Pluie, nuit, sons de la rue et qualité de l\'image : Réglages, rubrique « Ville en 3D ».':
-    'Temples, minarets, domes, rivers and seafront are where they really are, and the streets are alive. Rain, night, street sounds and picture quality: Settings, “City in 3D”.',
+  'Temples, minarets, coupoles, fleuves et bord de mer sont à leur vraie place, et les rues sont animées. Pluie, nuit et qualité de l\'image : Réglages, rubrique « Ville en 3D ».':
+    'Temples, minarets, domes, rivers and seafront are where they really are, and the streets are alive. Rain, night and picture quality: Settings, “City in 3D”.',
   'Les randonnées sur carte ont leur aperçu : tracé, dénivelé, distance, durée. Aussi celles que tu importes. Pour les exemples, « Choisir » lance la randonnée, « Voir la carte » ouvre sa fiche.': 'Map hikes now have a preview: route, climb, distance, time. Including the ones you import. For the samples, “Choose” starts the hike, “View the map” opens its page.',
   'Quoi de neuf dans la version {v}': 'What\'s new in version {v}', 'OK, compris': 'OK, got it',
   'Cet encadré « Quoi de neuf » après chaque mise à jour.': 'This “What\'s new” box after each update.',
@@ -180,7 +181,7 @@ export const EN_APP = {
   'Automatique (français)': 'Automatic (English)', 'Ce navigateur ne propose pas de synthèse vocale.': 'This browser does not offer speech synthesis.',
   'Bonjour ! Prêt pour la montée au col ? {etape}.': 'Hello! Ready for the climb to the pass? {etape}.',
   'écran {v} introuvable': 'screen {v} not found', 'relief introuvable. Vérifie la connexion internet et réessaie': 'terrain not found. Check your internet connection and try again',
-  'Image légère': 'Light picture', 'Image équilibrée': 'Balanced picture', 'Belle image': 'Beautiful picture', 'pluie': 'rain', 'avec les sons': 'sounds on', 'sans les sons': 'sounds off',
+  'Image légère': 'Light picture', 'Image équilibrée': 'Balanced picture', 'Belle image': 'Beautiful picture', 'pluie': 'rain',
   'Chargement de la ville…': 'Loading the city…', 'Ville en 3D · boucle de {d}': '3D city · {d} loop',
   'carte indisponible': 'map unavailable', 'ce tracé n\'a pas d\'altitudes': 'this track has no elevation data', 'Prêt. Appuie sur Démarrer.': 'Ready. Press Start.',
 };

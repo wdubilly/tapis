@@ -100,3 +100,5 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - (fait) Carte de la boucle dans le lecteur : tracé, position, nom de la rue (les plaques posées à plat se lisent mal).
 - Les plaques de noms à plat restent dans la ville : les retirer, ou les dresser face au marcheur, si la carte suffit.
 - La carte ne tourne pas avec le marcheur (le nord reste en haut) : une flèche de direction aiderait à s'y retrouver.
+- (fait) Sons de la ville retirés de l'appli : synthétisés (souffle de bruit, voix de klaxon et d'oiseau), ils gâchaient. Le moteur (`ville/js/xr/ambience-sound.js`) reste, sans réglage : à rebrancher avec de vrais enregistrements libres (CC0).
+- (fait) Réglages de la ville dans le lecteur (bouton ⚙ sous la carte) ; rues autour du tracé sur la carte.

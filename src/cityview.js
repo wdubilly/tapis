@@ -15,11 +15,11 @@ export const Ct = {
     $('citybox').hidden = !c; $('cmap').hidden = true;
     if (!c) return;
     $('citymsg').textContent = t('Chargement de la ville…'); $('citymsg').hidden = false;
-    this.open().then(m => m.startWalk($('citybox'), c.city, {quality:set.cityQ, light:set.cityL, rain:set.cityW === 'pluie', sound:set.cityS})).then(w => {
+    this.open().then(m => m.startWalk($('citybox'), c.city, {quality:set.cityQ, light:set.cityL, rain:set.cityW === 'pluie'})).then(w => {
       if (n !== this.n) return w.stop();
       this.walk = w; $('citymsg').hidden = true;
       // la carte de la boucle : le tracé une fois, la position et le nom de la rue à chaque pas (sync)
-      $('cmapp').setAttribute('d', w.map.path); $('cmap').hidden = false; this.mark(0);
+      $('cmapr').setAttribute('d', w.map.streets); $('cmapp').setAttribute('d', w.map.path); $('cmap').hidden = false; this.mark(0);
     }, () => { if (n === this.n) this.fail(); });
   },
   // réglages changés (Réglages › Ville en 3D) : la ville ouverte est refaite, la distance revient à la seconde suivante

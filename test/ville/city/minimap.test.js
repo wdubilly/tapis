@@ -27,5 +27,8 @@ describe("carte de la boucle dans le lecteur", () => {
         expect(map.path.startsWith("M8.0 92.0L8.0 8.0")).toBe(true);
         expect(map.at(50)).toEqual({ x: 8, y: 50, street: "Rue Haute" });
         expect(map.at(450).street).toBe("Rue Haute");
+        // Les rues autour, sans trottoir ni passage piéton.
+        expect(map.streets.match(/M/g)).toHaveLength(3);
+        expect(cityMap({ route, roads: [{ footway: "sidewalk", points: [{ x: 0, z: 0 }, { x: 1, z: 1 }] }] }).streets).toBe("");
     });
 });

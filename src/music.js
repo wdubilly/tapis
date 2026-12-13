@@ -86,4 +86,5 @@ export const M = {
       : '♪ ' + plName(this.mode) + ' · ' + c) + (this.held ? ' · ' + t('en pause') : ''); },
 };
 // musique jamais choisie : playlist Trip hop
-export const initMusic = () => { M.vol = set.mvol ?? .7; M.mode = set.music || 'lib'; M.aud.onended = () => M.skip(); };
+// Aléatoire par défaut, tant que l'utilisateur n'a pas choisi sa playlist (son choix, lui, est gardé).
+export const initMusic = () => { M.vol = set.mvol ?? .7; M.mode = set.music || 'mix'; M.aud.onended = () => M.skip(); };

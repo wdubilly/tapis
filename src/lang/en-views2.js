@@ -49,7 +49,7 @@ export const EN_VIEWS2 = {
   'Ville en 3D': 'City in 3D', 'Une vraie ville en 3D : elle avance au rythme du tapis.': 'A real city in 3D: it moves at the treadmill\'s pace.',
   'Image': 'Picture', 'Légère (téléphone modeste)': 'Light (modest phone)', 'Équilibrée': 'Balanced', 'Belle (ombres, plus de détails)': 'Beautiful (shadows, more detail)',
   'Lumière': 'Light', 'Comme chez toi, à l\'heure du téléphone': 'Like at home, by phone time', 'Toujours de jour': 'Always daytime', 'Toujours de nuit': 'Always night',
-  'Temps': 'Weather', 'Sec': 'Dry', 'Pluie': 'Rain', 'Sons de la rue': 'Street sounds', 'Coupés': 'Off', 'Discrets': 'Quiet', 'Présents': 'Present',
+  'Temps': 'Weather', 'Sec': 'Dry', 'Pluie': 'Rain',
   'Si l\'image saccade ou si le téléphone chauffe, choisis l\'image légère.': 'If the picture stutters or the phone gets hot, choose the light picture.',
   'Promenades en ville 3D': '3D city walks', '© OpenStreetMap': '© OpenStreetMap',
 };

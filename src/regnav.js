@@ -16,7 +16,7 @@ const SUM = {
     !(set.age > 0 && set.sex && set.height > 0) && t('à compléter')].filter(Boolean).join(' · '),
   coach: () => t(set.voice ? 'Coach vocal activé' : 'Coach vocal coupé') + ' · ' + (set.cd > 0 ? t('départ dans {n} s', {n: set.cd}) : t('départ immédiat')),
   tapis: () => t('{a} à {b} {u} · pente {i} % max', {a: num(inSpd(set.smin)), b: num(inSpd(set.smax)), u: sU(), i: set.imax}),
-  ville: () => [t(QUA[set.cityQ] || 'Image équilibrée'), set.cityW === 'pluie' && t('pluie'), t(set.cityS > 0 ? 'avec les sons' : 'sans les sons')].filter(Boolean).join(' · '),
+  ville: () => [t(QUA[set.cityQ] || 'Image équilibrée'), set.cityW === 'pluie' && t('pluie')].filter(Boolean).join(' · '),
   langue: () => (L.lang === 'en' ? 'English' : 'Français') + ' · ' + sU(),
   apparence: () => t(UIN[set.ui] || 'Sombre'),
   donnees: () => set.lastBackup ? t('Dernier export :') + ' ' + new Date(set.lastBackup).toLocaleDateString(L.loc) : t('Jamais exporté'),

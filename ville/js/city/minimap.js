@@ -29,15 +29,20 @@ export function streetAt(roads, p) {
     }
     return best;
 }
+/** Les voies dessinées autour du tracé : pas les trottoirs ni les passages piétons, qui brouilleraient la carte. */
+export const MAP_ROAD = (road) => road.footway === undefined;
+/** Le chemin SVG d'une polyligne mise à l'échelle. */
+const svgPath = (points, fit) => points.map((p, i) => { const q = fit(p); return `${i === 0 ? "M" : "L"}${q.x.toFixed(1)} ${q.y.toFixed(1)}`; }).join("");
 /**
- * La carte d'une ville : `path` (le tracé SVG de la boucle dans un carré de `size`) et `at(distanceM)` (la position sur la
+ * La carte d'une ville : `path` (le tracé SVG de la boucle dans un carré de `size`), `streets` (les rues autour) et `at(distanceM)` (la position sur la
  * carte et le nom de la rue). La distance fait le tour de la boucle.
  */
 export function cityMap(souq, size = 100) {
     const fit = fitOf(souq.route.points, size);
-    const path = souq.route.points.map((p, i) => { const q = fit(p); return `${i === 0 ? "M" : "L"}${q.x.toFixed(1)} ${q.y.toFixed(1)}`; }).join("");
     return {
-        path,
+        path: svgPath(souq.route.points, fit),
+        // les rues autour, sous le tracé (ce qui sort du carré est coupé par la carte)
+        streets: souq.roads.filter(MAP_ROAD).map((r) => svgPath(r.points, fit)).join(""),
         at: (distanceM) => {
             const p = pointAt(souq.route, distanceM);
             return { ...fit(p), street: streetAt(souq.roads, p) };

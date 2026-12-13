@@ -18,7 +18,7 @@ test('cadence : consigne de la séance, vitesse mesurée, parcours prévu, valeu
   useProg(e); await begin(e); run.s = 4; const c1 = cadence(); live.speed = 6; const c2 = cadence(); assert.ok(c2 > c1); run.paused = true; assert.ok(Math.abs(cadence() - c1) < 1); done();
 });
 test('initMusic : volume et mode enregistrés, ou valeurs par défaut', async () => {
-  await setup(); reset(); set.mvol = undefined; set.music = undefined; initMusic(); assert.equal(M.vol, .7); assert.equal(M.mode, 'lib'); set.mvol = .2; set.music = 'beat'; initMusic(); assert.equal(M.vol, .2); assert.equal(M.mode, 'beat'); done();
+  await setup(); reset(); set.mvol = undefined; set.music = undefined; initMusic(); assert.equal(M.vol, .7); assert.equal(M.mode, 'mix'); set.mvol = .2; set.music = 'beat'; initMusic(); assert.equal(M.vol, .2); assert.equal(M.mode, 'beat'); done();
 });
 test('prime : crée le contexte audio une seule fois ; une erreur est journalisée', async () => {
   await setup(); reset(); M.prime(); const c = M.ctx; M.prime(); assert.equal(M.ctx, c); assert.ok(c.resumed); assert.ok(M.gain && M.src);

@@ -12,7 +12,8 @@
     <div id="ytbox"><div id="ytp"></div></div>
     <div id="mapbox" hidden></div>
     <div id="citybox" hidden><p id="citymsg" hidden></p><small class="cattr">© OpenStreetMap</small>
-      <div class="cmap" id="cmap" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path id="cmapp"/><circle id="cmapd" r="4"/></svg><span id="cmaps"></span></div></div>
+      <div class="cmap" id="cmap" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path id="cmapr"/><path id="cmapp"/><circle id="cmapd" r="4"/></svg><span id="cmaps"></span><button class="cset" id="cset" aria-label="Réglages de la ville">⚙</button></div>
+      <div class="cpanel" id="cpanel" hidden><div class="mshead"><b>Ville en 3D</b><button id="cpx" aria-label="Fermer">✕</button></div><label for="rcq">Image</label><select id="rcq"><option value="performance">Légère (téléphone modeste)</option><option value="equilibre">Équilibrée</option><option value="qualite">Belle (ombres, plus de détails)</option></select><label for="rcl">Lumière</label><select id="rcl"><option value="reel">Comme chez toi, à l'heure du téléphone</option><option value="jour">Toujours de jour</option><option value="nuit">Toujours de nuit</option></select><label for="rcw">Temps</label><select id="rcw"><option value="sec">Sec</option><option value="pluie">Pluie</option></select></div></div>
     <div class="hud" id="hud"></div>
     <div class="vctl" id="vctl">
       <button id="vsm" aria-label="Moins vite">−</button><button id="vsp" aria-label="Plus vite">+</button>

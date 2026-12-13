@@ -8,10 +8,11 @@ import { ctx, saveSet, set } from './store.js';
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
   ['1.3.0', ['Nouveau : marche dans une vraie ville en 3D (Doha, Pune, Rome, Paris, Erevan). Elle avance au rythme du tapis ; glisse le doigt pour regarder autour, double appui pour revenir droit devant. Tuile « Ville en 3D ».',
-    'Temples, minarets, coupoles, fleuves et bord de mer sont à leur vraie place, et les rues sont animées. Pluie, nuit, sons de la rue et qualité de l\'image : Réglages, rubrique « Ville en 3D ».',
+    'Temples, minarets, coupoles, fleuves et bord de mer sont à leur vraie place, et les rues sont animées. Pluie, nuit et qualité de l\'image : Réglages, rubrique « Ville en 3D ».',
     'Nouveau : Réglages › Tapis et sécurité, « Test de compatibilité de mon tapis » : il vérifie ton tapis sans le démarrer et envoie le rapport au développeur si tu veux.',
     'Nouveau réglage : ta vitesse de départ préférée (Réglages › Profil). Tous les parcours partent à cette vitesse et gardent leurs écarts.',
-    'Pendant la promenade en ville, une petite carte montre la boucle, où tu en es, et le nom de la rue.',
+    'Pendant la promenade en ville, une petite carte montre la boucle, les rues autour, où tu en es et le nom de la rue. Le bouton ⚙ sous la carte règle l\'image, la lumière et la pluie sans quitter la séance.',
+    'La musique part en Aléatoire par défaut (toutes les playlists mélangées), tant que tu n\'as pas choisi la tienne.',
     'En plein écran, toutes les mesures restent bien lisibles : distance, dénivelé, calories et pas en plus.',
     'En haut de l\'écran, « Connecter le tapis » le connecte d\'un appui ; une fois connecté, la pastille affiche son nom et ouvre l\'onglet Tapis.',
     'Si le tapis est déjà connecté à un autre téléphone ou piloté par une autre appli, l\'onglet Tapis le dit.',
