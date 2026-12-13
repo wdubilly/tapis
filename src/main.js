@@ -3,6 +3,7 @@ import { applyUi, bindAppearance } from './appearance.js';
 import { bindBackup, bkStat } from './backup.js';
 import { bindCity } from './bind-city.js';
 import { bindDiag } from './bind-diag.js';
+import { bindModes } from './modes.js';
 import { bindDevice, checkBluetooth } from './bind-device.js';
 import { bindEditor } from './bind-editor.js';
 import { bindMedia } from './bind-media.js';
@@ -37,7 +38,7 @@ import { initVoice } from './voice.js';
 const upgrade = () => { const old = ctx.progs.filter(modernize); for (const p of old) forgetPlace(p.id); if (old.length) saveProgs(); };
 export async function boot() {
   initStore(); pickLang(); relang(ctx.progs); upgrade(); pickUnits(); trShell(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
-  bindNav(); bindRegNav(); bindAppearance(); bindShare(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot(); bindCity(); bindDiag();
+  bindNav(); bindRegNav(); bindAppearance(); bindShare(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot(); bindCity(); bindDiag(); bindModes();
   checkBluetooth(); adaptPlatform(); setConn('', t('Connecter le tapis'));
   fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday(); parkViews(); showView(viewOf(location.hash), true, subOf(location.hash));   // l'onglet de l'adresse (actualisation), sinon Parcours
   navigator.storage?.persist?.();

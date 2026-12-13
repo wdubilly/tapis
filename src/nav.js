@@ -12,6 +12,8 @@ import { ctx } from './store.js';
 import { renderWelcome } from './welcome.js';
 import { renderNews } from './news.js';
 import { showReg } from './regnav.js';
+import { focusMode, renderResume } from './modes.js';
+import { run } from './runstate.js';
 
 let last = 'prog'; // écran affiché avant les réglages, pour y revenir (l'appli s'ouvre sur Parcours)
 // replace : l'adresse est remplacée au lieu d'ajouter une entrée d'historique (démarrage, Précédent / Suivant)
@@ -19,11 +21,12 @@ let last = 'prog'; // écran affiché avant les réglages, pour y revenir (l'app
 export const showView = (v, replace, sub) => {
   unparkView(v); toUrl(v, replace, sub);
   if (v !== 'reg') last = v; $('bset').setAttribute('aria-pressed', v === 'reg');
-  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-current', x.dataset.v === v));
+  // l'écran de départ fait partie de l'onglet Marcher (il n'a plus d'onglet à lui)
+  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-current', x.dataset.v === (v === 'run' ? 'prog' : v)));
   for (const x of ['run', 'prog', 'media', 'hist', 'dev', 'reg']) $('v-' + x).hidden = x !== v;
   if (v === 'media') renderMedia();
   if (v === 'hist') renderHist();
-  if (v === 'prog') { showLib(false); $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = $('pmapc').hidden = true; Pv.hide(); $('plan').hidden = !ctx.plan; renderWelcome(); renderNews(); renderPlan(); renderList(); if (sub) reopenEdit(sub); }
+  if (v === 'prog') { focusMode(false); renderResume(); showLib(false); $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = $('pmapc').hidden = true; Pv.hide(); $('plan').hidden = !ctx.plan; renderWelcome(); renderNews(); renderPlan(); renderList(); if (sub) reopenEdit(sub); }
   if (v === 'reg') showReg(sub);
   if (v === 'run') ui();
   scrollTo(0, 0);
@@ -31,7 +34,8 @@ export const showView = (v, replace, sub) => {
 export function bindNav() {
   bindRouter(showView);
   $('bset').onclick = () => showView($('v-reg').hidden ? 'reg' : last);
-  document.querySelectorAll('nav button').forEach(b => b.onclick = () => showView(b.dataset.v));
+  // pendant une séance, l'onglet Marcher ramène au lecteur
+  document.querySelectorAll('nav button').forEach(b => b.onclick = () => showView(b.dataset.v === 'prog' && run.on ? 'run' : b.dataset.v));
   const ro = new ResizeObserver(() => { ui(); if (!$('v-prog').hidden) $('peditWrap').hidden ? drawList() : editSummary(); });
   ro.observe(document.querySelector('main'));
 }

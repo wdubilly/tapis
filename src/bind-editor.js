@@ -1,4 +1,5 @@
 // Actions de l'onglet Parcours : éditeur, générateur, GPX, plan.
+import { focusMode } from './modes.js';
 import { BASIC, PARCOURS, mkStep } from './courses.js';
 import { bindGpx } from './bind-gpx.js';
 import { ask } from './dialog.js';
@@ -60,7 +61,7 @@ export function bindEditor() {
   $('pdel').onclick = async () => { if (await delProg(ctx.edit)) $('pcancel').onclick(); };
 
   // générateur, GPX, plan
-  $('pgenb').onclick = () => { $('pgen').hidden = false; $('pgpx').hidden = $('pmapc').hidden = true; Pv.hide(); $('pgen').scrollIntoView({block:'nearest'}); };
+  $('pgenb').onclick = () => { focusMode(true); $('pgen').hidden = false; $('pgpx').hidden = $('pmapc').hidden = true; Pv.hide(); $('pgen').scrollIntoView({block:'nearest'}); };
   $('gno').onclick = () => $('pgen').hidden = true;
   // tuile « Lancer un parcours » : la liste, avec sa propre adresse (le retour arrière du téléphone revient aux tuiles)
   $('plibt').onclick = () => { toUrl('prog', false, LIB); showLib(true); scrollTo(0, 0); };
@@ -69,7 +70,7 @@ export function bindEditor() {
   $('pvils').onclick = e => { const b = e.target.closest('button[data-city]'); if (!b || run.on) return; const p = villeProg(b.dataset.city);
     renderList(); showLib(false); leaveSub('prog', () => { $('psel').value = p.id; $('psel').onchange(); showView('run'); }); };
   $('plibback').onclick = () => { showLib(false); leaveSub('prog'); };
-  $('tplan').onclick = () => { $('plan').hidden = false; $('plan').scrollIntoView({block:'nearest'}); };
+  $('tplan').onclick = () => { focusMode(true); $('plan').hidden = false; $('plan').scrollIntoView({block:'nearest'}); };
   $('ggo').onclick = () => { const m = Math.min(180, Math.max(10, Math.round(+$('gmin').value || 40))); $('pgen').hidden = true;
     openEdit(genProg(m, +$('glvl').value, $('gtype').value)); };
   $('plan').onclick = async e => { const b = e.target.closest('button'); if (!b) return;

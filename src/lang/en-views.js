@@ -1,5 +1,7 @@
 // Anglais : textes des écrans (app.html, onglets Séance, Parcours, Médias, Tapis). Clé = texte français, espaces regroupés.
 export const EN_VIEWS = {
+  'Marcher': 'Walk', '← Changer de mode': '← Change mode', '▶ Reprendre :': '▶ Resume:', '← Changer de parcours': '← Change route',
+  'Options de la séance : parcours, lest, zone cardio, musique, vidéo': 'Session options: route, load, heart zone, music, video',
   'Réglages de la ville': 'City settings',
   'Aide-nous à faire évoluer Treadtrek': 'Help us improve Treadtrek', ': envoie ce rapport, il nous apprend quels tapis fonctionnent et ce qu\'il faut améliorer.': ': send this report, it tells us which treadmills work and what needs improving.',
   'Test de compatibilité de mon tapis': 'My treadmill compatibility test', 'Tester la compatibilité': 'Test compatibility',

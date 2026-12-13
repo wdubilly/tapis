@@ -1,5 +1,6 @@
 // Import GPX (fichier ou parcours d'exemple) : le parcours est gardé dans « Mes parcours » dès qu'il est lu ;
 // la fiche d'import (nom, vitesse, durée max) met ensuite à jour ce même parcours.
+import { focusMode } from './modes.js';
 import { ask } from './dialog.js';
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
@@ -38,7 +39,7 @@ async function importGpx(read, src) {
 const close = () => { $('pgpx').hidden = true; Pv.hide(); };
 export function bindGpx() {
   // tuile « Randonnée sur carte » : ouvre la carte d'import (bouton GPX, exemples, où trouver des tracés)
-  $('pmap').onclick = () => { $('pmapc').hidden = false; $('pgen').hidden = true; close(); $('pmapc').scrollIntoView({block:'nearest'}); };
+  $('pmap').onclick = () => { focusMode(true); $('pmapc').hidden = false; $('pgen').hidden = true; close(); $('pmapc').scrollIntoView({block:'nearest'}); };
   $('pmapno').onclick = () => { $('pmapc').hidden = true; };
   $('tgpx').onclick = () => $('gpxf').click();
   $('gpxf').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) return importGpx(() => f.text(), f.name); };
