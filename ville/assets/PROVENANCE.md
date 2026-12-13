@@ -141,12 +141,13 @@ le haut, base à y = 0, à l'échelle réelle ; chaque face prend la couleur de 
 sans texture, comme le reste du style stylisé). Recette : banc `Bench` et poubelle `TrashCan` +
 `TrashCanLid` (taille d'origine, centrés) ; lampadaire `light-curved.glb` (4,5 m, pied du mât à l'origine, tourné d'un demi-tour
 pour que le bras se tende vers +Z) ; panneaux `road-sign-street.glb`, `road-sign-stop.glb`, `road-sign-warning.glb` (2,4 m,
-pied à l'origine) ; feu `traffic-light.glb` (3,4 m, pied à l'origine). Le fichier pèse 101 Ko.
+pied à l'origine) ; feu `traffic-light.glb` (3,4 m, pied à l'origine) ; de Kenney City Kit (Suburban) 1.x : clôture `fence.glb` (1,4 m), jardinière
+`planter.glb` (0,8 m) et haie (`planter.glb`, faces vertes seulement : ses buissons, 1,2 m). Le fichier pèse 140 Ko environ.
 
 | | Banc, poubelle | Lampadaire, panneaux, feu |
 |---|---|---|
-| Pack | « Lamp Post Bench TrashCan », par loafbrr | « City Kit (Roads) » 2.2, par Kenney |
-| Page | https://loafbrr.itch.io/lamp-post-bench-trashcan | https://kenney.nl/assets/city-kit-roads |
+| Pack | « Lamp Post Bench TrashCan », par loafbrr | « City Kit (Roads) » 2.2 et « City Kit (Suburban) », par Kenney |
+| Page | https://loafbrr.itch.io/lamp-post-bench-trashcan | https://kenney.nl/assets/city-kit-roads, https://kenney.nl/assets/city-kit-suburban |
 | Licence | CC0, selon la page du pack | CC0 1.0 : texte de l'archive copié dans `kenney-licence.txt` |
 | Reçu | `LampPostBenchTrashCan_Preview.blend`, fourni par le demandeur le 2026-12-13 | archive téléchargée le 2026-12-13 à la demande du demandeur (lien signé de la page) |
 

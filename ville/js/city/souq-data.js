@@ -71,6 +71,9 @@ export function loadSouq(extract, loop, palette) {
     const hedges = extract.features
         .filter((f) => f.properties.kind === "hedge")
         .map((f) => ({ points: f.geometry.coordinates.map(local) }));
+    const fences = extract.features
+        .filter((f) => f.properties.kind === "fence")
+        .map((f) => ({ points: f.geometry.coordinates.map(local) }));
     const props = extract.features
         .filter((f) => ["tree", "lamp", "bench", "bin", "sign", "signal"].includes(f.properties.kind))
         .map((f) => ({ kind: f.properties.kind, source: "osm", at: local(f.geometry.coordinates), ...signModel(f.properties.sign) }))
@@ -88,5 +91,5 @@ export function loadSouq(extract, loop, palette) {
         .map(({ geometry: g }) => ({ closed: g.type === "Polygon", points: (g.type === "Polygon" ? g.coordinates[0] : g.coordinates).map(local) }));
     const route = sidewalkRoute(createPath(loop.geometry.coordinates.map(local)), roads, buildings, drive);
     // Rien du relevé ne reste sur le chemin suivi : un objet qui le gêne est écarté en travers, jamais retiré.
-    return { origin, route, buildings, roads, props: props.map((p) => clearOfRoute(p, route)), areas, hedges, landmarks, water, piers, palette };
+    return { origin, route, buildings, roads, props: props.map((p) => clearOfRoute(p, route)), areas, hedges, fences, landmarks, water, piers, palette };
 }

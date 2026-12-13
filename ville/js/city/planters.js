@@ -1,7 +1,9 @@
 // Jardinières et buissons (gen-07), produits par code et réglés par la végétation de la région (`vegetation-region.js`) :
 // jardinières au bord du trottoir des rues, buissons dans les jardins et les parcs de l'extrait. Un seul maillage coloré,
 // déterministe (graines tirées des voies et des surfaces), jamais sur le parcours, dans un bâtiment ou sur une autre chaussée.
-import { BoxGeometry, IcosahedronGeometry, Mesh } from "three";
+import { IcosahedronGeometry, Mesh } from "three";
+import { partsAlong } from "./along-lines.js";
+import { skin } from "./skin.js";
 import { colored, mergeParts } from "./furniture.js";
 import { hash32, seededRandom } from "./facade-seed.js";
 import { footprintOf, nearBuilding, onOtherRoad, roadSeed } from "./lamp-rule.js";
@@ -77,17 +79,22 @@ export function bushSpots(areas, route, density) {
     }
     return spots.slice(0, MAX_BUSHES);
 }
-/** Une jardinière : bac en terre cuite, plantes en dessus, dans l'axe de la rue. */
-const planterParts = ({ x, z, yaw }) => [colored(new BoxGeometry(1.1, 0.5, 0.5), 0xa65a3a, 0, 0.25, 0), colored(new BoxGeometry(0.95, 0.35, 0.38), 0x4c8a34, 0, 0.62, 0)]
-    .map((g) => g.rotateY(yaw).translate(x, 0, z));
+/** Une jardinière (modèle de l'habillage : celle du pack Kenney Suburban, garnie de buissons), dans l'axe de la rue. */
+const planterParts = ({ x, z, yaw }) => skin().furniture("planter").map((g) => g.rotateY(yaw).translate(x, 0, z));
+/** Une section de haie (les buissons de la jardinière Kenney, amincis) tous les HEDGE_STEP_M ; une section de clôture tous les FENCE_STEP_M. */
+export const HEDGE_STEP_M = 2.2;
+export const HEDGE_DEPTH = 0.45;
+export const FENCE_STEP_M = 2.46;
 /** Un buisson : une boule aplatie, de taille tirée de sa position. */
 const bushPart = ({ x, z }) => colored(new IcosahedronGeometry(0.45 + (hash32(Math.round(x * 10) ^ Math.round(z * 10)) % 30) / 100, 0), 0x467f33).scale(1, 0.75, 1).translate(x, 0.3, z);
-/** Jardinières et buissons de la ville en un seul maillage ; `userData` dit combien de chacun. */
+/** Jardinières, buissons, haies et clôtures de la ville en un seul maillage ; `userData` dit combien de chacun. */
 export function buildPlanters(souq, vegetation) {
     const planters = planterSpots(souq.roads, souq.buildings, souq.props, souq.route, vegetation.jardinieres);
     const bushes = bushSpots(souq.areas, souq.route, vegetation.buissons);
-    const mesh = new Mesh(mergeParts([...planters.flatMap(planterParts), ...bushes.map(bushPart)]), toonMaterial({ vertexColors: true }));
+    const hedges = partsAlong(souq.hedges ?? [], "hedge", HEDGE_STEP_M, souq.route, HEDGE_DEPTH);
+    const fences = partsAlong(souq.fences ?? [], "fence", FENCE_STEP_M, souq.route);
+    const mesh = new Mesh(mergeParts([...planters.flatMap(planterParts), ...bushes.map(bushPart), ...hedges, ...fences]), toonMaterial({ vertexColors: true }));
     mesh.name = "jardinieres";
-    mesh.userData["counts"] = { jardinieres: planters.length, buissons: bushes.length };
+    mesh.userData["counts"] = { jardinieres: planters.length, buissons: bushes.length, haies: hedges.length, clotures: fences.length };
     return mesh;
 }

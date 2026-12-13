@@ -6,7 +6,7 @@ interface Feature { properties: { kind: string; heightM?: number }; geometry: { 
 type Local = { x: number; z: number };
 
 /** Distance de vue par sorte (m) ; absente : toujours gardé. */
-export const KEEP_M: Readonly<Record<string, number>> = { building: 350, highway: 250, area: 350, landmark: 400, tree: 180, hedge: 180, lamp: 150, bench: 150, bin: 150, sign: 150, signal: 150 };
+export const KEEP_M: Readonly<Record<string, number>> = { building: 350, highway: 250, area: 350, landmark: 400, tree: 180, hedge: 180, fence: 180, lamp: 150, bench: 150, bin: 150, sign: 150, signal: 150 };
 /** Un bâtiment haut se voit de plus loin : sa distance grandit de ce facteur par mètre de hauteur. */
 const PER_HEIGHT_M = 25;
 

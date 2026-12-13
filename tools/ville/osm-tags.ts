@@ -78,6 +78,7 @@ export const LAND_WAYS = [
   'way["leisure"~"^(park|garden|playground|pitch|common)$"]',
   'way["natural"~"^(wood|scrub|grassland|beach|sand)$"]',
   'way["barrier"="hedge"]',
+  'way["barrier"="fence"]',
 ] as const;
 
 export type AreaKind = "grass" | "park" | "garden" | "wood" | "beach";

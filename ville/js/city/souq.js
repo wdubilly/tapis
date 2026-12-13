@@ -51,7 +51,7 @@ export function createSouqScene(doc, souq, options = {}) {
     // Couleurs par sommet : la teinte de chaque bâtiment vient de la géométrie, le matériau reste blanc.
     const buildings = new Mesh(buildBuildingsGeometry(souq.buildings, souq.palette.buildings, souq.route, { detail: options.facades ?? "off", ...placeOf(souq.origin) }), buildingMaterial());
     buildings.name = "batiments";
-    const greenery = new Mesh(buildVegetation(rich ? souq.areas : [], rich ? souq.hedges : [], souq.route), toonMaterial({ vertexColors: true, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+    const greenery = new Mesh(buildVegetation(rich ? souq.areas : [], souq.route), toonMaterial({ vertexColors: true, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
     greenery.name = "verdure";
     const lamps = options.generatedLamps !== false ? generateLamps(souq.roads, souq.buildings, souq.props, souq.route) : [];
     const furniture = buildFurniture(options.liveLamps ? souq.props.filter((p) => p.kind !== "lamp") : souq.props, souq.route, options.maxFurniture, options.liveLamps ? [] : lamps, options.maxGeneratedLamps);

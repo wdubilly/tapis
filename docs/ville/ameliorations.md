@@ -80,7 +80,10 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - Un objet écarté du chemin peut se retrouver contre un autre ou sur une chaussée voisine : vérifier sa nouvelle place.
 - (fait) Feux tricolores relevés (`highway=traffic_signals`) et panneaux selon leur genre (stop, danger, sinon plaque de rue), ramenés de l'axe au bord de la chaussée, face aux voitures.
 - Les feux ne s'allument pas encore la nuit (ni rouge ni vert) ; les panneaux d'interdiction (ronds) n'ont pas de modèle.
-- Kenney City Kit (Roads) a aussi des cônes et barrières de chantier, une benne ; Kenney Suburban (téléchargé) des clôtures, haies et jardinières : à placer par règle.
+- (fait) Kenney Suburban : clôtures en planches le long des `barrier=fence` relevées (180 dans les sept villes), haies faites des buissons de sa jardinière, jardinière garnie.
+- Les buissons des haies sont gros et ronds : une haie taillée (bloc arrondi, plus bas) ferait plus jardin à la française.
+- Kenney Suburban a deux arbres élancés (cyprès) : une essence pour l'Italie et le Caucase.
+- Kenney City Kit (Roads) a aussi des cônes et barrières de chantier, une benne : à placer par règle.
 
 ## Figurants
 - (fait) Ils ne fondent plus à 10 m de l'utilisateur (règle du casque) mais à 1,2 m ; au plafond du profil, le dernier admis s'efface sur 15 m.

@@ -28,7 +28,7 @@ export interface ExtractFeature {
     | { kind: "landmark"; landmark: Landmark; heightM: number; radiusM: number; name?: string }
     | { kind: "highway"; highway: string; name?: string; sidewalk?: Sidewalk; footway?: "sidewalk" | "crossing"; oneway?: "forward" | "backward"; lanes?: number; surface?: Surface }
     | { kind: "area"; area: AreaKind }
-    | { kind: "hedge" }
+    | { kind: "hedge" | "fence" }
     | { kind: "tree" | "lamp" | "bench" | "bin" | "signal" }
     | { kind: "sign"; sign: "stop" | "danger" | "autre" };
   geometry: { type: "Polygon"; coordinates: Pt[][] } | { type: "LineString"; coordinates: number[][] } | { type: "Point"; coordinates: number[] };
@@ -145,7 +145,9 @@ export function feature(way: OverpassWay, houseM = DEFAULT_HEIGHT_M): ExtractFea
     return line.length < 4 ? undefined : { type: "Feature", id: way.id, properties: { kind: "area", area }, geometry: { type: "Polygon", coordinates: [line] } };
   }
   if (tags["highway"] === undefined) {
-    return line.length < 2 || tags["barrier"] !== "hedge" ? undefined : { type: "Feature", id: way.id, properties: { kind: "hedge" }, geometry: { type: "LineString", coordinates: line } };
+    // Haies et clôtures : des lignes, dessinées section après section (ville/js/city/along-lines.js).
+    const barrier = tags["barrier"] === "hedge" ? "hedge" : tags["barrier"] === "fence" ? "fence" : undefined;
+    return line.length < 2 || barrier === undefined ? undefined : { type: "Feature", id: way.id, properties: { kind: barrier }, geometry: { type: "LineString", coordinates: line } };
   }
   if (line.length < 2) return undefined;
   const sidewalk = sidewalkSides(tags);

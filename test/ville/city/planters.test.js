@@ -45,12 +45,12 @@ describe("jardinières et buissons (gen-07)", () => {
         const parks = Array.from({ length: 80 }, (_, i) => ({ kind: "garden", ring: ring.map((q) => ({ x: q.x - i * 50, z: q.z })) }));
         expect(bushSpots(parks, route, 4)).toHaveLength(MAX_BUSHES);
     });
-    it("un seul maillage nommé, qui compte ses jardinières et buissons ; vide sans végétation", () => {
+    it("un seul maillage nommé, qui compte jardinières, buissons, haies et clôtures ; vide sans végétation", () => {
         const mesh = buildPlanters(souq, { essences: { feuillu: 1 }, jardinieres: 1, buissons: 1 });
         expect(mesh.name).toBe("jardinieres");
         expect(mesh.userData.counts.buissons).toBe(3);
         expect(mesh.userData.counts.jardinieres).toBeGreaterThan(8);
         expect(mesh.geometry.getAttribute("color").count).toBe(mesh.geometry.getAttribute("position").count);
-        expect(buildPlanters(souq, { essences: { feuillu: 1 }, jardinieres: 0, buissons: 0 }).userData.counts).toEqual({ jardinieres: 0, buissons: 0 });
+        expect(buildPlanters(souq, { essences: { feuillu: 1 }, jardinieres: 0, buissons: 0 }).userData.counts).toEqual({ jardinieres: 0, buissons: 0, haies: 0, clotures: 0 });
     });
 });

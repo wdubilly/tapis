@@ -2,7 +2,8 @@
 # texture de base (ou la couleur du matériau). Lancer avec Blender, scripts des fichiers désactivés :
 #   blender --factory-startup --disable-autoexec -b --python tools/ville/blender-mobilier.py -- <recette.json> <sortie.json>
 # La recette : { "<type>": { "file": "<.blend ou .glb>", "objects": ["<nom>", …] (pour un .blend), "height": <m> (facultatif),
-#   "centre": "boite" (défaut, centre de la boîte en x/z) ou "origine" (le pied du mât reste à l'origine), "turn": <degrés> } }.
+#   "centre": "boite" (défaut, centre de la boîte en x/z) ou "origine" (le pied du mât reste à l'origine), "turn": <degrés>,
+#   "only": "vert" (facultatif : ne garder que les faces vertes, les buissons d'une jardinière par exemple) } }.
 import bpy, sys, json, bmesh, math
 recipe_path, out = sys.argv[sys.argv.index("--") + 1:][:2]
 recipe = json.load(open(recipe_path))
@@ -30,6 +31,8 @@ def sample(img, u, v):
     i = (int((v % 1.0) * (h - 1)) * w + int((u % 1.0) * (w - 1))) * 4
     return px[i:i + 3]
 def load(spec):
+    # Les packs nomment tous leur palette « colormap » : la mémoire des textures ne vaut que pour un fichier.
+    cache.clear()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     if spec["file"].endswith(".glb"):
         bpy.ops.import_scene.gltf(filepath=spec["file"])
@@ -54,6 +57,8 @@ for key, spec in recipe.items():
                 c = sample(img, sum(p.x for p in us) / 3, sum(p.y for p in us) / 3)
             else:
                 c = flat
+            if spec.get("only") == "vert" and not (c[1] > c[0] * 1.1 and c[1] > c[2] * 0.9):
+                continue
             pts = [o.matrix_world @ l.vert.co for l in f.loops]
             tris.append(([(p.x, p.z, -p.y) for p in pts], c))
         bm.free(); e.to_mesh_clear()

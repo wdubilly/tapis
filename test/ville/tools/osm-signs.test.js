@@ -1,7 +1,7 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { propKind, signType } from "../../../tools/ville/osm-tags.ts";
 import { feature } from "../../../tools/ville/osm-feature.ts";
-describe("feux et panneaux relevés", () => {
+describe("feux, panneaux, haies et clôtures relevés", () => {
     it("APP-009: un feu tricolore est relevé comme tel, un panneau garde son genre", () => {
         expect(propKind({ highway: "traffic_signals" })).toBe("signal");
         expect(signType({ highway: "stop" })).toBe("stop");
@@ -20,4 +20,11 @@ describe("feux et panneaux relevés", () => {
         expect(node({ highway: "stop" })?.properties).toEqual({ kind: "sign", sign: "stop" });
         expect(node({ highway: "traffic_signals" })?.properties).toEqual({ kind: "signal" });
     });
+    it("APP-003: haies et clôtures relevées sont des lignes ; une autre barrière n'est pas gardée", () => {
+        const way = (barrier) => feature({ type: "way", id: 2, tags: { barrier }, geometry: [{ lat: 48.85, lon: 2.35 }, { lat: 48.851, lon: 2.35 }] });
+        expect(way("fence")?.properties).toEqual({ kind: "fence" });
+        expect(way("hedge")?.properties).toEqual({ kind: "hedge" });
+        expect(way("wall")).toBeUndefined();
+    });
 });
+
