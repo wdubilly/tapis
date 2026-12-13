@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300"><g transform="translate(22 22) scale(.5)"><defs><clipPath id="r"><rect width="512" height="512" rx="112"/></clipPath></defs><rect width="512" height="512" rx="112" fill="#174B36"/>
+<g clip-path="url(#r)">
+<g fill="none" stroke="#78915A" stroke-width="12" stroke-linecap="round" opacity=".82">
+ <path d="M-18 166 C72 130 87 86 100 -18"/>
+ <path d="M-16 226 C74 194 114 142 122 -18"/>
+ <path d="M-20 312 C62 286 94 242 112 202 C130 162 169 143 210 154"/>
+ <path d="M-20 370 C52 348 86 314 102 274 C120 229 166 211 212 225"/>
+ <path d="M292 -18 C302 62 336 102 405 126 C464 146 492 184 530 240"/>
+ <path d="M348 -18 C360 50 392 80 448 103 C488 119 514 148 536 182"/>
+ <path d="M300 536 C308 455 344 416 405 390 C462 366 492 330 530 278"/>
+</g>
+<path d="M205 78
+ C205 67 214 58 225 58
+ C237 58 246 67 246 79
+ L246 160 L316 160
+ C330 160 341 171 341 185
+ C341 199 330 210 316 210
+ L246 210 L246 285
+ C246 319 266 334 308 345
+ C375 363 415 386 415 432
+ C415 476 372 505 307 526
+ L211 526 C245 488 289 471 329 452
+ C355 440 366 430 366 417
+ C366 399 344 389 294 376
+ C218 357 195 324 195 276
+ L195 210 L142 210
+ C128 210 117 199 117 185
+ C117 171 128 160 142 160
+ L195 160 Z" fill="#F28A2E"/>
+</g></g><text x="310" y="194" font-family="Inter, Manrope, Arial, sans-serif" font-size="142" font-weight="750" letter-spacing="-7" fill="#174B36">tread</text><text x="655" y="194" font-family="Inter, Manrope, Arial, sans-serif" font-size="142" font-weight="750" letter-spacing="-7" fill="#F28A2E">trek</text></svg>

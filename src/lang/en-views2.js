@@ -59,4 +59,5 @@ export const EN_VIEWS2 = {
   'Treadtrek est avant tout un projet personnel, construit avec passion et partagé avec tous ceux qui aiment explorer.': 'Treadtrek is above all a personal project, built with passion and shared with everyone who loves to explore.',
   'Build. Create. Explore.': 'Build. Create. Explore.', 'Développeur full stack · DevOps · Product Builder · Écoconception · Beatmaker · Randonnée et rucking': 'Full-stack developer · DevOps · Product Builder · Eco-design · Beatmaker · Hiking and rucking',
   'Léger et sobre : les chiffres': 'Light and lean: the figures',
+  'tread': 'tread', 'trek': 'trek',   // mot-symbole de la marque, identique dans les deux langues
 };

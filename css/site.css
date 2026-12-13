@@ -64,3 +64,4 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
 .contact button{border:0;cursor:pointer;justify-self:start;font:inherit;font-weight:700}
 .ok{padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--acc)}
 #sobre{scroll-margin-top:72px}
+.wm{letter-spacing:-.02em}.wm b{color:#F28A2E;font-weight:inherit}
