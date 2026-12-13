@@ -6,6 +6,7 @@ import { createPath } from "../route/path.js";
 import { BESIDE_M, roadUnder, sidewalkRoute } from "./sidewalk-route.js";
 import { roadSeed } from "./lamp-rule.js";
 import { clearOfRoute } from "./near-route.js";
+import { toKerb } from "./kerb-props.js";
 import { figurantsKeyOf } from "./region-palette.js";
 import { bundledCatalogue } from "./traffic-assets.js";
 import { regionSetting } from "./traffic-catalog.js";
@@ -28,6 +29,9 @@ export function treeGroup(at, roads, streets) {
     const road = roadUnder(at, roads, streets, BESIDE_M);
     return road === undefined ? {} : { group: roadSeed(road.road) >>> 0 };
 }
+/** Le modèle d'un panneau selon son genre relevé : stop, danger, ou la plaque de rue par défaut. */
+const SIGN_MODELS = { stop: "sign-stop", danger: "sign-warning" };
+export const signModel = (sign) => (SIGN_MODELS[sign] === undefined ? {} : { model: SIGN_MODELS[sign] });
 /** Le départ de la boucle est l'origine du repère local. */
 export function loadSouq(extract, loop, palette) {
     const origin = lonLat(loop.geometry.coordinates[0]);
@@ -68,8 +72,9 @@ export function loadSouq(extract, loop, palette) {
         .filter((f) => f.properties.kind === "hedge")
         .map((f) => ({ points: f.geometry.coordinates.map(local) }));
     const props = extract.features
-        .filter((f) => ["tree", "lamp", "bench", "bin", "sign"].includes(f.properties.kind))
-        .map((f) => ({ kind: f.properties.kind, source: "osm", at: local(f.geometry.coordinates) }))
+        .filter((f) => ["tree", "lamp", "bench", "bin", "sign", "signal"].includes(f.properties.kind))
+        .map((f) => ({ kind: f.properties.kind, source: "osm", at: local(f.geometry.coordinates), ...signModel(f.properties.sign) }))
+        .map((p) => toKerb(p, roads, drive))
         .map((p) => (p.kind === "lamp" ? { ...p, ...lampYaw(p.at, roads, drive.chaussee) } : p))
         .map((p) => (p.kind === "tree" ? { ...p, ...treeGroup(p.at, roads, [...drive.chaussee, "pedestrian"]) } : p));
     const landmarks = extract.features

@@ -63,7 +63,7 @@ describe("extraction du souk depuis OpenStreetMap", () => {
         const query = buildQuery();
         expect(query).toContain('way["building"](25.284,51.529,25.29,51.538)');
         expect(query).toContain('way["highway"](25.284,51.529,25.29,51.538)');
-        for (const node of ['node["natural"="tree"]', 'node["highway"="street_lamp"]', 'node["amenity"="bench"]', 'node["amenity"="waste_basket"]', 'node["traffic_sign"]', 'node["highway"="stop"]', 'node["highway"="give_way"]']) {
+        for (const node of ['node["natural"="tree"]', 'node["highway"="street_lamp"]', 'node["amenity"="bench"]', 'node["amenity"="waste_basket"]', 'node["traffic_sign"]', 'node["highway"="stop"]', 'node["highway"="give_way"]', 'node["highway"="traffic_signals"]']) {
             expect(query).toContain(`${node}(25.284,51.529,25.29,51.538)`);
         }
         expect(query).toContain("out geom");
@@ -90,7 +90,7 @@ describe("extraction du souk depuis OpenStreetMap", () => {
         expect(parsed.features[4]?.properties).toEqual({ kind: "lamp" });
         // APP-009 : poubelles et panneaux sont lus de leurs balises, comme les lampadaires et les bancs.
         expect(parsed.features[5]?.properties).toEqual({ kind: "bin" });
-        expect(parsed.features[6]?.properties).toEqual({ kind: "sign" });
+        expect(parsed.features[6]?.properties).toEqual({ kind: "sign", sign: "autre" });
         expect(text.split("\n")).toHaveLength(10);
         expect(toGeoJsonText({ elements: [] })).toContain('"extractedFrom":""');
     });

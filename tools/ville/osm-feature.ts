@@ -1,6 +1,6 @@
 // Un objet OpenStreetMap (point, voie ou relation) devient une entité de l'extrait : bâtiment, voie, surface, mobilier ou repère.
 import { distanceM } from "../../ville/js/route/geo.js";
-import { areaKind, buildingKind, buildingLevels, buildingLook, footwayKind, lanesOf, onewayOf, propKind, roofShape, sidewalkSides, surfaceOf, usageOf, type AreaKind, type Sidewalk, type Surface, type Usage } from "./osm-tags.ts";
+import { areaKind, buildingKind, buildingLevels, buildingLook, footwayKind, lanesOf, onewayOf, propKind, roofShape, signType, sidewalkSides, surfaceOf, usageOf, type AreaKind, type Sidewalk, type Surface, type Usage } from "./osm-tags.ts";
 import { landmarkHeightM, landmarkName, landmarkOf, worshipOf, type Landmark, type WorshipSpot } from "./osm-landmarks.ts";
 import type { Pt } from "./osm-rings.ts";
 import { lineOf, relationRings } from "./osm-water.ts";
@@ -29,7 +29,8 @@ export interface ExtractFeature {
     | { kind: "highway"; highway: string; name?: string; sidewalk?: Sidewalk; footway?: "sidewalk" | "crossing"; oneway?: "forward" | "backward"; lanes?: number; surface?: Surface }
     | { kind: "area"; area: AreaKind }
     | { kind: "hedge" }
-    | { kind: "tree" | "lamp" | "bench" | "bin" | "sign" };
+    | { kind: "tree" | "lamp" | "bench" | "bin" | "signal" }
+    | { kind: "sign"; sign: "stop" | "danger" | "autre" };
   geometry: { type: "Polygon"; coordinates: Pt[][] } | { type: "LineString"; coordinates: number[][] } | { type: "Point"; coordinates: number[] };
 }
 
@@ -120,7 +121,8 @@ export function feature(way: OverpassWay, houseM = DEFAULT_HEIGHT_M): ExtractFea
   if (way.type === "node") {
     if (way.lat === undefined || way.lon === undefined) return undefined;
     if (!prop) return standing(way.id, tags, [way.lon, way.lat], NODE_RADIUS_M);
-    return { type: "Feature", id: way.id, properties: { kind: prop }, geometry: { type: "Point", coordinates: [round6(way.lon), round6(way.lat)] } };
+    const properties = prop === "sign" ? { kind: prop, sign: signType(tags) } : { kind: prop };
+    return { type: "Feature", id: way.id, properties, geometry: { type: "Point", coordinates: [round6(way.lon), round6(way.lat)] } };
   }
   const line = (way.geometry ?? []).map((p) => [round6(p.lon), round6(p.lat)]);
   if (tags["building"] !== undefined) {

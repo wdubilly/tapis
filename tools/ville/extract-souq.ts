@@ -20,7 +20,7 @@ export interface OverpassResponse {
 /** Les nœuds ponctuels demandés avec les bâtiments et voies : arbres, lampadaires, bancs, poubelles et panneaux (dont `highway=stop|give_way`, sans `traffic_sign`). */
 export const PROP_NODES = [
   'node["natural"="tree"]', 'node["highway"="street_lamp"]', 'node["amenity"="bench"]', 'node["amenity"="waste_basket"]', 'node["traffic_sign"]',
-  'node["highway"="stop"]', 'node["highway"="give_way"]',
+  'node["highway"="stop"]', 'node["highway"="give_way"]', 'node["highway"="traffic_signals"]',
 ] as const;
 
 /** Les repères demandés (gen-09) : lieux de culte, tours, obélisques et fontaines ; et les bâtiments en relation (à cour). */

@@ -9,7 +9,7 @@ export function closest(items, route, max, anchor) {
         .map((e) => e.item);
 }
 /** Largeur laissée libre de part et d'autre du chemin suivi : on ne traverse ni un banc, ni une poubelle, ni un tronc. */
-export const PATH_CLEAR_M = 1.1;
+export const PATH_CLEAR_M = 0.8;
 /** Le point le plus proche du parcours, sur ses segments, et sa distance. */
 export function nearestOnRoute(at, route) {
     let best = { x: route.points[0].x, z: route.points[0].z, d: Infinity };

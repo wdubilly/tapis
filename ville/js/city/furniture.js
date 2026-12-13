@@ -25,9 +25,9 @@ export function colored(geometry, hex, x = 0, y = 0, z = 0) {
 }
 /** Le mobilier de l'habillage stylisé (`skin.js`) : un autre habillage fournit ses propres modèles, aux mêmes dimensions. */
 export const STYLISED_FURNITURE = Object.fromEntries(MODEL_KINDS.map((kind) => [kind, () => modelParts(kind)]));
-/** Les pièces d'un mobilier, dessinées par l'habillage en cours, tournées du cap de la rue et posées à sa place. */
+/** Les pièces d'un mobilier (son modèle propre, un panneau stop par exemple, sinon celui de son type), dessinées par l'habillage en cours, tournées du cap de la rue et posées à sa place. */
 export function furnitureParts(prop, yaw) {
-    return skin().furniture(prop.kind).map((part) => part.rotateY(yaw).translate(prop.at.x, 0, prop.at.z));
+    return skin().furniture(prop.model ?? prop.kind).map((part) => part.rotateY(yaw).translate(prop.at.x, 0, prop.at.z));
 }
 /** Les pièces fusionnées en une seule géométrie, vide s'il n'y a aucun mobilier. */
 export const mergeParts = (parts) => (parts.length > 0 ? mergeGeometries(parts) : null) ?? new BufferGeometry();

@@ -77,5 +77,6 @@ Carnet tenu au fil du travail (demande du 2026-12-13). Une section par étape ; 
 - Les lampadaires modernes du pack loafbrr (12 m, anneau lumineux) conviendraient aux grandes avenues ; il faudrait que la lanterne et son halo suivent le modèle (aujourd'hui au bout d'un bras).
 - Les armoires électriques du même pack habilleraient les trottoirs (une par carrefour, par exemple).
 - Un objet écarté du chemin peut se retrouver contre un autre ou sur une chaussée voisine : vérifier sa nouvelle place.
-- Kenney City Kit (Roads) a aussi des feux tricolores (aux carrefours des grandes voies), des cônes et barrières de chantier, une benne : à placer par règle.
-- Le panneau est toujours une plaque de rue : les balises OSM (`traffic_sign`) diraient stop, danger ou sens interdit.
+- (fait) Feux tricolores relevés (`highway=traffic_signals`) et panneaux selon leur genre (stop, danger, sinon plaque de rue), ramenés de l'axe au bord de la chaussée, face aux voitures.
+- Les feux ne s'allument pas encore la nuit (ni rouge ni vert) ; les panneaux d'interdiction (ronds) n'ont pas de modèle.
+- Kenney City Kit (Roads) a aussi des cônes et barrières de chantier, une benne ; Kenney Suburban (téléchargé) des clôtures, haies et jardinières : à placer par règle.

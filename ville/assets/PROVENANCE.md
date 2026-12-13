@@ -138,11 +138,12 @@ Relancer (depuis `app/`, les trois fichiers étant réunis dans un dossier hors 
 
 Converti par `tools/ville/blender-mobilier.py` (Blender 4.2 portable, scripts des fichiers désactivés) : triangles mis en Y vers
 le haut, base à y = 0, à l'échelle réelle ; chaque face prend la couleur de la texture de base à son centre (couleur par sommet,
-sans texture, comme le reste du style stylisé). Le fichier pèse 58 Ko. Recette : banc `Bench` et poubelle `TrashCan` +
+sans texture, comme le reste du style stylisé). Recette : banc `Bench` et poubelle `TrashCan` +
 `TrashCanLid` (taille d'origine, centrés) ; lampadaire `light-curved.glb` (4,5 m, pied du mât à l'origine, tourné d'un demi-tour
-pour que le bras se tende vers +Z) ; panneau `road-sign-street.glb` (2,4 m, pied à l'origine).
+pour que le bras se tende vers +Z) ; panneaux `road-sign-street.glb`, `road-sign-stop.glb`, `road-sign-warning.glb` (2,4 m,
+pied à l'origine) ; feu `traffic-light.glb` (3,4 m, pied à l'origine). Le fichier pèse 101 Ko.
 
-| | Banc, poubelle | Lampadaire, panneau |
+| | Banc, poubelle | Lampadaire, panneaux, feu |
 |---|---|---|
 | Pack | « Lamp Post Bench TrashCan », par loafbrr | « City Kit (Roads) » 2.2, par Kenney |
 | Page | https://loafbrr.itch.io/lamp-post-bench-trashcan | https://kenney.nl/assets/city-kit-roads |
@@ -150,4 +151,4 @@ pour que le bras se tende vers +Z) ; panneau `road-sign-street.glb` (2,4 m, pied
 | Reçu | `LampPostBenchTrashCan_Preview.blend`, fourni par le demandeur le 2026-12-13 | archive téléchargée le 2026-12-13 à la demande du demandeur (lien signé de la page) |
 
 Les fichiers d'origine sont restés hors du dépôt. Écartés pour l'instant : les lampadaires de loafbrr (12 m, anneau lumineux),
-ses armoires électriques et canettes ; chez Kenney, les feux tricolores, cônes, barrières de chantier, benne et pylônes.
+ses armoires électriques et canettes ; chez Kenney, les cônes, barrières de chantier, benne et pylônes.
