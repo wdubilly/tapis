@@ -34,7 +34,7 @@ export const EN_VIEWS = {
   'Lancer un parcours': 'Start a route', '← Retour': '← Back',
   'Que veux-tu faire ?': 'What would you like to do?', 'Randonnée sur carte': 'Hike on a map',
   'Importe une vraie randonnée (GPX) : tu marches sur une carte en relief, la pente du tapis suit le terrain.': 'Import a real hike (GPX): you walk on a 3D map, and the treadmill incline follows the terrain.',
-  'Randonnées sur carte à essayer': 'Map hikes to try', 'De vraies randonnées prêtes à marcher : touches-en une pour l\'ajouter à tes parcours.': 'Real hikes ready to walk: tap one to add it to your routes.',
+  'Randonnées sur carte à essayer': 'Map hikes to try', 'Mes parcours enregistrés': 'My saved routes',
   'Importer un GPX': 'Import a GPX', 'Essayer un parcours d\'exemple (7)': 'Try a sample route (7)',
   'Où trouver ou dessiner un parcours GPX ?': 'Where to find or draw a GPX route?',
   'Des milliers de vraies randonnées, à télécharger puis importer :': 'Thousands of real hikes to download and import:',

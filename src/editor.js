@@ -3,7 +3,9 @@ import { $ } from './dom.js';
 import { esc } from './format.js';
 import { t } from './i18n.js';
 import { leaveSub, toUrl } from './router.js';
-import { renderSamples } from './samples.js';
+import { info } from './program.js';
+import { mapScene, renderSamples } from './samples.js';
+import { profD, stepsEl, traceD } from './shape.js';
 import { caption, scene } from './scene.js';
 import { ctx, set } from './store.js';
 import { inSpd, sU } from './units.js';
@@ -13,8 +15,8 @@ export const LIB = 'mes-parcours';
 export const showLib = on => { $('phome').hidden = on; $('plib').hidden = !on; };
 export function renderList() {
   const n = ctx.progs.length; $('plibn').textContent = t(n === 1 ? '1 parcours enregistré : randonnées sur carte, séances générées et les tiens.' : '{n} parcours enregistrés : randonnées sur carte, séances générées et les tiens.', {n});
-  $('plist').innerHTML = ctx.progs.map(p => '<div class="card pitem"><div class="scene sm"><svg data-p="' + esc(p.id) + '" aria-hidden="true"></svg><div class="cap"></div>' +
-    (p.route ? '<span class="badge">' + t('Carte') + '</span>' : '') + '</div>' +
+  $('plist').innerHTML = ctx.progs.map(p => '<div class="card pitem">' + (p.route ? mapScene(esc(p.name), esc(info(p)), [traceD(p.route), profD(stepsEl(p))])
+      : '<div class="scene sm"><svg data-p="' + esc(p.id) + '" aria-hidden="true"></svg><div class="cap"></div></div>') +
     '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">' + t('Choisir') + '</button><button data-e="' + esc(p.id) + '">' + t('Modifier') + '</button>' + (p.route ? '<button data-d="' + esc(p.id) + '">' + t('Supprimer') + '</button>' : '') + '</div></div>').join('');
   drawList(); renderSamples();
 }

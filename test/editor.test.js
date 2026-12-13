@@ -29,9 +29,10 @@ test('renderSteps : un bloc par étape, commentaire échappé', async () => {
 test('editSummary sans édition en cours : aucun effet', async () => {
   const e = await setup(); ctx.edit = null; editSummary(); assert.equal(e.el('pcap').textContent, ''); done();
 });
-test('renderList : badge « Carte » sur les parcours importés d\'un GPX', async () => {
-  const e = await setup(); ctx.progs = [mkProg(), {...mkProg(), id: 'g', route: [[45, 6], [45.01, 6]]}]; renderList();
-  assert.equal(e.el('plist').innerHTML.match(/class="badge">Carte</g).length, 1); done();
+test('renderList : aperçu de carte (tracé, profil, départ) dessiné à la volée pour les parcours importés d\'un GPX', async () => {
+  const e = await setup(); ctx.progs = [mkProg(), {...mkProg(), id: 'g', name: 'Rando <A>', route: [[45, 6], [45.01, 6], [45.01, 6.01]]}]; renderList(); const h = e.el('plist').innerHTML;
+  assert.equal(h.match(/class="scene rmap"/g).length, 1); assert.equal(h.match(/svg data-p=/g).length, 1); assert.match(h, /<b>Rando &lt;A&gt;<\/b>/);
+  assert.match(h, /<path d="M\d+ \d+(L\d+ \d+){64}"\/><circle cx="\d+" cy="\d+" r="5"\/>/); assert.match(h, /<path d="M0 30L0 \d+(L\d+ \d+){64}L100 30Z"\/>/); done();
 });
 test('renderList : « Supprimer » seulement pour un parcours importé d\'un GPX', async () => {
   const e = await setup(); ctx.progs = [mkProg(), {...mkProg(), id: 'g', route: [[45, 6], [45.01, 6]]}]; renderList(); const h = e.el('plist').innerHTML;
