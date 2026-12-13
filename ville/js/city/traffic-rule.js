@@ -2,11 +2,12 @@
 // de la région. Reproductible (graine de la voie OpenStreetMap), vitesse plafonnée, nombre plafonné par profil, les plus
 // proches du parcours gardés. Logique pure : aucune scène ; le mouvement est dans traffic-motion.ts.
 import { createPath, pointAt } from "../route/path.js";
-import { seededRandom } from "./facade-seed.js";
+import { hash32, seededRandom } from "./facade-seed.js";
 import { closest } from "./near-route.js";
 import { regionSetting } from "./traffic-catalog.js";
 import { laneLengthOf, trafficLanes } from "./traffic-lanes.js";
 import { laneChains } from "./lane-chains.js";
+import { QUEUE_M, stopsOn } from "./traffic-signals.js";
 /** Plafond de vitesse par lieu, quelle que soit la donnée du catalogue. */
 export const MAX_SPEED_KMH = { chaussee: 30, trottoir: 6, "voie-pietonne": 6 };
 /** Écart minimal entre deux figurants d'un même trajet, en plus de leur longueur. */
@@ -71,14 +72,23 @@ export function laneAgents(lane, catalogue, region, models) {
  * Les figurants de la ville : ceux de chaque trajet, puis au plus `caps.vehicles` véhicules (chaussée) et `caps.pedestrians`
  * piétons, les plus proches du parcours. `models` : les modèles disponibles dans le pack chargé.
  */
-export function planTraffic(roads, buildings, route, catalogue, region, models, caps) {
+export function planTraffic(roads, buildings, route, catalogue, region, models, caps, signals = []) {
     const lanes = trafficLanes(roads, buildings, catalogue, regionSetting(catalogue, region));
     const all = lanes.flatMap((lane) => laneAgents(lane, catalogue, region, models));
     const anchor = (a) => pointAt(a.path, a.startM);
     const chainOf = laneChains(lanes);
+    const stopsOf = new Map();
     // Les retenus seulement reçoivent leur trajet enchaîné de carrefour en carrefour (lane-chains.js), dans leur sens de marche.
     return [
         ...closest(all.filter((a) => a.lieu === "chaussee"), route, caps.vehicles, anchor),
         ...closest(all.filter((a) => a.lieu !== "chaussee"), route, caps.pedestrians, anchor),
-    ].map((a) => ({ ...a, path: chainOf(a.lane, a.reverse), reverse: false }));
+    ].map((a) => withStops({ ...a, path: chainOf(a.lane, a.reverse), reverse: false }, signals, stopsOf));
+}
+/** Les arrêts aux feux d'une voiture (ceux de son trajet, calculés une fois par trajet) et sa place dans la file. */
+function withStops(agent, signals, stopsOf) {
+    if (agent.lieu !== "chaussee" || signals.length === 0)
+        return agent;
+    if (!stopsOf.has(agent.path))
+        stopsOf.set(agent.path, stopsOn(agent.path, signals));
+    return { ...agent, stops: stopsOf.get(agent.path), queueM: (hash32(Math.round(agent.startM * 100)) % 3) * QUEUE_M };
 }

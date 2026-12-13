@@ -91,7 +91,7 @@ export function buildTraffic(doc, souq, options) {
     const ready = (async () => {
         const catalogue = readCatalogue(options.catalogue);
         const pack = new Map([...readTrafficPack(await options.loadModels()), ...codeModels()]);
-        const agents = planTraffic(souq.roads, souq.buildings, souq.route, catalogue, figurantsKeyOf(souq.origin), new Set(pack.keys()), poolCaps(options.caps, souq.route.lengthM));
+        const agents = planTraffic(souq.roads, souq.buildings, souq.route, catalogue, figurantsKeyOf(souq.origin), new Set(pack.keys()), poolCaps(options.caps, souq.route.lengthM), souq.props.filter((p) => p.kind === "signal").map((p) => p.at));
         const crowd = createCrowd(agents, options.caps);
         const byModel = new Map();
         for (const agent of agents)

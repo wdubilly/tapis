@@ -1,4 +1,5 @@
 import { headingAt, pointAt } from "../route/path.js";
+import { travelledAt } from "./traffic-signals.js";
 /**
  * À moins de KEEP_OUT_M de la position de marche, un figurant est retiré de l'image : juste assez pour qu'un passant ne
  * traverse pas l'utilisateur (sur écran ; le casque gardait 10 m, ce qui faisait fondre voitures et passants sous ses yeux).
@@ -11,7 +12,9 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v));
 /** La pose d'un figurant `timeS` secondes après le chargement, l'utilisateur étant en `user` (repère de la ville). */
 export function poseAt(agent, timeS, user) {
     const { path } = agent;
-    const travelled = (((agent.startM + agent.speedMs * timeS) % path.lengthM) + path.lengthM) % path.lengthM;
+    // Une voiture qui a des feux sur son trajet les respecte (traffic-signals.js) ; les autres roulent sans s'arrêter.
+    const gone = agent.stops?.length > 0 ? travelledAt(agent, timeS) : agent.startM + agent.speedMs * timeS;
+    const travelled = ((gone % path.lengthM) + path.lengthM) % path.lengthM;
     const along = agent.reverse ? path.lengthM - travelled : travelled;
     const at = pointAt(path, along);
     const heading = headingAt(path, along);

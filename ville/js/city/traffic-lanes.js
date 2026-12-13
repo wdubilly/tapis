@@ -73,9 +73,11 @@ export function resample(points) {
 const lengthOf = (points) => points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p.x - points[i].x, p.z - points[i].z), 0);
 /** Le trajet coupé aux bâtiments : les tronçons hors de toute emprise, d'au moins MIN_RUN_M. */
 export function clearRuns(lane, buildings) {
+    // `buildings` : une liste d'emprises, ou une grille qui donne celles d'un point (gridOf).
+    const near = Array.isArray(buildings) ? () => buildings : buildings;
     const runs = [[]];
     for (const p of resample(lane.points)) {
-        if (nearBuilding(p, buildings, WALL_MARGIN_M))
+        if (nearBuilding(p, near(p), WALL_MARGIN_M))
             runs.push([]);
         else
             runs[runs.length - 1].push(p);
@@ -84,9 +86,23 @@ export function clearRuns(lane, buildings) {
         .filter((run) => run.length >= 2 && lengthOf(run) >= MIN_RUN_M)
         .map((points, i) => ({ ...lane, points, seed: (lane.seed + i * 0x85ebca6b) >>> 0 }));
 }
+/** Côté d'une case de la grille des bâtiments. */
+export const GRID_M = 40;
+/** La grille des emprises : pour un point, celles qui touchent sa case (élargies de la marge aux murs). */
+export function gridOf(footprints) {
+    const cells = new Map();
+    const key = (i, j) => `${i},${j}`;
+    for (const f of footprints) {
+        const [x0, z0, x1, z1] = f.box;
+        for (let i = Math.floor((x0 - WALL_MARGIN_M) / GRID_M); i <= Math.floor((x1 + WALL_MARGIN_M) / GRID_M); i += 1)
+            for (let j = Math.floor((z0 - WALL_MARGIN_M) / GRID_M); j <= Math.floor((z1 + WALL_MARGIN_M) / GRID_M); j += 1)
+                cells.set(key(i, j), [...(cells.get(key(i, j)) ?? []), f]);
+    }
+    return (p) => cells.get(key(Math.floor(p.x / GRID_M), Math.floor(p.z / GRID_M))) ?? [];
+}
 /** Tous les trajets de la ville, coupés aux bâtiments. */
 export function trafficLanes(roads, buildings, catalogue, region) {
-    const footprints = buildings.map(footprintOf);
-    return roads.flatMap((road) => roadLanes(road, catalogue, region)).flatMap((lane) => clearRuns(lane, footprints));
+    const grid = gridOf(buildings.map(footprintOf));
+    return roads.flatMap((road) => roadLanes(road, catalogue, region)).flatMap((lane) => clearRuns(lane, grid));
 }
 export { lengthOf as laneLengthOf };
