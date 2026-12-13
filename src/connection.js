@@ -25,8 +25,13 @@ export async function connect() {
     ctx.btDevice.addEventListener('gattserverdisconnected', onLost);
     setConn('', t('Connexion…'));
     await attach(true);
-  } catch (e) { log('Échec :', e.message); setConn('', t('Non connecté')); }
+  } catch (e) { log('Échec :', e.message); setConn('', t('Non connecté'));
+    // Annuler le choix de l'appareil n'est pas un échec ; sinon, le tapis est souvent occupé ailleurs (un seul lien à la fois).
+    if (e.name !== 'NotFoundError') { $('proto').innerHTML = ''; busyNote(t('Connexion refusée. Le tapis est peut-être déjà connecté à un autre téléphone ou à une autre appli : déconnecte-le là-bas, puis réessaie.')); } }
 }
+/** Un avertissement ajouté sous le protocole, dans l'onglet Tapis. */
+export const busyNote = (msg) => { $('proto').innerHTML += '<div class="note">' + esc(msg) + '</div>'; };
+const TAKEN = 'Le tapis est déjà piloté par un autre appareil ou une autre appli (appli du fabricant, Kinomap, Zwift…). Ferme-la pour que Treadtrek puisse régler la vitesse et la pente.';
 // (re)branche le pilote sur l'appareil déjà choisi
 export async function attach(first) {
   const server = await ctx.btDevice.gatt.connect();
@@ -41,8 +46,11 @@ export async function attach(first) {
   }
   const d = ids.some(u => u.startsWith('00001826')) ? FTMS : ids.some(u => u.startsWith('0000fff0')) ? PROPRIO : null;
   if (!d) { $('proto').innerHTML = '<div class="note">' + t('Aucun protocole connu trouvé. Envoie-moi le journal (bouton plus bas).') + '</div>'; ctx.userDisc = true; ctx.btDevice.gatt.disconnect(); return; }
+  // La réponse du tapis peut arriver avant l'affichage du protocole : le refus est retenu, puis affiché après lui.
+  ctx.taken = false; d.onRefused = () => { ctx.taken = true; busyNote(t(TAKEN)); };
   await d.init(server); ctx.dev = d;
   $('proto').innerHTML = '<div class="note">' + t('Protocole détecté :') + ' <b>' + esc(t(ctx.dev.name)) + '</b></div>';
+  if (ctx.taken) busyNote(t(TAKEN));
   setConn('on', ctx.btDevice.name || t('Tapis'));
 }
 export function onLost() {

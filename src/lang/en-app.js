@@ -1,5 +1,8 @@
 // Anglais : messages du code (accueil, connexion, partage, sauvegarde). Clé = texte français ; {x} = valeur insérée.
 export const EN_APP = {
+  'Si le tapis est déjà connecté à un autre téléphone ou piloté par une autre appli, l\'onglet Tapis le dit.': 'If the treadmill is already connected to another phone or controlled by another app, the Treadmill tab tells you.',
+  'Connexion refusée. Le tapis est peut-être déjà connecté à un autre téléphone ou à une autre appli : déconnecte-le là-bas, puis réessaie.': 'Connection refused. The treadmill may already be connected to another phone or app: disconnect it there, then try again.',
+  'Le tapis est déjà piloté par un autre appareil ou une autre appli (appli du fabricant, Kinomap, Zwift…). Ferme-la pour que Treadtrek puisse régler la vitesse et la pente.': 'The treadmill is already controlled by another device or app (the maker\'s app, Kinomap, Zwift…). Close it so Treadtrek can set the speed and incline.',
   'En plein écran, toutes les mesures restent bien lisibles : distance, dénivelé, calories et pas en plus.': 'In full screen, every reading stays clearly visible, now with distance, climbing, calories and steps.',
   'La pastille « Non connecté » en haut de l\'écran connecte le tapis d\'un appui ; une fois connecté, elle ouvre l\'onglet Tapis.': 'The “Not connected” badge at the top of the screen connects the treadmill with one tap; once connected, it opens the Treadmill tab.',
   // accueil

@@ -13,6 +13,8 @@ export const FTMS = {
     this.cp.addEventListener('characteristicvaluechanged', e => {
       const v = e.target.value; const r = ['', 'OK', 'non supporté', 'paramètre invalide', 'échec', 'contrôle refusé'][v.getUint8(2)] || v.getUint8(2);
       log('← réponse op 0x' + v.getUint8(1).toString(16) + ' :', r);
+      // « Prendre la main » (op 0x00) refusée : un autre appareil ou une autre appli pilote déjà le tapis.
+      if (v.getUint8(1) === 0x00 && v.getUint8(2) === 5) this.onRefused?.();
     });
     try { const d = await svc.getCharacteristic(0x2acd); await d.startNotifications();
       d.addEventListener('characteristicvaluechanged', e => this.parse(e.target.value)); } catch (e) { log('Pas de données tapis :', e.message); }

@@ -33,5 +33,19 @@ test('appareil inconnu : message, puis déconnexion volontaire', async () => {
 test('échec du choix ou de la connexion : journalisé, état « Non connecté »', async () => {
   const e = await setup(); await connect(); assert.match(logEl().textContent, /Échec : Aucun appareil/);
   const d = withBt(e, device('KT', ftmsSvc())); d.failConnect = true; await connect(); assert.match(logEl().textContent, /Échec : connexion refusée/);
-  assert.equal(e.el('cstat').textContent, 'Non connecté'); assert.equal(U.ftms.length, 36); done();
+  assert.equal(e.el('cstat').textContent, 'Non connecté'); assert.equal(U.ftms.length, 36);
+  // Une connexion refusée suggère que le tapis est occupé ailleurs ; annuler le choix de l'appareil ne dit rien.
+  assert.match(e.el('proto').innerHTML, /Connexion refusée/);
+  e.el('proto').innerHTML = ''; navigator.bluetooth.requestDevice = async () => { throw Object.assign(new Error('User cancelled'), {name: 'NotFoundError'}); };
+  await connect(); assert.equal(e.el('proto').innerHTML, ''); done();
+});
+test('tapis déjà piloté ailleurs : le refus de « prendre la main » est affiché, même s\'il arrive avant le protocole', async () => {
+  const e = await setup(); withBt(e, device('KT', ftmsSvc())); await connect();
+  const refused = new DataView(Uint8Array.from([0x80, 0x00, 0x05]).buffer);
+  FTMS.cp.emit(refused); assert.match(e.el('proto').innerHTML, /FTMS \(standard\)/); assert.match(e.el('proto').innerHTML, /déjà piloté/);
+  FTMS.cp.emit(new DataView(Uint8Array.from([0x80, 0x07, 0x05]).buffer)); assert.equal((e.el('proto').innerHTML.match(/déjà piloté/g) || []).length, 1);
+  // Reçu pendant la connexion, avant l'affichage du protocole : il est remis après lui.
+  const init = FTMS.init; FTMS.init = async function (server) { await init.call(this, server); this.onRefused(); };
+  e.el('proto').innerHTML = ''; await connect(); FTMS.init = init;
+  assert.match(e.el('proto').innerHTML, /FTMS \(standard\).*déjà piloté/s); done();
 });
