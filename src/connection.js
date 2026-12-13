@@ -12,20 +12,33 @@ import { PROPRIO } from './proprio.js';
 import { run } from './runstate.js';
 import { pauseRun } from './session.js';
 import { SIM } from './sim.js';
-import { ctx } from './store.js';
+import { ctx, load, save } from './store.js';
 import { V } from './voice.js';
 
 // La pastille d'état du bandeau est aussi un bouton : son infobulle dit ce qu'un appui fera (connecter, ou voir le tapis).
 export const setConn = (state, txt) => { $('cdot').className = 'dot ' + state; $('cstat').textContent = txt;
   $('cstat').title = t(state ? 'Voir le tapis' : 'Connecter le tapis');
   $('bdisc').disabled = !state; $('bconn').disabled = !!state || !navigator.bluetooth; $('bsim').disabled = !!state; };
+/** Le tapis connu (première connexion réussie), retrouvé parmi les appareils déjà autorisés ; null sinon ou si le navigateur ne sait pas. */
+export async function knownDevice() {
+  const k = load('tapis.known', null);
+  if (!k || !navigator.bluetooth.getDevices) return null;
+  try { return (await navigator.bluetooth.getDevices()).find(d => d.id === k.id) || null; } catch { return null; }
+}
+async function open(dev) {
+  ctx.btDevice = dev;
+  log('Appareil :', dev.name || '(sans nom)', '· appli', APP_V, '·', navigator.userAgent);
+  dev.addEventListener('gattserverdisconnected', onLost);
+  setConn('', t('Connexion…'));
+  await attach(true);
+  if (ctx.dev) save('tapis.known', {id: dev.id, name: dev.name || ''});   // retenu (s'il est reconnu) : la prochaine fois, pas de nouvelle recherche
+}
 export async function connect() {
   try {
-    ctx.btDevice = await navigator.bluetooth.requestDevice({acceptAllDevices: true, optionalServices: [0x1826, 0xfff0, 0x180a, 0x180d]});
-    log('Appareil :', ctx.btDevice.name || '(sans nom)', '· appli', APP_V, '·', navigator.userAgent);
-    ctx.btDevice.addEventListener('gattserverdisconnected', onLost);
-    setConn('', t('Connexion…'));
-    await attach(true);
+    // le tapis déjà connu est rejoint sans repasser par la liste ; absent (éteint, hors de portée), on la rouvre
+    const known = await knownDevice();
+    try { if (!known) throw new Error('inconnu'); await open(known); }
+    catch { await open(await navigator.bluetooth.requestDevice({acceptAllDevices: true, optionalServices: [0x1826, 0xfff0, 0x180a, 0x180d]})); }
   } catch (e) { log('Échec :', e.message); setConn('', t('Connecter le tapis'));
     // Annuler le choix de l'appareil n'est pas un échec ; sinon, le tapis est souvent occupé ailleurs (un seul lien à la fois).
     if (e.name !== 'NotFoundError') { $('proto').innerHTML = ''; busyNote(t('Connexion refusée. Le tapis est peut-être déjà connecté à un autre téléphone ou à une autre appli : déconnecte-le là-bas, puis réessaie.')); } }

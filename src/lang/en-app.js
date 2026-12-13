@@ -1,5 +1,6 @@
 // Anglais : messages du code (accueil, connexion, partage, sauvegarde). Clé = texte français ; {x} = valeur insérée.
 export const EN_APP = {
+  'Ton tapis est retenu à la première connexion : les fois suivantes, « Connecter le tapis » le rejoint sans nouvelle recherche (Chrome).': 'Your treadmill is remembered on first connection: next time, “Connect the treadmill” reaches it without a new search (Chrome).',
   'Navigation plus simple : l\'onglet « Marcher » remplace Parcours et Séance. Choisis un mode (ou reprends ton dernier parcours), précise-le, puis démarre.': 'Simpler navigation: the “Walk” tab replaces Routes and Session. Pick a mode (or resume your last route), refine it, then start.',
   'Limites de Treadtrek ajustées à ton tapis : vitesse de {a} à {b} {u}, pente jusqu\'à {i} %.': 'Treadtrek limits adjusted to your treadmill: speed from {a} to {b} {u}, incline up to {i}%.',
   'À la connexion, Treadtrek reprend les limites de vitesse et de pente de ton tapis quand elles sont plus étroites que les siennes (jamais l\'inverse sans ton accord).': 'On connection, Treadtrek takes your treadmill\'s speed and incline limits when they are narrower than its own (never the other way without your consent).',

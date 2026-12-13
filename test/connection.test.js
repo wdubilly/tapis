@@ -49,3 +49,17 @@ test('tapis déjà piloté ailleurs : le refus de « prendre la main » est affi
   e.el('proto').innerHTML = ''; await connect(); FTMS.init = init;
   assert.match(e.el('proto').innerHTML, /FTMS \(standard\).*déjà piloté/s); done();
 });
+test('tapis connu : retenu à la première connexion, rejoint ensuite sans liste ; absent, la liste revient', async () => {
+  const e = await setup(); const d = withBt(e, device('KT', ftmsSvc())); d.id = 'abc'; await connect();
+  assert.deepEqual(JSON.parse(e.storage.getItem('tapis.known')), {id: 'abc', name: 'KT'});
+  let asked = 0; e.nav.bluetooth.requestDevice = async () => { asked++; return d; }; e.nav.bluetooth.getDevices = async () => [d];
+  await connect(); assert.equal(asked, 0); assert.equal(ctx.btDevice, d);
+  d.failConnect = true; const other = device('KT2', ftmsSvc()); other.id = 'xyz'; e.nav.bluetooth.requestDevice = async () => { asked++; return other; };
+  await connect(); assert.equal(asked, 1); assert.equal(ctx.btDevice, other); assert.equal(JSON.parse(e.storage.getItem('tapis.known')).id, 'xyz');
+  e.nav.bluetooth.getDevices = async () => { throw new Error('non permis'); }; other.failConnect = false; await connect(); assert.equal(asked, 2);
+  e.storage.setItem('tapis.known', JSON.stringify({id: 'zzz'})); e.nav.bluetooth.getDevices = async () => [d]; await connect(); assert.equal(asked, 3); done();
+});
+test('appareil au protocole inconnu : jamais retenu comme tapis connu', async () => {
+  const e = await setup(); const d = withBt(e, device('Autre', named('0000aaaa-0000-1000-8000-00805f9b34fb', 0xaaaa, {}))); d.id = 'q'; await connect();
+  assert.equal(e.storage.getItem('tapis.known'), null); done();
+});
