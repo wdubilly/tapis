@@ -53,7 +53,8 @@ export function bindGpx() {
   $('xspd').oninput = gpxEst;
   // réglage modifié : le parcours gardé est recalculé
   $('xspd').onchange = $('xmax').onchange = $('xname').onchange = () => { if (!ctx.gpxCur) return; try { gpxKeep(); } catch (err) { oops(err); } };
-  $('xno').onclick = close;
+  // Fermer la fiche ramène aux randonnées (le mode d'où l'on vient), pas aux tuiles
+  $('xno').onclick = () => { close(); openMode('rando'); };
   $('xgo').onclick = () => { if (!ctx.gpxCur) return; const p = ctx.progs.find(x => x.id === ctx.gpxCur.id); close(); openEdit(p); };
   $('xrun').onclick = () => { if (!ctx.gpxCur || run.on) return; $('psel').value = ctx.gpxCur.id; close(); $('psel').onchange(); showView('run'); };
 }

@@ -72,7 +72,8 @@ test('tuile « Randonnée sur carte » : ouvre le choix du fichier', async () =>
 });
 test('tuile Randonnées sur carte : ses randonnées prêtes à l\'emploi et « + Importer un GPX » ; Fermer referme l\'ancienne carte d\'import', async () => {
   const e = await init(); e.el('pmap').onclick(); assert.equal(e.el('plib').hidden, false); assert.equal(e.el('plib').dataset.mode, 'rando');
-  e.el('pmapc').hidden = false; e.el('pmapno').onclick(); assert.equal(e.el('pmapc').hidden, true); done();
+  e.el('pmapc').hidden = false; e.el('pmapno').onclick(); assert.equal(e.el('pmapc').hidden, true);
+  e.el('plib').hidden = true; e.el('xno').onclick(); assert.equal(e.el('plib').hidden, false); assert.equal(e.el('plib').dataset.mode, 'rando'); done();
 });
 test('exemples sous « Mes parcours » : cartes d\'aperçu des seuls exemples pas encore ajoutés ; « Voir la carte » ouvre la fiche, « Choisir » lance la séance', async () => {
   const e = await init(); globalThis.fetch = async () => ({ok: true, text: async () => hill(80)}); renderList();
