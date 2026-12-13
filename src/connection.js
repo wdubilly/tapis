@@ -5,6 +5,7 @@ import { $ } from './dom.js';
 import { esc, sleep } from './format.js';
 import { FTMS } from './ftms.js';
 import { t } from './i18n.js';
+import { limitsNote } from './limits.js';
 import { live } from './live.js';
 import { log } from './log.js';
 import { PROPRIO } from './proprio.js';
@@ -53,6 +54,7 @@ export async function attach(first) {
   await d.init(server); ctx.dev = d;
   $('proto').innerHTML = '<div class="note">' + t('Protocole détecté :') + ' <b>' + esc(t(ctx.dev.name)) + '</b></div>';
   if (ctx.taken) busyNote(t(TAKEN));
+  $('proto').innerHTML += limitsNote(d.ranges);   // les limites annoncées par le tapis, à côté de celles de Treadtrek
   setConn('on', ctx.btDevice.name || t('Tapis'));
 }
 export function onLost() {

@@ -8,12 +8,15 @@ import { log, logEl } from './log.js';
 import { platform } from './platform.js';
 import { ctx, save, saveSet, set } from './store.js';
 import { showView } from './nav.js';
+import { adoptLimits } from './limits.js';
 
 export const logText = () => 'Treadtrek · appli ' + APP_V + ' · ' + navigator.userAgent + '\n' + logEl().textContent;
 export function bindDevice() {
   $('bconn').onclick = connect; $('bsim').onclick = startSim; $('bdisc').onclick = disconnect;
   // La pastille d'état du bandeau : déconnecté, un appui lance la connexion ; sinon (connecté, simulateur, reconnexion, ou
   // navigateur sans Bluetooth), il ouvre l'onglet Tapis, qui détaille l'état et propose de se déconnecter ou le simulateur.
+  // « Reprendre celles du tapis » (rappel des limites, limits.js) : le bouton est dans la note du protocole, refaite à chaque connexion.
+  $('proto').onclick = e => { if (e.target.id !== 'blim') return; adoptLimits(ctx.dev?.ranges); e.target.disabled = true; e.target.textContent = t('Limites reprises ✓'); };
   $('cstat').onclick = () => (!ctx.dev && !ctx.reconnecting && navigator.bluetooth ? connect() : showView('dev'));
   $('bshare').onclick = async () => {
     const f = new File([logText()], 'journal-tapis.txt', {type:'text/plain'});
