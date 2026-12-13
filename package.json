@@ -11,12 +11,17 @@
     "audit": "npm audit --audit-level=low",
     "versioncheck": "node tools/check-version.mjs",
     "check": "npm run audit && npm run coverage && npm run lines && npm run versioncheck",
-    "build": "node tools/build.mjs"
+    "build": "node tools/build.mjs",
+    "city": "cd ville && node -e \"import('../tools/ville/create-city.ts').then(m=>m.main(process.argv.slice(1),m.realDeps(process.env))).then(console.log)\"",
+    "materials:inventory": "cd ville && node -e \"import('../tools/ville/materials-run.ts').then(m=>m.runInventory(fetch,process.argv[1],process.env.MAPILLARY_TOKEN,m.DISK)).then(console.log)\"",
+    "materials:library": "cd ville && node -e \"import('../tools/ville/materials-run.ts').then(m=>m.runLibrary(fetch,process.argv[1],m.DISK)).then(console.log)\""
   },
   "devDependencies": {
     "c8": "^12.0.0",
     "esbuild": "^0.28.2",
     "happy-dom": "21.0.4",
+    "jpeg-js": "0.4.4",
+    "ktx2-encoder": "0.6.0",
     "three": "0.187.0"
   },
   "overrides": {

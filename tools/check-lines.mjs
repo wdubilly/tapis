@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const MAX = 200;
-const EXT = /\.(js|mjs|css|html|md|json|webmanifest)$/;
+const EXT = /\.(js|mjs|ts|css|html|md|json|webmanifest)$/;
 const SKIP = new Set(['node_modules', '.git', 'coverage', 'dist', 'package-lock.json']);
 
 export const walk = dir => readdirSync(dir).flatMap(n => {

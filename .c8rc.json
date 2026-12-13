@@ -3,16 +3,18 @@
   "src": [
     "src",
     "sw.js",
-    "ville/js"
+    "ville/js",
+    "tools/ville"
   ],
   "include": [
     "src/**/*.js",
     "sw.js",
-    "ville/js/**/*.js"
+    "ville/js/**/*.js",
+    "tools/ville/**/*.ts"
   ],
   "exclude": [
     "test/**",
-    "tools/**",
+    "tools/*.mjs",
     "ville/js/walk.js"
   ],
   "reporter": [

@@ -24,6 +24,7 @@ Règle du dépôt : **200 lignes au maximum par fichier**, code comme documentat
 | `index.html`, `css/site.css`, `img/` | page de présentation à la racine du site, statique (sans JavaScript, sauf le renvoi vers l'appli d'un ancien lien `#onglet` ou de l'appli installée) : fonctions, compatibilité, questions fréquentes (données structurées FAQPage), captures d'écran |
 | `netlify.toml` | hébergement Netlify (`treadtrek.netlify.app`) : publie `dist/` après `npm run build`, `/app` → `app.html`, en-têtes de cache et de sécurité |
 | `tools/check-lines.mjs` | vérifie la limite de 200 lignes |
+| `ville/`, `tools/ville/` | ville en 3D (moteur, données, commandes de fabrication) : voir [ville/README.md](ville/README.md) |
 | `tools/build.mjs` | version en ligne : copie le site dans `dist/`, regroupe les modules (esbuild) en `src/entry.js` et les feuilles de l'appli en `css/bundle.css`, adapte la liste du service worker |
 
 Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SHELL` de `sw.js` (un test le vérifie).

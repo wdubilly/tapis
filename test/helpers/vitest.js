@@ -1,10 +1,11 @@
 // Équivalent minimal de vitest (describe, it, expect, vi) sur node:test, pour les tests repris de drwil_walk (ville 3D).
 // Seules les fonctions qu'ils utilisent existent ; un appel inconnu lève une erreur claire.
 import * as node from 'node:test';
-import { describe } from 'node:test';
+import { mock } from 'node:test';
+import { afterEach, beforeEach, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
-export { describe };
+export { afterEach, beforeEach, describe };
 // it.each(table)(nom, fn) : un test par ligne ; %s dans le nom reçoit les valeurs de la ligne, dans l'ordre
 const each = table => (name, fn) => { for (const row of table) { const args = Array.isArray(row) ? row : [row]; let k = 0;
   it(name.replace(/%[sdi]/g, () => String(args[k++])), () => fn(...args)); } };
@@ -69,6 +70,7 @@ function matchers(v, not) {
     toMatch: x => ok(typeof x === 'string' ? v.includes(x) : x.test(v), show(v) + ' devrait correspondre à ' + x),
     toThrow: want => { const t = thrown(v); ok(!!t && errOk(t.e, want), 'devrait lever ' + (want ?? 'une erreur') + (t ? ' (levé : ' + (t.e?.message ?? t.e) + ')' : '')); },
     toHaveBeenCalled: () => ok(calls(v).length > 0, 'jamais appelée'),
+    toHaveBeenCalledOnce: () => ok(calls(v).length === 1, calls(v).length + ' appels au lieu de 1'),
     toHaveBeenCalledTimes: n => ok(calls(v).length === n, calls(v).length + ' appels au lieu de ' + n),
     toHaveBeenCalledWith: (...a) => ok(calls(v).some(c => eq(c, a)), 'aucun appel avec ' + show(a)),
     toHaveBeenLastCalledWith: (...a) => ok(eq(calls(v).at(-1), a), 'dernier appel ' + show(calls(v).at(-1))),
@@ -110,5 +112,9 @@ export const vi = {
   fn, spyOn,
   restoreAllMocks: () => { while (spies.length) spies.pop().mockRestore(); },
   stubGlobal: (k, x) => { globals.push([k, Object.getOwnPropertyDescriptor(globalThis, k)]); Object.defineProperty(globalThis, k, {value: x, configurable: true, writable: true}); },
+  // minuteries simulées (setTimeout, setInterval, Date) : celles de node:test
+  useFakeTimers: () => { mock.timers.enable({apis: ['setTimeout', 'setInterval', 'Date']}); },
+  useRealTimers: () => { mock.timers.reset(); },
+  advanceTimersByTimeAsync: async ms => { mock.timers.tick(ms); for (let k = 0; k < 10; k++) await Promise.resolve(); },
   unstubAllGlobals: () => { while (globals.length) { const [k, d] = globals.pop(); if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k]; } },
 };
