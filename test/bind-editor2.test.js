@@ -13,6 +13,7 @@ test('générateur : ouverture, fermeture, création du parcours borné', async 
   const e = await init(); e.el('pgenb').onclick(); assert.equal(e.el('pgen').hidden, false); assert.equal(e.el('pgpx').hidden, true); assert.deepEqual(e.el('pgen').calls.at(-1), ['scrollIntoView', {block: 'nearest'}]);
   e.el('gno').onclick(); assert.equal(e.el('pgen').hidden, true);
   e.el('gmin').value = '999'; e.el('glvl').value = '2'; e.el('gtype').value = 'cotes'; e.el('ggo').onclick(); assert.match(ctx.edit.name, /^Côtes · 180 min · soutenue$/); assert.equal(e.el('peditWrap').hidden, false);
+  e.el('gsteps').value = '5000'; e.el('ggo').onclick(); assert.equal(ctx.edit.stopSteps, 5000); e.el('gsteps').value = '';   // au nombre de pas
   e.el('gmin').value = '1'; e.el('glvl').value = '0'; e.el('gtype').value = 'plat'; e.el('ggo').onclick(); assert.match(ctx.edit.name, /10 min · facile/); e.el('gmin').value = ''; e.el('ggo').onclick(); assert.match(ctx.edit.name, /40 min/); done();
 });
 test('plan : démarrer un plan (avec ou sans lest), préparer, arrêter', async () => {

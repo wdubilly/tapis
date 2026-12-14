@@ -25,6 +25,7 @@ import { zoneRange } from './zone.js';
 import { paced } from './pace.js';
 import { dU, dst } from './units.js';
 import { bindFeel, feelHtml, feelTip } from './feel.js';
+import { stepTip } from './steps.js';
 
 export async function startRun() {
   const p = paced(curProg()); if (!p || !p.steps.length) return;
@@ -34,7 +35,7 @@ export async function startRun() {
   else if (!await ask(t('Le tapis va démarrer. Pose les pieds sur les bords latéraux et vérifie que la clé de sécurité est attachée.'), t('C\'est parti'))) return;
   beep(1);
   V.say(t('On y va{who}. {nom}. {duree}, {dist}{lest}.', {who: who(), nom: p.name, duree: minutes(total(p)), dist: sayDist(km(p)),
-    lest: set.load > 0 ? t(', avec {kg} kilos de lest', {kg: sn(set.load)}) : ''}) + feelTip(p.name), true);
+    lest: set.load > 0 ? t(', avec {kg} kilos de lest', {kg: sn(set.load)}) : ''}) + feelTip(p.name) + stepTip(), true);
   // long parcours GPX arrêté en route : on peut repartir de l'endroit atteint (sans refaire l'échauffement)
   const at = resumeAt(p), off = at && await ask(t('Reprendre « {nom} » là où tu t\'étais arrêté ({pc} % du parcours) ou recommencer depuis le départ ?', {nom: p.name, pc: Math.round(at / total(p) * 100)}), t('Reprendre'), t('Recommencer')) ? at : 0;
   if (Vd.at() >= 1 && !await ask(t('Reprendre la vidéo à {at} ou la recommencer ?', {at: fmt(Vd.at())}), t('Reprendre'), t('Recommencer'))) Vd.forget();

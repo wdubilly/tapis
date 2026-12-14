@@ -48,7 +48,7 @@ test('preparePlan : crée le parcours « plan », puis le remplace ; lest appliq
   assert.equal(e.el('psel').value, 'plan'); assert.ok(e.called); const n = ctx.progs.length; plan('reprise', 0, ['0-0']); preparePlan(); assert.equal(ctx.progs.length, n); assert.equal(ctx.progs[0].planKey, '0-1'); done();
 });
 test('séances de chaque plan : durées croissantes, difficulté progressive, types valides', async () => {
-  await setup(); for (const P of Object.values(PLANS)) for (let w = 0; w < Math.min(P.w, 12); w++) { const ss = P.s(w); assert.ok(ss.length >= 3 && ss.length <= 5); for (const [m, l, t] of ss) { assert.ok(m >= 20 && l >= 0 && l <= 2); assert.ok(['plat', 'prog', 'cotes', 'inter'].includes(t)); } }
+  await setup(); for (const P of Object.values(PLANS)) for (let w = 0; w < Math.min(P.w, 12); w++) { const ss = P.s(w); assert.ok(ss.length >= 3 && ss.length <= 5); for (const [m, l, t, n] of ss) { assert.ok((m >= 20 || n >= 3000) && l >= 0 && l <= 2); assert.ok(['plat', 'prog', 'cotes', 'inter'].includes(t)); } }
   assert.equal(PLANS.reprise.s(3)[2][1], 1); assert.equal(PLANS.lest.s(4)[1][1], 1); assert.equal(PLANS.rando.s(5)[2][1], 2); done();
 });
 test('nouveaux plans : 10 km atteints la dernière semaine, entretien sans fin et qui varie', async () => {
@@ -63,4 +63,8 @@ test('séances manquées la semaine d\'avant : le plan propose de se décaler d\
   const start = ctx.plan.start; shiftPlan(); assert.equal(ctx.plan.start, start + WK); assert.equal(planNext().w, 0); assert.equal(planNext().idx, 1);
   plan('reprise', 1, ['0-0', '0-1', '0-2']); renderPlan(); assert.doesNotMatch(e.el('plan').innerHTML, /data-plshift/);
   ctx.hist = []; assert.equal(planReport(), '0 séances, 0,0 km, 0 m de dénivelé, 0 kcal.'); done();
+});
+test('plan 10 000 pas : séances au nombre de pas, jusqu\'à 10 000 d\'un coup ; préparées à ce compte', async () => {
+  const e = await setup(); assert.equal(Math.max(...PLANS.pas.s(3).map(x => x[3])), 10000); assert.match(sessName([0, 0, 'plat', 10000]), /^10\s000 pas · facile$/u);
+  plan('pas', 0); e.el('psel').onchange = () => {}; preparePlan(); assert.equal(ctx.progs[0].stopSteps, 3000); assert.match(ctx.progs[0].name, /^Plan S1 · 3\s000 pas/u); done();
 });

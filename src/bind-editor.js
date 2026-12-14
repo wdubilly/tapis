@@ -22,6 +22,7 @@ import { THEMES } from './themes.js';
 import { toKmh } from './units.js';
 import { villeProg } from './villes.js';
 import { calClick } from './plancal.js';
+import { stepsProg } from './steps.js';
 
 // supprime un parcours (avec son endroit de reprise) ; liste vide : les parcours fournis reviennent
 async function delProg(p) {
@@ -71,8 +72,8 @@ export function bindEditor() {
     renderList(); showLib(false); leaveSub('prog', () => { $('psel').value = p.id; $('psel').onchange(); showView('run'); }); };
   $('plibback').onclick = () => { showLib(false); leaveSub('prog'); };
   $('tplan').onclick = () => { focusMode(true); $('plan').hidden = false; $('plan').scrollIntoView({block:'nearest'}); };
-  $('ggo').onclick = () => { const m = Math.min(180, Math.max(10, Math.round(+$('gmin').value || 40))); $('pgen').hidden = true;
-    openEdit(genProg(m, +$('glvl').value, $('gtype').value)); };
+  $('ggo').onclick = () => { const m = Math.min(180, Math.max(10, Math.round(+$('gmin').value || 40))), n = +$('gsteps').value; $('pgen').hidden = true;
+    openEdit(n ? stepsProg(n, +$('glvl').value, $('gtype').value) : genProg(m, +$('glvl').value, $('gtype').value)); };   // un nombre de pas choisi : la durée en découle
   $('plan').onclick = async e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.plgo) { const id = $('plsel').value; ctx.plan = {id, start:weekStart(Date.now()), load0:PLANS[id].lest ? Math.max(1, +$('plload').value || 5) : 0, done:[]}; savePlan(); renderPlan(); renderToday(); }
     if (b.dataset.prep) preparePlan();

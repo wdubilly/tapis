@@ -1,7 +1,8 @@
 // Plan d'entraînement sur plusieurs semaines.
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
-import { esc, n0, n1 } from './format.js';
+import { esc, n0, n1, nf } from './format.js';
+import { stepsProg } from './steps.js';
 import { FEELS } from './feel.js';
 import { calHtml } from './plancal.js';
 import { dU, dst } from './units.js';
@@ -15,7 +16,7 @@ import { ctx, savePlan, saveProgs, saveSet, set } from './store.js';
 export const planNext = () => { if (!ctx.plan) return null; const P = PLANS[ctx.plan.id], w = Math.round((weekStart(Date.now()) - ctx.plan.start) / 6048e5);
   if (w >= P.w) return {P, w, end:true};
   const ss = P.s(w); return {P, w, ss, idx:ss.findIndex((_, k) => !ctx.plan.done.includes(w + '-' + k)), load:P.lest ? (ctx.plan.load0 || 5) + w : null}; };
-export const sessName = ([m, l, ty]) => t(GEN_N[ty]) + ' · ' + m + ' min · ' + t(LVL_N[l]);
+export const sessName = ([m, l, ty, n]) => (n ? t('{n} pas', {n: nf(n)}) : t(GEN_N[ty]) + ' · ' + m + ' min') + ' · ' + t(LVL_N[l]);
 const weeks = P => P.w === Infinity ? '∞' : P.w;
 /** Séances manquées la semaine d'avant (pour proposer de décaler le plan) ; 0 la première semaine. */
 export const missed = n => n.w > 0 ? n.P.s(n.w - 1).filter((_, k) => !ctx.plan.done.includes(n.w - 1 + '-' + k)).length : 0;
@@ -30,7 +31,7 @@ export function planReport() {
 export function planDone(key) { if (ctx.plan && !ctx.plan.done.includes(key)) { ctx.plan.done.push(key); savePlan(); renderToday(); } }
 export function preparePlan() {
   const n = planNext(); if (!n || n.end || n.idx < 0) return;
-  const [m, l, ty] = n.ss[n.idx], g = genProg(m, Math.max(0, Math.min(2, l + (ctx.plan.adj || 0))), ty);   // niveau ajusté au ressenti (feel.js)
+  const [m, l, ty, steps] = n.ss[n.idx], lv = Math.max(0, Math.min(2, l + (ctx.plan.adj || 0))), g = steps ? stepsProg(steps, lv, ty) : genProg(m, lv, ty);   // niveau ajusté au ressenti (feel.js)
   g.id = 'plan'; g.planKey = n.w + '-' + n.idx; g.name = t('Plan S{w}', {w: n.w + 1}) + ' · ' + g.name;
   const k = ctx.progs.findIndex(p => p.id === 'plan'); if (k >= 0) ctx.progs[k] = g; else ctx.progs.unshift(g); saveProgs();
   if (n.load != null) { set.load = n.load; $('pload').value = n.load; saveSet(); }

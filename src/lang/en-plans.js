@@ -4,8 +4,6 @@ export const EN_PLANS = {
   '4 séances par semaine, de plus en plus longues, surtout à allure d\'endurance (on peut parler en marchant), avec un peu de pente : c\'est la durée qui compte.':
     '4 sessions a week, getting longer, mostly at an endurance pace (you can talk while walking), with a little incline: duration is what counts.',
   'Objectif 10 000 pas par jour': 'Goal: 10,000 steps a day',
-  '5 courtes séances par semaine, de 20 à 35 minutes : avec les pas de ta journée, de quoi atteindre 10 000 et en prendre l\'habitude.':
-    '5 short sessions a week, from 20 to 35 minutes: with your steps from the rest of the day, enough to reach 10,000 and make it a habit.',
   'Marche rapide : 10 km': 'Brisk walking: 10 km',
   '3 séances par semaine : allure vive, intervalles pour gagner en vitesse, et une sortie longue qui atteint 10 km la dernière semaine.':
     '3 sessions a week: brisk pace, intervals to build speed, and a long walk that reaches 10 km in the last week.',
@@ -22,7 +20,16 @@ export const EN_PLANS = {
   'Treadtrek : marche du plan « {p} »': 'Treadtrek: “{p}” plan walk', 'Rappels dans ton calendrier': 'Reminders in your calendar', 'Heure': 'Time',
   'Plan d\'entraînement : rappels dans le calendrier du téléphone (Google Agenda ou fichier .ics) aux jours et à l\'heure choisis, jusqu\'à la fin du plan, avec une alerte 10 minutes avant.':
     'Training plan: reminders in your phone calendar (Google Calendar or .ics file) on the days and at the time you choose, until the end of the plan, with an alert 10 minutes before.',
-  'Google Agenda': 'Google Calendar', 'Autre calendrier (.ics)': 'Other calendar (.ics)',
+  'Pas : objectif par jour (10 000 par défaut, réglable avec les objectifs de l\'historique), qui additionne toutes les séances de la journée, avec une jauge sur l\'écran Séance et le coach qui dit ce qu\'il reste. Séances au nombre de pas (3 400, 5 000 ou 10 000), finies au compte ; plan « 10 000 pas » revu, jusqu\'à 10 000 pas d\'un coup.':
+    'Steps: daily goal (10,000 by default, set with the history goals), adding up all of the day\'s sessions, with a gauge on the Session screen and the coach telling you how many are left. Sessions by number of steps (3,400, 5,000 or 10,000), ending at the count; “10,000 steps” plan reworked, up to 10,000 steps in one go.',
+  'Google Agenda': 'Google Calendar',
+  '{n} / {g} pas aujourd\'hui': '{n} / {g} steps today', '{n} pas': '{n} steps', 'Pas par jour': 'Steps per day',
+  'Aujourd\'hui, {n} pas déjà : encore {r} pour tes {g}.': 'Today, {n} steps already: {r} more to reach your {g}.', '{g} pas aujourd\'hui, bravo !': '{g} steps today, well done!',
+  'Objectif de pas atteint {n} jour(s) sur les 7 derniers.': 'Step goal reached on {n} of the last 7 days.',
+  'Ou un nombre de pas': 'Or a number of steps', 'Non, la durée': 'No, use duration', '3 400 pas (3 fois par jour)': '3,400 steps (3 times a day)',
+  '5 000 pas (2 fois par jour)': '5,000 steps (2 times a day)', '10 000 pas d\'un coup': '10,000 steps in one go',
+  'Des séances au nombre de pas, à faire en une ou plusieurs fois dans la journée : de 3 000 pas à 10 000 d\'un coup la dernière semaine. Avec l\'objectif de pas du jour, chaque pas compte.':
+    'Sessions set by number of steps, done once or several times a day: from 3,000 steps up to 10,000 in one go in the last week. With the daily step goal, every step counts.', 'Autre calendrier (.ics)': 'Other calendar (.ics)',
   'Cinq nouveaux plans d\'entraînement : Perte de poids (8 semaines), Objectif 10 000 pas par jour, Marche rapide : 10 km, Côtes et cardio, et Entretien, sans fin. En fin de plan, un bilan (séances, distance, dénivelé, calories, ressentis) ; après des séances manquées, le plan peut se décaler d\'une semaine.':
     'Five new training plans: Weight loss (8 weeks), Goal: 10,000 steps a day, Brisk walking: 10 km, Hills and cardio, and the never-ending Maintenance. At the end of a plan, a summary (sessions, distance, climb, calories, feelings); after missed sessions, the plan can be pushed back a week.',
 };

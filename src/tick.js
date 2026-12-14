@@ -17,6 +17,7 @@ import { who } from './who.js';
 import { transition } from './transition.js';
 import { tgtOf, zoneCtl } from './zone.js';
 import { terrainCtl } from './street-grade.js';
+import { stepCoach } from './steps.js';
 
 export function coach(p, k, t) {
   const tot = total(p), left = stepEnd(p, k) - t, nx = p.steps[k + 1];
@@ -36,13 +37,13 @@ export function tick() {
     if (sp > .3) { run.kcal += kcalPerSec(sp, inc, hr) * dt; run.steps += sp / 3.6 * dt / stepLen(sp); }
     if (hr) { run.hrSum += hr * dt; run.hrT += dt; run.hrMax = Math.max(run.hrMax, hr); }
     if (t >= run.nextSample) { run.samples.push([Math.round(t - run.off), Math.round(sp * 10) / 10, Math.round(inc * 10) / 10, hr]); run.nextSample = t + 10; } }
-  if (k === -1) { stopRun(true); return; }
+  if (k === -1 || p.stopSteps && run.steps >= p.stopSteps) { stopRun(true); return; }   // séance au nombre de pas : finie au compte
   if (k !== run.idx) {
     run.idx = k; const st = p.steps[k]; applyTarget(...tgtOf(p, k));
     V.say((st.say ? st.say + ' ' : k ? tr('Étape {k}.', {k: k + 1}) + ' ' : '') + tr('{etape}, pendant {duree}.', {etape: phrase(run.s, run.i), duree: minutes(st.d)}), k > 0);
     if (k > 0) { beep(2); setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3000); }
   }
-  if (!run.paused) { coach(p, k, t); if (run.zr) zoneCtl(p, k, t); terrainCtl(tgtOf(p, k)); if (Date.now() - run.snapAt > 5000) snap(); }
+  if (!run.paused) { coach(p, k, t); if (run.zr) zoneCtl(p, k, t); terrainCtl(tgtOf(p, k)); stepCoach(); if (Date.now() - run.snapAt > 5000) snap(); }
   transition(p, k, t); M.update(); Vd.sync();
   ui();
   run.timer = setTimeout(tick, 250);

@@ -56,7 +56,7 @@ export function sessChart(svg, r) {
 }
 export function bindHistory() {
   $('hgoal').onchange = e => { const v = Math.max(0, Math.round(+e.target.value || 0)) || '';
-    if (e.target.id === 'ggk') set.goalKm = v && Math.round(toKm(v) * 10) / 10; else if (e.target.id === 'ggd') set.goalDp = v; else return; saveSet(); renderGoals(); };
+    if (e.target.id === 'ggk') set.goalKm = v && Math.round(toKm(v) * 10) / 10; else if (e.target.id === 'ggd') set.goalDp = v; else if (e.target.id === 'ggs') set.stepGoal = v; else return; saveSet(); renderGoals(); };
   $('hbody').addEventListener('toggle', e => { if (e.target.open) { const r = ctx.hist.find(x => x.id === e.target.dataset.id); if (r) sessChart(e.target.querySelector('svg'), r); } }, true);
   $('hbody').onclick = async e => {
     const x = e.target.closest('button[data-tcx]');

@@ -14,12 +14,13 @@ import { Ct } from './cityview.js';
 import { Mp } from './mapview.js';
 import { Vd } from './video.js';
 import { paced } from './pace.js';
+import { stepGauge } from './steps.js';
 
 export function ui() {
   const p = run.prog && (run.on || run.acc) ? run.prog : paced(curProg());
   if (!p) return;
   const tot = total(p), t = Math.min(elapsed(), tot), k = run.on ? run.idx : -1;
-  $('rem').textContent = fmt(tot - t); $('ela').textContent = fmt(t);
+  $('rem').textContent = fmt(tot - t); $('ela').textContent = fmt(t); stepGauge();
   const km = ctx.dev === FTMS && live.dist != null && run.on ? live.dist : run.dist;
   $('dist').textContent = dst(km).toLocaleString(L.loc, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' ' + dU();
   $('climb').textContent = Math.round(run.climb) + ' m';
