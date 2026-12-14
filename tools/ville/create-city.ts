@@ -14,7 +14,7 @@ import { searchPhotos, type PhotoSearch } from "./photo-search.ts";
 import { pruneText } from "./prune.ts";
 import { loopOf, loopText } from "./route-loop.ts";
 import { reliefOf } from "./relief.ts";
-import { summaryOf } from "./relief-run.ts";
+import { bigBuildings, summaryOf } from "./relief-run.ts";
 
 export interface Disk extends Files {
   readBytes(path: string): Uint8Array;
@@ -93,7 +93,7 @@ export async function createCity(deps: Deps, city: CityDescription, photosDir?: 
   const loop = loopOf(JSON.parse(text) as Parameters<typeof loopOf>[0], points, back);
   staged[city.file] = pruneText(text, loop);
   // le relief (pente suivie par le tapis) : un service absent n'empêche pas la ville, `npm run relief` le rattrapera
-  const relief = await reliefOf(deps.fetchFn, loop, city.bbox, city.userAgent, deps.pause).then((p) => ({ p, note: `relief : ${summaryOf(city.itinerary, p.grades)}` }), (e: unknown) => ({ p: undefined, note: `relief indisponible (${causeOf(e)}) — ALERTE : relancer npm run relief -- ${city.itinerary}` }));
+  const relief = await reliefOf(deps.fetchFn, loop, city.bbox, city.userAgent, deps.pause, bigBuildings(staged[city.file] as string)).then((p) => ({ p, note: `relief : ${summaryOf(city.itinerary, p.grades)}` }), (e: unknown) => ({ p: undefined, note: `relief indisponible (${causeOf(e)}) — ALERTE : relancer npm run relief -- ${city.itinerary}` }));
   staged[loopFileOf(city)] = loopText(city.name, points, back, city.file, loop, relief.p);
   const lengthKm = Math.round(loop.slice(1).reduce((sum, p, i) => sum + distanceM(loop[i] as LonLat, p), 0) / 10) / 100;
   if (catalogOf) staged[CATALOG] = catalogOf({ ...city, lengthKm });

@@ -44,21 +44,21 @@ export async function startRun() {
     zr, zone:zr ? set.zone : '', zs:0, zi:0, tu:0, tg:0, tAt:0, nextZ:off + (p.steps.length >= 3 && !off ? p.steps[0].d + 60 : 60), nextZSay:0, planKey:p.planKey || null, snapAt:0});
   if (zr) V.say(t('Zone cardio : entre {a} et {b} battements. J\'ajuste la pente et la vitesse pour t\'y garder.', {a: zr[0], b: zr[1]}));
   try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
-  M.start(); Vd.resume(); Orient.start(); Vd.theater(true); Vd.unmute();
+  Vd.begin(); M.start(); Vd.resume(); Orient.start(); Vd.theater(true);
   if (ctx.dev) { await ctx.dev.start(); resend(); }
   clearTimeout(run.timer); tick();
 }
 export async function pauseRun(silent) {
   if (!run.on) return;
   if (!run.paused) { run.acc = elapsed(); run.paused = true; M.pause(); snap(); if (!silent) { V.say('Pause.', true); if (ctx.dev) await ctx.dev.pause(); } }
-  else { run.paused = false; run.t0 = Date.now(); run.lastT = Date.now(); $('lost').hidden = true; M.resume(); Orient.start(); Vd.theater(true); Vd.unmute();
+  else { run.paused = false; run.t0 = Date.now(); run.lastT = Date.now(); $('lost').hidden = true; M.resume(); Orient.start(); Vd.theater(true); Vd.sound();
     V.say(t('On repart. {etape}.', {etape: phrase(run.s, run.i)}), true);
     if (ctx.dev) { await ctx.dev.start(); resend(); } }
   ui();
 }
 export async function stopRun(done) {
   if (!run.on) return;
-  run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer); M.stop(); Vd.sync(); Vd.save(); Vd.theater(false); Orient.stop(); lostMsg('');
+  run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer); M.stop(); Vd.finish(); Vd.theater(false); Orient.stop(); lostMsg('');
   localStorage.removeItem('tapis.cur'); keepPlace(run.prog, run.acc, done);
   const dur = run.acc - run.off;   // temps marché aujourd'hui (une reprise part du milieu du parcours)
   try { await run.wake?.release(); } catch {} run.wake = null;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { makePng } from "../doubles/glb-double.js";
-import { DEM_ZOOM, MAX_GRADE, sleep, OVERPASS_RETRIES, STEP_M, bridgesOf, elevationsOf, gradesOf, heightIn, onBridge, reliefOf, samplesAlong, worldPixel } from "../../../tools/ville/relief.ts";
-import { addRelief, summaryOf } from "../../../tools/ville/relief-run.ts";
+import { DEM_ZOOM, MAX_GRADE, bridgeOver, nearRings, sleep, OVERPASS_RETRIES, STEP_M, bridgesOf, elevationsOf, gradesOf, heightIn, onBridge, reliefOf, samplesAlong, worldPixel } from "../../../tools/ville/relief.ts";
+import { addRelief, bigBuildings, summaryOf } from "../../../tools/ville/relief-run.ts";
 /** Une tuile Terrarium dont l'altitude monte de 0,1 m par pixel vers l'est, à partir de 100 m. */
 const tile = () => makePng(256, 256, 6, Array.from({ length: 256 }, () => [0, ...Array.from({ length: 256 }, (_, x) => {
     const v = 100 + x * 0.1 + 32768;
@@ -13,7 +13,7 @@ const fake = (bridgeAnswers = [{ elements: [{ geometry: [{ lat: 50, lon: 10.001 
     const fetchFn = (url) => {
         if (String(url).includes("terrarium")) { calls.tiles++; return Promise.resolve(new Response(tile())); }
         const answer = bridgeAnswers[Math.min(calls.bridges++, bridgeAnswers.length - 1)];
-        return Promise.resolve(typeof answer === "number" ? new Response("", { status: answer }) : Response.json(answer));
+        return Promise.resolve(typeof answer === "number" ? new Response("", { status: answer }) : typeof answer === "string" ? new Response(answer) : Response.json(answer));
     };
     return { fetchFn, calls };
 };
@@ -39,6 +39,8 @@ describe("relief des parcours de ville (pente suivie par le tapis)", () => {
         expect(waited).toBe(1);
         await expect(bridgesOf(fake([504]).fetchFn, { south: 0, west: 0, north: 1, east: 1 }, "ua", wait)).rejects.toThrow("ponts indisponibles");
         expect(waited).toBe(1 + OVERPASS_RETRIES);
+        expect(await bridgesOf(fake(["<?xml version=\"1.0\"?>", { elements: [] }]).fetchFn, { south: 0, west: 0, north: 1, east: 1 }, "ua", wait)).toEqual([]);   // page d'erreur d'un miroir : serveur suivant
+        expect(waited).toBe(2 + OVERPASS_RETRIES);
         const samples = samplesAlong(LOOP);
         expect(onBridge(samples, [[[10.001, 50], [10.0012, 50]]]).filter(Boolean).length).toBe(2);
         expect(onBridge(samples, [[[10, 50], [10, 50]]])[0]).toBe(true);   // un pont réduit à un point compte encore
@@ -54,7 +56,14 @@ describe("relief des parcours de ville (pente suivie par le tapis)", () => {
         expect(ramp.every((g) => g * 2 === Math.round(g * 2))).toBe(true);
     });
     it("npm run relief : le profil est écrit dans le tracé de la ville, avec son rapport ; une ville inconnue ou absente est refusée", async () => {
-        const files = { "data/x-boucle.json": JSON.stringify({ properties: { name: "X" }, geometry: { coordinates: LOOP } }) };
+        const ring = (w, s, d) => [[w, s], [w + d, s], [w + d, s + d], [w, s + d], [w, s]];
+        const extract = JSON.stringify({ features: [
+            { properties: { kind: "building" }, geometry: { type: "Polygon", coordinates: [ring(10.001, 50.0001, 0.001)] } },   // 72 m × 111 m : grand
+            { properties: { kind: "building" }, geometry: { type: "Polygon", coordinates: [ring(10.002, 50.0001, 0.0001)] } },   // petit
+            { properties: { kind: "tree" }, geometry: { type: "Point", coordinates: [10, 50] } },
+        ] });
+        expect(bigBuildings(extract).length).toBe(1);
+        const files = { "data/x.json": extract, "data/x-boucle.json": JSON.stringify({ properties: { name: "X" }, geometry: { coordinates: LOOP } }) };
         const disk = { read: (p) => files[p], write: (p, t) => { files[p] = t; } };
         const catalog = { x: { file: "data/x.json", bbox: { south: 49.99, west: 9.99, north: 50.01, east: 10.01 }, userAgent: "ua" } };
         const report = await addRelief(fake().fetchFn, disk, catalog, ["x"], now);
@@ -64,5 +73,16 @@ describe("relief des parcours de ville (pente suivie par le tapis)", () => {
         await expect(addRelief(fake().fetchFn, disk, catalog, ["y"], now)).rejects.toThrow("« y »");
         expect(summaryOf("z", [0, 2, 3, -1])).toBe("z : 4 points, pente de -1 à 3 %, 50 % du parcours à 2 % ou plus");
         expect((await reliefOf(fake().fetchFn, LOOP, catalog.x.bbox, "ua")).source).toContain("Terrarium");
+    });
+    it("près d'un grand bâtiment, l'altitude (son toit) est remplacée par la ligne droite entre les points sûrs", () => {
+        expect(bridgeOver([10, 40, 40, 16], [false, true, true, false])).toEqual([10, 12, 14, 16]);
+        expect(bridgeOver([30, 5, 7], [true, false, true])).toEqual([5, 5, 5]);   // aux bouts : le sûr le plus proche
+        expect(bridgeOver([1, 2], [true, true])).toEqual([1, 2]);   // rien de sûr : inchangé
+        const samples = samplesAlong(LOOP), big = [[[10.0014, 49.9999], [10.0016, 49.9999], [10.0016, 50.0001], [10.0014, 50.0001], [10.0014, 49.9999]]];
+        expect(nearRings(samples, big, 30).filter(Boolean).length).toBeGreaterThan(2);
+        expect(nearRings(samples, [], 30).some(Boolean)).toBe(false);
+        const flat = Array(22).fill(30);
+        flat[11] = 60;   // le toit d'un grand bâtiment
+        expect(Math.max(...gradesOf(flat, Array(22).fill(false), STEP_M, nearRings(samples, big, 30)))).toBe(0);
     });
 });

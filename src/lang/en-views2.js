@@ -74,4 +74,5 @@ export const EN_VIEWS2 = {
   'Bravo, {n} km avec Treadtrek !': 'Well done, {n} km with Treadtrek!', 'Bravo, ta plus longue marche avec Treadtrek !': 'Well done, your longest walk with Treadtrek!',
   'Merci pour ton soutien ! Il aide Treadtrek à rester gratuit et sans pub.': 'Thank you for your support! It helps keep Treadtrek free and ad-free.',
   'Ça monte : {v} % de pente.': 'Uphill: {v}% grade.',
+  'Reculer de 30 secondes': 'Back 30 seconds', 'Avancer de 30 secondes': 'Forward 30 seconds', 'Vidéo : lecture ou pause': 'Video: play or pause', 'Son de la vidéo ou musique': 'Video sound or music',
 };

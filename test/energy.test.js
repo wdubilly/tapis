@@ -19,14 +19,14 @@ test('métabolisme de repos : Mifflin-St Jeor ou valeur standard', async () => {
 });
 test('calories de marche (ACSM), avec lest', async () => {
   await setup(); set.weight = 80; run.load = 0; const base = kcalPerSec(5, 10, 0), withLoad = (run.load = 10, kcalPerSec(5, 10, 0));
-  assert.ok(withLoad > base); const v = 5000 / 60; close(base, (restKcalMin() + (.1 * v + 1.8 * v * .1) * 80 / 1000 * 5) / 60);
+  assert.ok(withLoad > base); const v = 5000 / 60; close(base, ((.1 * v + 1.8 * v * .1) * 80 / 1000 * 5) / 60);
   run.load = 0; assert.ok(kcalPerSec(5, -4, 0) < base); done();
 });
 test('calories par la fréquence cardiaque (Keytel), homme et femme, jamais sous le repos', async () => {
   await setup(); Object.assign(set, {kcalM: 'cardio', weight: 80, age: 40, height: 180, sex: 'h'});
-  close(kcalPerSec(5, 0, 130), (-55.0969 + .6309 * 130 + .1988 * 80 + .2017 * 40) / 4.184 / 60);
-  set.sex = 'f'; close(kcalPerSec(5, 0, 130), (-20.4022 + .4472 * 130 - .1263 * 80 + .074 * 40) / 4.184 / 60);
-  close(kcalPerSec(5, 0, 40), restKcalMin() / 60);
+  close(kcalPerSec(5, 0, 130), ((-55.0969 + .6309 * 130 + .1988 * 80 + .2017 * 40) / 4.184 - restKcalMin()) / 60);   // calories actives : sans le repos
+  set.sex = 'f'; close(kcalPerSec(5, 0, 130), ((-20.4022 + .4472 * 130 - .1263 * 80 + .074 * 40) / 4.184 - restKcalMin()) / 60);
+  close(kcalPerSec(5, 0, 40), 0);
   set.kcalM = 'marche'; assert.ok(kcalPerSec(5, 0, 130) !== (-20.4022 + .4472 * 130 - .1263 * 80 + .074 * 40) / 4.184 / 60);
   set.kcalM = 'cardio'; set.sex = ''; const noProfile = kcalPerSec(5, 0, 130); set.kcalM = 'marche'; close(noProfile, kcalPerSec(5, 0, 130));
   set.kcalM = 'cardio'; set.sex = 'h'; set.age = ''; close(kcalPerSec(5, 0, 130), kcalPerSec(5, 0, 0)); done();

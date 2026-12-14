@@ -1,6 +1,6 @@
 // Vidéo de parcours : fichier ou YouTube, lue à la vitesse du tapis. Même cadre, mêmes commandes pour la carte du parcours.
 import { segs } from './display.js';
-import { $ } from './dom.js';
+import { $, PAUSE } from './dom.js';
 import { esc, fmt, n0, n1, nf } from './format.js';
 import { L, t as tr } from './i18n.js';   // t est déjà le temps écoulé dans hud()
 import { dU, dst, sU, spd } from './units.js';
@@ -11,17 +11,20 @@ import { DB } from './mediadb.js';
 import { run, stepEnd } from './runstate.js';
 import { ctx, load, save } from './store.js';
 import { flash } from './flash.js';
+import { M } from './music.js';
 /** Plein écran épuré : toutes les mesures après un appui, le coach en bulle, pendant ce temps (ms). */
 export const ALL_MS = 8000, SAY_MS = 6000;
 
 export const Vd = {
   cur:null, yt:null, url:null, level:1, goal:1, fade:null, saved:0,
+  // held : vidéo mise en pause (bouton ⏯) ; over : vidéo finie (pas de boucle) ; free : lue hors séance (après la fin, ou ▶) ; snd : son de la vidéo ou musique ; hush : musique tue par la vidéo
+  held:false, over:false, free:false, snd:'video', hush:false,
   load(p) {
     const m = ctx.media.find(x => x.id === p?.video) || null;
     Mp.load(m ? null : p); Ct.load(m ? null : p);   // pas de vidéo mais un tracé ou une ville : carte ou ville 3D à la place de l'illustration
     $('vwrap').hidden = !m && !Mp.p && !Ct.p; $('scnWrap').hidden = !$('vwrap').hidden;
     if (m === this.cur) return;
-    this.cur = m; this.saved = 0; $('vmsg').hidden = true;
+    this.cur = m; this.saved = 0; $('vmsg').hidden = true; Object.assign(this, {held:false, over:false, free:false, snd:load('tapis.vsnd', 'video')}); this.bar();
     $('vid').hidden = m?.type !== 'video'; $('ytbox').hidden = m?.type !== 'yt';
     $('vid').pause(); this.yt?.pauseVideo?.();
     if (!m) return;
@@ -33,7 +36,7 @@ export const Vd = {
     if (this.yt?.cueVideoById) { this.yt.cueVideoById(id); return; }
     window.onYouTubeIframeAPIReady = () => {
       this.yt = new YT.Player('ytp', {host:'https://www.youtube-nocookie.com', videoId:this.cur?.yt || id, playerVars:{playsinline:1, controls:0, rel:0, mute:1, disablekb:1, iv_load_policy:3},
-        events:{onReady: () => { if (run.on) { this.unmute(); this.resume(); } this.sync(); },
+        events:{onReady: () => { if (run.on) { this.sound(); this.resume(); } this.sync(); }, onStateChange: e => { if (e.data === 0) this.ended(); },
                 onError:() => this.msg(tr('Cette vidéo YouTube ne peut pas être lue ici : son auteur interdit la lecture intégrée. Essaie-en une autre.'))}});
     };
     if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
@@ -54,15 +57,15 @@ export const Vd = {
   // la vidéo défile à la vitesse du tapis (vitesse de lecture = vitesse du tapis / vitesse filmée), uniquement si l'option « Suivre la vitesse du tapis » du média est cochée (sinon lecture normale)
   sync() {
     const m = this.cur; if (!m) return;
-    const sp = live.speed ?? (run.on && !run.paused ? run.s : 0), go = run.on && !run.paused && sp > .5;
+    const sp = live.speed ?? (run.on && !run.paused ? run.s : 0), go = this.go();
     if (Math.abs(this.pos() - this.saved) >= 5) this.save();
-    let r = m.sync ? Math.min(2, Math.max(.25, sp / (m.kmh || 5))) : 1;
+    let r = m.sync && run.on ? Math.min(2, Math.max(.25, sp / (m.kmh || 5))) : 1;
     if (m.type === 'video') { const v = $('vid');
       if (go) { if (Math.abs(v.playbackRate - r) > .02) v.playbackRate = r; if (v.paused) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); } else if (!v.paused) v.pause(); }
     else if (this.yt?.getPlayerState) { const st = this.yt.getPlayerState();
       if (go) { const rates = this.yt.getAvailablePlaybackRates?.() || [1]; r = rates.reduce((a, b) => Math.abs(b - r) < Math.abs(a - r) ? b : a, 1);
         if (this.yt.getPlaybackRate() !== r) this.yt.setPlaybackRate(r);
-        if (st === 0) this.yt.seekTo(0, true); else if (st !== 1 && st !== 3) this.yt.playVideo(); }
+        if (st !== 0 && st !== 1 && st !== 3) this.yt.playVideo(); }
       else if (st === 1) this.yt.pauseVideo(); }
   },
   // Mode plein écran : la vidéo (ou la carte) prend tout l'écran, les infos et commandes se superposent.
@@ -84,10 +87,29 @@ export const Vd = {
   // Le navigateur n'autorise le son qu'après un geste : appelé au démarrage, à la reprise ou par le bouton « Son ».
   unmute() { $('vid').muted = false; this.yt?.unMute?.(); this.yt?.setVolume?.(Math.round(this.level * 100)); },
   muted() { return this.cur.type === 'yt' ? !!this.yt?.isMuted?.() : $('vid').muted; },
+  // lecture : pendant la séance si le tapis avance, ou librement (après la séance, ou ▶ avant), sauf pause ou vidéo finie
+  go() { const sp = live.speed ?? (run.on && !run.paused ? run.s : 0); return !this.held && !this.over && (this.free || run.on && !run.paused && sp > .5); },
+  // le son : celui de la vidéo ou la musique de l'appli, jamais les deux (bouton 🎬/🎵, choix gardé)
+  music() { return this.snd === 'music' && M.mode !== 'off'; },
+  sound() {
+    const hush = !!this.cur && !this.music() && M.mode !== 'off';
+    if (hush !== this.hush) { this.hush = M.held = hush; if (hush) M.pause(); else if (run.on && !run.paused) M.resume(); }
+    if (this.cur) { if (this.music()) { $('vid').muted = true; this.yt?.mute?.(); } else this.unmute(); }
+    M.bar(); this.bar();
+  },
+  swap() { this.snd = this.music() ? 'video' : 'music'; save('tapis.vsnd', this.snd); this.sound(); },
+  begin() { this.free = this.held = false; this.sound(); },
+  // fin de séance : la vidéo en cours continue, à vitesse normale et avec son son (la musique s'arrête)
+  finish() { this.save(); this.free = !!this.cur && !this.held && !this.over && this.pos() > 0; if (this.free) this.unmute(); this.sync(); this.bar(); },
+  // vidéo finie : elle ne recommence pas, la musique prend le relais
+  ended() { this.over = true; this.forget(); if (!this.music() && M.mode !== 'off') { this.snd = 'music'; this.sound(); } this.bar(); },
+  playKey() { if (this.go()) this.held = true; else { this.held = this.over = false; if (!run.on) { this.free = true; this.unmute(); } } this.sync(); this.bar(); },
+  seek(d) { if (!this.cur) return; const t = Math.max(0, this.pos() + d); if (this.cur.type === 'video') $('vid').currentTime = t; else this.yt?.seekTo?.(t, true); this.over = false; this.sync(); this.bar(); },
+  bar() { $('vbar').hidden = !this.cur; if (!this.cur) return; $('vpp').innerHTML = this.go() ? PAUSE : '▶'; const s = $('vsrc'); s.hidden = M.mode === 'off'; s.textContent = this.music() ? '🎵' : '🎬'; },
   // `km` : la distance parcourue (celle du tapis si FTMS la donne), comme l'écran Séance.
   hud(p, t, tot, k, km = 0) {
     if (!this.cur && !Mp.p && !Ct.p) return;
-    $('vsnd').hidden = !(run.on && this.cur && this.muted());
+    $('vsnd').hidden = !(run.on && this.cur && !this.music() && this.muted()); this.bar();
     const sp = live.speed ?? (run.on ? run.s : 0), inc = live.incline ?? (run.on ? run.i : 0), hb = heart(), st = run.on ? p.steps[k] : null;
     const hud = $('hud'); hud.onclick = () => flash(hud, ALL_MS, 'all');   // plein écran : un appui montre toutes les mesures
     if (st?.say && st.say !== this.said) flash(hud, SAY_MS, 'said');   // le coach, en bulle quelques secondes (il est aussi dit)

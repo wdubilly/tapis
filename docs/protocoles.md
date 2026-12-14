@@ -41,7 +41,7 @@ Pafers. Tous en validation (`exp`) : rappel du bouton d'arrêt à la connexion, 
 
 ## Formules
 
-- Calories marche (ACSM) : VO2 = 3,5 + 0,1·v + 1,8·v·pente (v en m/min), 5 kcal/L, sur poids + lest ; repos par Mifflin-St Jeor si profil complet.
+- Calories actives (sans le repos, comme les tapis et les montres) : marche (ACSM) VO2 = 0,1·v + 1,8·v·pente (v en m/min), 5 kcal/L, sur poids + lest ; au cœur (Keytel) moins le repos (Mifflin-St Jeor si profil complet, sinon 3,5 ml/kg/min).
 - Calories cardio : Keytel et al. 2005.
 - Longueur de pas : taille × (0,26 + 0,033 × vitesse), vitesse bornée à 2–7,5 km/h.
 - FC max : Tanaka (208 − 0,7 × âge).

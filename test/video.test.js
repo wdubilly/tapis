@@ -56,7 +56,7 @@ test('sync fichier : vitesse de lecture, lecture, pause', async () => {
 test('sync YouTube : cadence, relance, pause', async () => {
   const e = await setup(); init(); useProg(e); await begin(e); Vd.cur = media[1]; Vd.yt = {}; Vd.sync(); live.speed = 4;
   Vd.yt = player({getAvailablePlaybackRates: () => [.5, 1, 2], rate: 2}); Vd.sync(); assert.deepEqual(Vd.yt.calls, ['rate1']); Vd.sync(); assert.equal(Vd.yt.calls.length, 1);
-  Vd.yt = player({state: 0}); Vd.sync(); assert.ok(Vd.yt.calls.includes('seek0')); Vd.yt = player({state: 2}); Vd.sync(); assert.ok(Vd.yt.calls.includes('play')); Vd.yt = player({state: 3}); Vd.sync(); assert.ok(!Vd.yt.calls.includes('play'));
+  Vd.yt = player({state: 0}); Vd.sync(); assert.ok(!Vd.yt.calls.includes('seek0') && !Vd.yt.calls.includes('play'));   // vidéo finie : pas de boucle Vd.yt = player({state: 2}); Vd.sync(); assert.ok(Vd.yt.calls.includes('play')); Vd.yt = player({state: 3}); Vd.sync(); assert.ok(!Vd.yt.calls.includes('play'));
   Vd.yt = player(); live.speed = 4; Vd.sync(); assert.equal(Vd.yt.rate, 1); run.paused = true; Vd.sync(); assert.ok(Vd.yt.calls.includes('pause')); Vd.yt = player({state: 2}); Vd.sync(); assert.deepEqual(Vd.yt.calls, []); assert.ok(e); done();
 });
 test('hud : étape, restant, vitesse, pente, cœur, pas et commentaire', async () => {

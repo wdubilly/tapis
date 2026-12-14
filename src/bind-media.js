@@ -66,11 +66,12 @@ export function bindMedia() {
   $('mtempo').checked = set.mtempo; $('mtempo').onchange = e => { set.mtempo = e.target.checked; saveSet(); M.update(); };   // tempo calé sur la cadence : seulement sur demande
   // ♪ du lecteur : liste de lecture (playlist, puis morceau)
   bindPanel(mode);
-  $('mplay').onclick = () => M.hold();
+  $('mplay').onclick = () => { M.hold(); if (Vd.cur && !M.held && !Vd.music()) Vd.swap(); };   // relancer la musique pendant une vidéo : la musique prend le son
   $('vsel').onchange = e => { const p = curProg(); if (!p) return; if (e.target.value) p.video = e.target.value; else delete p.video; saveProgs(); Vd.load(p); ui(); };
   $('mvol').oninput = e => { M.vol = +e.target.value; set.mvol = M.vol; saveSet(); M.apply(); };
   $('mnext').onclick = () => M.skip(); $('mprev').onclick = () => M.prev();
   $('vsnd').onclick = () => Vd.unmute();
+  $('vpp').onclick = () => Vd.playKey(); $('vrw').onclick = () => Vd.seek(-30); $('vff').onclick = () => Vd.seek(30); $('vsrc').onclick = () => Vd.swap(); $('vid').onended = () => Vd.ended();
   $('vfull').onclick = () => Vd.theater(!$('vwrap').classList.contains('theater'));
   // en plein écran, les infos s'estompent après 4 s sans toucher l'écran
   let idle; $('vwrap').addEventListener('pointerdown', () => { const w = $('vwrap'); w.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => w.classList.add('idle'), 4000); });

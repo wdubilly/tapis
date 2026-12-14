@@ -125,5 +125,9 @@ export const EN_CONTENT = {
   'Ville en 3D : nouvelle ville, Venise, du pont du Rialto à la place Saint-Marc par les Mercerie, avec ses passages couverts et ses quais.': 'City in 3D: new city, Venice, from the Rialto Bridge to St Mark\'s Square through the Mercerie, with its covered passages and quays.',
   'Ville en 3D : la nuit, en profil Qualité, un halo autour des vitres et des lampadaires ; ombres adoucies.': 'City in 3D: at night, in Quality mode, a soft glow around windows and street lamps; softer shadows.',
   'New York : escaliers de secours sur la brique et enseignes lumineuses au-dessus des boutiques.': 'New York: fire escapes on brick buildings and illuminated signs above the shops.',
+  'Ville en 3D : les rues ont leur relief. Le tapis suit les montées et les descentes en plus de la pente prévue, la vue se lève dans les côtes et le coach annonce les montées.': 'City in 3D: streets now have their real slopes. The treadmill follows climbs and descents on top of the planned incline, the view tilts up on hills and the coach announces climbs.',
+  'Vidéo : boutons pause, reculer ou avancer de 30 s, et 🎬/🎵 pour choisir le son de la vidéo ou la musique. La vidéo ne repart plus en boucle : à la fin, la musique prend le relais.': 'Video: pause, back or forward 30 s, and 🎬/🎵 to choose the video sound or the music. The video no longer loops: when it ends, the music takes over.',
+  'Fin de séance : la vidéo en cours continue, à vitesse normale.': 'End of session: the current video keeps playing, at normal speed.',
+  'Calories : seules les calories actives sont comptées, sans celles du repos, comme sur le tapis et les montres.': 'Calories: only active calories are counted, without resting ones, as on the treadmill and watches.',
   'Ville en 3D : le ciel se reflète sur l\'eau.': 'City in 3D: the sky is reflected on the water.',
 };

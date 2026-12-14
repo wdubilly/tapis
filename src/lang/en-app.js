@@ -109,8 +109,8 @@ export const EN_APP = {
   // profil
   'Avec une fréquence cardiaque, formule de Keytel (sexe, âge, poids requis) ; sinon formule de marche. Elle surestime souvent la marche lente.':
     'With a heart rate, Keytel formula (sex, age and weight required); otherwise the walking formula. It often overestimates slow walking.',
-  'Formule de marche de l\'ACSM : vitesse, pente, poids + lest, avec ton métabolisme de repos (Mifflin-St Jeor) si le profil est complet. La plus fiable pour la marche.':
-    'ACSM walking formula: speed, incline, weight + load, with your resting metabolism (Mifflin-St Jeor) if your profile is complete. The most reliable for walking.',
+  'Formule de marche de l\'ACSM : vitesse, pente, poids + lest. Calories actives, sans celles du repos, comme le tapis et les montres. La plus fiable pour la marche.':
+    'ACSM walking formula: speed, incline, weight + load. Active calories, without resting ones, like the treadmill and watches. The most reliable for walking.',
   'FC max': 'Max HR', 'saisie': 'entered', 'estimée à {v} (208 − 0,7 × âge)': 'estimated at {v} (208 − 0.7 × age)', 'inconnue : renseigne ton âge': 'unknown: enter your age',
   'Ce sont des estimations.': 'These are estimates.', 'Libre (pas de régulation)': 'Free (no regulation)', '(renseigne ton âge)': '(enter your age)',
   'Zone perso': 'Custom zone', '(à régler dans Menu ☰ › Profil)': '(set it in Menu ☰ › Profile)',

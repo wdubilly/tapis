@@ -9,7 +9,7 @@ import { inSpd, toKmh } from './units.js';
 
 export const kcalNote = () => { $('kcalnote').textContent = (set.kcalM === 'cardio'
   ? t('Avec une fréquence cardiaque, formule de Keytel (sexe, âge, poids requis) ; sinon formule de marche. Elle surestime souvent la marche lente.')
-  : t('Formule de marche de l\'ACSM : vitesse, pente, poids + lest, avec ton métabolisme de repos (Mifflin-St Jeor) si le profil est complet. La plus fiable pour la marche.')) +
+  : t('Formule de marche de l\'ACSM : vitesse, pente, poids + lest. Calories actives, sans celles du repos, comme le tapis et les montres. La plus fiable pour la marche.')) +
   ' ' + t('FC max') + ' ' + (set.hrmax > 0 ? t('saisie') : hrMax() ? t('estimée à {v} (208 − 0,7 × âge)', {v: hrMax()}) : t('inconnue : renseigne ton âge')) + '. ' + t('Ce sont des estimations.'); };
 export function fillZones() {
   const opt = (v, txt, dis) => '<option value="' + v + '"' + (dis ? ' disabled' : '') + '>' + esc(txt) + '</option>';

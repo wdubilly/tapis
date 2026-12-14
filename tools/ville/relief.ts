@@ -6,17 +6,25 @@ import type { Box } from "./osm-rings.ts";
 import { readPng, type Image } from "./png-read.ts";
 
 export const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
+/** Le serveur principal est souvent surchargé : les miroirs publics prennent le relais, à tour de rôle. */
+export const OVERPASS_MIRRORS = [OVERPASS_URL, "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"];
 /** Un point du profil tous les 10 m : un pont de Venise (20 m) en compte deux ou trois. */
 export const STEP_M = 10;
-/** Rayons du lissage (en points) : médiane contre les pics isolés, puis moyenne sur ±60 m. */
-const MEDIAN_RADIUS = 3;
+/** Rayons du lissage (en points) : le plus bas sur ±40 m (hors des États-Unis, le modèle est une surface : un grand bâtiment
+ *  ne peut que rehausser, la rue est au plus bas alentour), puis moyenne sur ±60 m. */
+const FLOOR_RADIUS = 4;
 const MEAN_RADIUS = 6;
+/** Demi-base de la pente du relief, en points. */
+const BASELINE = 3;
 /** Pente maximale suivie, en % : au-delà, un tapis grimpe trop vite ou ne descend pas. */
 export const MAX_GRADE = 8;
 /** Un point à moins de 4 m d'un pont est sur le pont ; la bosse monte de 10 % de sa longueur, 3 m au plus. */
 const BRIDGE_NEAR_M = 4;
 const BRIDGE_RISE = 0.1;
 const BRIDGE_MAX_RISE_M = 3;
+/** Un grand bâtiment (plus de 2 000 m² au sol) fausse l'altitude jusqu'à 30 m autour (pixels du modèle hors des États-Unis). */
+export const BIG_AREA_M2 = 2000;
+const BIG_NEAR_M = 30;
 
 export interface Profile { stepM: number; grades: number[]; source: string }
 
@@ -82,21 +90,29 @@ export const sleep = (ms: number): Promise<void> => new Promise((resolve) => set
 /** Les ponts des voies de l'emprise, en lignes (longitude, latitude). */
 export async function bridgesOf(fetchFn: typeof fetch, bbox: Box, userAgent: string, wait = sleep): Promise<LonLat[][]> {
   const area = `(${String(bbox.south)},${String(bbox.west)},${String(bbox.north)},${String(bbox.east)})`;
-  const ask = (): Promise<Response> => fetchFn(OVERPASS_URL, {
+  const ask = (k: number): Promise<Response> => fetchFn(OVERPASS_MIRRORS[k % OVERPASS_MIRRORS.length] as string, {
     method: "POST",
     headers: { "User-Agent": userAgent, "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ data: `[out:json][timeout:60];way["highway"]["bridge"]["bridge"!="no"]${area};out geom;` }),
   });
-  let response = await ask();
-  // Overpass est souvent surchargé (429, 502, 504) : quelques essais espacés avant d'abandonner
-  for (let k = 0; !response.ok && response.status !== 400 && k < OVERPASS_RETRIES; k++) {
-    await wait(OVERPASS_PAUSE_MS);
-    response = await ask();
+  // Overpass est souvent surchargé (429, 502, 504, page d'erreur) : quelques essais espacés, d'un serveur à l'autre
+  let why = "";
+  for (let k = 0; k <= OVERPASS_RETRIES; k++) {
+    if (k > 0) await wait(OVERPASS_PAUSE_MS);
+    const response = await ask(k);
+    if (response.status === 400) throw new Error("Overpass a répondu 400 : ponts indisponibles.");
+    const text = await response.text();
+    try {
+      if (!response.ok) throw new Error(String(response.status));
+      return linesOf((JSON.parse(text) as { elements: { geometry?: { lat: number; lon: number }[] }[] }).elements);
+    } catch (error) {
+      why = error instanceof SyntaxError ? "réponse illisible" : `réponse ${(error as Error).message}`;
+    }
   }
-  if (!response.ok) throw new Error(`Overpass a répondu ${String(response.status)} : ponts indisponibles.`);
-  const { elements } = (await response.json()) as { elements: { geometry?: { lat: number; lon: number }[] }[] };
-  return elements.map((e) => (e.geometry ?? []).map((g): LonLat => [g.lon, g.lat])).filter((line) => line.length >= 2);
+  throw new Error(`Overpass (${why}) : ponts indisponibles.`);
 }
+const linesOf = (elements: readonly { geometry?: { lat: number; lon: number }[] }[]): LonLat[][] =>
+  elements.map((e) => (e.geometry ?? []).map((g): LonLat => [g.lon, g.lat])).filter((line) => line.length >= 2);
 
 const toSegment = (p: { x: number; z: number }, a: { x: number; z: number }, b: { x: number; z: number }): number => {
   const [dx, dz] = [b.x - a.x, b.z - a.z];
@@ -115,16 +131,53 @@ export function onBridge(samples: readonly LonLat[], bridges: readonly LonLat[][
 }
 
 const around = (values: readonly number[], i: number, radius: number): number[] => values.slice(Math.max(0, i - radius), i + radius + 1);
-const median = (values: readonly number[]): number => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)] as number;
 const mean = (values: readonly number[]): number => values.reduce((s, v) => s + v, 0) / values.length;
 const round = (grade: number): number => Math.round(Math.max(-MAX_GRADE, Math.min(MAX_GRADE, grade)) * 2) / 2 + 0;
 
 /** La pente (%) en chaque point : celle du relief lissé, plus celle des bosses de pont ; plafonnée, arrondie au demi-point. */
-export function gradesOf(elevations: readonly number[], bridge: readonly boolean[], stepM = STEP_M): number[] {
-  const medians = elevations.map((_, i) => median(around(elevations, i, MEDIAN_RADIUS)));
-  const smooth = medians.map((_, i) => mean(around(medians, i, MEAN_RADIUS)));
+/** Les points douteux remplacés par la ligne droite entre leurs voisins sûrs (le premier ou le dernier sûr aux bouts). */
+export function bridgeOver(values: readonly number[], doubtful: readonly boolean[]): number[] {
+  const out = [...values];
+  const safe = values.map((_, i) => i).filter((i) => !doubtful[i]);
+  if (safe.length === 0) return out;
+  for (let i = 0; i < out.length; i++) {
+    if (!doubtful[i]) continue;
+    const before = safe.filter((k) => k < i).at(-1), after = safe.find((k) => k > i);
+    const [a, b] = [before ?? (after as number), after ?? (before as number)];
+    out[i] = a === b ? (values[a] as number) : (values[a] as number) + (((values[b] as number) - (values[a] as number)) * (i - a)) / (b - a);
+  }
+  return out;
+}
+
+/** Les points à moins de `nearM` mètres d'un des contours (dedans compris). */
+export function nearRings(samples: readonly LonLat[], rings: readonly LonLat[][], nearM: number): boolean[] {
+  const origin = samples[0] as LonLat;
+  const local = rings.map((ring) => ring.map((p) => toLocalMetres(origin, p)));
+  return samples.map((s) => {
+    const p = toLocalMetres(origin, s);
+    return local.some((ring) => inside(p, ring) || ring.slice(1).some((b, i) => toSegment(p, ring[i] as { x: number; z: number }, b) <= nearM));
+  });
+}
+const inside = (p: { x: number; z: number }, ring: readonly { x: number; z: number }[]): boolean => {
+  let isIn = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [a, b] = [ring[i] as { x: number; z: number }, ring[j] as { x: number; z: number }];
+    if (a.z > p.z !== b.z > p.z && p.x < ((b.x - a.x) * (p.z - a.z)) / (b.z - a.z) + a.x) isIn = !isIn;
+  }
+  return isIn;
+};
+
+export function gradesOf(elevations: readonly number[], bridge: readonly boolean[], stepM = STEP_M, doubtful: readonly boolean[] = []): number[] {
+  // Sur un pont, le modèle voit l'eau en dessous ; près d'un grand bâtiment, son toit : là, ligne droite entre les points sûrs.
+  const deck = bridgeOver(elevations, bridge.map((b, i) => b || (doubtful[i] ?? false)));
+  const floors = deck.map((_, i) => Math.min(...around(deck, i, FLOOR_RADIUS)));
+  const smooth = floors.map((_, i) => mean(around(floors, i, MEAN_RADIUS)));
   const last = smooth.length - 1;
-  const grades = smooth.map((_, i) => (((smooth[Math.min(last, i + 1)] as number) - (smooth[Math.max(0, i - 1)] as number)) / (stepM * (i === 0 || i === last ? 1 : 2))) * 100);
+  // la pente du relief se lit sur ±30 m : le bruit du modèle (quais, berges) ne fait pas de faux raidillons
+  const grades = smooth.map((_, i) => {
+    const [a, b] = [Math.max(0, i - BASELINE), Math.min(last, i + BASELINE)];
+    return b > a ? (((smooth[b] as number) - (smooth[a] as number)) / ((b - a) * stepM)) * 100 : 0;
+  });
   for (let i = 0; i < bridge.length; i++) {
     if (!bridge[i] || bridge[i - 1]) continue;
     let end = i;
@@ -136,8 +189,8 @@ export function gradesOf(elevations: readonly number[], bridge: readonly boolean
 }
 
 /** Le profil d'un tracé : altitudes, ponts et pentes. */
-export async function reliefOf(fetchFn: typeof fetch, loop: readonly LonLat[], bbox: Box, userAgent: string, wait = sleep): Promise<Profile> {
+export async function reliefOf(fetchFn: typeof fetch, loop: readonly LonLat[], bbox: Box, userAgent: string, wait = sleep, big: readonly LonLat[][] = []): Promise<Profile> {
   const samples = samplesAlong(loop);
   const [elevations, bridges] = [await elevationsOf(fetchFn, samples, userAgent), await bridgesOf(fetchFn, bbox, userAgent, wait)];
-  return { stepM: STEP_M, grades: gradesOf(elevations, onBridge(samples, bridges)), source: "tuiles de terrain AWS (Terrarium) et ponts © OpenStreetMap" };
+  return { stepM: STEP_M, grades: gradesOf(elevations, onBridge(samples, bridges), STEP_M, nearRings(samples, big, BIG_NEAR_M)), source: "tuiles de terrain AWS (Terrarium) et ponts © OpenStreetMap" };
 }

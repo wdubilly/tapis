@@ -18,7 +18,7 @@ export function resetAll() {
     timer: null, said: new Set(), samples: [], startAt: 0, nextSample: 0, steps: 0, hrSum: 0, hrT: 0, hrMax: 0, nextHrSay: 300, zr: null, zone: '',
     zs: 0, zi: 0, nextZ: 0, nextZSay: 0, planKey: null, snapAt: 0, load: 0});
   Object.assign(M, {ctx: null, gain: null, src: null, vol: .7, ducked: false, mode: 'off', playing: false, list: [], idx: 0, url: null, cur: null, timer: null, next: 0, beat: 0, nb: null});
-  Object.assign(Vd, {cur: null, yt: null, url: null});
+  Object.assign(Vd, {cur: null, yt: null, url: null, held: false, over: false, free: false, snd: 'video', hush: false}); M.held = false;
   Object.assign(Mp, {p: null, map: null, pin: null, cum: null, ready: false, free: 0, at: null});
   Object.assign(V, {ok: false});
   Object.assign(SIM, {tgt: {s: 0, i: 0}, run: false});
