@@ -10,6 +10,9 @@ import { Mp } from './mapview.js';
 import { DB } from './mediadb.js';
 import { run, stepEnd } from './runstate.js';
 import { ctx, load, save } from './store.js';
+import { flash } from './flash.js';
+/** Plein écran épuré : toutes les mesures après un appui, le coach en bulle, pendant ce temps (ms). */
+export const ALL_MS = 8000, SAY_MS = 6000;
 
 export const Vd = {
   cur:null, yt:null, url:null, level:1, goal:1, fade:null, saved:0,
@@ -86,14 +89,17 @@ export const Vd = {
     if (!this.cur && !Mp.p && !Ct.p) return;
     $('vsnd').hidden = !(run.on && this.cur && this.muted());
     const sp = live.speed ?? (run.on ? run.s : 0), inc = live.incline ?? (run.on ? run.i : 0), hb = heart(), st = run.on ? p.steps[k] : null;
-    $('hud').innerHTML = (st ? '<div class="x"><b>' + fmt(stepEnd(p, k) - t) + '</b><span>' + tr('étape {k}/{n}', {k: k + 1, n: p.steps.length}) + '</span></div>' : '') +
+    const hud = $('hud'); hud.onclick = () => flash(hud, ALL_MS, 'all');   // plein écran : un appui montre toutes les mesures
+    if (st?.say && st.say !== this.said) flash(hud, SAY_MS, 'said');   // le coach, en bulle quelques secondes (il est aussi dit)
+    this.said = st?.say;
+    hud.innerHTML = (st ? '<div class="x"><b>' + fmt(stepEnd(p, k) - t) + '</b><span>' + tr('étape {k}/{n}', {k: k + 1, n: p.steps.length}) + '</span></div>' : '') +
       '<div><b>' + fmt(tot - t) + '</b><span>' + tr('restant') + '</span></div><div><b>' + n1(spd(sp)) + '</b><span>' + sU() + '</span></div><div><b>' + n0(inc) + ' %</b><span>' + tr('pente') + '</span></div>' +
       (hb ? '<div><b>' + hb.v + '</b><span>♥ bpm</span></div>' : '') +
       // en plein écran seulement (classe f) : le petit lecteur garde l'essentiel, l'écran Séance montre le reste en dessous
       '<div class="f"><b>' + dst(km).toLocaleString(L.loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</b><span>' + dU() + '</span></div>' +
-      '<div class="f"><b>' + Math.round(run.climb) + ' m</b><span>' + tr('dénivelé') + '</span></div><div class="f"><b>' + Math.round(run.kcal) + '</b><span>kcal</span></div>' +
+      '<div class="f x"><b>' + Math.round(run.climb) + ' m</b><span>' + tr('dénivelé') + '</span></div><div class="f x"><b>' + Math.round(run.kcal) + '</b><span>kcal</span></div>' +
       '<div class="x"><b>' + nf(run.steps || 0) + '</b><span>' + tr('pas') + '</span></div>' +
-      (st?.say ? '<div class="x" style="flex-basis:100%;font-size:14px">' + esc(st.say) + '</div>' : '') +
+      (st?.say ? '<div class="say">' + esc(st.say) + '</div>' : '') +
       '<div class="bar">' + segs(p, t, false) + '</div>';
   },
 };

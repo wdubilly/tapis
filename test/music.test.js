@@ -28,7 +28,7 @@ test('volume et atténuation pendant que le coach parle', async () => {
   await setup(); reset(); M.apply(); M.prime(); M.vol = .5; M.duck(true); assert.equal(M.gain.target, null ?? M.gain.target); M.duck(false); assert.equal(M.ducked, false); assert.equal(M.gain.target, .5); M.duck(true); assert.ok(Math.abs(M.gain.target - .15) < 1e-9); done();
 });
 test('mode off : rien ne démarre ; lecteur visible qui invite à choisir, sans pause ni volume', async () => {
-  const e = await setup(); reset(); M.start(); assert.equal(M.playing, false); assert.equal(e.el('mbar').hidden, false); assert.equal(e.el('mplay').hidden, true); assert.equal(e.el('mvol').hidden, true);
+  const e = await setup(); reset(); M.start(); assert.equal(M.playing, false); assert.equal(e.el('mbar').hidden, false); e.el('mbar').onpointerdown(); assert.ok(e.el('mbar').classList.contains('fresh')); assert.equal(e.el('mplay').hidden, true); assert.equal(e.el('mvol').hidden, true);
   assert.match(e.el('mnow').textContent, /Pas de musique · touche ♪/); done();
 });
 test('pause de la musique seule : la séance continue ; reprise ; démarrage en pause ; reprise de séance sans relancer la musique', async () => {

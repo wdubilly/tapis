@@ -72,3 +72,12 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 .vwrap.walkview.idle .vctl,.vwrap.walkview.idle .vfull,.vwrap.walkview.idle+.mbar{opacity:1}
 .cmap .mview{position:static;pointer-events:auto}
 .cmap .mview{white-space:nowrap;font-size:12px;padding:0 10px;min-height:32px}.vwrap.walkview:not(.theater) .cmap{top:8px;left:8px;right:auto;width:auto}.vwrap.walkview:not(.theater) .cmap svg{display:none}
+/* plein écran épuré (2.1.6) : quatre mesures sur une ligne, le reste après un appui ; coach, morceau et rue le temps de les lire */
+.vwrap.theater .hud{padding:22px 14px calc(8px + env(safe-area-inset-bottom));gap:18px;row-gap:6px;background:linear-gradient(transparent,#0008 40%,#000b)}
+.vwrap.theater .hud b{font-size:clamp(20px,3.4vw,32px)}.vwrap.theater .hud span{font-size:13px}
+.vwrap.theater .hud:not(.all) .x{display:none}.hud .say{flex-basis:100%;font-size:14px}.vwrap.theater .hud:not(.said) .say{display:none}
+.vwrap.theater .hud .say{order:-1;flex-basis:auto;max-width:100%;font-size:16px;padding:6px 12px;border-radius:12px;background:#000a}
+.vctl button{width:40px;min-height:40px;font-size:18px;background:#0005}.vwrap.theater .vctl{gap:4px}#vim,#vgo{margin-left:6px}.vctl #vgo,.vctl #vstop{width:44px;min-height:44px}
+.vwrap.theater+.mbar{right:auto;max-width:calc(100% - 16px)}.vwrap.theater+.mbar:not(.fresh) :is(#mnow,#mprev,#mnext,#mvol){display:none}
+.vwrap.theater .cmap{width:clamp(84px,12%,150px)}.vwrap.theater .cmap:not(.fresh) span{display:none}
+.vwrap.theater.idle .cset{opacity:0;pointer-events:none}

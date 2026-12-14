@@ -9,6 +9,7 @@ import { paced } from './pace.js';
 import { DB } from './mediadb.js';
 import { curProg, run } from './runstate.js';
 import { ctx, set } from './store.js';
+import { flash } from './flash.js';
 
 // morceaux du mode choisi : playlist de Treadtrek lue depuis le site (rien à télécharger d'avance), « mine » depuis le téléphone
 const lib = k => PL[k].tracks.map(([f, name, d, bpm]) => ({id:'lib:' + f, name, d, bpm, url:'music/' + f})), mine = () => ctx.media.filter(m => m.type === 'audio');
@@ -64,7 +65,7 @@ export const M = {
     let src = m?.url;
     if (!src) { const blob = m && await DB.get(m.id); if (!blob) { log('Musique introuvable :', m?.name); return; }
       if (this.url) URL.revokeObjectURL(this.url); src = this.url = URL.createObjectURL(blob); }
-    this.cur = m; this.onchange?.();   // liste de lecture ouverte : morceau en cours mis en avant
+    this.cur = m; this.onchange?.(); flash($('mbar'));   // plein écran : le titre s'affiche quelques secondes   // liste de lecture ouverte : morceau en cours mis en avant
     const a = this.aud; a.src = src; a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = true;
     this.update();
     if (this.playing && !run.paused && !this.held) a.play().catch(e => log('Musique :', e.message));
@@ -81,7 +82,7 @@ export const M = {
     return Math.min(1.25, Math.max(.8, best)); },
   update() { if (songs(this.mode) && this.playing) { const r = this.rate(); if (Math.abs(this.aud.playbackRate - r) > .01) this.aud.playbackRate = r; } this.barTick(); },
   // lecteur toujours visible (aussi en plein écran) : ♪ change de musique ; pause et volume seulement s'il y en a une
-  bar() { const off = this.mode === 'off'; $('mprev').hidden = $('mnext').hidden = !songs(this.mode); $('mplay').hidden = $('mvol').hidden = off; $('mvol').value = this.vol;
+  bar() { const off = this.mode === 'off'; $('mbar').onpointerdown = () => flash($('mbar'));   /* plein écran : un appui déplie la pastille */ $('mprev').hidden = $('mnext').hidden = !songs(this.mode); $('mplay').hidden = $('mvol').hidden = off; $('mvol').value = this.vol;
     $('mplay').innerHTML = this.held ? '▶' : PAUSE; $('mplay').setAttribute('aria-label', t(this.held ? 'Reprendre la musique' : 'Mettre la musique en pause')); this.barTick(); },
   barTick() { if (this.mode === 'off') { $('mnow').textContent = t('Pas de musique · touche ♪ pour en choisir'); return; } const c = t('{n} pas/min', {n: Math.round(cadence())});
     $('mnow').textContent = (this.mode === 'beat' ? '♪ ' + t('Rythme intégré') + ' · ' + c

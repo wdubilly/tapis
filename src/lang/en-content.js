@@ -120,4 +120,5 @@ export const EN_CONTENT = {
   'Ville en 3D : cadrage plus large, horizon plus bas pour voir les façades, et les passants s\'écartent au lieu de te boucher la vue.': 'City in 3D: wider framing, a lower horizon to show the façades, and passers-by step aside instead of blocking your view.',
   'Ville en 3D : corrigé, la ville ne boucle plus sur quelques mètres avec certains tapis (Corniche de Doha notamment).': 'City in 3D: fixed, the city no longer loops over a few metres with some treadmills (Doha Corniche in particular).',
   'Ville en 3D : les fenêtres et les visages des passants ne clignotent plus au loin.': 'City in 3D: windows and passers-by\'s faces no longer flicker in the distance.',
+  'Plein écran épuré : quatre mesures sur une ligne (un appui montre les autres), le coach en bulle, la musique en pastille, des commandes et une carte plus discrètes.': 'Cleaner full screen: four figures on one line (tap to see the rest), the coach in a bubble, music as a small pill, lighter controls and map.',
 };

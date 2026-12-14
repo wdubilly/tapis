@@ -4,6 +4,7 @@
 import { $ } from './dom.js';
 import { t } from './i18n.js';
 import { set } from './store.js';
+import { flash } from './flash.js';
 
 export const Ct = {
   p:null, walk:null, n:0,
@@ -37,6 +38,6 @@ export const Ct = {
   // le point de la carte à `d` mètres du départ, et le nom de la rue
   mark(d) {
     const at = this.walk.map.at(d);
-    $('cmapd').setAttribute('cx', at.x.toFixed(1)); $('cmapd').setAttribute('cy', at.y.toFixed(1)); $('cmaps').textContent = at.street;
+    $('cmapd').setAttribute('cx', at.x.toFixed(1)); $('cmapd').setAttribute('cy', at.y.toFixed(1)); if ($('cmaps').textContent !== at.street) { $('cmaps').textContent = at.street; flash($('cmap')); }   // plein écran : la rue s'affiche quand elle change
   },
 };
