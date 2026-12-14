@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.13', ['Plan d\'entraînement : rappels dans le calendrier du téléphone (Google Agenda ou fichier .ics) aux jours et à l\'heure choisis, jusqu\'à la fin du plan, avec une alerte 10 minutes avant.']],
   ['2.1.12', ['Cinq nouveaux plans d\'entraînement : Perte de poids (8 semaines), Objectif 10 000 pas par jour, Marche rapide : 10 km, Côtes et cardio, et Entretien, sans fin. En fin de plan, un bilan (séances, distance, dénivelé, calories, ressentis) ; après des séances manquées, le plan peut se décaler d\'une semaine.']],
   ['2.1.11', ['Réglages › Mes données : option pour partager anonymement tes ressentis de fin de séance (décochée par défaut), une fois par semaine, pour améliorer les programmes. Seulement pour les parcours, villes et plans de Treadtrek ; rien de ton profil ni de tes propres parcours.']],
   ['2.1.10', ['Vidéo : une liste de vidéos par parcours (« + Ajouter une vidéo à la suite »), lues l\'une après l\'autre, avec ⏮ ⏭ pour passer de l\'une à l\'autre ; à la fin, ↻ relance la vidéo.', 'Fin de séance : un appui pour dire comment c\'était (facile, bien, dur, trop dur). Le plan d\'entraînement s\'ajuste après deux séances trop dures ou trop faciles, le coach s\'en souvient au départ du même parcours, et l\'historique le montre.']],

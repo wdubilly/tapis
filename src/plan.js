@@ -3,6 +3,7 @@ import { fillSelect } from './display.js';
 import { $ } from './dom.js';
 import { esc, n0, n1 } from './format.js';
 import { FEELS } from './feel.js';
+import { calHtml } from './plancal.js';
 import { dU, dst } from './units.js';
 import { GEN_N, LVL_N, genProg } from './generator.js';
 import { weekStart } from './history.js';
@@ -55,6 +56,7 @@ export function renderPlan() {
     (n.end ? '<p><b>' + t('Plan terminé, bravo !') + '</b> ' + esc(planReport()) + '</p>'
       : '<p class="mute" style="margin:0">' + t('Semaine {w} sur {nw}', {w: n.w + 1, nw: weeks(n.P)}) + (n.load != null ? ' · ' + t('lest conseillé {kg} kg', {kg: n0(n.load)}) : '') + '</p><ul class="plweek">' +
         n.ss.map((x, k) => '<li class="' + (ctx.plan.done.includes(n.w + '-' + k) ? 'ok' : k === n.idx ? 'nx' : '') + '">' + esc(sessName(x)) + '</li>').join('') + '</ul>') +
+    (n.end ? '' : calHtml(ctx.plan, n.ss.length)) +
     (!n.end && missed(n) ? '<p class="mute">' + t('{n} séance(s) manquée(s) la semaine dernière.', {n: missed(n)}) + ' <button data-plshift="1">' + t('Décaler le plan d\'une semaine') + '</button></p>' : '') +
     '<div class="row">' + (!n.end && n.idx >= 0 ? '<button class="pri grow" data-prep="1">' + t('Préparer la prochaine séance') + '</button>' : '') + '<button data-plstop="1">' + t(n.end ? 'Choisir un autre plan' : 'Arrêter le plan') + '</button></div>';
 }

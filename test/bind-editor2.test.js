@@ -19,6 +19,7 @@ test('plan : démarrer un plan (avec ou sans lest), préparer, arrêter', async 
   const e = await init(); const go = id => { e.el('plsel').value = id; e.el('plload').value = '0'; return e.el('plan').onclick(btn({plgo: '1'})); };
   e.el('plan').onclick({target: {closest: () => null}}); await go('lest'); assert.equal(ctx.plan.id, 'lest'); assert.equal(ctx.plan.load0, 5); assert.equal(ctx.plan.start, weekStart(Date.now())); assert.match(e.el('today').innerHTML, /lest/);
   const st = ctx.plan.start; await e.el('plan').onclick(btn({plshift: '1'})); assert.equal(ctx.plan.start, st + 6048e5); ctx.plan.start = st;   // décaler d'une semaine
+  const op = []; globalThis.window.open = u => op.push(u); e.el('plcd0').checked = true; await e.el('plan').onclick(btn({calg: '1'})); await e.el('plan').onclick(btn({calics: '1'})); assert.equal(op.length, 1); assert.deepEqual(ctx.plan.cal.days.includes(0), true);   // rappels au calendrier
   await e.el('plan').onclick(btn({prep: '1'})); assert.equal(ctx.progs[0].id, 'plan'); e.el('today').onclick({target: {closest: () => null}}); const n = ctx.progs.length; e.el('today').onclick({target: {closest: () => ({})}}); assert.equal(ctx.progs.length, n);
   let p = e.el('plan').onclick(btn({plstop: '1'})); await flush(); e.el('dlgno').onclick(); await p; assert.ok(ctx.plan); p = e.el('plan').onclick(btn({plstop: '1'})); await flush(); e.el('dlgok').onclick(); await p; assert.equal(ctx.plan, null); done();
 });

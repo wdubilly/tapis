@@ -21,6 +21,7 @@ import { ctx, savePlan, saveProgs } from './store.js';
 import { THEMES } from './themes.js';
 import { toKmh } from './units.js';
 import { villeProg } from './villes.js';
+import { calClick } from './plancal.js';
 
 // supprime un parcours (avec son endroit de reprise) ; liste vide : les parcours fournis reviennent
 async function delProg(p) {
@@ -76,6 +77,7 @@ export function bindEditor() {
     if (b.dataset.plgo) { const id = $('plsel').value; ctx.plan = {id, start:weekStart(Date.now()), load0:PLANS[id].lest ? Math.max(1, +$('plload').value || 5) : 0, done:[]}; savePlan(); renderPlan(); renderToday(); }
     if (b.dataset.prep) preparePlan();
     if (b.dataset.plshift) shiftPlan();
+    if (b.dataset.calg || b.dataset.calics) calClick(b, ctx.plan, PLANS[ctx.plan.id]);
     if (b.dataset.plstop && (planNext()?.end || await ask(t('Arrêter le plan en cours ? Les séances déjà faites restent dans l\'historique.'), t('Arrêter')))) { ctx.plan = null; savePlan(); renderPlan(); renderToday(); } };
   $('today').onclick = e => { if (e.target.closest('button[data-prep]')) preparePlan(); };
 }
