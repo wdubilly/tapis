@@ -35,7 +35,7 @@
 - [Open the app](https://treadtrek.netlify.app/app)
 - [Contact](https://treadtrek.netlify.app/contact.html)
 - [Legal notice and privacy](https://treadtrek.netlify.app/legal.html)
-- [Support the project (Ko-fi)](https://ko-fi.com/wdubilly)
+- [Support the project (Ko-fi)](https://ko-fi.com/treadtrek)
 
 ## En français
 

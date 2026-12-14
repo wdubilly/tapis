@@ -4,4 +4,4 @@
 export const APP_V = '2.0.0';
 export const APP_DATE = '2026-12-14';
 // Page de dons (Ko-fi) ; vide, le bouton « Soutenir Treadtrek » des réglages reste caché.
-export const DON_URL = 'https://ko-fi.com/wdubilly';
+export const DON_URL = 'https://ko-fi.com/treadtrek';
