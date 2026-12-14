@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.7', ['Ville en 3D : nouvelle ville, New York Midtown (Times Square, Bryant Park, 5e Avenue, Rockefeller Center), avec ses gratte-ciel en gradins, ses façades de brique et de verre et ses taxis.']],
   ['2.1.6', ['Plein écran épuré : quatre mesures sur une ligne (un appui montre les autres), le coach en bulle, la musique en pastille, des commandes et une carte plus discrètes.']],
   ['2.1.5', ['Ville en 3D : les fenêtres et les visages des passants ne clignotent plus au loin.']],
   ['2.1.4', ['Ville en 3D : corrigé, la ville ne boucle plus sur quelques mètres avec certains tapis (Corniche de Doha notamment).', 'Ville en 3D : cadrage plus large, horizon plus bas pour voir les façades, et les passants s\'écartent au lieu de te boucher la vue.']],

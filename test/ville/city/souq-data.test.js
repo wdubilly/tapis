@@ -61,13 +61,14 @@ describe("données du souk", () => {
             features: [
                 feature({ colour: "#102030", roofColour: "#ff8000", material: "brick" }),
                 feature({ material: "brick" }),
-                feature({ material: "papier", colour: "?" }),
+                feature({ material: "papier", colour: "?", minHeightM: 30 }),
                 point("tree", [51.5, 25.3]),
                 point("lamp", [51.5, 25.301]),
                 point("bench", [51.501, 25.3]),
             ],
         }, { geometry: { coordinates: [[51.5, 25.3], [51.5, 25.301]] } }, palette);
         expect(souq.buildings.map((b) => [b.wall, b.roof])).toEqual([[0x102030, 0xff8000], [0xa4513b, undefined], [undefined, undefined]]);
+        expect(souq.buildings.map((b) => b.baseM)).toEqual([undefined, undefined, 30]);
         expect(souq.props.map((q) => q.kind)).toEqual(["tree", "lamp", "bench"]);
         expect(souq.props[1]?.at.z).toBeCloseTo(-111.2, 0);
         // Tout ce que l'extrait donne est marqué comme venant d'OpenStreetMap (APP-013).

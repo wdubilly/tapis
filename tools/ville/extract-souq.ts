@@ -6,6 +6,7 @@ import { feature, relationBuildings, worshipSpots, type ExtractFeature, type Ove
 import { placeWorship } from "./osm-landmarks.ts";
 import { LAND_WAYS } from "./osm-tags.ts";
 import { WATER_QUERY, waterFeatures } from "./osm-water.ts";
+import { dropCoveredOutlines } from "./osm-parts.ts";
 
 export { DEFAULT_HEIGHT_M, buildingHeightM } from "./osm-feature.ts";
 
@@ -30,13 +31,13 @@ export const LANDMARK_QUERY = [
 
 export function buildQuery(bbox = BBOX): string {
   const area = `(${String(bbox.south)},${String(bbox.west)},${String(bbox.north)},${String(bbox.east)})`;
-  return `[out:json][timeout:90];(way["building"]${area};way["highway"]${area};${LAND_WAYS.map((w) => `${w}${area};`).join("")}${[...PROP_NODES, ...LANDMARK_QUERY, ...WATER_QUERY].map((n) => `${n}${area};`).join("")});out geom;`;
+  return `[out:json][timeout:90];(way["building"]${area};way["building:part"]${area};way["highway"]${area};${LAND_WAYS.map((w) => `${w}${area};`).join("")}${[...PROP_NODES, ...LANDMARK_QUERY, ...WATER_QUERY].map((n) => `${n}${area};`).join("")});out geom;`;
 }
 
 /** Le fichier : une entité par ligne, pour que les diffs de Git restent lisibles. */
 export function toGeoJsonText(osm: OverpassResponse, bbox = BBOX): string {
   const houseM = styleOf([bbox.west, bbox.south]).hauteur;
-  const own = osm.elements.flatMap((e): ExtractFeature[] => (e.type === "relation" ? relationBuildings(e, houseM) : [feature(e, houseM) ?? []].flat()));
+  const own = dropCoveredOutlines(osm.elements.flatMap((e): ExtractFeature[] => (e.type === "relation" ? relationBuildings(e, houseM) : [feature(e, houseM) ?? []].flat())));
   const features = [...own, ...placeWorship(own, worshipSpots(osm.elements)), ...waterFeatures(osm.elements, bbox)].map((f) => ({ type: "Feature", ...f }));
   const head = JSON.stringify({
     type: "FeatureCollection",

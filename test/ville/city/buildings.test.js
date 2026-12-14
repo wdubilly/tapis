@@ -32,6 +32,9 @@ describe("bâtiments extrudés", () => {
         geometry.computeBoundingBox();
         expect(geometry.boundingBox?.min.y).toBeCloseTo(0);
         expect(geometry.boundingBox?.max.y).toBeCloseTo(12);
+        const part = buildBuildingsGeometry([{ ...square(0, 0, 120), baseM: 80 }], TONES, FAR);   // un gradin de gratte-ciel
+        part.computeBoundingBox();
+        expect([part.boundingBox?.min.y, part.boundingBox?.max.y]).toEqual([80, 120]);
         // z du monde = z local : le sud reste du côté +Z.
         expect(geometry.boundingBox?.min.z).toBeCloseTo(0);
         expect(geometry.boundingBox?.max.z).toBeCloseTo(10);

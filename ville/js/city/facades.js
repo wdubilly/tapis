@@ -52,7 +52,7 @@ export function planAll(chosen, region, district) {
 const anchor = (b) => b.footprint[0];
 /** Les bâtiments détaillés (hors repères, gen-09 ; les plus proches du parcours, dans le plafond du profil) et leur plan : les matériaux locaux s'y posent aussi. */
 export function detailedPlans(solid, ctx) {
-    const candidates = solid.filter((b) => b.landmark === undefined && b.heightM >= MIN_DETAIL_HEIGHT_M && distanceToRoute(anchor(b), ctx.route) <= FACADE_MAX_DISTANCE_M);
+    const candidates = solid.filter((b) => b.landmark === undefined && !b.baseM && b.heightM >= MIN_DETAIL_HEIGHT_M && distanceToRoute(anchor(b), ctx.route) <= FACADE_MAX_DISTANCE_M);
     return planAll(closest(candidates, ctx.route, FACADE_BUDGETS[ctx.detail].maxBuildings, anchor), ctx.region, ctx.district);
 }
 /** Ajoute les façades des bâtiments les plus proches du parcours et rend ceux qui en ont reçu (leurs murs n'ont plus besoin du motif de repli). */

@@ -49,6 +49,7 @@ export function loadSouq(extract, loop, palette) {
         footprint: f.geometry.coordinates[0].map(local),
         ...(f.geometry.coordinates.length > 1 ? { holes: f.geometry.coordinates.slice(1).map((r) => r.map(local)) } : {}),
         heightM: f.properties.heightM,
+        ...(f.properties.minHeightM ? { baseM: f.properties.minHeightM } : {}),
         ...tints(f.properties),
         ...(f.properties.roofShape === "gabled" ? { roofShape: "gabled" } : {}),
     }));

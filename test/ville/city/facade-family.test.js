@@ -13,8 +13,9 @@ describe("familles de façades", () => {
         expect(regionOf([51.533, 25.287])).toBe("golfe");
     });
     it("APP-008: une origine hors de toute région connue retombe sur « ailleurs »", () => {
-        for (const origin of [[139.69, 35.69], [-74, 40.7], [4.83, 45.76], [0, 0]])
+        for (const origin of [[139.69, 35.69], [-58.4, -34.6], [4.83, 45.76], [0, 0]])
             expect(regionOf(origin)).toBe("ailleurs");
+        expect(regionOf([-73.98, 40.76])).toBe("amerique-nord");   // New York : brique, pierre brune, verre et acier
     });
     it("APP-008: la famille provençale n'est choisie qu'en Provence, jamais à Pune ni à Doha", () => {
         const grid = Array.from({ length: 400 }, (_, i) => house((i % 20) * 70, Math.floor(i / 20) * 70, ["house", "yes", "residential", undefined][i % 4]));

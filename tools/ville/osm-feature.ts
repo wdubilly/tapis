@@ -4,6 +4,7 @@ import { areaKind, buildingKind, buildingLevels, buildingLook, footwayKind, lane
 import { landmarkHeightM, landmarkName, landmarkOf, worshipOf, type Landmark, type WorshipSpot } from "./osm-landmarks.ts";
 import type { Pt } from "./osm-rings.ts";
 import { lineOf, relationRings } from "./osm-water.ts";
+import { partBaseM } from "./osm-parts.ts";
 
 /** Hauteur d'un bâtiment sans `height` ni `building:levels` : une maison de souk de deux niveaux. */
 export const DEFAULT_HEIGHT_M = 7;
@@ -24,7 +25,7 @@ export interface ExtractFeature {
   type: "Feature";
   id: number;
   properties:
-    | { kind: "building"; heightM: number; building?: string; levels?: number; usage?: Usage; colour?: string; roofColour?: string; material?: string; roofShape?: "gabled"; landmark?: Landmark; name?: string }
+    | { kind: "building"; heightM: number; building?: string; levels?: number; usage?: Usage; colour?: string; roofColour?: string; material?: string; roofShape?: "gabled"; landmark?: Landmark; name?: string; minHeightM?: number }
     | { kind: "landmark"; landmark: Landmark; heightM: number; radiusM: number; name?: string }
     | { kind: "highway"; highway: string; name?: string; sidewalk?: Sidewalk; footway?: "sidewalk" | "crossing"; oneway?: "forward" | "backward"; lanes?: number; surface?: Surface }
     | { kind: "area"; area: AreaKind }
@@ -125,6 +126,13 @@ export function feature(way: OverpassWay, houseM = DEFAULT_HEIGHT_M): ExtractFea
     return { type: "Feature", id: way.id, properties, geometry: { type: "Point", coordinates: [round6(way.lon), round6(way.lat)] } };
   }
   const line = (way.geometry ?? []).map((p) => [round6(p.lon), round6(p.lat)]);
+  const part = tags["building:part"];
+  if (part !== undefined && part !== "no" && tags["building"] === undefined) {
+    // Une partie (gradin, tour, flèche) : posée à sa hauteur de départ ; sans volume, rien.
+    const properties = { ...buildingProperties({ ...tags, building: part }, houseM), minHeightM: partBaseM(tags, LEVEL_HEIGHT_M) } as ExtractFeature["properties"] & { heightM: number; minHeightM: number };
+    if (line.length < 4 || properties.heightM <= properties.minHeightM) return undefined;
+    return { type: "Feature", id: way.id, properties, geometry: { type: "Polygon", coordinates: [line] } };
+  }
   if (tags["building"] !== undefined) {
     // Un bâtiment est un anneau fermé d'au moins trois sommets.
     if (line.length < 4) return undefined;

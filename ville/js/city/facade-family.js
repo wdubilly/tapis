@@ -13,6 +13,8 @@ const REGION_WINDOWS = [
     { region: "caucase", south: 38.8, north: 43.6, west: 40, east: 50.9 },
     { region: "inde", south: 6.5, north: 35.7, west: 68, east: 97.5 },
     { region: "golfe", south: 16, north: 30.5, west: 46, east: 60 },
+    // Des États-Unis et du Canada urbains : brique, pierre brune, verre et acier, taxis.
+    { region: "amerique-nord", south: 24, north: 50, west: -125, east: -66 },
 ];
 export function regionOf(origin) {
     const [lon, lat] = origin;

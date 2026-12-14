@@ -9,6 +9,7 @@ const SHOP_RULES = {
     "france-nord": { share: 0.15, awnings: ["striped", "none"], entryM: 1.1 },
     inde: { share: 0.5, awnings: ["striped", "striped", "flat"], entryM: 1.6 },
     golfe: { share: 0.35, awnings: ["arcade", "flat", "arcade"], entryM: 1.3 },
+    "amerique-nord": { share: 0.6, awnings: ["flat", "none", "flat"], entryM: 1.4 },
     ailleurs: { share: 0.2, awnings: ["flat", "none", "striped"], entryM: 1.1 },
 };
 /** Les balises sans usage précis : seules elles peuvent recevoir une boutique par règle (jamais une église ni une maison). */

@@ -1,5 +1,6 @@
 {
   "regions": {
+    "amerique-nord": {"hauteur":{"value":18,"origin":"regle"},"sons":{"value":{"klaxon":3,"oiseau":1},"origin":"regle"},"figurants":{"value":{"conduite":"droite","densites":{"chaussee":1.6,"trottoir":3,"voie-pietonne":4},"poids":{"berline":2,"4x4":2,"taxi":5,"utilitaire":2,"deux-roues":0.5,"pieton":1,"flaneur":1}},"origin":"regle"},"reperes":{"value":{"eglise":"clocher"},"origin":"regle"},"palette":{"value":{"ground":10131603,"road":3816254,"buildings":[9194040,7293755,12891290,9344411,6124422,11039578]},"origin":"regle"},"facadeSet":{"value":"amerique-nord","origin":"regle"},"sols":{"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"}},
     "ailleurs": {
       "sons": {"value":{"oiseau":4},"origin":"regle"},
       "reperes": { "value": { "eglise": "clocher" }, "origin": "regle" },
@@ -56,6 +57,12 @@
     }
   },
   "jeuxFacades": {
+    "amerique-nord": {
+      "provencale": [{"trim":14275268,"glass":3095108,"shutters":[2829099,3815994,2042404],"doors":[3877408,2042404,4857626],"accent":2236962},{"trim":13616820,"glass":3424330,"shutters":[3158064,4538426,2371626],"doors":[3022872,3811870,1911603],"accent":1973790},{"trim":14867663,"glass":2766144,"shutters":[2500134,4012083,2107952],"doors":[4467228,2501166,5906456],"accent":2763306}],
+      "village": [{"trim":14275268,"glass":3095108,"shutters":[2829099,3815994,2042404],"doors":[3877408,2042404,4857626],"accent":2236962},{"trim":13616820,"glass":3424330,"shutters":[3158064,4538426,2371626],"doors":[3022872,3811870,1911603],"accent":1973790},{"trim":14867663,"glass":2766144,"shutters":[2500134,4012083,2107952],"doors":[4467228,2501166,5906456],"accent":2763306}],
+      "ancien": [{"trim":14275268,"glass":3095108,"shutters":[2829099,3815994,2042404],"doors":[3877408,2042404,4857626],"accent":2236962},{"trim":13616820,"glass":3424330,"shutters":[3158064,4538426,2371626],"doors":[3022872,3811870,1911603],"accent":1973790},{"trim":14867663,"glass":2766144,"shutters":[2500134,4012083,2107952],"doors":[4467228,2501166,5906456],"accent":2763306}],
+      "recent": [{"trim":12173510,"glass":4020848,"shutters":[7041912,5858154,8226187],"doors":[2764595,3817799,1975078],"accent":9082011},{"trim":13159632,"glass":4547962,"shutters":[7371392,6187118,8686738],"doors":[2369837,3554369,1777442],"accent":10134441},{"trim":11120822,"glass":3428447,"shutters":[6581362,5397345,7765636],"doors":[2961974,4146506,2106407],"accent":8095116}]
+    },
     "base": {
       "provencale": [
         {"trim":15853780,"glass":3490637,"shutters":[7311258,9083498,6127503],"doors":[8018490,5205882,6965802],"accent":3881787},

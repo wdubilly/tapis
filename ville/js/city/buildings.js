@@ -25,8 +25,10 @@ function extrude(building, tone, noWindows) {
     const shape = new Shape(building.holes && ShapeUtils.isClockWise(outer) ? outer.reverse() : outer);
     // Les cours d'un bâtiment en relation OpenStreetMap (un fort, un palais) restent à ciel ouvert.
     shape.holes = (building.holes ?? []).map((ring) => new Path(ring.map((p) => new Vector2(p.x, -p.z))));
-    const geometry = new ExtrudeGeometry(shape, { depth: building.heightM, bevelEnabled: false });
+    const base = building.baseM ?? 0;   // une partie de gratte-ciel (gradin, flèche) commence à sa hauteur
+    const geometry = new ExtrudeGeometry(shape, { depth: building.heightM - base, bevelEnabled: false });
     geometry.rotateX(-Math.PI / 2);
+    geometry.translate(0, base, 0);
     // Couleur par sommet (teinte, toit à part, ombrage vers le pied) : tous les bâtiments restent dans un seul maillage.
     const position = geometry.getAttribute("position");
     const normal = geometry.getAttribute("normal");
@@ -57,7 +59,7 @@ export function buildBuildingsGeometry(buildings, tones, route, facades = { deta
     const colors = tones.map((hex) => new Color(hex));
     const solid = buildings.filter(hasVolume);
     const gabled = new Set(closest(solid.filter((b) => b.roofShape === "gabled"), route, MAX_GABLED_ROOFS, (b) => b.footprint[0]));
-    const awned = new Set(closest(solid.filter((b) => b.landmark === undefined), route, MAX_AWNINGS, (b) => b.footprint[0]));
+    const awned = new Set(closest(solid.filter((b) => b.landmark === undefined && !b.baseM), route, MAX_AWNINGS, (b) => b.footprint[0]));
     const extra = newSoup();
     const detailed = addFacades(extra, solid, { ...facades, route, footLight: FOOT_LIGHT });
     const parts = solid.map((b) => {
