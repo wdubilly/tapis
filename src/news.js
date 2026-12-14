@@ -9,7 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
-  ['2.0.8', ['Lien ouvert depuis un SMS ou une autre appli : si le navigateur ne gère pas le Bluetooth, l\'appli l\'explique et propose de rouvrir la page dans Chrome (ou de copier le lien pour Bluefy).', 'Plus de rapport de compatibilité envoyé quand le test n\'a rien pu mesurer.']],
+  ['2.0.8', ['Réglages rangés par sujet : Moi, Pendant la marche, L\'appli, Treadtrek.', 'Lien ouvert depuis un SMS ou une autre appli : si le navigateur ne gère pas le Bluetooth, l\'appli l\'explique et propose de rouvrir la page dans Chrome (ou de copier le lien pour Bluefy).', 'Plus de rapport de compatibilité envoyé quand le test n\'a rien pu mesurer.']],
   ['2.0.7', ['La pastille de mise à jour mène jusqu\'à la ligne « À propos » des réglages, marquée elle aussi.']],
   ['2.0.6', ['Pendant une séance, Présentation, Contact et mentions légales s\'ouvrent dans un nouvel onglet : la séance continue. Quitter la page demande confirmation.']],
   ['2.0.5', ['Ville en 3D : les motos roulent enfin dans le bon sens.', 'Ville en 3D : les voitures gardent leurs distances et ne se cognent plus.']],
