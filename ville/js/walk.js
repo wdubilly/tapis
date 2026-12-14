@@ -18,6 +18,7 @@ import { FALLBACK_PROFILE, appliedPixelRatio, isProfileId, settingsOf } from "./
 import { createAdaptive } from "./render/adaptive.js";
 import { aimSun, castShadows } from "./render/shadows.js";
 import { applyRain } from "./render/weather.js";
+import { glowComposer, wantsGlow } from "./render/glow.js";
 import { DEFAULT_PREFERENCES } from "./ui/preferences.js";
 import { startAmbience } from "./xr/ambience.js";
 import { preloadTrees } from "./xr/trees-load.js";
@@ -42,6 +43,8 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
         applyRain(scene, settings, ambience.daylight.skyColor);
     if (settings.shadows && !rain && !ambience.daylight.night)
         castShadows(scene, renderer);
+    // la nuit, profil Qualité : halo des vitres et des lampes (render/glow.js), modules chargés seulement alors
+    const composer = wantsGlow(settings, ambience.daylight.night) ? glowComposer(renderer, scene, camera, await glowPasses()) : null;
     renderer.domElement.className = "citycv";
     // alternative textuelle (RGAA 1.1) : distance, vitesse et carte sont données à côté, en texte
     renderer.domElement.setAttribute("role", "img");
@@ -54,6 +57,8 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
         camera.fov = f.fov;
         camera.aspect = f.aspect;
         camera.setViewOffset(w, f.fullH, 0, f.offY, w, h);
+        composer?.setPixelRatio(renderer.getPixelRatio());
+        composer?.setSize(w, h);
     };
     const sizes = new ResizeObserver(resize);
     sizes.observe(box);
@@ -79,7 +84,10 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
         const { distanceM, angle } = glide.at(seconds());
         placeOnRoute(city, souq.route, distanceM, angle);
         aimSun(scene, ambience.daylight.sun, angle);
-        renderer.render(scene, camera);
+        if (composer)
+            composer.render();
+        else
+            renderer.render(scene, camera);
     });
     return {
         lengthM: souq.route.lengthM,
@@ -96,4 +104,12 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
             live.dispose();
         },
     };
+}
+/** Les passes du halo, chargées à la demande : les autres profils n'en paient pas le poids. */
+async function glowPasses() {
+    const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+        import("three/addons/postprocessing/EffectComposer.js"), import("three/addons/postprocessing/RenderPass.js"),
+        import("three/addons/postprocessing/UnrealBloomPass.js"), import("three/addons/postprocessing/OutputPass.js"),
+    ]);
+    return { EffectComposer, RenderPass, UnrealBloomPass, OutputPass };
 }

@@ -4,6 +4,8 @@ import { DirectionalLight, Mesh, PCFShadowMap } from "three";
 import { SHADOWED } from "./weather.js";
 export const SHADOW_HALF_M = 45;
 const MAP_PX = 2048;
+/** Flou du bord des ombres, en texels de la carte d'ombre. */
+export const SOFT_PX = 3;
 const SUN_DISTANCE_M = 120;
 const RECEIVERS = ["sol", "voies", "verdure", "batiments"];
 const sunOf = (scene) => scene.getObjectsByProperty("isDirectionalLight", true)[0] ?? new DirectionalLight();
@@ -16,6 +18,7 @@ export function castShadows(scene, renderer) {
     sun.shadow.mapSize.set(MAP_PX, MAP_PX);
     sun.shadow.bias = -0.0006;
     sun.shadow.normalBias = 0.06;
+    sun.shadow.radius = SOFT_PX;   // bords d'ombre adoucis (le filtrage PCF les étale sur quelques texels)
     Object.assign(sun.shadow.camera, { left: -SHADOW_HALF_M, right: SHADOW_HALF_M, top: SHADOW_HALF_M, bottom: -SHADOW_HALF_M, near: 1, far: 2 * SUN_DISTANCE_M });
     for (const [names, flag] of [[SHADOWED, "castShadow"], [RECEIVERS, "receiveShadow"]])
         for (const name of names)
