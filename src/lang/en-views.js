@@ -48,7 +48,7 @@ export const EN_VIEWS = {
   'Que veux-tu faire ?': 'What would you like to do?', 'Randonnée sur carte': 'Hike on a map',
   'Importe une vraie randonnée (GPX) : tu marches sur une carte en relief, la pente du tapis suit le terrain.': 'Import a real hike (GPX): you walk on a 3D map, and the treadmill incline follows the terrain.',
   'Randonnées sur carte à essayer': 'Map hikes to try', 'Mes parcours enregistrés': 'My saved routes',
-  'Importer un GPX': 'Import a GPX', 'Essayer un parcours d\'exemple (7)': 'Try a sample route (7)',
+  'Importer un GPX': 'Import a GPX', 'Essayer un parcours d\'exemple (3)': 'Try a sample route (3)',
   'Où trouver ou dessiner un parcours GPX ?': 'Where to find or draw a GPX route?',
   'Des milliers de vraies randonnées, à télécharger puis importer :': 'Thousands of real hikes to download and import:',
   '. Pour dessiner le tien :': '. To draw your own:', '(gratuit, sans compte) ou': '(free, no account) or', ', puis « Exporter en GPX ».': ', then “Export to GPX”.',

@@ -16,18 +16,9 @@
       <h2>Randonnée sur carte</h2>
       <p class="mute" style="margin-top:0">Importe une vraie randonnée (GPX) : tu marches sur une carte en relief, la pente du tapis suit le terrain.</p>
       <div class="row" style="margin-bottom:10px"><button id="pmapno">Fermer</button></div>
-      <details class="gpxex"><summary>Essayer un parcours d'exemple (7)</summary>
+      <details class="gpxex"><summary>Essayer un parcours d'exemple (3)</summary>
         <div class="samples" id="samples"></div>
         </details>
-        <details class="gpxsrc"><summary>Où trouver ou dessiner un parcours GPX ?</summary>
-          <p>Des milliers de vraies randonnées, à télécharger puis importer :
-          <a href="https://www.visorando.com/" target="_blank" rel="noopener">Visorando</a> ·
-          <a href="https://ignrando.fr/" target="_blank" rel="noopener">IGN Rando</a> ·
-          <a href="https://fr.wikiloc.com/" target="_blank" rel="noopener">Wikiloc</a> ·
-          <a href="https://www.komoot.com/fr-fr" target="_blank" rel="noopener">Komoot</a> ·
-          <a href="https://www.alltrails.com/fr" target="_blank" rel="noopener">AllTrails</a>.
-          Pour dessiner le tien : <a href="https://gpx.studio/fr" target="_blank" rel="noopener">gpx.studio</a> (gratuit, sans compte) ou
-          <a href="https://www.openrunner.com/" target="_blank" rel="noopener">OpenRunner</a>, puis « Exporter en GPX ».</p></details>
     </div>
     <div class="card" id="plan" hidden></div>
     <div class="card" id="pgen" hidden>
@@ -55,6 +46,15 @@
    <div id="plib" hidden>
     <div class="libh"><button id="plibback">← Changer de mode</button><h2 id="plibh">Mes parcours</h2></div>
     <div class="row modeact"><button class="pri" id="tgpx">+ Importer un GPX</button><button id="pgenb">+ Générer une séance</button><button id="pnew">+ Créer le mien</button></div>
+    <details class="gpxsrc card" open><summary>Où trouver ou dessiner un parcours GPX ?</summary>
+      <p>Des milliers de vraies randonnées, à télécharger puis importer :
+      <a href="https://www.visorando.com/" target="_blank" rel="noopener">Visorando</a> ·
+      <a href="https://ignrando.fr/" target="_blank" rel="noopener">IGN Rando</a> ·
+      <a href="https://fr.wikiloc.com/" target="_blank" rel="noopener">Wikiloc</a> ·
+      <a href="https://www.komoot.com/fr-fr" target="_blank" rel="noopener">Komoot</a> ·
+      <a href="https://www.alltrails.com/fr" target="_blank" rel="noopener">AllTrails</a>.
+      Pour dessiner le tien : <a href="https://gpx.studio/fr" target="_blank" rel="noopener">gpx.studio</a> (gratuit, sans compte) ou
+      <a href="https://www.openrunner.com/" target="_blank" rel="noopener">OpenRunner</a>, puis « Exporter en GPX ».</p></details>
     <h3 class="tiles-h" id="pvilx">Promenades en ville 3D</h3>
     <div class="plist" id="pvils"></div>
     <div id="plibx" hidden>

@@ -9,9 +9,7 @@ import { ctx } from './store.js';
 import { dU, dst } from './units.js';
 
 export const SAMPLES = [
-  ['vidauban-thoronet.gpx', 'Vidauban, boucle du Thoronet', 3.1, 7], ['vidauban-hauteurs.gpx', 'Vidauban, les hauteurs', 3.5, 3],
-  ['vidauban-entraygues.gpx', 'Vidauban, boucle d\'Entraygues', 5.2, 16], ['cannet-des-maures-escarce.gpx', 'Le Cannet-des-Maures, boucle d\'Escarcé', 7, 49],
-  ['vidauban-chateauneuf.gpx', 'Vidauban, colline de Châteauneuf', 7.7, 155], ['avelan-vidauban.gpx', 'De L\'Avelan à Vidauban', 11.7, 73],
+  ['vidauban-thoronet.gpx', 'Vidauban, boucle du Thoronet', 3.1, 7], ['vidauban-chateauneuf.gpx', 'Vidauban, colline de Châteauneuf', 7.7, 155],
   ['cantal-jou-sous-monjou.gpx', 'Cantal, collines de Jou-sous-Monjou', 11.8, 237]];
 const btns = list => list.map(([f, n, km, dp]) => '<button data-gx="' + f + '">' + n + ' <i>' + t('{d} · D+ {m} m', {d: n1(dst(km)) + ' ' + dU(), m: dp}) + '</i></button>').join('');
 // carte d'aperçu, comme celles de « Mes parcours » : profil du dénivelé, tracé vu du ciel (départ marqué), distance, D+ et durée à 4,5 km/h
