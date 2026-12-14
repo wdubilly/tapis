@@ -1,5 +1,6 @@
 // Anglais : messages du code (accueil, connexion, partage, sauvegarde). Clé = texte français ; {x} = valeur insérée.
 export const EN_APP = {
+  'Version {v}': 'Version {v}', 'Nouveautés de la version {v}': 'What\'s new in version {v}',
   'Tu as aimé ta marche ? Treadtrek est gratuit et sans pub : tu peux soutenir le projet.': 'Enjoyed your walk? Treadtrek is free and ad-free: you can support the project.', 'Ne plus afficher': 'Don\'t show again',
   'À la première connexion d\'un tapis, son test de compatibilité se fait tout seul, sans le démarrer : le bilan s\'affiche aussitôt et un rapport technique (rien de ton profil) nous aide à prendre en charge plus de tapis (désactivable).': 'When a treadmill connects for the first time, its compatibility test runs by itself, without starting it: the result shows at once and a technical report (nothing from your profile) helps us support more treadmills (can be turned off).',
   'Tes tapis sont retenus (chez toi, à la salle…) : « Connecter le tapis » propose le dernier, ou « Autre tapis » pour en choisir un autre (Chrome).': 'Your treadmills are remembered (home, gym…): “Connect the treadmill” offers the last one, or “Other treadmill” to pick another (Chrome).',
@@ -174,7 +175,6 @@ export const EN_APP = {
   'Temples, minarets, coupoles, fleuves et bord de mer sont à leur vraie place, et les rues sont animées. Pluie, nuit et qualité de l\'image : Réglages, rubrique « Ville en 3D ».':
     'Temples, minarets, domes, rivers and seafront are where they really are, and the streets are alive. Rain, night and picture quality: Settings, “City in 3D”.',
   'Les randonnées sur carte ont leur aperçu : tracé, dénivelé, distance, durée. Aussi celles que tu importes. Pour les exemples, « Choisir » lance la randonnée, « Voir la carte » ouvre sa fiche.': 'Map hikes now have a preview: route, climb, distance, time. Including the ones you import. For the samples, “Choose” starts the hike, “View the map” opens its page.',
-  'Quoi de neuf dans la version {v}': 'What\'s new in version {v}', 'OK, compris': 'OK, got it',
   'Cet encadré « Quoi de neuf » après chaque mise à jour.': 'This “What\'s new” box after each update.',
   'Mentions légales, confidentialité et page de contact : Réglages, carte Aide.': 'Legal notice, privacy and contact page: Settings, Help card.',
   'Vidéos YouTube lues en mode sans cookie.': 'YouTube videos play in cookie-free mode.', 'L\'appli existe en anglais.': 'The app is available in English.',

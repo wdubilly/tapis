@@ -102,4 +102,5 @@ export const EN_CONTENT = {
   'Pour commencer : onglet Marcher, puis une ville en 3D, une randonnée sur carte, un parcours illustré ou un plan d\'entraînement.': 'To get started: the Walk tab, then a 3D city, a hike on a map, an illustrated route or a training plan.',
   'Connexion du tapis plus claire : à la première, « prêt à l\'emploi », les règles de sécurité et les façons de marcher ; ensuite, un simple « connecté, prêt ».': 'Clearer treadmill connection: the first time, “ready to use”, safety rules and ways to walk; then a simple “connected, ready”.',
   'Ville en 3D : trottoirs dallés, qui défilent sous tes pieds. On voit enfin qu\'on avance, même au milieu d\'une grande place comme à Erevan.': '3D city: paved sidewalks that scroll under your feet. You can finally see yourself moving, even in the middle of a big square like in Yerevan.',
+  'Les nouveautés passent dans Réglages › À propos, avec l\'historique de toutes les versions ; une pastille sur ⚙ les annonce.': 'What\'s new moves to Settings › About, with the history of every version; a dot on ⚙ announces it.',
 };

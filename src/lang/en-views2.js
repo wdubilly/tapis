@@ -63,4 +63,5 @@ export const EN_VIEWS2 = {
   'Aller au contenu': 'Skip to content',
   'Soutenir Treadtrek': 'Support Treadtrek', 'Gratuit et sans pub : un café pour aider à ajouter des tapis': 'Free and ad-free: a coffee helps add more treadmills',
   'Expérimental': 'Experimental',
+  'Historique des versions': 'Version history',
 };

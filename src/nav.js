@@ -11,7 +11,7 @@ import { unparkView } from './views.js';
 import { bindRouter, toUrl } from './router.js';
 import { ctx } from './store.js';
 import { renderWelcome } from './welcome.js';
-import { renderNews } from './news.js';
+import { newsBadge } from './news.js';
 import { showReg } from './regnav.js';
 import { focusMode, renderResume } from './modes.js';
 import { run } from './runstate.js';
@@ -30,7 +30,7 @@ export const showView = (v, replace, sub) => {
   for (const x of ['run', 'prog', 'media', 'hist', 'dev', 'reg']) $('v-' + x).hidden = x !== v;
   if (v === 'media') renderMedia();
   if (v === 'hist') renderHist();
-  if (v === 'prog') { focusMode(false); renderResume(); showLib(false); $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = $('pmapc').hidden = true; Pv.hide(); $('plan').hidden = !ctx.plan; renderWelcome(); renderNews(); renderPlan(); renderList(); if (sub) reopenEdit(sub); }
+  if (v === 'prog') { focusMode(false); renderResume(); showLib(false); $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = $('pmapc').hidden = true; Pv.hide(); $('plan').hidden = !ctx.plan; renderWelcome(); newsBadge(); renderPlan(); renderList(); if (sub) reopenEdit(sub); }
   if (v === 'reg') showReg(sub);
   if (v === 'run') ui();
   scrollTo(0, 0);

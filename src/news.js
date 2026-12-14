@@ -1,13 +1,15 @@
-// « Quoi de neuf » : après une mise à jour, un encadré sur l'écran Parcours liste les nouveautés, jusqu'à ce qu'on le ferme.
+// Historique des versions (Réglages › À propos) : toutes les nouveautés, la dernière version dépliée. Après une mise à jour, une
+// pastille sur ⚙ et la ligne « À propos » l'annoncent, jusqu'à ce qu'on ouvre la page.
 import { APP_V } from './config.js';
 import { $ } from './dom.js';
+import { esc } from './format.js';
 import { t } from './i18n.js';
 import { ctx, saveSet, set } from './store.js';
 
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
-  ['2.0.3', ['Ville en 3D : trottoirs dallés, qui défilent sous tes pieds. On voit enfin qu\'on avance, même au milieu d\'une grande place comme à Erevan.']],
+  ['2.0.3', ['Les nouveautés passent dans Réglages › À propos, avec l\'historique de toutes les versions ; une pastille sur ⚙ les annonce.', 'Ville en 3D : trottoirs dallés, qui défilent sous tes pieds. On voit enfin qu\'on avance, même au milieu d\'une grande place comme à Erevan.']],
   ['2.0.2', ['Connexion du tapis plus claire : à la première, « prêt à l\'emploi », les règles de sécurité et les façons de marcher ; ensuite, un simple « connecté, prêt ».']],
   ['2.0.1', ['Ville en 3D plus fluide sur téléphone : moins d\'objets à dessiner, et l\'image s\'adapte d\'elle-même si le téléphone peine.']],
   ['2.0.0', ['Navigation plus simple : l\'onglet « Marcher » remplace Parcours et Séance. Choisis un mode (ou reprends ton dernier parcours), précise-le, puis démarre.',
@@ -50,10 +52,15 @@ const num = v => v.split('.').reduce((a, x) => a * 1000 + +x, 0);
 export const unseen = () => !set.seenV && !ctx.hist.length ? [] : NEWS.filter(([v]) => num(v) > num(set.seenV || '0.0.0')).slice(0, 3);
 const seen = () => { if (set.seenV !== APP_V) { set.seenV = APP_V; saveSet(); } };
 
-export function renderNews() {
-  const list = unseen(), el = $('news'); el.hidden = !list.length;
-  if (!list.length) { seen(); return; }
-  el.innerHTML = '<b>' + t('Quoi de neuf dans la version {v}', {v: list[0][0]}) + '</b><ul>' +
-    list.flatMap(([, items]) => items).map(x => '<li>' + t(x) + '</li>').join('') + '</ul><button id="newsok">' + t('OK, compris') + '</button>';
-  el.onclick = e => { if (e.target.id === 'newsok') { seen(); el.hidden = true; } };
+/** Une mise à jour pas encore regardée : pastille sur ⚙ (sinon, version retenue sans rien montrer). */
+export function newsBadge() {
+  const fresh = unseen().length > 0; $('bset').classList.toggle('fresh', fresh);
+  if (!fresh) seen();
+  return fresh;
+}
+/** L'historique, dans la page À propos ; l'ouvrir vaut lecture des nouveautés. */
+export function renderHistory() {
+  $('vhist').innerHTML = NEWS.map(([v, items], i) => '<details' + (i ? '' : ' open') + '><summary>' + esc(t('Version {v}', {v})) + '</summary><ul>' +
+    items.map(x => '<li>' + esc(t(x)) + '</li>').join('') + '</ul></details>').join('');
+  seen(); $('bset').classList.remove('fresh');
 }

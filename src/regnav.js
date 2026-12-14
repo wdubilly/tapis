@@ -6,6 +6,7 @@ import { L, t } from './i18n.js';
 import { leaveSub, toUrl } from './router.js';
 import { set } from './store.js';
 import { inSpd, sU } from './units.js';
+import { renderHistory, unseen } from './news.js';
 
 export const PAGES = ['profil', 'coach', 'tapis', 'ville', 'langue', 'apparence', 'donnees', 'auteur', 'apropos'];
 const UIN = {energique:'Énergique', nature:'Nature'};
@@ -21,13 +22,14 @@ const SUM = {
   apparence: () => t(UIN[set.ui] || 'Sombre'),
   donnees: () => set.lastBackup ? t('Dernier export :') + ' ' + new Date(set.lastBackup).toLocaleDateString(L.loc) : t('Jamais exporté'),
   auteur: () => t('Une appli née d\'une passion'),
-  apropos: () => t('Version {v} · mentions légales', {v: APP_V}),
+  apropos: () => unseen().length ? t('Nouveautés de la version {v}', {v: APP_V}) : t('Version {v} · mentions légales', {v: APP_V}),
 };
 // sub : rubrique de l'adresse ; vide ou inconnue → le menu, avec les résumés à jour
 export function showReg(sub) {
   const k = PAGES.includes(sub) ? sub : '';
   $('rmenu').hidden = !!k;
   for (const p of PAGES) { $('rp-' + p).hidden = p !== k; if (!k) $('rs-' + p).textContent = SUM[p](); }
+  if (k === 'apropos') renderHistory();
 }
 export function bindRegNav() {
   $('v-reg').onclick = e => {
