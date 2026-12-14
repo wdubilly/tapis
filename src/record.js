@@ -2,6 +2,7 @@
 import { RECS, goalState, weekStart } from './history.js';
 import { t } from './i18n.js';
 import { planDone } from './plan.js';
+import { refOf } from './feelshare.js';
 import { total } from './program.js';
 import { run } from './runstate.js';
 import { ctx, saveHist } from './store.js';
@@ -16,6 +17,7 @@ export function recordSession(done) {
     steps:Math.round(run.steps), hrAvg:run.hrT > 30 ? Math.round(run.hrSum / run.hrT) : 0, hrMax:run.hrT > 30 ? run.hrMax : 0, samples:run.samples};
   if (run.zr) r.zone = run.zr.join('-');
   if (run.planKey) r.plan = run.planKey;
+  const ref = refOf(p, run.planKey); if (ref) r.ref = ref;   // pour le partage anonyme des ressentis (feelshare.js), s'il est choisi
   // records et objectif de la semaine, annoncés après le bilan
   const recs = RECS.filter(([f]) => ctx.hist.length && r[f] > 0 && r[f] > Math.max(...ctx.hist.map(x => +x[f] || 0))).map(x => x[3]);
   const wk = weekStart(Date.now()), before = goalState(ctx.hist.filter(x => x.at >= wk));

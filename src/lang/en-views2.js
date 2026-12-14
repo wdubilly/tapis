@@ -82,5 +82,6 @@ export const EN_VIEWS2 = {
   'La dernière fois, c\'était facile : tu peux monter d\'un cran avec le bouton plus.': 'Last time it was easy: you can step it up with the plus button.',
   'La dernière fois, c\'était trop dur : n\'hésite pas à ralentir avec le bouton moins.': 'Last time it was too hard: feel free to slow down with the minus button.',
   '+ Ajouter une vidéo à la suite': '+ Add a video after it', 'Ajouter une vidéo à la suite': 'Add a video after it', 'Retirer': 'Remove', 'Vidéo précédente': 'Previous video', 'Vidéo suivante': 'Next video',
+  'Partager anonymement mes ressentis de fin de séance, une fois par semaine, pour améliorer les programmes (seulement pour les parcours, villes et plans de Treadtrek ; rien de ton profil ni de tes propres parcours)': 'Anonymously share how my sessions felt, once a week, to improve the programs (only for Treadtrek\'s routes, cities and plans; nothing from your profile or your own routes)',
   'Reculer de 30 secondes': 'Back 30 seconds', 'Avancer de 30 secondes': 'Forward 30 seconds', 'Vidéo : lecture ou pause': 'Video: play or pause', 'Son de la vidéo ou musique': 'Video sound or music',
 };

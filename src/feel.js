@@ -5,6 +5,7 @@ import { $ } from './dom.js';
 import { esc } from './format.js';
 import { t } from './i18n.js';
 import { ctx, saveHist, savePlan } from './store.js';
+import { shareFeels } from './feelshare.js';
 
 export const FEELS = [['😌', 'Facile'], ['🙂', 'Bien'], ['😤', 'Dur'], ['🥵', 'Trop dur']];
 export const feelIcon = r => FEELS[r.feel - 1]?.[0] || '';
@@ -29,7 +30,7 @@ export function feel(v) {
 }
 export function bindFeel() {
   const el = $('feel');   // appelé seulement quand le bilan montre les boutons (séance enregistrée)
-  el.onclick = e => { const b = e.target.closest('button[data-feel]'); if (b) el.innerHTML = '<span>' + esc(feel(+b.dataset.feel)) + '</span>'; };
+  el.onclick = e => { const b = e.target.closest('button[data-feel]'); if (b) { el.innerHTML = '<span>' + esc(feel(+b.dataset.feel)) + '</span>'; shareFeels(); } };
 }
 /** Au départ d'un parcours déjà fait : le conseil tiré du dernier ressenti noté, ou rien. */
 export function feelTip(name) {
