@@ -39,4 +39,24 @@ describe("marche continue dans la ville", () => {
         expect(Math.max(...moves)).toBeLessThan(0.06);
         expect(turn.at(-1)).toBeCloseTo(Math.PI / 2, 1);
     });
+    it("vitesse du tapis connue : fluide même si sa distance avance par paliers de 10 m, mesurée quatre fois par seconde", () => {
+        const glide = createGlide(route), steps = [], v = 1.25;
+        for (let i = 0; i <= 30 * 60; i++) {
+            const t = i / 60;
+            if (i % 15 === 0)
+                glide.target(Math.floor((v * t) / 10) * 10, t, v);   // compteur du tapis : paliers de 10 m
+            steps.push(glide.at(t).distanceM);
+        }
+        const moves = steps.slice(1).map((d, i) => d - steps[i]).slice(12 * 60);
+        expect(Math.min(...moves)).toBeGreaterThan(0.01);   // jamais d'arrêt entre deux paliers
+        expect(Math.max(...moves)).toBeLessThan(0.05);   // ni de bond au palier suivant
+        expect(Math.abs(steps.at(-1) - v * 30)).toBeLessThan(10);
+    });
+    it("vitesse nulle (pause, arrêt) : la ville s'arrête ; une vitesse négative compte pour zéro", () => {
+        const glide = createGlide(route);
+        glide.target(20, 0, 1);
+        glide.target(20, 0.25, -3);
+        const a = glide.at(10).distanceM, b = glide.at(12).distanceM;
+        expect(Math.abs(b - a)).toBeLessThan(0.01);
+    });
 });

@@ -35,7 +35,7 @@ export function ui() {
   $('spdT').textContent = run.on ? tr('cible {v}', {v: n1(spd(run.s)) + ' ' + sU()}) : tr('cible –');
   $('incT').textContent = run.on ? tr('cible {v}', {v: n0(run.i) + ' %'}) : tr('cible –');
   if (!$('v-run').hidden) { scene($('scn'), p, run.on || run.acc ? t : null); caption($('scap'), p); }
-  Vd.hud(p, t, tot, k, km); Mp.sync(p, run.on || run.acc ? t : null); Ct.sync(km);
+  Vd.hud(p, t, tot, k, km); Mp.sync(p, run.on || run.acc ? t : null); Ct.sync(km, run.on && !run.paused ? (live.speed ?? run.s) : 0);
   if (run.on) {
     // la jauge montre déjà l'étape : ici seulement la pause et le commentaire du coach
     const st = p.steps[k], key = k + ':' + run.paused;

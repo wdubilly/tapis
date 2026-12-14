@@ -29,10 +29,10 @@ export const Ct = {
     this.p = null; $('citybox').hidden = true;
     if ($('vid').hidden && $('ytbox').hidden && $('mapbox').hidden) { $('vwrap').hidden = true; $('scnWrap').hidden = false; }
   },
-  // km parcourus depuis le début de la séance : la ville avance, le point de la carte suit, le nom de la rue s'écrit dessous
-  sync(km) {
+  // km parcourus depuis le début de la séance, et vitesse du tapis : la ville avance à son allure, le point de la carte suit
+  sync(km, kmh) {
     if (!this.walk) return;
-    this.walk.walk(km * 1000); this.mark(km * 1000);
+    this.walk.walk(km * 1000, kmh); this.mark(km * 1000);
   },
   // le point de la carte à `d` mètres du départ, et le nom de la rue
   mark(d) {

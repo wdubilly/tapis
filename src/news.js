@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.0.4', ['Ville en 3D : elle avance à la vitesse de ton tapis, sans à-coups, même quand le tapis compte sa distance par paliers.']],
   ['2.0.3', ['Les nouveautés passent dans Réglages › À propos, avec l\'historique de toutes les versions ; une pastille sur ⚙ les annonce.', 'Ville en 3D : trottoirs dallés, qui défilent sous tes pieds. On voit enfin qu\'on avance, même au milieu d\'une grande place comme à Erevan.']],
   ['2.0.2', ['Connexion du tapis plus claire : à la première, « prêt à l\'emploi », les règles de sécurité et les façons de marcher ; ensuite, un simple « connecté, prêt ».']],
   ['2.0.1', ['Ville en 3D plus fluide sur téléphone : moins d\'objets à dessiner, et l\'image s\'adapte d\'elle-même si le téléphone peine.']],

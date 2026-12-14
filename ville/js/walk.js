@@ -81,7 +81,8 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     return {
         lengthM: souq.route.lengthM,
         map: cityMap(souq),
-        walk: (d) => { glide.target(d, seconds()); },
+        // d mètres depuis le départ ; kmh : vitesse du tapis (la ville avance à cette allure entre deux paliers de distance)
+        walk: (d, kmh) => { glide.target(d, seconds(), kmh === undefined ? undefined : kmh / 3.6); },
         stop: () => {
             renderer.setAnimationLoop(null);
             sizes.disconnect();
