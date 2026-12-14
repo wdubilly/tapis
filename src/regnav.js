@@ -30,7 +30,7 @@ export function showReg(sub) {
   $('rmenu').hidden = !!k;
   for (const p of PAGES) { $('rp-' + p).hidden = p !== k; if (!k) $('rs-' + p).textContent = SUM[p](); }
   if (k === 'apropos') renderHistory();
-  $('rowapropos').classList.toggle('fresh', unseen().length > 0);   // la pastille de ⚙ mène à cette ligne
+  $('rowapropos').classList.toggle('fresh', unseen().length > 0);   // la pastille du menu ☰ mène à cette ligne
 }
 export function bindRegNav() {
   $('v-reg').onclick = e => {

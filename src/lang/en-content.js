@@ -110,5 +110,5 @@ export const EN_CONTENT = {
   'La pastille de mise à jour mène jusqu\'à la ligne « À propos » des réglages, marquée elle aussi.': 'The update dot now leads to the “About” line in the settings, marked too.',
   'Lien ouvert depuis un SMS ou une autre appli : si le navigateur ne gère pas le Bluetooth, l\'appli l\'explique et propose de rouvrir la page dans Chrome (ou de copier le lien pour Bluefy).': 'Link opened from a text message or another app: if the browser does not support Bluetooth, the app explains it and offers to reopen the page in Chrome (or to copy the link for Bluefy).',
   'Plus de rapport de compatibilité envoyé quand le test n\'a rien pu mesurer.': 'No more compatibility report sent when the test could not measure anything.',
-  'Réglages rangés par sujet : Moi, Pendant la marche, L\'appli, Treadtrek.': 'Settings grouped by topic: Me, While walking, The app, Treadtrek.',
+  'Le bouton ⚙ devient un menu ☰, rangé par sujet : Moi, Pendant la marche, L\'appli, Treadtrek.': 'The ⚙ button becomes a ☰ menu, grouped by topic: Me, While walking, The app, Treadtrek.',
 };

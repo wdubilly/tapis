@@ -65,4 +65,5 @@ export const EN_VIEWS2 = {
   'Expérimental': 'Experimental',
   'Historique des versions': 'Version history',
   'Moi': 'Me', 'Pendant la marche': 'While walking', 'L\'appli': 'The app', 'Treadtrek': 'Treadtrek',
+  'Menu': 'Menu',
 };
