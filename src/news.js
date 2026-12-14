@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.5', ['Ville en 3D : les fenêtres et les visages des passants ne clignotent plus au loin.']],
   ['2.1.4', ['Ville en 3D : corrigé, la ville ne boucle plus sur quelques mètres avec certains tapis (Corniche de Doha notamment).', 'Ville en 3D : cadrage plus large, horizon plus bas pour voir les façades, et les passants s\'écartent au lieu de te boucher la vue.']],
   ['2.1.3', ['Plan d\'entraînement en anglais : le titre du plan en cours est maintenant traduit.']],
   ['2.1.2', ['Soutien plus discret : la question ne vient qu\'après plusieurs jours de marche, plutôt à un moment fort (50 km, record), au plus tous les 2 à 3 mois, et commence par « Treadtrek te plaît ? ».', 'Vue de marche : en lecteur réduit, seul le bouton de vue reste, en haut à gauche ; la petite carte s\'affiche en plein écran.']],

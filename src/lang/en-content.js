@@ -119,4 +119,5 @@ export const EN_CONTENT = {
   'Plan d\'entraînement en anglais : le titre du plan en cours est maintenant traduit.': 'Training plan in English: the title of the current plan is now translated.',
   'Ville en 3D : cadrage plus large, horizon plus bas pour voir les façades, et les passants s\'écartent au lieu de te boucher la vue.': 'City in 3D: wider framing, a lower horizon to show the façades, and passers-by step aside instead of blocking your view.',
   'Ville en 3D : corrigé, la ville ne boucle plus sur quelques mètres avec certains tapis (Corniche de Doha notamment).': 'City in 3D: fixed, the city no longer loops over a few metres with some treadmills (Doha Corniche in particular).',
+  'Ville en 3D : les fenêtres et les visages des passants ne clignotent plus au loin.': 'City in 3D: windows and passers-by\'s faces no longer flicker in the distance.',
 };

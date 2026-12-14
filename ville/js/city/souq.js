@@ -28,6 +28,9 @@ import { bundledCatalogue } from "./traffic-assets.js";
 import { skin } from "./skin.js";
 import { MAX_TRAFFIC_MODELS } from "./traffic-pack.js";
 import { DEFAULT_CAPS } from "./traffic-rule.js";
+/** La caméra voit à partir de 30 cm : trois fois plus de précision de profondeur qu'à 10 cm (fenêtres et visages ne clignotent
+ *  plus au loin), sans traverser un mur dans un angle étroit. Les passants s'effacent bien avant (traffic-motion.js). */
+export const NEAR_M = 0.3;
 const GROUND_SIZE_M = 3000;
 /** Budget de maillages de la ville en OpenStreetMap, sans le pack d'arbres : sol, verdure, voies, bâtiments, arbres, jardinières et buissons, mobilier, lanternes et halos, contours, repères, eau et rivage, matériaux locaux, figurants et leurs ombres, ombres de contact. */
 export const MAX_CITY_MESHES = 16 + MAX_LOCAL_MATERIALS + MAX_TRAFFIC_MODELS;
@@ -108,7 +111,7 @@ export function createSouqScene(doc, souq, options = {}) {
     sun.position.set(0.4, 1, 0.3);
     scene.add(sun);
     scene.add(world);
-    return { scene, camera: new PerspectiveCamera(70, 1, 0.1, 1000), world, city, osm, label, buildingCount: souq.buildings.length, furnitureSources: sources, trafficReady: traffic?.ready ?? Promise.resolve() };
+    return { scene, camera: new PerspectiveCamera(70, 1, NEAR_M, 1000), world, city, osm, label, buildingCount: souq.buildings.length, furnitureSources: sources, trafficReady: traffic?.ready ?? Promise.resolve() };
 }
 /**
  * Applique l'opacité calculée par le module safety (APP-001) à tous les matériaux de la scène, et la découpe de la

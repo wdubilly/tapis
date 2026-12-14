@@ -18,7 +18,8 @@ export const spend = (d, triangles) => {
 };
 export const at = (w, along, y, out) => [w.from.x + w.ux * along + w.nx * out, y, w.from.z + w.uz * along + w.nz * out];
 export const paint = (d, hex, y) => new Color(hex).multiplyScalar(d.light(y));
-/** Un rectangle posé sur le mur, à `out` mètres devant lui. */
+/** Un rectangle posé sur le mur, à `out` mètres devant lui : au moins quelques centimètres, et 3 cm entre deux couches
+ *  (cadre, vitre), sinon le téléphone ne les départage plus au loin et elles clignotent. */
 export function panel(d, w, [a0, a1], [y0, y1], out, hex) {
     addQuad(d.soup, at(w, a0, y0, out), at(w, a1, y0, out), at(w, a1, y1, out), at(w, a0, y1, out), paint(d, hex, (y0 + y1) / 2), [w.nx, 0, w.nz]);
 }
@@ -32,9 +33,9 @@ function opening(d, w, centre, floor) {
     const [y0, y1] = shop ? [0.3, Math.min(2.4, plan.floorM - 0.4)] : [base + SILL_M, base + SILL_M + Math.min(wh, plan.floorM - 1.3)];
     if (!spend(d, 4))
         return false;
-    panel(d, w, [centre - half - 0.1, centre + half + 0.1], [y0 - 0.1, y1 + 0.1], 0.04, plan.palette.trim);
+    panel(d, w, [centre - half - 0.1, centre + half + 0.1], [y0 - 0.1, y1 + 0.1], 0.06, plan.palette.trim);
     const first = d.soup.positions.length / 3;
-    panel(d, w, [centre - half, centre + half], [y0, y1], 0.06, plan.palette.glass);
+    panel(d, w, [centre - half, centre + half], [y0, y1], 0.09, plan.palette.glass);
     // La nuit, une vitre sur trois environ s'allume (toon.js) : toujours la même, tirée de sa place.
     const [x, , z] = at(w, centre, y0, 0);
     if (hash32(Math.round(x * 10) * 7919 + Math.round(z * 10) * 104729 + floor) % 100 < LIT_SHARE * 100)
@@ -50,7 +51,7 @@ function shutters(d, w, centre, floor) {
     const y0 = floor * d.plan.floorM + SILL_M;
     const y1 = y0 + Math.min(wh, d.plan.floorM - 1.3);
     for (const side of [-1, 1])
-        panel(d, w, side < 0 ? [centre - reach - 0.4, centre - reach - 0.05] : [centre + reach + 0.05, centre + reach + 0.4], [y0, y1], 0.05, colour);
+        panel(d, w, side < 0 ? [centre - reach - 0.4, centre - reach - 0.05] : [centre + reach + 0.05, centre + reach + 0.4], [y0, y1], 0.07, colour);
 }
 function balcony(d, w, centre) {
     const half = Math.min(d.plan.bayM * 0.35, 1.1);
@@ -66,8 +67,8 @@ function door(d, w, centre) {
     const top = Math.min(2.1, d.plan.floorM - 0.3);
     if (!spend(d, 4))
         return;
-    panel(d, w, [centre - half, centre + half], [0, top], 0.05, d.plan.door);
-    panel(d, w, [centre - half - 0.15, centre + half + 0.15], [top, top + 0.15], 0.07, d.plan.palette.trim);
+    panel(d, w, [centre - half, centre + half], [0, top], 0.07, d.plan.door);
+    panel(d, w, [centre - half - 0.15, centre + half + 0.15], [top, top + 0.15], 0.10, d.plan.palette.trim);
 }
 /** Corniche (1 : fine, 2 : large avec un bandeau au premier étage) : face, dessus et dessous. */
 function cornice(d, w) {
@@ -81,7 +82,7 @@ function cornice(d, w) {
     addQuad(d.soup, at(w, 0, top, 0), at(w, w.length, top, 0), at(w, w.length, top, out), at(w, 0, top, out), paint(d, trim, top), UP);
     addQuad(d.soup, at(w, 0, top - height, 0), at(w, w.length, top - height, 0), at(w, w.length, top - height, out), at(w, 0, top - height, out), paint(d, trim, top), DOWN);
     if (style === 2 && d.plan.floors >= 2 && spend(d, 2))
-        panel(d, w, [0, w.length], [d.plan.floorM - 0.06, d.plan.floorM + 0.06], 0.08, trim);
+        panel(d, w, [0, w.length], [d.plan.floorM - 0.06, d.plan.floorM + 0.06], 0.12, trim);
 }
 /** Tout un mur : corniche, porte, fenêtres, puis volets et balcons (ce qui manque de plafond tombe en dernier). */
 export function addWall(d, w, withDoor) {
