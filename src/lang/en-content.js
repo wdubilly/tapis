@@ -97,4 +97,8 @@ export const EN_CONTENT = {
   'Pilote non encore validé : {n}': 'Driver not yet validated: {n}',
   'Treadtrek reste gratuit et sans pub. Pour soutenir le projet : Réglages › Soutenir Treadtrek.': 'Treadtrek stays free and ad-free. To support the project: Settings › Support Treadtrek.',
   'Ville en 3D plus fluide sur téléphone : moins d\'objets à dessiner, et l\'image s\'adapte d\'elle-même si le téléphone peine.': '3D city smoother on phones: fewer objects to draw, and the picture adapts by itself if the phone struggles.',
+  '« {n} » est connecté et prêt à l\'emploi.': '“{n}” is connected and ready to use.', '« {n} » connecté, prêt.': '“{n}” connected, ready.',
+  'Sécurité :\n• clé de sécurité attachée à tes vêtements ;\n• démarre les pieds sur les bords, puis monte la vitesse peu à peu ;\n• personne autour du tapis (enfants, animaux) ;\n• l\'arrêt d\'urgence du tapis reste prioritaire sur l\'appli.': 'Safety:\n• safety key clipped to your clothes;\n• start with your feet on the side rails, then raise the speed gradually;\n• nobody around the treadmill (children, pets);\n• the treadmill\'s emergency stop always comes before the app.',
+  'Pour commencer : onglet Marcher, puis une ville en 3D, une randonnée sur carte, un parcours illustré ou un plan d\'entraînement.': 'To get started: the Walk tab, then a 3D city, a hike on a map, an illustrated route or a training plan.',
+  'Connexion du tapis plus claire : à la première, « prêt à l\'emploi », les règles de sécurité et les façons de marcher ; ensuite, un simple « connecté, prêt ».': 'Clearer treadmill connection: the first time, “ready to use”, safety rules and ways to walk; then a simple “connected, ready”.',
 };

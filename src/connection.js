@@ -8,6 +8,7 @@ import { diagnose, report } from './diag.js';
 import { FAMILY_SVCS, familyOf } from './families.js';
 import { driverFor } from './drivers.js';
 import { sendDiag, showResult } from './bind-diag.js';
+import { toast } from './toast.js';
 import { FTMS } from './ftms.js';
 import { t } from './i18n.js';
 import { limitsNote, tighten } from './limits.js';
@@ -47,8 +48,11 @@ async function open(dev, ms) {
   const first = !knownList().some(k => k.id === dev.id);
   save('tapis.known', [{id: dev.id, name: dev.name || '', ...knownList().find(k => k.id === dev.id)}, ...knownList().filter(k => k.id !== dev.id)].slice(0, 5));
   // premier contact avec ce tapis : son test de compatibilité (lecture seule, le tapis ne bouge pas), retenu avec lui
-  if (first) firstCheck(dev);
+  if (first) firstCheck(dev);   // premier contact : prêt, bilan, sécurité, pour commencer
+  else toast(t('« {n} » connecté, prêt.', {n: dev.name || t('Tapis')}));   // ensuite : un message bref, rien à fermer
 }
+/** Les règles de sécurité, dites à la première connexion d'un tapis (puis rappelées avant chaque séance). */
+export const SAFETY = 'Sécurité :\n• clé de sécurité attachée à tes vêtements ;\n• démarre les pieds sur les bords, puis monte la vitesse peu à peu ;\n• personne autour du tapis (enfants, animaux) ;\n• l\'arrêt d\'urgence du tapis reste prioritaire sur l\'appli.';
 /** Ce que dit tout de suite le test de compatibilité au premier contact, selon son bilan. */
 export const FIRST_SAYS = {
   compatible: 'Bonne nouvelle : « {n} » est compatible. L\'appli lit ses mesures et règle sa vitesse et sa pente.',
@@ -61,7 +65,10 @@ export async function firstCheck(dev, wait) {
   save('tapis.known', knownList().map(k => (k.id === dev.id ? {...k, bilan: c.verdict} : k)));
   showResult(c);
   if (ctx.diagRun) return;   // test déjà lancé à la main : son propre bilan suffit
-  const says = t(FIRST_SAYS[c.verdict], {n: dev.name || t('Tapis')}) + '\n\n';
+  const n = dev.name || t('Tapis'), ready = c.verdict === 'compatible' || c.verdict === 'partiel';
+  // tapis utilisable : prêt, puis les règles de sécurité et les façons de marcher, une fois pour toutes
+  const says = (ready ? t('« {n} » est connecté et prêt à l\'emploi.', {n}) + '\n' : '') + t(FIRST_SAYS[c.verdict], {n}) + '\n\n' +
+    (ready ? t(SAFETY) + '\n\n' + t('Pour commencer : onglet Marcher, puis une ville en 3D, une randonnée sur carte, un parcours illustré ou un plan d\'entraînement.') + '\n\n' : '');
   // rapport réduit (jour, navigateur, ce que sait faire le tapis) envoyé tout seul, sauf si décoché dans les réglages
   if (set.diagauto !== false) {
     const ok = await sendDiag(undefined, report(c, new Date(), true));

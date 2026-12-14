@@ -62,4 +62,5 @@ export const EN_VIEWS2 = {
   'tread': 'tread', 'trek': 'trek',   // mot-symbole de la marque, identique dans les deux langues
   'Aller au contenu': 'Skip to content',
   'Soutenir Treadtrek': 'Support Treadtrek', 'Gratuit et sans pub : un café pour aider à ajouter des tapis': 'Free and ad-free: a coffee helps add more treadmills',
+  'Expérimental': 'Experimental',
 };
