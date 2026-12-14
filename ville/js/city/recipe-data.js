@@ -1,6 +1,6 @@
-// Les jeux de palettes de détails des façades (APP-008), lus de la recette en données (`app/assets/recette-regions.json`,
-// clé `jeuxFacades`) ; chaque entrée de la recette nomme le jeu qu'elle utilise.
-import data from "../../assets/recette-regions.json" with { type: "json" };
+// Les jeux de palettes de détails des façades (APP-008), lus de `ville/assets/jeux-facades.json` (séparés de la recette
+// des régions pour rester sous 200 lignes) ; chaque entrée de la recette nomme le jeu qu'elle utilise.
+import facadeData from "../../assets/jeux-facades.json" with { type: "json" };
 import { PALETTES_PER_FAMILY } from "./facade-family.js";
 import { RECIPE } from "./region-palette.js";
 const FAMILIES = ["provencale", "village", "ancien", "recent"];
@@ -35,4 +35,4 @@ export function readFacadeSets(raw, used) {
 }
 /** Les noms de jeux que la recette utilise (une entrée peut n'en porter aucun : elle prend alors celui de sa région). */
 export const usedSetsOf = (file) => [...Object.values(file.regions), ...Object.values(file.districts)].flatMap((e) => (e.facadeSet ? [e.facadeSet.value] : []));
-export const FACADE_SETS = readFacadeSets(data.jeuxFacades, usedSetsOf(RECIPE));
+export const FACADE_SETS = readFacadeSets(facadeData, usedSetsOf(RECIPE));

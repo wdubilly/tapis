@@ -4,7 +4,7 @@
 import { Color, DoubleSide, Group, Mesh, ShapeUtils, Vector2 } from "three";
 import { closest } from "./near-route.js";
 import { addQuad, addTriangle, newSoup, soupGeometry } from "./soup.js";
-import { toonMaterial } from "./toon.js";
+import { NIGHT, toonMaterial } from "./toon.js";
 import { distanceToLine } from "./tree-instances.js";
 export const MAX_BASINS = 60;
 export const MAX_PIERS = 80;
@@ -70,19 +70,25 @@ export function shoreline(water, areas, route) {
         return beaches.some((beach) => distanceToLine(mid, beach.ring) < BEACH_GAP_M) ? [] : [[a, b]];
     }));
 }
-const VERTEX_DECL = "varying vec2 vWater;\n#include <common>";
-const VERTEX_SET = "#include <begin_vertex>\nvWater = transformed.xz;";
-const FRAGMENT_DECL = "uniform float waterTime;\nvarying vec2 vWater;\n#include <common>";
+// vGlance : 1 quand l'eau est vue de biais (le ciel s'y reflète), 0 vue d'en haut
+const VERTEX_DECL = "varying vec2 vWater;\nvarying float vGlance;\n#include <common>";
+const VERTEX_SET = "#include <begin_vertex>\nvWater = transformed.xz;\nvec4 waterWorld = modelMatrix * vec4(transformed, 1.0);\nvGlance = 1.0 - abs(normalize(cameraPosition - waterWorld.xyz).y);";
+const FRAGMENT_DECL = "uniform float waterTime;\nuniform float waterNight;\nvarying vec2 vWater;\nvarying float vGlance;\n#include <common>";
+/** Part du reflet du ciel au plus rasant, et ses teintes de jour et de nuit. */
+export const SHEEN = 0.5;
 /** Deux houles croisées : une crête claire, un creux sombre ; l'effet s'éteint au loin (pas de scintillement). */
 const FRAGMENT_SET = `#include <color_fragment>
 float waterNear = 1.0 - smoothstep(0.4, 2.0, fwidth(vWater.x) + fwidth(vWater.y));
 float swell = sin(vWater.x * 1.3 + vWater.y * 0.5 + waterTime) + sin(vWater.y * 1.7 - vWater.x * 0.4 - waterTime * 0.8);
-diffuseColor.rgb *= 1.0 + waterNear * (0.22 * smoothstep(1.2, 1.7, swell) - 0.1 * smoothstep(0.9, 1.6, -swell));`;
+diffuseColor.rgb *= 1.0 + waterNear * (0.22 * smoothstep(1.2, 1.7, swell) - 0.1 * smoothstep(0.9, 1.6, -swell));
+vec3 skyTone = mix(vec3(0.78, 0.86, 0.95), vec3(0.10, 0.12, 0.22), waterNight);
+diffuseColor.rgb = mix(diffuseColor.rgb, skyTone, ${SHEEN.toFixed(2)} * pow(vGlance, 5.0));`;
 /** Le matériau de l'eau ; `time` est l'uniforme partagé, avancé à chaque image. */
 export function waterMaterial(time) {
     const material = toonMaterial({ vertexColors: true, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -1.4, polygonOffsetUnits: -1.4 });
     material.onBeforeCompile = (shader) => {
         shader.uniforms.waterTime = time;
+        shader.uniforms.waterNight = NIGHT;   // le ciel reflété suit le jour et la nuit (xr/ambience.js)
         shader.vertexShader = shader.vertexShader.replace("#include <common>", VERTEX_DECL).replace("#include <begin_vertex>", VERTEX_SET);
         shader.fragmentShader = shader.fragmentShader.replace("#include <common>", FRAGMENT_DECL).replace("#include <color_fragment>", FRAGMENT_SET);
     };

@@ -1,3 +1,4 @@
+import { NIGHT } from "../../../ville/js/city/toon.js";
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { createPath } from "../../../ville/js/route/path.js";
 import { CATALOG, loadCity } from "../../../ville/js/city/cities.js";
@@ -51,6 +52,8 @@ describe("eau et rivage (gen-10)", () => {
         const shader = { uniforms: {}, vertexShader: "#include <common>\n#include <begin_vertex>", fragmentShader: "#include <common>\n#include <color_fragment>" };
         waterMaterial(time).onBeforeCompile(shader);
         expect(shader.uniforms.waterTime).toBe(time);
+        expect(shader.uniforms.waterNight).toBe(NIGHT);   // reflet du ciel, de jour comme de nuit
+        expect(shader.vertexShader).toContain("vGlance");
         expect(shader.vertexShader).toContain("vWater = transformed.xz");
         expect(shader.fragmentShader).toContain("waterTime");
         for (const now of [() => 1002.5, undefined]) {
