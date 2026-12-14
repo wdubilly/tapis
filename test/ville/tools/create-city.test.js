@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { encode } from "jpeg-js";
 import { afterEach, describe, expect, it, vi } from "../../helpers/vitest.js";
-import { REAL_DISK, createCity, main, realDeps, reportOf } from "../../../tools/ville/create-city.ts";
+import { MAX_EXTRACT_BYTES, REAL_DISK, checksOf, createCity, main, realDeps, reportOf } from "../../../tools/ville/create-city.ts";
+import { CITIES } from "../../../tools/ville/cities.ts";
 import { OVERPASS_URL } from "../../../tools/ville/extract-souq.ts";
 import { TEXTURE_PX } from "../../../tools/ville/materials-textures.ts";
 import { PANORAMAX_SEARCH } from "../../../tools/ville/panoramax.ts";
@@ -152,5 +153,14 @@ describe("commande unique de création d'une ville (hors casque)", () => {
     it("lit le disque réel : des octets et la liste d'un dossier", () => {
         expect(REAL_DISK.readBytes("package.json").length).toBeGreaterThan(10);
         expect(REAL_DISK.list("tools/ville")).toContain("create-city.ts");
+    });
+    it("contrôle de la ville : longueur, bâtiments, gradins et poids, avec une alerte pour ce qui semble raté", () => {
+        const extract = (n, part = 0) => JSON.stringify({ features: Array.from({ length: n }, (_, i) => ({ properties: { kind: "building", ...(i < part ? { minHeightM: 30 } : {}) } })).concat([{ properties: { kind: "tree" } }]) });
+        const good = checksOf(4.2, extract(60, 3));
+        expect(good).toEqual(["parcours de 4.2 km", "60 bâtiments dont 3 parties en hauteur", "extrait de 2 Ko"]);
+        const bad = checksOf(0.4, extract(10) + " ".repeat(MAX_EXTRACT_BYTES));
+        expect(bad.every((line) => line.includes("ALERTE"))).toBe(true);
+        const report = reportOf(CITIES.souq, { photos: [], radiusM: 100, notes: [] }, { source: "photos", note: "n", list: [] }, ["f"], [], good);
+        expect(report.split("\n").slice(2, 4)).toEqual(["Contrôle :", "- parcours de 4.2 km"]);
     });
 });

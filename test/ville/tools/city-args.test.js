@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { CITIES } from "../../../tools/ville/cities.ts";
-import { catalogText, parseCityArgs } from "../../../tools/ville/city-args.ts";
+import { MARGIN_M, boxAround, catalogText, parseCityArgs } from "../../../tools/ville/city-args.ts";
 const NEW = ["--nom", "Essai", "--emprise", "49.99,9.99,50.01,10.01", "--depart", "50,10", "--arrivee", "50,10.002"];
 const refused = (...argv) => () => parseCityArgs(argv, CITIES);
 describe("lecture des options de la commande de création de ville", () => {
@@ -44,7 +44,9 @@ describe("lecture des options de la commande de création de ville", () => {
         expect(refused("oslo", "--nom")).toThrow("option « --nom » inconnue ou sans valeur");
         expect(refused("oslo", "--ville", "x")).toThrow("option « --ville » inconnue");
         expect(refused("oslo", ...NEW.slice(2))).toThrow("--nom est demandé");
-        expect(refused("oslo", "--nom", "E", "--depart", "50,10", "--arrivee", "50,10.1")).toThrow("--emprise est demandée");
+        // sans emprise : celle du tracé, élargie de MARGIN_M (250 m : 0,0022° de latitude, 0,0035° de longitude à 50° nord)
+        expect(parseCityArgs(["oslo", "--nom", "E", "--depart", "50,10", "--arrivee", "50.01,10.1"], CITIES).city.bbox).toEqual({ south: 49.9978, west: 9.9965, north: 50.0122, east: 10.1035 });
+        expect(boxAround([[0, 0]], MARGIN_M)).toEqual([-0.0022, -0.0022, 0.0022, 0.0022]);
         expect(refused("oslo", "--nom", "E", "--emprise", "50,10,49,11", "--depart", "50,10", "--arrivee", "50,10.1")).toThrow("du sud vers le nord");
         expect(refused("oslo", "--nom", "E", "--emprise", "49,11,50,10", "--depart", "50,10", "--arrivee", "50,10.1")).toThrow("de l'ouest vers l'est");
         expect(refused("oslo", "--nom", "E", "--emprise", "1,2,3", "--depart", "50,10", "--arrivee", "50,10.1")).toThrow("l'emprise attendu en 4 nombres");

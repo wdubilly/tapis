@@ -1,6 +1,6 @@
 // La ligne de commande de la création d'une ville : lecture des options et écriture de l'entrée dans `data/villes.json`.
 //   npm run city -- <identifiant>                  rejoue une ville déjà décrite (les quatre itinéraires existants)
-//   npm run city -- <identifiant> --nom "<nom>" --emprise <sud,ouest,nord,est> --depart <lat,lon> --arrivee <lat,lon>
+//   npm run city -- <identifiant> --nom "<nom>" [--emprise <sud,ouest,nord,est>] --depart <lat,lon> --arrivee <lat,lon>
 //                   [--via <lat,lon>]... [--retour aller-retour|boucle] [--libelle "<titre de carte>"] [--libelle-en "<titre anglais>"] [--lieu "<ligne de carte>"]
 //                   [--photos <dossier>]
 import type { CityDescription, Retour } from "./cities.ts";
@@ -38,6 +38,17 @@ function flagsOf(args: readonly string[]): Map<string, string[]> {
   return flags;
 }
 
+/** Marge autour du tracé quand l'emprise n'est pas donnée : les façades et les rues voisines restent dans la ville. */
+export const MARGIN_M = 250;
+const METRES_PER_DEGREE = 111_320;
+const round4 = (n: number): number => Math.round(n * 1e4) / 1e4;
+/** La zone (sud, ouest, nord, est) qui couvre les points (latitude, longitude), élargie de `marginM` mètres. */
+export function boxAround(points: readonly number[][], marginM: number): number[] {
+  const lats = points.map((p) => p[0] as number), lons = points.map((p) => p[1] as number);
+  const dLat = marginM / METRES_PER_DEGREE, dLon = marginM / (METRES_PER_DEGREE * Math.cos((Math.max(...lats) * Math.PI) / 180));
+  return [round4(Math.min(...lats) - dLat), round4(Math.min(...lons) - dLon), round4(Math.max(...lats) + dLat), round4(Math.max(...lons) + dLon)];
+}
+
 /** La demande : l'identifiant, la ville (décrite par les options, sinon lue dans le catalogue) et le dossier de photos fournies. */
 export function parseCityArgs(argv: readonly string[], catalog: Readonly<Record<string, CityDescription>>): CityRequest {
   const [key, ...rest] = argv;
@@ -51,13 +62,13 @@ export function parseCityArgs(argv: readonly string[], catalog: Readonly<Record<
   if (!described) return { key, city: known ?? fail(`« ${key} » n'est pas décrite dans data/villes.json : donner --nom, --emprise, --depart et --arrivee`), photosDir, described };
   const name = one("--nom") ?? known?.name ?? fail("--nom est demandé");
   const box = flags.has("--emprise") ? numbers(one("--emprise") as string, 4, "l'emprise") : undefined;
-  const [south, west, north, east] = box ?? [known?.bbox.south, known?.bbox.west, known?.bbox.north, known?.bbox.east];
-  if (south === undefined || west === undefined || north === undefined || east === undefined) fail("--emprise est demandée (sud,ouest,nord,est)");
-  if ((south as number) >= (north as number) || (west as number) >= (east as number)) fail("l'emprise doit aller du sud vers le nord et de l'ouest vers l'est");
   const route = known?.route.points;
   const from = flags.has("--depart") ? point(one("--depart") as string, "le départ") : route?.[0] ?? fail("--depart est demandé");
   const to = flags.has("--arrivee") ? point(one("--arrivee") as string, "l'arrivée") : route?.[route.length - 1] ?? fail("--arrivee est demandée");
   const via = flags.has("--via") ? (flags.get("--via") as string[]).map((v) => point(v, "l'étape")) : (route?.slice(1, -1) ?? []);
+  // sans --emprise : celle de la ville déjà décrite, sinon la zone du tracé et sa marge
+  const [south, west, north, east] = (box ?? (known ? [known.bbox.south, known.bbox.west, known.bbox.north, known.bbox.east] : boxAround([from, ...via, to], MARGIN_M))) as number[] as [number, number, number, number];
+  if (south >= north || west >= east) fail("l'emprise doit aller du sud vers le nord et de l'ouest vers l'est");
   const back = one("--retour") ?? known?.route.return ?? "aller-retour";
   if (back !== "aller-retour" && back !== "boucle") fail("--retour vaut « aller-retour » ou « boucle »");
   const city: CityDescription = {
@@ -67,7 +78,7 @@ export function parseCityArgs(argv: readonly string[], catalog: Readonly<Record<
     labelEn: one("--libelle-en") ?? known?.labelEn ?? one("--libelle") ?? name,
     place: one("--lieu") ?? known?.place ?? `Itinéraire à pied : ${name}`,
     name,
-    bbox: { south: south as number, west: west as number, north: north as number, east: east as number },
+    bbox: { south, west, north, east },
     userAgent: known?.userAgent ?? "city-extract/0.1",
     file: known?.file ?? `data/${key}.json`,
     route: { points: [from, ...via, to], return: back as Retour },

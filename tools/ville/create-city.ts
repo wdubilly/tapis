@@ -58,9 +58,24 @@ async function coloursFor(deps: Deps, city: CityDescription, search: PhotoSearch
   return { source: "provisoire", note: `aucune photo, même à 1 km du tracé : palette de la région « ${region} » (APP-008)`, list };
 }
 
+/** Au-delà, l'extrait pèse trop pour un téléphone (le test des façades le refuse aussi). */
+export const MAX_EXTRACT_BYTES = 3_000_000;
+/** Le contrôle d'une ville : longueur, bâtiments, gradins et poids, avec une alerte pour ce qui semble raté. */
+export function checksOf(lengthKm: number, extract: string): string[] {
+  const features = (JSON.parse(extract) as { features: { properties: { kind: string; minHeightM?: number } }[] }).features;
+  const buildings = features.filter((f) => f.properties.kind === "building");
+  const parts = buildings.filter((f) => (f.properties.minHeightM ?? 0) > 0).length;
+  const bytes = Buffer.byteLength(extract);
+  return [
+    `parcours de ${String(lengthKm)} km${lengthKm < 1 ? " — ALERTE : très court, vérifier le départ, les étapes et l'arrivée" : ""}`,
+    `${String(buildings.length)} bâtiments dont ${String(parts)} parties en hauteur${buildings.length < 50 ? " — ALERTE : peu de bâtiments, emprise trop petite ?" : ""}`,
+    `extrait de ${String(Math.round(bytes / 1024))} Ko${bytes > MAX_EXTRACT_BYTES ? " — ALERTE : trop lourd, réduire l'emprise ou le tracé" : ""}`,
+  ];
+}
+
 /** Le rapport : ce que la commande a écrit, la recherche de photos par rayon, et pour chaque couleur d'où elle vient. */
-export function reportOf(city: CityDescription, search: PhotoSearch, colours: Colours, written: readonly string[], lost: readonly string[] = []): string {
-  const lines = [`# ${city.name} (${city.itinerary})`, "", "Fichiers écrits :", ...written.map((f) => `- ${f}`), "", "Recherche de photos de rue :", ...search.notes.map((n) => `- ${n}`)];
+export function reportOf(city: CityDescription, search: PhotoSearch, colours: Colours, written: readonly string[], lost: readonly string[] = [], checks: readonly string[] = []): string {
+  const lines = [`# ${city.name} (${city.itinerary})`, "", ...(checks.length > 0 ? ["Contrôle :", ...checks.map((c) => `- ${c}`), ""] : []), "Fichiers écrits :", ...written.map((f) => `- ${f}`), "", "Recherche de photos de rue :", ...search.notes.map((n) => `- ${n}`)];
   if (lost.length > 0) lines.push(`- ${String(lost.length)} vignette(s) non lue(s) :`, ...lost.map((l) => `  - ${l}`));
   lines.push(search.radiusM === null ? "- aucune photo retrouvée, même à 1 km du tracé" : `- retenues à moins de ${String(search.radiusM)} m du tracé`, "", `Couleurs (${colours.source} : ${colours.note}) :`);
   for (const c of colours.list) lines.push(`- ${c.hex} (${String(Math.round(c.share * 100))} %) — ${c.from ?? "origine non dite"}`);
@@ -88,7 +103,7 @@ export async function createCity(deps: Deps, city: CityDescription, photosDir?: 
   for (const [path, content] of Object.entries(staged)) if (path !== CATALOG) staged[path] = `${JSON.stringify(JSON.parse(content))}\n`;
   for (const [path, content] of Object.entries(staged)) disk.write(path, content);
   const written = Object.entries(staged).map(([path, content]) => `${path} (${String(Math.round(Buffer.byteLength(content) / 1024))} Ko)`);
-  return reportOf(city, search, colours, written, lost);
+  return reportOf(city, search, colours, written, lost, checksOf(lengthKm, staged[city.file] as string));
 }
 
 /** Les moyens réels de la commande : le réseau, le disque et le jeton Mapillary de l'environnement (facultatif). */
