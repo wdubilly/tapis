@@ -105,4 +105,5 @@ export const EN_CONTENT = {
   'Les nouveautés passent dans Réglages › À propos, avec l\'historique de toutes les versions ; une pastille sur ⚙ les annonce.': 'What\'s new moves to Settings › About, with the history of every version; a dot on ⚙ announces it.',
   'Ville en 3D : elle avance à la vitesse de ton tapis, sans à-coups, même quand le tapis compte sa distance par paliers.': '3D city: it moves at your treadmill\'s speed, smoothly, even when the treadmill counts its distance in steps.',
   'Ville en 3D : les motos roulent enfin dans le bon sens.': '3D city: motorbikes finally ride the right way round.',
+  'Ville en 3D : les voitures gardent leurs distances et ne se cognent plus.': '3D city: cars keep their distance and no longer bump into each other.',
 };
