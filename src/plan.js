@@ -37,7 +37,7 @@ export function renderPlan() {
       '<p class="mute" id="pldesc"></p><button class="pri" data-plgo="1">' + t('Commencer cette semaine') + '</button>';
     const sync = () => { const P = PLANS[$('plsel').value]; $('pldesc').textContent = t(P.d); $('pll0').hidden = !P.lest; };
     $('plsel').onchange = sync; sync(); return; }
-  el.innerHTML = '<h2>Plan : ' + esc(n.P.n) + '</h2>' +
+  el.innerHTML = '<h2>' + esc(t('Plan : {n}', {n: t(n.P.n)})) + '</h2>' +
     (n.end ? '<p><b>' + t('Plan terminé, bravo !') + '</b> ' + t('{n} séances faites.', {n: ctx.plan.done.length}) + '</p>'
       : '<p class="mute" style="margin:0">' + t('Semaine {w} sur {nw}', {w: n.w + 1, nw: n.P.w}) + (n.load != null ? ' · ' + t('lest conseillé {kg} kg', {kg: n0(n.load)}) : '') + '</p><ul class="plweek">' +
         n.ss.map((x, k) => '<li class="' + (ctx.plan.done.includes(n.w + '-' + k) ? 'ok' : k === n.idx ? 'nx' : '') + '">' + esc(sessName(x)) + '</li>').join('') + '</ul>') +
