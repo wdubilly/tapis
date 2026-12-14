@@ -107,4 +107,5 @@ export const EN_CONTENT = {
   'Ville en 3D : les motos roulent enfin dans le bon sens.': '3D city: motorbikes finally ride the right way round.',
   'Ville en 3D : les voitures gardent leurs distances et ne se cognent plus.': '3D city: cars keep their distance and no longer bump into each other.',
   'Pendant une séance, Présentation, Contact et mentions légales s\'ouvrent dans un nouvel onglet : la séance continue. Quitter la page demande confirmation.': 'During a session, Presentation, Contact and legal notice open in a new tab: the session goes on. Leaving the page asks for confirmation.',
+  'La pastille de mise à jour mène jusqu\'à la ligne « À propos » des réglages, marquée elle aussi.': 'The update dot now leads to the “About” line in the settings, marked too.',
 };

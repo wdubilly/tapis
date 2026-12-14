@@ -17,8 +17,8 @@ test('nouveautés : rien à la toute première ouverture, la version est retenue
 test('nouveautés : après une mise à jour, pastille sur ⚙ et « Nouveautés » sur la ligne À propos, jusqu\'à ouvrir la page', async () => {
   const e = await setup(); set.seenV = NEWS[1][0];
   assert.equal(newsBadge(), true); assert.equal(e.el('bset').classList.contains('fresh'), true); assert.equal(set.seenV, NEWS[1][0]);
-  showReg(''); assert.equal(e.el('rs-apropos').textContent, 'Nouveautés de la version ' + APP_V);
-  showReg('apropos'); assert.equal(set.seenV, APP_V); assert.equal(e.el('bset').classList.contains('fresh'), false);
+  showReg(''); assert.equal(e.el('rs-apropos').textContent, 'Nouveautés de la version ' + APP_V); assert.equal(e.el('rowapropos').classList.contains('fresh'), true);
+  showReg('apropos'); assert.equal(set.seenV, APP_V); assert.equal(e.el('rowapropos').classList.contains('fresh'), false); assert.equal(e.el('bset').classList.contains('fresh'), false);
   showReg(''); assert.match(e.el('rs-apropos').textContent, /^Version .* · mentions légales$/); assert.equal(newsBadge(), false); done();
 });
 test('historique des versions : toutes, la dernière dépliée, en anglais aussi', async () => {
