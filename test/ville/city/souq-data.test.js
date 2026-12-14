@@ -66,7 +66,8 @@ describe("données du souk", () => {
                 point("lamp", [51.5, 25.301]),
                 point("bench", [51.501, 25.3]),
             ],
-        }, { geometry: { coordinates: [[51.5, 25.3], [51.5, 25.301]] } }, palette);
+        }, { properties: { profile: { stepM: 10, grades: [1] } }, geometry: { coordinates: [[51.5, 25.3], [51.5, 25.301]] } }, palette);
+        expect(souq.profile).toEqual({ stepM: 10, grades: [1] });   // la pente du parcours, lue du tracé
         expect(souq.buildings.map((b) => [b.wall, b.roof])).toEqual([[0x102030, 0xff8000], [0xa4513b, undefined], [undefined, undefined]]);
         expect(souq.buildings.map((b) => b.baseM)).toEqual([undefined, undefined, 30]);
         expect(souq.props.map((q) => q.kind)).toEqual(["tree", "lamp", "bench"]);

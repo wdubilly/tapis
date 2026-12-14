@@ -13,6 +13,8 @@ import { distanceM, type LonLat } from "../../ville/js/route/geo.js";
 import { searchPhotos, type PhotoSearch } from "./photo-search.ts";
 import { pruneText } from "./prune.ts";
 import { loopOf, loopText } from "./route-loop.ts";
+import { reliefOf } from "./relief.ts";
+import { summaryOf } from "./relief-run.ts";
 
 export interface Disk extends Files {
   readBytes(path: string): Uint8Array;
@@ -90,7 +92,9 @@ export async function createCity(deps: Deps, city: CityDescription, photosDir?: 
   const { points, return: back } = city.route;
   const loop = loopOf(JSON.parse(text) as Parameters<typeof loopOf>[0], points, back);
   staged[city.file] = pruneText(text, loop);
-  staged[loopFileOf(city)] = loopText(city.name, points, back, city.file, loop);
+  // le relief (pente suivie par le tapis) : un service absent n'empêche pas la ville, `npm run relief` le rattrapera
+  const relief = await reliefOf(deps.fetchFn, loop, city.bbox, city.userAgent, deps.pause).then((p) => ({ p, note: `relief : ${summaryOf(city.itinerary, p.grades)}` }), (e: unknown) => ({ p: undefined, note: `relief indisponible (${causeOf(e)}) — ALERTE : relancer npm run relief -- ${city.itinerary}` }));
+  staged[loopFileOf(city)] = loopText(city.name, points, back, city.file, loop, relief.p);
   const lengthKm = Math.round(loop.slice(1).reduce((sum, p, i) => sum + distanceM(loop[i] as LonLat, p), 0) / 10) / 100;
   if (catalogOf) staged[CATALOG] = catalogOf({ ...city, lengthKm });
   const area = areaFor(city);
@@ -103,7 +107,7 @@ export async function createCity(deps: Deps, city: CityDescription, photosDir?: 
   for (const [path, content] of Object.entries(staged)) if (path !== CATALOG) staged[path] = `${JSON.stringify(JSON.parse(content))}\n`;
   for (const [path, content] of Object.entries(staged)) disk.write(path, content);
   const written = Object.entries(staged).map(([path, content]) => `${path} (${String(Math.round(Buffer.byteLength(content) / 1024))} Ko)`);
-  return reportOf(city, search, colours, written, lost, checksOf(lengthKm, staged[city.file] as string));
+  return reportOf(city, search, colours, written, lost, [...checksOf(lengthKm, staged[city.file] as string), relief.note]);
 }
 
 /** Les moyens réels de la commande : le réseau, le disque et le jeton Mapillary de l'environnement (facultatif). */

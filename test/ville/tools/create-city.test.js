@@ -9,6 +9,9 @@ import { PANORAMAX_SEARCH } from "../../../tools/ville/panoramax.ts";
 import { OSM_ATTRIBUTION } from "../../../ville/js/city/licence.js";
 import { parseLibrary } from "../../../ville/js/city/material-library.js";
 import { makeZip } from "../doubles/zip-double.js";
+import { makePng } from "../doubles/glb-double.js";
+/** Une tuile de relief plate (Terrarium, 100 m). */
+const TILE = makePng(256, 256, 6, Array.from({ length: 256 }, () => [0, ...Array(256).fill([128, 100, 0, 255]).flat()]));
 const city = {
     itinerary: "essai",
     label: "Essai",
@@ -35,9 +38,11 @@ const OVERPASS = {
     ],
 };
 /** Le réseau simulé : Overpass, Panoramax, les vignettes des photos et les archives CC0 d'ambientCG. */
-function network(photos = []) {
+function network(photos = [], relief = true) {
     return vi.fn((input) => {
         const url = input;
+        if (String(url).includes("terrarium"))
+            return Promise.resolve(relief ? new Response(TILE) : new Response("", { status: 503 }));
         const asset = /file=(\w+)_1K-JPG\.zip/.exec(url)?.[1];
         if (url === OVERPASS_URL)
             return Promise.resolve(Response.json(OVERPASS));
@@ -71,6 +76,8 @@ describe("commande unique de création d'une ville (hors casque)", () => {
     it("APP-003, APP-012: écrit extrait, boucle, photos et bibliothèque, et dit d'où vient chaque couleur", async () => {
         const disk = memory({}, { "/photos/rue.jpg": jpeg([180, 90, 60], 64), "/photos/notes.txt": new Uint8Array() });
         const report = await createCity(deps(disk, network([{ id: "p1", dLat: 0.0001 }])), city, "/photos");
+        expect(report).toContain("relief : essai");   // le relief est calculé avec la ville
+        expect(JSON.parse(Object.entries(disk.files).find(([p]) => p.endsWith("-boucle.json"))[1]).properties.profile.stepM).toBe(10);
         const extract = JSON.parse(disk.files["data/essai.json"]);
         expect(extract.attribution).toContain(OSM_ATTRIBUTION);
         const vertices = new Set(extract.features.filter((f) => f.properties.kind === "highway").flatMap((f) => f.geometry.coordinates.map((p) => p.join(","))));
@@ -88,8 +95,9 @@ describe("commande unique de création d'une ville (hors casque)", () => {
     });
     it("APP-008, APP-012: sans photo à 1 km, se replie sur la palette de la région et le dit", async () => {
         const disk = memory();
-        const report = await createCity(deps(disk, network()), city);
+        const report = await createCity(deps(disk, network([], false)), city);
         expect(report).toContain("aucune photo retrouvée, même à 1 km du tracé");
+        expect(report).toContain("relief indisponible");   // le service de relief absent n'empêche pas la ville
         expect(report).toContain("Couleurs (provisoire : aucune photo, même à 1 km du tracé : palette de la région « ailleurs » (APP-008))");
         expect(report).toContain("faute de photo à moins de 1 km");
         expect(parseLibrary(JSON.parse(disk.files["assets/materials/essai.json"])).provisional).toBe(true);

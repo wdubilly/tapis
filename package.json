@@ -13,6 +13,7 @@
     "check": "npm run audit && npm run coverage && npm run lines && npm run versioncheck",
     "build": "node tools/build.mjs",
     "city": "cd ville && node -e \"import('../tools/ville/create-city.ts').then(m=>m.main(process.argv.slice(1),m.realDeps(process.env))).then(console.log)\"",
+    "relief": "cd ville && node -e \"Promise.all([import('../tools/ville/relief-run.ts'),import('../tools/ville/cities.ts'),import('../tools/ville/materials-run.ts')]).then(([r,c,m])=>r.addRelief(fetch,m.DISK,c.CITIES,process.argv.slice(1))).then(console.log)\"",
     "materials:inventory": "cd ville && node -e \"import('../tools/ville/materials-run.ts').then(m=>m.runInventory(fetch,process.argv[1],process.env.MAPILLARY_TOKEN,m.DISK)).then(console.log)\"",
     "materials:library": "cd ville && node -e \"import('../tools/ville/materials-run.ts').then(m=>m.runLibrary(fetch,process.argv[1],m.DISK)).then(console.log)\""
   },

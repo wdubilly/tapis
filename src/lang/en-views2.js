@@ -73,4 +73,5 @@ export const EN_VIEWS2 = {
   'Dis-nous ce qui manque : chaque retour aide à améliorer Treadtrek.': 'Tell us what is missing: every bit of feedback helps improve Treadtrek.', 'Écrire un message': 'Write a message',
   'Bravo, {n} km avec Treadtrek !': 'Well done, {n} km with Treadtrek!', 'Bravo, ta plus longue marche avec Treadtrek !': 'Well done, your longest walk with Treadtrek!',
   'Merci pour ton soutien ! Il aide Treadtrek à rester gratuit et sans pub.': 'Thank you for your support! It helps keep Treadtrek free and ad-free.',
+  'Ça monte : {v} % de pente.': 'Uphill: {v}% grade.',
 };

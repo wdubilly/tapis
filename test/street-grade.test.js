@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setup, done } from './helpers/setup.js';
+import { Ct } from '../src/cityview.js';
+import { run } from '../src/runstate.js';
+import { set } from '../src/store.js';
+import { V } from '../src/voice.js';
+import { CLIMB_SAY, TERRAIN_EVERY_MS, terrainCtl } from '../src/street-grade.js';
+
+test('ville en 3D : le tapis suit la pente de la rue, la montée est annoncée, la pente ajoutée à la main est gardée', async () => {
+  await setup(); set.imax = 15; const said = [], say = V.say; V.say = t => said.push(t);
+  Object.assign(run, {dist: .2, tu: 0, tg: 0, tAt: -1e12, i: 0, s: 4});
+  Ct.walk = null; terrainCtl([4, 1]); Ct.walk = {hasRelief: false}; terrainCtl([4, 1]); assert.equal(run.i, 0);   // sans relief : rien
+  let g = CLIMB_SAY + 1, at; Ct.walk = {hasRelief: true, gradeAt: d => { at = d; return g; }};
+  terrainCtl([4, 1]); assert.equal(run.i, 5); assert.equal(at, 200); assert.equal(said.length, 1); assert.match(said[0], /4 %/);
+  g = 0; terrainCtl([4, 1]); assert.equal(run.i, 5);   // moins de 4 s après : on attend le tapis
+  run.tAt -= TERRAIN_EVERY_MS; terrainCtl([4, 1]); assert.equal(run.i, 1);
+  run.tu = 2; run.tAt = -1e12; terrainCtl([4, 1]); assert.equal(run.i, 3);   // la pente ajoutée à la main reste
+  g = 0.2; run.tAt = -1e12; terrainCtl([4, 1]); assert.equal(run.i, 3);   // moins d'un demi-point d'écart : rien
+  g = CLIMB_SAY; run.tAt = -1e12; terrainCtl([4, 1]); assert.equal(said.length, 2);
+  V.say = say; Ct.walk = null; Object.assign(run, {tu: 0, tg: 0, tAt: 0}); done();
+});

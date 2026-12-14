@@ -41,7 +41,7 @@ export async function startRun() {
   V.say(t(off ? 'On reprend là où tu t\'étais arrêté. C\'est parti !' : 'C\'est parti !'));
   const zr = zoneRange(set.zone);
   Object.assign(run, {load:set.load,on:true, paused:false, acc:off, off, t0:Date.now(), idx:-1, prog:JSON.parse(JSON.stringify(p)), dist:0, climb:0, kcal:0, lastT:Date.now(), said:new Set(), samples:[], startAt:Date.now(), nextSample:off, hrSum:0, hrT:0, hrMax:0, nextHrSay:off + 300, steps:0,
-    zr, zone:zr ? set.zone : '', zs:0, zi:0, nextZ:off + (p.steps.length >= 3 && !off ? p.steps[0].d + 60 : 60), nextZSay:0, planKey:p.planKey || null, snapAt:0});
+    zr, zone:zr ? set.zone : '', zs:0, zi:0, tu:0, tg:0, tAt:0, nextZ:off + (p.steps.length >= 3 && !off ? p.steps[0].d + 60 : 60), nextZSay:0, planKey:p.planKey || null, snapAt:0});
   if (zr) V.say(t('Zone cardio : entre {a} et {b} battements. J\'ajuste la pente et la vitesse pour t\'y garder.', {a: zr[0], b: zr[1]}));
   try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
   M.start(); Vd.resume(); Orient.start(); Vd.theater(true); Vd.unmute();

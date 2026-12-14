@@ -116,6 +116,7 @@ const SHELL = [
   './src/update.js',
   './src/video.js',
   './src/flash.js',
+  './src/street-grade.js',
   './src/views.js',
   './src/villes.js',
   './src/voice.js',

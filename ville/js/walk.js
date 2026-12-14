@@ -19,6 +19,7 @@ import { createAdaptive } from "./render/adaptive.js";
 import { aimSun, castShadows } from "./render/shadows.js";
 import { applyRain } from "./render/weather.js";
 import { glowComposer, wantsGlow } from "./render/glow.js";
+import { gradeAt, tiltFor } from "./route/profile.js";
 import { DEFAULT_PREFERENCES } from "./ui/preferences.js";
 import { startAmbience } from "./xr/ambience.js";
 import { preloadTrees } from "./xr/trees-load.js";
@@ -72,6 +73,7 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     cv.onpointerup = cv.onpointercancel = () => { drag = null; };
     cv.ondblclick = () => { look = NO_LOOK; };
     const adaptive = createAdaptive(renderer.getPixelRatio());
+    let tilt = 0;   // le regard suit la pente, sans à-coup (route/profile.js)
     renderer.setAnimationLoop(() => {
         // téléphone à la peine : moins de pixels, pour garder une marche fluide
         const ratio = adaptive.frame(seconds());
@@ -79,9 +81,10 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
             renderer.setPixelRatio(ratio);
             resize();
         }
-        const q = lookOrientation(look);
-        camera.quaternion.set(q.x, q.y, q.z, q.w);
         const { distanceM, angle } = glide.at(seconds());
+        tilt += (tiltFor(gradeAt(souq.profile, souq.route.lengthM, distanceM)) - tilt) * 0.03;
+        const q = lookOrientation({ ...look, pitchRad: look.pitchRad + tilt });
+        camera.quaternion.set(q.x, q.y, q.z, q.w);
         placeOnRoute(city, souq.route, distanceM, angle);
         aimSun(scene, ambience.daylight.sun, angle);
         if (composer)
@@ -92,6 +95,9 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     return {
         lengthM: souq.route.lengthM,
         map: cityMap(souq),
+        // la pente (%) à d mètres du départ, et si la ville a un relief : le tapis la suit (src/terrain.js)
+        gradeAt: (d) => gradeAt(souq.profile, souq.route.lengthM, d),
+        hasRelief: souq.profile !== undefined,
         // d mètres depuis le départ ; kmh : vitesse du tapis (la ville avance à cette allure entre deux paliers de distance)
         walk: (d, kmh) => { glide.target(d, seconds(), kmh === undefined ? undefined : kmh / 3.6); },
         stop: () => {
