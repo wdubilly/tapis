@@ -20,7 +20,8 @@ describe("profils graphiques", () => {
         // APP-009 : le profil le plus léger retire les marquages au sol, les autres les gardent.
         expect(PROFILES.map((p) => p.settings.markings)).toEqual([false, true, true]);
         expect(settingsOf("qualite").outlines).toBe(true);
-        expect(settingsOf("equilibre")).toMatchObject({ outlines: false, richCity: true, maxTrees: MAX_TREES, maxFurniture: MAX_FURNITURE });
+        expect(settingsOf("equilibre")).toMatchObject({ outlines: false, richCity: true, maxTrees: 200, maxFurniture: 250 });   // allégé : fluide sur téléphone
+        expect(settingsOf("qualite")).toMatchObject({ maxTrees: MAX_TREES, maxFurniture: MAX_FURNITURE });
     });
     it("APP-011: le profil règle le brouillard et garde le repli désactivé sur le profil le plus léger", () => {
         expect(PROFILES.map((p) => p.settings.fog)).toEqual([false, true, true]);
@@ -29,11 +30,11 @@ describe("profils graphiques", () => {
         expect(Object.keys(sceneOptionsOf(settingsOf("qualite")))).not.toContain("fog");
     });
     it("APP-006 APP-013: les lampadaires produits ont leur plafond par profil, distinct de celui du mobilier, le plus bas en performance", () => {
-        expect(PROFILES.map((p) => p.settings.maxGeneratedLamps)).toEqual([100, 300, 300]);
+        expect(PROFILES.map((p) => p.settings.maxGeneratedLamps)).toEqual([100, 150, 300]);
         expect(sceneOptionsOf(settingsOf("performance"))).toMatchObject({ maxFurniture: 120, maxGeneratedLamps: 100 });
     });
     it("APP-006 APP-014: les figurants ont leur plafond par profil, véhicules et piétons, le plus bas en performance", () => {
-        expect(PROFILES.map((p) => [p.settings.maxVehicles, p.settings.maxPedestrians])).toEqual([[8, 16], [20, 40], [30, 60]]);
+        expect(PROFILES.map((p) => [p.settings.maxVehicles, p.settings.maxPedestrians])).toEqual([[8, 16], [14, 24], [30, 60]]);
         expect(sceneOptionsOf(settingsOf("performance"))).toMatchObject({ maxVehicles: 8, maxPedestrians: 16 });
     });
     it("APP-006: un identifiant inconnu retombe sur le réglage équilibré", () => {

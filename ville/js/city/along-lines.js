@@ -3,7 +3,7 @@
 import { closest } from "./near-route.js";
 import { skin } from "./skin.js";
 /** Plafond des sections posées pour toute la ville, les lignes les plus proches du parcours d'abord (une section : ~100 triangles). */
-export const MAX_LINE_PIECES = 500;
+export const MAX_LINE_PIECES = 200;   // 500 rendait la marche saccadée sur téléphone (jusqu'à 100 000 triangles)
 /**
  * Les pièces du modèle `kind` le long de `lines` ({ points }), une tous les `step` mètres environ ; `depth` aplatit le modèle
  * en travers de la ligne (une haie moins épaisse que la jardinière dont viennent ses buissons).

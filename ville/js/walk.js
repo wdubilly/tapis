@@ -14,6 +14,7 @@ import { createGlide } from "./pc/glide.js";
 import { EYE_HEIGHT_M, NO_LOOK, lookOrientation, turn } from "./pc/look.js";
 import { clockFor } from "./render/daylight.js";
 import { FALLBACK_PROFILE, appliedPixelRatio, isProfileId, settingsOf } from "./render/profiles.js";
+import { createAdaptive } from "./render/adaptive.js";
 import { aimSun, castShadows } from "./render/shadows.js";
 import { applyRain } from "./render/weather.js";
 import { DEFAULT_PREFERENCES } from "./ui/preferences.js";
@@ -62,7 +63,14 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     cv.onpointermove = (e) => { if (!drag) return; look = turn(look, e.clientX - drag[0], e.clientY - drag[1]); drag = [e.clientX, e.clientY]; };
     cv.onpointerup = cv.onpointercancel = () => { drag = null; };
     cv.ondblclick = () => { look = NO_LOOK; };
+    const adaptive = createAdaptive(renderer.getPixelRatio());
     renderer.setAnimationLoop(() => {
+        // téléphone à la peine : moins de pixels, pour garder une marche fluide
+        const ratio = adaptive.frame(seconds());
+        if (ratio !== null) {
+            renderer.setPixelRatio(ratio);
+            resize();
+        }
         const q = lookOrientation(look);
         camera.quaternion.set(q.x, q.y, q.z, q.w);
         const { distanceM, angle } = glide.at(seconds());

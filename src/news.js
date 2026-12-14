@@ -7,6 +7,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.0.1', ['Ville en 3D plus fluide sur téléphone : moins d\'objets à dessiner, et l\'image s\'adapte d\'elle-même si le téléphone peine.']],
   ['2.0.0', ['Navigation plus simple : l\'onglet « Marcher » remplace Parcours et Séance. Choisis un mode (ou reprends ton dernier parcours), précise-le, puis démarre.',
     'Nouveau : marche dans une vraie ville en 3D (Doha, Pune, Rome, Paris, Erevan). Elle avance au rythme du tapis ; glisse le doigt pour regarder autour, double appui pour revenir droit devant. Tuile « Ville en 3D ».',
     'Temples, minarets, coupoles, fleuves et bord de mer sont à leur vraie place, et les rues sont animées. Pluie, nuit et qualité de l\'image : Réglages, rubrique « Ville en 3D ».',

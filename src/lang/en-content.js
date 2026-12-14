@@ -96,4 +96,5 @@ export const EN_CONTENT = {
   'Pilote pas encore validé sur un vrai tapis : garde le bouton d\'arrêt ou la télécommande du tapis à portée de main.': 'Driver not yet validated on a real treadmill: keep the treadmill\'s stop button or remote within reach.',
   'Pilote non encore validé : {n}': 'Driver not yet validated: {n}',
   'Treadtrek reste gratuit et sans pub. Pour soutenir le projet : Réglages › Soutenir Treadtrek.': 'Treadtrek stays free and ad-free. To support the project: Settings › Support Treadtrek.',
+  'Ville en 3D plus fluide sur téléphone : moins d\'objets à dessiner, et l\'image s\'adapte d\'elle-même si le téléphone peine.': '3D city smoother on phones: fewer objects to draw, and the picture adapts by itself if the phone struggles.',
 };
