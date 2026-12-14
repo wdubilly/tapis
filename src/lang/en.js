@@ -3,5 +3,6 @@ import { EN_APP } from './en-app.js';
 import { EN_CONTENT } from './en-content.js';
 import { EN_VIEWS } from './en-views.js';
 import { EN_VIEWS2 } from './en-views2.js';
+import { EN_PLANS } from './en-plans.js';
 
-export const EN = {...EN_VIEWS, ...EN_VIEWS2, ...EN_APP, ...EN_CONTENT};
+export const EN = {...EN_VIEWS, ...EN_VIEWS2, ...EN_APP, ...EN_CONTENT, ...EN_PLANS};

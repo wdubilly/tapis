@@ -12,7 +12,7 @@ import { t } from './i18n.js';
 import { Pv } from './mapview.js';
 import { weekStart } from './history.js';
 import { showView } from './nav.js';
-import { planNext, preparePlan, renderPlan, renderToday } from './plan.js';
+import { planNext, preparePlan, renderPlan, renderToday, shiftPlan } from './plan.js';
 import { PLANS } from './plans.js';
 import { forgetPlace } from './resume.js';
 import { clampI, clampS } from './program.js';
@@ -75,6 +75,7 @@ export function bindEditor() {
   $('plan').onclick = async e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.plgo) { const id = $('plsel').value; ctx.plan = {id, start:weekStart(Date.now()), load0:PLANS[id].lest ? Math.max(1, +$('plload').value || 5) : 0, done:[]}; savePlan(); renderPlan(); renderToday(); }
     if (b.dataset.prep) preparePlan();
+    if (b.dataset.plshift) shiftPlan();
     if (b.dataset.plstop && (planNext()?.end || await ask(t('Arrêter le plan en cours ? Les séances déjà faites restent dans l\'historique.'), t('Arrêter')))) { ctx.plan = null; savePlan(); renderPlan(); renderToday(); } };
   $('today').onclick = e => { if (e.target.closest('button[data-prep]')) preparePlan(); };
 }

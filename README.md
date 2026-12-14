@@ -104,9 +104,9 @@ L'appli s'ouvre sur l'onglet **Parcours**, avec un accueil et des tuiles de choi
 
 ### Plans d'entraînement
 
-En haut de l'onglet Parcours : *Randonnée en montagne* (6 sem.), *Reprise en douceur* (4 sem.), *Marche lestée progressive* (6 sem., +1 kg par semaine).
+En haut de l'onglet Parcours : *Randonnée en montagne* (6 sem.), *Reprise en douceur* (4 sem.), *Marche lestée progressive* (6 sem., +1 kg par semaine), *Perte de poids* (8 sem., 4 séances), *Objectif 10 000 pas par jour* (4 sem., 5 courtes séances), *Marche rapide : 10 km* (6 sem.), *Côtes et cardio* (6 sem.), *Entretien* (sans fin).
 
-La prochaine séance s'affiche dans l'onglet Séance → **Préparer** (règle aussi le lest). Elle est cochée quand tu en fais au moins 80 %.
+La prochaine séance s'affiche dans l'onglet Séance → **Préparer** (règle aussi le lest). Elle est cochée quand tu en fais au moins 80 %. Le ressenti de fin de séance ajuste le niveau (deux « trop dur » ou deux « facile » de suite) ; des séances manquées → **Décaler le plan d'une semaine** ; en fin de plan, un bilan.
 
 ### Fréquence cardiaque et zone cardio
 

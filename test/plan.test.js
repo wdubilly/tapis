@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
-import { planNext, sessName, planDone, preparePlan, renderToday, renderPlan } from '../src/plan.js';
+import { planNext, sessName, planDone, preparePlan, renderToday, renderPlan, missed, shiftPlan, planReport } from '../src/plan.js';
 import { ctx, set } from '../src/store.js';
 import { weekStart } from '../src/history.js';
 import { PLANS } from '../src/plans.js';
@@ -36,7 +36,8 @@ test('renderPlan : plan en cours, séances faites, prochaine séance, bouton sel
   assert.match(h, /Plan : Marche lestée/); assert.match(h, /lest conseillé 6 kg/); assert.match(h, /<li class="ok">/); assert.match(h, /<li class="nx">/); assert.match(h, /Arrêter le plan/); assert.match(h, /Préparer la prochaine/);
   plan('reprise', 0, ['0-0', '0-1', '0-2']); renderPlan(); assert.doesNotMatch(e.el('plan').innerHTML, /Préparer la prochaine/);
   plan('reprise', 0); renderPlan(); assert.doesNotMatch(e.el('plan').innerHTML, /lest conseillé/);
-  plan('reprise', 9, ['0-0']); renderPlan(); assert.match(e.el('plan').innerHTML, /Plan terminé, bravo !<\/b> 1 séances faites/); assert.match(e.el('plan').innerHTML, /Choisir un autre plan/); done();
+  plan('reprise', 9, ['0-0']); ctx.hist = [{at: ctx.plan.start + 1, plan: '0-0', km: 3.25, climb: 40.4, kcal: 150.6, feel: 2}, {at: ctx.plan.start + 2, plan: '0-1', feel: 2}, {at: ctx.plan.start + 3, km: 9}, {at: ctx.plan.start - 1, plan: '0-0', km: 9}];
+  renderPlan(); assert.match(e.el('plan').innerHTML, /Plan terminé, bravo !<\/b> 2 séances, 3,3 km, 40 m de dénivelé, 151 kcal\. 🙂 2/); ctx.hist = []; assert.match(e.el('plan').innerHTML, /Choisir un autre plan/); done();
 });
 test('preparePlan : sans plan, plan terminé ou semaine bouclée : rien', async () => {
   await setup(); const n = ctx.progs.length; preparePlan(); plan('reprise', 9); preparePlan(); plan('reprise', 0, ['0-0', '0-1', '0-2']); preparePlan(); assert.equal(ctx.progs.length, n); done();
@@ -47,6 +48,19 @@ test('preparePlan : crée le parcours « plan », puis le remplace ; lest appliq
   assert.equal(e.el('psel').value, 'plan'); assert.ok(e.called); const n = ctx.progs.length; plan('reprise', 0, ['0-0']); preparePlan(); assert.equal(ctx.progs.length, n); assert.equal(ctx.progs[0].planKey, '0-1'); done();
 });
 test('séances de chaque plan : durées croissantes, difficulté progressive, types valides', async () => {
-  await setup(); for (const P of Object.values(PLANS)) for (let w = 0; w < P.w; w++) { const ss = P.s(w); assert.equal(ss.length, 3); for (const [m, l, t] of ss) { assert.ok(m >= 20 && l >= 0 && l <= 2); assert.ok(['plat', 'prog', 'cotes'].includes(t)); } }
+  await setup(); for (const P of Object.values(PLANS)) for (let w = 0; w < Math.min(P.w, 12); w++) { const ss = P.s(w); assert.ok(ss.length >= 3 && ss.length <= 5); for (const [m, l, t] of ss) { assert.ok(m >= 20 && l >= 0 && l <= 2); assert.ok(['plat', 'prog', 'cotes', 'inter'].includes(t)); } }
   assert.equal(PLANS.reprise.s(3)[2][1], 1); assert.equal(PLANS.lest.s(4)[1][1], 1); assert.equal(PLANS.rando.s(5)[2][1], 2); done();
+});
+test('nouveaux plans : 10 km atteints la dernière semaine, entretien sans fin et qui varie', async () => {
+  const e = await setup(); assert.equal(PLANS.dixkm.s(5)[2][0], 100); assert.equal(PLANS.perte.s(0).length, 4); assert.equal(PLANS.pas.s(0).length, 5);
+  assert.notEqual(PLANS.entretien.s(0)[1][2], PLANS.entretien.s(1)[1][2]); plan('entretien', 30); assert.equal(planNext().end, undefined);
+  renderToday(); assert.match(e.el('today').innerHTML, /semaine 31\/∞/); renderPlan(); assert.match(e.el('plan').innerHTML, /Semaine 31 sur ∞/);
+  ctx.plan = null; e.el('plsel').value = 'entretien'; renderPlan(); assert.match(e.el('plan').innerHTML, /Entretien \(sans fin\)/); assert.match(e.el('plan').innerHTML, /Perte de poids \(8 sem\.\)/); done();
+});
+test('séances manquées la semaine d\'avant : le plan propose de se décaler d\'une semaine', async () => {
+  const e = await setup(); plan('reprise', 0); assert.equal(missed(planNext()), 0);
+  plan('reprise', 1, ['0-0']); assert.equal(missed(planNext()), 2); renderPlan(); assert.match(e.el('plan').innerHTML, /2 séance\(s\) manquée\(s\).*data-plshift/);
+  const start = ctx.plan.start; shiftPlan(); assert.equal(ctx.plan.start, start + WK); assert.equal(planNext().w, 0); assert.equal(planNext().idx, 1);
+  plan('reprise', 1, ['0-0', '0-1', '0-2']); renderPlan(); assert.doesNotMatch(e.el('plan').innerHTML, /data-plshift/);
+  ctx.hist = []; assert.equal(planReport(), '0 séances, 0,0 km, 0 m de dénivelé, 0 kcal.'); done();
 });
