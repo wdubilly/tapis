@@ -11,7 +11,7 @@ export async function shareApp() {
   let msg = '';
   try {
     if (!navigator.share) throw new Error('partage non géré');
-    await navigator.share({title: 'Treadtrek', text: t('De vraies randonnées sur ton tapis de marche, piloté en Bluetooth : Treadtrek.'), url});
+    await navigator.share({title: 'Treadtrek', text: t('Ton tapis de marche devient une balade : ville en 3D, randonnée sur carte, séances guidées. Treadtrek, gratuit.'), url});
   } catch (e) { if (e.name !== 'AbortError') msg = await copy(url); }
   if (msg) await ask(msg, 'OK', '');   // lien copié (ou à copier) : dit dans une fenêtre ; partagé ou annulé : rien
 }

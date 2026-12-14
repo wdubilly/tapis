@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Treadtrek: real hikes on your walking treadmill</title>
-<meta name="description" content="Your walking treadmill becomes a hike: 3D cities, real trails on a terrain map, incline that follows the ground. Domyos, WalkingPad, FTMS… Free.">
+<title>Treadtrek: your walking treadmill becomes a walk</title>
+<meta name="description" content="3D city, real hikes whose incline follows the terrain, guided sessions: your walking treadmill becomes a walk. Domyos, WalkingPad, FTMS… Free.">
 <link rel="canonical" href="https://treadtrek.netlify.app/en/">
 <link rel="alternate" hreflang="fr" href="https://treadtrek.netlify.app/">
 <link rel="alternate" hreflang="en" href="https://treadtrek.netlify.app/en/">
@@ -15,8 +15,8 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:site_name" content="Treadtrek">
-<meta property="og:title" content="Treadtrek: real hikes on your walking treadmill">
-<meta property="og:description" content="3D cities, real trails on a terrain map: the treadmill incline follows the ground. Domyos, WalkingPad, FTMS… Free, no account.">
+<meta property="og:title" content="Treadtrek: your walking treadmill becomes a walk">
+<meta property="og:description" content="3D city, hikes on a map, guided routes and training plans: your walking treadmill becomes a walk. Free, no account.">
 <meta property="og:url" content="https://treadtrek.netlify.app/en/">
 <meta property="og:image" content="https://treadtrek.netlify.app/og-en.png">
 <meta property="og:image:width" content="1200">
@@ -46,48 +46,69 @@
 
 <main id="contenu" tabindex="-1">
 <section class="hero">
-  <h1>Real hikes on your walking treadmill</h1>
-  <p class="lead">Import a GPX route and walk it on a 3D terrain map: your treadmill incline follows the ground, metre after metre. Treadtrek controls your treadmill over Bluetooth, straight from the browser.</p>
+  <h1>Your walking treadmill becomes a walk</h1>
+  <p class="lead">Stroll through a 3D city, follow a real hike whose incline matches the terrain, let a voice coach guide you or follow a plan over several weeks. Treadtrek drives your treadmill over Bluetooth, straight from the browser.</p>
   <p class="cta"><a class="btn" href="../app">Open Treadtrek</a> <span>Free · no account · nothing to install · ultra-light</span></p>
-  <figure class="shot wide">
-    <img src="../img/ecran-carte.webp" width="1388" height="408" alt="Preview of an imported hike: the yellow track on a 3D satellite view of the hills around Vidauban, in the south of France">
-    <figcaption>The Châteauneuf hill in Vidauban, France: 4.8 miles and 509 ft of climbing, walked from your living room. Imagery © Esri, Maxar, Earthstar Geographics · Terrain © Mapzen</figcaption>
-  </figure>
+  <nav class="jump" aria-label="Ways to walk"><a href="#ville">3D city</a><a href="#rando">Hike on a map</a><a href="#parcours">Illustrated routes</a><a href="#plan">Training plan</a></nav>
 </section>
 
-<section>
-  <h2>Five ways to walk</h2>
-  <div class="cards modes">
-    <article><img src="../img/mode-carte.webp" width="824" height="430" alt="An imported hike: the yellow track on the 3D map, with time left, speed and incline on top" loading="lazy"><h3>Hike on a map</h3><p>Import a real hike (GPX) or one of the seven samples: you move along a 3D map and the treadmill incline follows the terrain.</p></article>
-    <article><img src="../img/mode-ville.webp" width="760" height="430" alt="A 3D walk in Rome: a tree-lined street seen from the pavement, with the small loop map and the street name" loading="lazy"><h3>3D city</h3><p>Walk through real cities in 3D: Rome, Paris, Yerevan, Doha, Pune. Streets, landmarks and squares are where they really are, from OpenStreetMap, and the city moves at your pace, by day or by night.</p></article>
-    <article><img src="../img/mode-genere.webp" width="760" height="400" alt="Generated session “Hills, 40 minutes, medium”: the climbs drawn over a mountain backdrop" loading="lazy"><h3>Generated session</h3><p>Pick the duration, difficulty and type (varied flat, hills, intervals, progressive climb): your session is ready in one click.</p></article>
-    <article><img src="../img/mode-parcours.webp" width="760" height="400" alt="Illustrated route “Forest trail”: the terrain and the incline of each step in a forest setting" loading="lazy"><h3>My route</h3><p>Build your own steps: speed, incline and comments read by the coach. Illustrated routes are included to get started.</p></article>
-    <article><img src="../img/mode-plan.webp" width="760" height="550" alt="Training plan “Get ready for a mountain hike”: three sessions a week, longer and longer" loading="lazy"><h3>Training plan</h3><p>Several guided weeks, session after session, to progress without overthinking it.</p></article>
-  </div>
-</section>
+<section class="split mode" id="ville"><figure class="shot"><img src="../img/mode-ville.webp" width="760" height="430" alt="A walk through Rome in 3D: a tree-lined street seen from the sidewalk, with the small loop map and the street name" loading="lazy"></figure>
+  <div><h2>3D city <span class="flag">Experimental</span></h2>
+    <p class="lead">Walk through real cities at eye level: the street moves at the pace of your treadmill.</p>
+    <ul class="checks">
+      <li>Seven loop walks, 1.5 to 4 km: Rome, Paris, Yerevan, Doha and Pune.</li>
+      <li>On the sidewalk, on the right side of the street: crossings, traffic lights, cars and passers-by.</li>
+      <li>A small loop map, with the name of the street and of the nearby landmark.</li>
+      <li>The light of the moment (or always daylight), and rain if you like.</li>
+    </ul></div></section>
+
+<section class="split rev mode" id="rando"><figure class="shot"><img src="../img/mode-carte.webp" width="824" height="430" alt="An imported hike: the yellow track on the 3D map, with time left, speed and incline on top" loading="lazy"></figure>
+  <div><h2>Hike on a map</h2>
+    <p class="lead">Walk a real hike on a 3D terrain map: your treadmill incline follows the ground, metre by metre.</p>
+    <ul class="checks">
+      <li>Import any GPX hike, or one of the three samples.</li>
+      <li>3D map: satellite view, terrain, sky, and a dot moving with you.</li>
+      <li>Climbs become incline; descents become flat.</li>
+      <li>Too long? Shorten it while keeping its profile, or resume where you stopped.</li>
+    </ul>
+    <p class="small">Thousands of hikes as GPX on <a href="https://www.alltrails.com/" rel="noopener">AllTrails</a>, <a href="https://www.komoot.com/" rel="noopener">Komoot</a> or <a href="https://www.wikiloc.com/" rel="noopener">Wikiloc</a>; to draw your own, <a href="https://gpx.studio/" rel="noopener">gpx.studio</a> (free, no account). Elevation is filled in automatically if the file has none.</p></div></section>
+
+<section class="split mode" id="parcours"><figure class="shot"><img src="../img/mode-parcours.webp" width="760" height="400" alt="Illustrated route “Forest trail”: the terrain and inclines of each step in a forest setting" loading="lazy"></figure>
+  <div><h2>Illustrated routes and sessions</h2>
+    <p class="lead">No map needed: a setting, steps, and a voice coach announcing every change of speed and incline.</p>
+    <ul class="checks">
+      <li>Built-in routes: forest, mountain pass, seaside, city stairs.</li>
+      <li>One-tap generated session: varied flat, hills, intervals or steady climb.</li>
+      <li>Create your own: duration, speed, incline and a comment for each step.</li>
+      <li>Heart-rate zone: incline then speed adjust to keep you in it.</li>
+    </ul></div></section>
+
+<section class="split rev mode" id="plan"><figure class="shot"><img src="../img/mode-plan.webp" width="760" height="550" alt="Training plan “Get ready for a mountain hike”: three sessions a week, longer and longer" loading="lazy"></figure>
+  <div><h2>Training plan</h2>
+    <p class="lead">Several guided weeks towards a goal, session after session.</p>
+    <ul class="checks">
+      <li>Get ready for a mountain hike, ease back in, walk with a weighted vest.</li>
+      <li>Three sessions a week, longer or steeper as you go.</li>
+      <li>Today's session one tap away, your progress tracked.</li>
+      <li>Weekly goal, streaks of successful weeks and records.</li>
+    </ul></div></section>
 
 <section>
   <h2>How it works</h2>
   <ol class="steps">
-    <li><b>Connect your treadmill</b> over Bluetooth from the Treadmill tab. No treadmill to hand? Simulator mode lets you try everything.</li>
-    <li><b>Pick your session</b>: a hike on a map, a walk through a 3D city, a generated session, your own route or a training plan.</li>
+    <li><b>Connect your treadmill</b> over Bluetooth with “Connect the treadmill”: the app checks its compatibility without starting it. No treadmill at hand? Simulator mode lets you try everything.</li>
+    <li><b>Choose how to walk</b>: a 3D city, a hike on a map, an illustrated route or a training plan.</li>
     <li><b>Walk</b>: the voice coach announces each step, and the treadmill speed and incline adjust by themselves.</li>
   </ol>
 </section>
 
 <section>
-  <h2>Everything Treadtrek does</h2>
+  <h2>And also</h2>
   <div class="cards">
-    <article><h3>Hikes on a map</h3><ul>
-      <li>Import any GPX hike, or one of the three samples.</li>
-      <li>3D map: satellite view, terrain, sky, and a dot that moves with you.</li>
-      <li>The treadmill incline follows the real elevation; descents become flat.</li>
-      <li>Too long? Shorten it while keeping its profile, or resume where you left off.</li></ul></article>
-    <article><h3>Coach and sessions</h3><ul>
-      <li>Voice coach: every step announced, countdown, summary at the finish.</li>
-      <li>Illustrated routes included: forest, mountain pass, seaside, city stairs.</li>
-      <li>One-click generated session: varied flat, hills, intervals or progressive climb.</li>
-      <li>Your own routes, and training plans over several weeks.</li></ul></article>
+    <article><h3>Voice coach</h3><ul>
+      <li>Every step announced, countdown, summary at the finish.</li>
+      <li>Records and weekly goal celebrated at the end of a session.</li>
+      <li>A voice of your choice, faster or slower.</li></ul></article>
     <article><h3>Heart rate zone</h3><ul>
       <li>Connect a Bluetooth heart rate strap or watch.</li>
       <li>Pick a zone: Treadtrek adjusts the incline, then the speed, to keep you in it.</li>
@@ -131,8 +152,7 @@
 
 <section class="split rev">
   <figure class="shot"><img src="../img/ecran-seance.webp" width="824" height="890" alt="Treadtrek Session screen: choosing a forest trail route, with its elevation profile" loading="lazy"></figure>
-  <div>
-    <h2>Compatibility</h2>
+  <div><h2>Compatibility</h2>
     <h3>Treadmills</h3>
     <p>Treadmills that broadcast the standard Bluetooth <b>FTMS</b> service (Fitness Machine Service), which covers most recent connected treadmills, and also, through their own protocols (being validated): <b>Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan and Pafers</b>. On first connection, Treadtrek tests your treadmill without starting it and tells you what it can do.</p>
     <h3>Heart rate</h3>
@@ -144,15 +164,6 @@
       <li><b>iPhone, iPad</b>: the free Bluefy app (Safari does not support Web Bluetooth).</li>
     </ul>
     <p>Installed on your home screen, the app opens like a real app and works offline (except the map and online videos).</p>
-  </div>
-</section>
-
-<section class="split">
-  <figure class="shot"><img src="../img/ecran-randonnee.webp" width="824" height="540" alt="Treadtrek Routes screen: the Hike on a map tile with its Import a GPX button" loading="lazy"></figure>
-  <div>
-    <h2>Where to find hikes?</h2>
-    <p>Thousands of real hikes can be downloaded as GPX from <a href="https://www.alltrails.com/" rel="noopener">AllTrails</a>, <a href="https://www.komoot.com/" rel="noopener">Komoot</a> or <a href="https://www.wikiloc.com/" rel="noopener">Wikiloc</a>.</p>
-    <p>To draw your own track: <a href="https://gpx.studio/" rel="noopener">gpx.studio</a> (free, no account) or <a href="https://www.openrunner.com/" rel="noopener">OpenRunner</a>. Elevation is filled in automatically if the file has none.</p>
   </div>
 </section>
 

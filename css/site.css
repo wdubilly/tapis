@@ -66,3 +66,5 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
 #sobre{scroll-margin-top:72px}
 .wm{letter-spacing:-.02em}.wm b{color:#F28A2E;font-weight:inherit}
 .skip{position:absolute;left:-9999px;top:8px;z-index:100;padding:10px 14px;border-radius:10px;background:var(--acc);color:var(--on);font-weight:700;text-decoration:none;min-height:0;border:0}.skip:focus{left:8px}main:focus{outline:0}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.jump a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--card)}.jump a:hover{border-color:var(--acc)}
+.mode{scroll-margin-top:72px}.mode .lead{margin-top:0}.flag{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 9px;border-radius:99px;background:var(--acc);color:var(--on);font-size:12px;font-weight:700;letter-spacing:.02em}

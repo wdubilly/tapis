@@ -55,7 +55,7 @@ export const EN_APP = {
   'Chargement impossible :': 'Could not load:',
   // partage, sauvegarde
   'Lien copié :': 'Link copied:', 'Copie impossible. Le lien :': 'Could not copy. The link:',
-  'De vraies randonnées sur ton tapis de marche, piloté en Bluetooth : Treadtrek.': 'Real hikes on your treadmill, controlled over Bluetooth: Treadtrek.',
+  'Ton tapis de marche devient une balade : ville en 3D, randonnée sur carte, séances guidées. Treadtrek, gratuit.': 'Your walking treadmill becomes a walk: 3D city, hikes on a map, guided sessions. Treadtrek, free.',
   'Dernier export :': 'Last export:', 'Jamais exporté': 'Never exported', 'Ce fichier n\'est pas une sauvegarde de l\'appli.': 'This file is not an app backup.',
   'Restaurer cette sauvegarde ? {s} séance(s) et {p} parcours. Rien n\'est effacé : les séances et parcours du fichier s\'ajoutent aux tiens, et ses réglages remplacent les actuels.':
     'Restore this backup? {s} session(s) and {p} route(s). Nothing is erased: the sessions and routes in the file are added to yours, and its settings replace the current ones.',

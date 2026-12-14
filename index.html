@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="BayZa3IKtNMn7kZ1hMplbmyJVm5vnTL8M-yPUsfQ9H4">
-<title>Treadtrek : de vraies randonnées sur ton tapis de marche</title>
-<meta name="description" content="Ton tapis de marche devient randonnée : villes en 3D, vrais sentiers sur carte en relief, pente qui suit le terrain. Domyos, WalkingPad, FTMS… Gratuit.">
+<title>Treadtrek : ton tapis de marche devient une balade</title>
+<meta name="description" content="Ville en 3D, vraie randonnée dont la pente suit le terrain, séances guidées : ton tapis de marche devient une balade. Domyos, WalkingPad, FTMS… Gratuit.">
 <link rel="canonical" href="https://treadtrek.netlify.app/">
 <link rel="alternate" hreflang="fr" href="https://treadtrek.netlify.app/">
 <link rel="alternate" hreflang="en" href="https://treadtrek.netlify.app/en/">
@@ -16,8 +16,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Treadtrek">
-<meta property="og:title" content="Treadtrek : de vraies randonnées sur ton tapis de marche">
-<meta property="og:description" content="Villes en 3D, vrais sentiers sur carte en relief : la pente du tapis suit le terrain. Domyos, WalkingPad, FTMS… Gratuit, sans compte.">
+<meta property="og:title" content="Treadtrek : ton tapis de marche devient une balade">
+<meta property="og:description" content="Ville en 3D, randonnée sur carte, parcours guidés et plans d'entraînement : ton tapis de marche devient une balade. Gratuit, sans compte.">
 <meta property="og:url" content="https://treadtrek.netlify.app/">
 <meta property="og:image" content="https://treadtrek.netlify.app/og.png">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,8 @@
 <script>
 // appli installée (écran d'accueil) ou ancien lien vers un onglet (…/#historique) : directement dans l'appli
 // …sauf si on vient de l'appli exprès (Réglages → Présentation, L'auteur → « Léger et sobre » : ?site, même avec un #)
-if (!location.search.includes('site') && ((location.hash && location.hash !== '#contenu') || matchMedia('(display-mode: standalone)').matches)) location.replace('app' + location.hash);
+const ici = ['', '#contenu', '#sobre', '#ville', '#rando', '#parcours', '#plan'].includes(location.hash);   // les sections de cette page restent ici
+if (!location.search.includes('site') && (!ici || matchMedia('(display-mode: standalone)').matches)) location.replace('app' + location.hash);
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[
@@ -52,48 +53,69 @@ if (!location.search.includes('site') && ((location.hash && location.hash !== '#
 
 <main id="contenu" tabindex="-1">
 <section class="hero">
-  <h1>De vraies randonnées sur ton tapis de marche</h1>
-  <p class="lead">Importe un parcours GPX, marche sur une carte en relief : la pente de ton tapis suit le terrain, mètre après mètre. Treadtrek pilote ton tapis en Bluetooth, directement depuis le navigateur.</p>
+  <h1>Ton tapis de marche devient une balade</h1>
+  <p class="lead">Promène-toi dans une ville en 3D, suis une vraie randonnée dont la pente épouse le terrain, laisse un coach vocal te guider ou suis un plan sur plusieurs semaines. Treadtrek pilote ton tapis en Bluetooth, directement depuis le navigateur.</p>
   <p class="cta"><a class="btn" href="app">Ouvrir Treadtrek</a> <span>Gratuit · sans compte · sans installation · ultra-léger</span></p>
-  <figure class="shot wide">
-    <img src="img/ecran-carte.webp" width="1388" height="408" alt="Aperçu d'une randonnée importée : le tracé jaune sur une vue satellite en relief des collines de Vidauban, dans le Var">
-    <figcaption>La colline de Châteauneuf, à Vidauban : 7,7 km et 155 m de dénivelé, à marcher depuis son salon. Imagerie © Esri, Maxar, Earthstar Geographics · Relief © Mapzen</figcaption>
-  </figure>
+  <nav class="jump" aria-label="Les façons de marcher"><a href="#ville">Ville en 3D</a><a href="#rando">Randonnée sur carte</a><a href="#parcours">Parcours illustrés</a><a href="#plan">Plan d'entraînement</a></nav>
 </section>
 
-<section>
-  <h2>Cinq façons de marcher</h2>
-  <div class="cards modes">
-    <article><img src="img/mode-carte.webp" width="824" height="430" alt="Une randonnée importée : le tracé jaune sur la carte en relief, le temps restant, la vitesse et la pente par-dessus" loading="lazy"><h3>Randonnée sur carte</h3><p>Importe une vraie randonnée (GPX) ou l'un des sept exemples : tu avances sur une carte en relief et la pente du tapis suit le terrain.</p></article>
-    <article><img src="img/mode-ville.webp" width="760" height="430" alt="Promenade dans Rome en 3D : une rue bordée d'arbres vue du trottoir, avec la petite carte de la boucle et le nom de la rue" loading="lazy"><h3>Ville en 3D</h3><p>Marche dans de vraies villes en 3D : Rome, Paris, Erevan, Doha, Pune. Rues, monuments et places sont à leur vraie place, d'après OpenStreetMap, et la ville avance à ton pas, de jour comme de nuit.</p></article>
-    <article><img src="img/mode-genere.webp" width="760" height="400" alt="Séance générée « Côtes, 40 minutes, moyenne » : le profil des montées sur un décor de montagne" loading="lazy"><h3>Séance générée</h3><p>Choisis la durée, la difficulté et le type (plat varié, côtes, intervalles, montée progressive) : la séance est prête en un clic.</p></article>
-    <article><img src="img/mode-parcours.webp" width="760" height="400" alt="Parcours illustré « Sentier forestier » : le relief et les pentes de chaque étape dans un décor de forêt" loading="lazy"><h3>Mon parcours</h3><p>Compose tes étapes : vitesse, pente et commentaires lus par le coach. Des parcours illustrés sont fournis pour démarrer.</p></article>
-    <article><img src="img/mode-plan.webp" width="760" height="550" alt="Plan d'entraînement « Préparer une randonnée en montagne » : trois séances par semaine, de plus en plus longues" loading="lazy"><h3>Plan d'entraînement</h3><p>Plusieurs semaines guidées, séance après séance, pour progresser sans te poser de questions.</p></article>
-  </div>
-</section>
+<section class="split mode" id="ville"><figure class="shot"><img src="img/mode-ville.webp" width="760" height="430" alt="Promenade dans Rome en 3D : une rue bordée d'arbres vue du trottoir, avec la petite carte de la boucle et le nom de la rue" loading="lazy"></figure>
+  <div><h2>Ville en 3D <span class="flag">Expérimental</span></h2>
+    <p class="lead">Marche dans de vraies villes, à hauteur d'yeux : la rue avance au rythme de ton tapis.</p>
+    <ul class="checks">
+      <li>Sept balades en boucle, de 1,5 à 4 km : Rome, Paris, Erevan, Doha et Pune.</li>
+      <li>Sur le trottoir, du bon côté de la rue : passages piétons, feux, voitures et passants.</li>
+      <li>Une petite carte de la boucle, avec le nom de la rue et du monument tout proche.</li>
+      <li>La lumière du moment (ou toujours de jour), et la pluie si tu veux.</li>
+    </ul></div></section>
+
+<section class="split rev mode" id="rando"><figure class="shot"><img src="img/mode-carte.webp" width="824" height="430" alt="Une randonnée importée : le tracé jaune sur la carte en relief, le temps restant, la vitesse et la pente par-dessus" loading="lazy"></figure>
+  <div><h2>Randonnée sur carte</h2>
+    <p class="lead">Marche une vraie randonnée sur une carte en relief : la pente de ton tapis suit le terrain, mètre après mètre.</p>
+    <ul class="checks">
+      <li>Importe n'importe quelle randonnée GPX, ou l'un des trois exemples.</li>
+      <li>Carte 3D : vue satellite, relief, ciel, et un point qui avance avec toi.</li>
+      <li>Les montées deviennent de la pente ; les descentes, du plat.</li>
+      <li>Trop longue ? Raccourcis-la en gardant le profil, ou reprends-la là où tu t'étais arrêté.</li>
+    </ul>
+    <p class="small">Des milliers de randonnées en GPX sur <a href="https://www.visorando.com/" rel="noopener">Visorando</a>, <a href="https://ignrando.fr/" rel="noopener">IGN Rando</a>, <a href="https://fr.wikiloc.com/" rel="noopener">Wikiloc</a> ou <a href="https://www.komoot.com/fr-fr" rel="noopener">Komoot</a> ; pour dessiner la tienne, <a href="https://gpx.studio/fr" rel="noopener">gpx.studio</a> (gratuit, sans compte). Le relief est retrouvé tout seul si le fichier n'en a pas.</p></div></section>
+
+<section class="split mode" id="parcours"><figure class="shot"><img src="img/mode-parcours.webp" width="760" height="400" alt="Parcours illustré « Sentier forestier » : le relief et les pentes de chaque étape dans un décor de forêt" loading="lazy"></figure>
+  <div><h2>Parcours illustrés et séances</h2>
+    <p class="lead">Pas besoin de carte : un décor, des étapes, et un coach vocal qui annonce chaque changement de vitesse et de pente.</p>
+    <ul class="checks">
+      <li>Parcours fournis : forêt, col de montagne, bord de mer, escaliers de la ville.</li>
+      <li>Séance générée en un clic : plat varié, côtes, intervalles ou montée progressive.</li>
+      <li>Crée les tiens : durée, vitesse, pente et commentaire de chaque étape.</li>
+      <li>Zone cardio : la pente puis la vitesse s'ajustent pour t'y garder.</li>
+    </ul></div></section>
+
+<section class="split rev mode" id="plan"><figure class="shot"><img src="img/mode-plan.webp" width="760" height="550" alt="Plan d'entraînement « Préparer une randonnée en montagne » : trois séances par semaine, de plus en plus longues" loading="lazy"></figure>
+  <div><h2>Plan d'entraînement</h2>
+    <p class="lead">Plusieurs semaines guidées vers un objectif, séance après séance.</p>
+    <ul class="checks">
+      <li>Préparer une randonnée en montagne, reprendre en douceur, marcher lesté.</li>
+      <li>Trois séances par semaine, de plus en plus longues ou plus pentues.</li>
+      <li>La séance du jour proposée d'un appui, ta progression suivie.</li>
+      <li>Objectif de la semaine, séries de semaines réussies et records.</li>
+    </ul></div></section>
 
 <section>
   <h2>Comment ça marche</h2>
   <ol class="steps">
-    <li><b>Connecte ton tapis</b> en Bluetooth depuis l'onglet Tapis. Pas de tapis sous la main ? Le mode simulateur permet de tout essayer.</li>
-    <li><b>Choisis ta séance</b> : une randonnée sur carte, une promenade dans une ville en 3D, une séance générée, ton propre parcours ou un plan d'entraînement.</li>
+    <li><b>Connecte ton tapis</b> en Bluetooth avec « Connecter le tapis » : l'appli vérifie sa compatibilité sans le démarrer. Pas de tapis sous la main ? Le mode simulateur permet de tout essayer.</li>
+    <li><b>Choisis ta façon de marcher</b> : une ville en 3D, une randonnée sur carte, un parcours illustré ou un plan d'entraînement.</li>
     <li><b>Marche</b> : le coach vocal annonce chaque étape, et la vitesse et la pente du tapis s'ajustent toutes seules.</li>
   </ol>
 </section>
 
 <section>
-  <h2>Tout ce que fait Treadtrek</h2>
+  <h2>Et aussi</h2>
   <div class="cards">
-    <article><h3>Randonnées sur carte</h3><ul>
-      <li>Importe n'importe quelle randonnée GPX, ou l'un des trois exemples.</li>
-      <li>Carte 3D : vue satellite, relief, ciel, et un point qui avance avec toi.</li>
-      <li>La pente du tapis suit le dénivelé réel ; les descentes deviennent du plat.</li>
-      <li>Trop long ? Raccourcis-la en gardant le profil, ou reprends-la là où tu t'étais arrêté.</li></ul></article>
-    <article><h3>Coach et séances</h3><ul>
-      <li>Coach vocal : chaque étape annoncée, compte à rebours, bilan à l'arrivée.</li>
-      <li>Parcours illustrés fournis : forêt, col de montagne, bord de mer, escaliers de la ville.</li>
-      <li>Séance générée en un clic : plat varié, côtes, intervalles ou montée progressive.</li>
-      <li>Tes propres parcours, et des plans d'entraînement sur plusieurs semaines.</li></ul></article>
+    <article><h3>Coach vocal</h3><ul>
+      <li>Chaque étape annoncée, compte à rebours, bilan à l'arrivée.</li>
+      <li>Records et objectif de la semaine salués en fin de séance.</li>
+      <li>Une voix au choix, plus ou moins rapide.</li></ul></article>
     <article><h3>Zone cardio</h3><ul>
       <li>Connecte une ceinture ou une montre cardio Bluetooth.</li>
       <li>Choisis une zone : Treadtrek ajuste la pente, puis la vitesse, pour t'y garder.</li>
@@ -137,8 +159,7 @@ if (!location.search.includes('site') && ((location.hash && location.hash !== '#
 
 <section class="split rev">
   <figure class="shot"><img src="img/ecran-seance.webp" width="824" height="890" alt="Écran Séance de Treadtrek : choix du parcours Sentier forestier et profil du relief" loading="lazy"></figure>
-  <div>
-    <h2>Compatibilité</h2>
+  <div><h2>Compatibilité</h2>
     <h3>Tapis</h3>
     <p>Les tapis qui diffusent le service Bluetooth standard <b>FTMS</b> (Fitness Machine Service), c'est-à-dire la plupart des tapis connectés récents, et aussi, grâce à leurs protocoles propres (en cours de validation) : <b>Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan et Pafers</b>. Au premier branchement, Treadtrek teste la compatibilité de ton tapis sans le démarrer et te dit ce qu'il sait faire.</p>
     <h3>Cardio</h3>
@@ -150,15 +171,6 @@ if (!location.search.includes('site') && ((location.hash && location.hash !== '#
       <li><b>iPhone, iPad</b> : l'appli gratuite Bluefy (Safari ne gère pas le Bluetooth web).</li>
     </ul>
     <p>Installée sur l'écran d'accueil, l'appli s'ouvre comme une vraie appli et fonctionne sans internet (sauf la carte et les vidéos en ligne).</p>
-  </div>
-</section>
-
-<section class="split">
-  <figure class="shot"><img src="img/ecran-randonnee.webp" width="824" height="540" alt="Écran Parcours de Treadtrek : la tuile Randonnée sur carte avec le bouton Importer un GPX" loading="lazy"></figure>
-  <div>
-    <h2>Où trouver des randonnées ?</h2>
-    <p>Des milliers de vraies randonnées se téléchargent en GPX sur <a href="https://www.visorando.com/" rel="noopener">Visorando</a>, <a href="https://ignrando.fr/" rel="noopener">IGN Rando</a>, <a href="https://fr.wikiloc.com/" rel="noopener">Wikiloc</a>, <a href="https://www.komoot.com/fr-fr" rel="noopener">Komoot</a> ou <a href="https://www.alltrails.com/fr" rel="noopener">AllTrails</a>.</p>
-    <p>Pour dessiner ton propre tracé : <a href="https://gpx.studio/fr" rel="noopener">gpx.studio</a> (gratuit, sans compte) ou <a href="https://www.openrunner.com/" rel="noopener">OpenRunner</a>. Le relief est retrouvé automatiquement si le fichier n'en a pas.</p>
   </div>
 </section>
 
