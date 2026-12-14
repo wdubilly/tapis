@@ -14,7 +14,7 @@ import { ui } from '../src/display.js';
 const realOpen = Ct.open;
 const opened = [];
 const walker = city => { const w = {city, at: [], stopped: 0, walk: d => w.at.push(d), stop: () => { w.stopped++; },
-  map: {path: 'M0 0L10 10', streets: 'M0 5L10 5', at: d => ({x: d / 10, y: 5, street: d > 100 ? 'Rue Haute' : ''})}}; opened.push(w); return w; };
+  map: {path: 'M0 0L10 10', streets: 'M0 5L10 5', lengthM: 1000, at: d => ({x: d / 10, y: 5, street: d > 100 ? 'Rue Haute' : ''})}}; opened.push(w); return w; };
 const engine = {startWalk: async (box, city, opts) => Object.assign(walker(city), {opts})};
 const prog = (o = {}) => ({id: 'v1', name: 'Souk', theme: 'ville', city: 'doha-souq-waqif', steps: [{d: 300, s: 3.5, i: 0, say: ''}, {d: 600, s: 4.5, i: 0, say: ''}], ...o});
 const init = async () => { const e = await setup(); opened.length = 0; Object.assign(Ct, {p: null, walk: null, open: async () => engine}); return e; };
@@ -30,6 +30,8 @@ test('parcours de ville : la ville 3D prend le cadre de la séance, puis avance 
   // la carte de la boucle : tracé posé, point à la position atteinte, nom de la rue où l'on marche
   assert.equal(e.el('cmap').hidden, false); assert.equal(e.el('cmapp').getAttribute('d'), 'M0 0L10 10'); assert.equal(e.el('cmapr').getAttribute('d'), 'M0 5L10 5');
   assert.equal(e.el('cmapd').getAttribute('cx'), '25.0'); assert.equal(e.el('cmaps').textContent, 'Rue Haute');
+  assert.equal(e.el('cmapw').getAttribute('d'), 'M0 0L10 10'); assert.equal(e.el('cmapw').style.strokeDashoffset, '0.7500');   // un quart de la boucle parcouru
+  Ct.sync(1.1); assert.equal(e.el('cmapw').style.strokeDashoffset, '0.9000'); Ct.walk.map.lengthM = 0; Ct.sync(.3); assert.equal(e.el('cmapw').style.strokeDashoffset, '1.0000');   // deuxième tour ; longueur inconnue
   Vd.load(prog({id: 'copie'})); assert.equal(opened.length, 1);   // même ville (la séance travaille sur une copie) : rien n'est rechargé
   Vd.load(prog({city: 'rome'})); await flush(); await flush(); assert.equal(opened[0].stopped, 1); assert.equal(opened[1].city, 'rome');
   Vd.load({id: 'x', name: 'Plat', steps: [{d: 60, s: 4, i: 0}]}); assert.equal(opened[1].stopped, 1); assert.equal(Ct.p, null);

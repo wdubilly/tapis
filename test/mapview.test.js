@@ -84,7 +84,7 @@ test('vue de marche : bouton sur la carte, retenu ; caméra derrière le marcheu
   const b = e.el('mapbox').calls.find(c => c[0] === 'append')[1]; assert.equal(b.textContent, 'Vue de marche');
   b.onclick(); assert.equal(set.mapWalk, true); assert.equal(b.textContent, 'Vue du dessus'); assert.equal(Mp.free, 0); assert.equal(e.el('vwrap').classList.contains('walkview'), true);
   assert.equal(e.el('cmap').hidden, false); assert.equal(e.el('cset').hidden, true); assert.match(e.el('cmapp').attrs.d, /^M[\d.]+ [\d.]+L/); assert.deepEqual(e.el('cmap').calls.at(-1), ['append', b]);   // petite carte du tracé, bouton dessous
-  m.calls = []; Mp.sync(prog(), 160); const o = m.calls.at(-1)[1]; assert.ok(+e.el('cmapd').attrs.cy < 92 && +e.el('cmapd').attrs.cy > 8);
+  m.calls = []; Mp.sync(prog(), 160); const o = m.calls.at(-1)[1]; assert.ok(+e.el('cmapd').attrs.cy < 92 && +e.el('cmapd').attrs.cy > 8); assert.ok(+e.el('cmapw').style.strokeDashoffset < 1);
   assert.equal(o.pitch, WALK_PITCH); assert.equal(o.easing(0.4), 0.4); assert.equal(o.zoom, 18); assert.equal(o.elevation, undefined); assert.equal(m.cam[1], 100 + WALK_UP_M);
   assert.ok(m.cam[0][1] < Mp.pin.at[1]);   // au sud du marcheur, qui marche vers le nord : la caméra est derrière lui
   m.noTerrain = true; Mp.sync(prog(), 170); assert.equal(m.cam[1], WALK_UP_M);   // relief pas encore chargé : hauteur depuis zéro

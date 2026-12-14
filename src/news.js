@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.15', ['Ville en 3D et vue de marche : sur la petite carte, la partie du parcours déjà faite change de couleur.']],
   ['2.1.14', ['Pas : objectif par jour (10 000 par défaut, réglable avec les objectifs de l\'historique), qui additionne toutes les séances de la journée, avec une jauge sur l\'écran Séance et le coach qui dit ce qu\'il reste. Séances au nombre de pas (3 400, 5 000 ou 10 000), finies au compte ; plan « 10 000 pas » revu, jusqu\'à 10 000 pas d\'un coup.']],
   ['2.1.13', ['Plan d\'entraînement : rappels dans le calendrier du téléphone (Google Agenda ou fichier .ics) aux jours et à l\'heure choisis, jusqu\'à la fin du plan, avec une alerte 10 minutes avant.']],
   ['2.1.12', ['Cinq nouveaux plans d\'entraînement : Perte de poids (8 semaines), Objectif 10 000 pas par jour, Marche rapide : 10 km, Côtes et cardio, et Entretien, sans fin. En fin de plan, un bilan (séances, distance, dénivelé, calories, ressentis) ; après des séances manquées, le plan peut se décaler d\'une semaine.']],

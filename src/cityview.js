@@ -5,6 +5,7 @@ import { $ } from './dom.js';
 import { t } from './i18n.js';
 import { set } from './store.js';
 import { flash } from './flash.js';
+import { walkedTo } from './mapview.js';
 
 export const Ct = {
   p:null, walk:null, n:0,
@@ -20,7 +21,7 @@ export const Ct = {
       if (n !== this.n) return w.stop();
       this.walk = w; $('citymsg').hidden = true;
       // la carte de la boucle : le tracé une fois, la position et le nom de la rue à chaque pas (sync)
-      $('cmapr').setAttribute('d', w.map.streets); $('cmapp').setAttribute('d', w.map.path); $('cmap').hidden = false; this.mark(0);
+      $('cmapr').setAttribute('d', w.map.streets); $('cmapp').setAttribute('d', w.map.path); $('cmapw').setAttribute('d', w.map.path); $('cmap').hidden = false; this.mark(0);
     }, () => { if (n === this.n) this.fail(); });
   },
   // réglages changés (Réglages › Ville en 3D) : la ville ouverte est refaite, la distance revient à la seconde suivante
@@ -37,7 +38,7 @@ export const Ct = {
   },
   // le point de la carte à `d` mètres du départ, et le nom de la rue
   mark(d) {
-    const at = this.walk.map.at(d);
+    const at = this.walk.map.at(d), L = this.walk.map.lengthM; walkedTo(L > 0 ? d % L / L : 0);   // le tracé déjà parcouru (ce tour-ci)
     $('cmapd').setAttribute('cx', at.x.toFixed(1)); $('cmapd').setAttribute('cy', at.y.toFixed(1)); if ($('cmaps').textContent !== at.street) { $('cmaps').textContent = at.street; flash($('cmap')); }   // plein écran : la rue s'affiche quand elle change
   },
 };
