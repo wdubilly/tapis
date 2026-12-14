@@ -53,13 +53,20 @@ const fit = (m, route) => { const la = route.map(q => q[0]), lo = route.map(q =>
   m.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], {padding:40, duration:0}); };
 
 /** Vue de marche : recul derrière le marcheur et hauteur au-dessus du relief (mètres), inclinaison (degrés). */
+/** Petite carte du tracé (carré 100 × 100, nord en haut, comme celle de la ville) : le chemin SVG et la place d'un point. */
+export function miniMap(route) {
+  const k = Math.cos(route[0][0] * Math.PI / 180), xs = route.map(q => q[1] * k), ys = route.map(q => -q[0]);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, sc = 84 / (Math.max(w, h) || 1);
+  const at = (lat, lon) => ({x: (100 - w * sc) / 2 + (lon * k - x0) * sc, y: (100 - h * sc) / 2 + (-lat - y0) * sc});
+  return {at, d: route.map((q, i) => { const pt = at(q[0], q[1]); return (i ? 'L' : 'M') + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1); }).join('')};
+}
 export const WALK_BACK_M = 150, WALK_UP_M = 40, WALK_PITCH = 81;   // horizon vers le haut de l'écran, marcheur au-dessus des mesures
 export const Mp = {
   p:null, map:null, pin:null, cum:null, ready:false, free:0, at:null,
   load(p) {
     const r = p?.route?.length > 1 ? p : null;
     if (r === this.p) return;
-    this.map?.remove(); Object.assign(this, {p:r, map:null, pin:null, ready:false, at:null});
+    this.map?.remove(); this.btn?.remove(); Object.assign(this, {p:r, map:null, pin:null, ready:false, at:null, btn:null, mini:r && miniMap(r.route)});
     $('mapbox').hidden = !r; this.mark();
     if (!r) return;
     this.cum = cumul(r.route);
@@ -90,6 +97,7 @@ export const Mp = {
     this.at = t; this.pin.setLngLat(here);
     this.map.getSource('done').setData(line([...p.route.slice(0, g.k).map(ll), here]));
     if (Date.now() - this.free < 8000) return;
+    if (set.mapWalk) { const dot = this.mini.at(g.lat, g.lon); $('cmapd').setAttribute('cx', dot.x.toFixed(1)); $('cmapd').setAttribute('cy', dot.y.toFixed(1)); }
     if (set.mapWalk) { this.walkCam(p, progress(p, t) * this.cum.at(-1), g.brg); return; }
     this.map.easeTo({center:here, bearing:g.brg, pitch:62, zoom:16, duration:1000, easing:x => x});
   },
@@ -102,14 +110,21 @@ export const Mp = {
     // sans l'altitude du centre : MapLibre la tire du relief (la lui passer fait échouer son calcul de matrices pendant l'animation)
     m.easeTo({center:opts.center, zoom:opts.zoom, bearing:opts.bearing, pitch:opts.pitch, duration:1000, easing:x => x});
   },
-  // lecteur en vue de marche : ses boutons restent pleinement visibles, sans pâlir (media.css)
-  mark() { $('vwrap').classList.toggle('walkview', !!(this.p && set.mapWalk)); },
+  // vue de marche : boutons du lecteur sans pâlir (media.css), petite carte du tracé (l'encart de la ville, sans son ⚙),
+  // et le bouton de vue rangé dessous ; hors vue de marche, l'encart n'est touché que pour le rendre
+  mark() {
+    const on = !!(this.p && set.mapWalk); $('vwrap').classList.toggle('walkview', on);
+    if (on) { $('cmapr').setAttribute('d', ''); $('cmapp').setAttribute('d', this.mini.d); $('cmaps').textContent = ''; }
+    if (on || this.miniOn) { $('cmap').hidden = !on; $('cset').hidden = on; }
+    this.miniOn = on;
+    if (this.btn) (on ? $('cmap') : $('mapbox')).append(this.btn);
+  },
   // bouton de la carte : vue du dessus ou vue de marche (retenue)
   viewBtn() {
     const b = document.createElement('button'); b.className = 'mview'; b.type = 'button';
     const say = () => { b.textContent = t(set.mapWalk ? 'Vue du dessus' : 'Vue de marche'); };
     b.onclick = () => { set.mapWalk = !set.mapWalk; saveSet(); say(); this.mark(); this.free = 0; };
-    say(); $('mapbox').append(b);
+    say(); this.btn = b; this.mark();
   },
 };
 

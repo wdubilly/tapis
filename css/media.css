@@ -70,3 +70,4 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 @media(prefers-reduced-motion:no-preference){.mpin{animation:mpin 1.6s infinite}}
 .mview{position:absolute;z-index:3;right:8px;top:150px;min-height:36px;padding:0 12px;border:0;border-radius:99px;background:#000b;color:#fff;font-size:13px;font-weight:600;backdrop-filter:blur(4px)}
 .vwrap.walkview.idle .vctl,.vwrap.walkview.idle .vfull,.vwrap.walkview.idle+.mbar{opacity:1}
+.cmap .mview{position:static;pointer-events:auto}

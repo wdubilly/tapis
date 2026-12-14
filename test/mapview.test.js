@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, tick, done, flush } from './helpers/setup.js';
-import { Mp, Pv, SAT, WALK_PITCH, WALK_UP_M, loadLib, mapStyle, progress } from '../src/mapview.js';
+import { Mp, Pv, SAT, WALK_PITCH, WALK_UP_M, loadLib, miniMap, mapStyle, progress } from '../src/mapview.js';
 import { set } from '../src/store.js';
 import { DEM } from '../src/terrain.js';
 import { Vd } from '../src/video.js';
@@ -83,10 +83,18 @@ test('vue de marche : bouton sur la carte, retenu ; caméra derrière le marcheu
   const e = await setup(); globalThis.maplibregl = GL; set.mapWalk = false; Mp.load(prog()); await flush(); const m = FakeMap.last; m.on_.load();
   const b = e.el('mapbox').calls.find(c => c[0] === 'append')[1]; assert.equal(b.textContent, 'Vue de marche');
   b.onclick(); assert.equal(set.mapWalk, true); assert.equal(b.textContent, 'Vue du dessus'); assert.equal(Mp.free, 0); assert.equal(e.el('vwrap').classList.contains('walkview'), true);
-  m.calls = []; Mp.sync(prog(), 160); const o = m.calls.at(-1)[1];
+  assert.equal(e.el('cmap').hidden, false); assert.equal(e.el('cset').hidden, true); assert.match(e.el('cmapp').attrs.d, /^M[\d.]+ [\d.]+L/); assert.deepEqual(e.el('cmap').calls.at(-1), ['append', b]);   // petite carte du tracé, bouton dessous
+  m.calls = []; Mp.sync(prog(), 160); const o = m.calls.at(-1)[1]; assert.ok(+e.el('cmapd').attrs.cy < 92 && +e.el('cmapd').attrs.cy > 8);
   assert.equal(o.pitch, WALK_PITCH); assert.equal(o.easing(0.4), 0.4); assert.equal(o.zoom, 18); assert.equal(o.elevation, undefined); assert.equal(m.cam[1], 100 + WALK_UP_M);
   assert.ok(m.cam[0][1] < Mp.pin.at[1]);   // au sud du marcheur, qui marche vers le nord : la caméra est derrière lui
   m.noTerrain = true; Mp.sync(prog(), 170); assert.equal(m.cam[1], WALK_UP_M);   // relief pas encore chargé : hauteur depuis zéro
-  b.onclick(); assert.equal(set.mapWalk, false); assert.equal(b.textContent, 'Vue de marche'); assert.equal(e.el('vwrap').classList.contains('walkview'), false);
+  b.onclick(); assert.equal(set.mapWalk, false); assert.equal(b.textContent, 'Vue de marche'); assert.equal(e.el('vwrap').classList.contains('walkview'), false); assert.equal(e.el('cmap').hidden, true); assert.equal(e.el('cset').hidden, false);
   set.mapWalk = true; b.onclick(); Mp.load(null); assert.equal(e.el('vwrap').classList.contains('walkview'), false); set.mapWalk = false; done();   // carte fermée : plus de marque
+});
+test('petite carte du tracé : nord en haut, tracé centré dans le carré, rien de plat à zéro', () => {
+  const mm = miniMap([[45, 6], [45.01, 6], [45.01, 6.01]]);
+  const a = mm.at(45, 6), b = mm.at(45.01, 6), c = mm.at(45.01, 6.01);
+  assert.ok(b.y < a.y); assert.ok(c.x > b.x); assert.ok(Math.abs(a.y - 92) < 0.1 && Math.abs(b.y - 8) < 0.1);
+  assert.match(mm.d, /^M[\d.]+ [\d.]+L[\d.]+ [\d.]+L/);
+  const one = miniMap([[45, 6], [45, 6]]); assert.equal(one.at(45, 6).x, 50);   // tracé d'un seul point : au centre
 });

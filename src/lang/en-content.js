@@ -113,4 +113,5 @@ export const EN_CONTENT = {
   'Le bouton ⚙ devient un menu ☰, rangé par sujet : Moi, Pendant la marche, L\'appli, Treadtrek.': 'The ⚙ button becomes a ☰ menu, grouped by topic: Me, While walking, The app, Treadtrek.',
   'Le menu ☰ s\'ouvre sur quatre thèmes : Moi, Pendant la marche, L\'appli, Treadtrek. Chacun mène à ses réglages.': 'The ☰ menu opens on four topics: Me, While walking, The app, Treadtrek. Each leads to its settings.',
   'Randonnée sur carte : nouvelle « Vue de marche », la caméra derrière toi, près du sol, qui regarde le chemin et le relief devant. Bouton sur la carte pendant la randonnée.': 'Hike on a map: new “Walking view”, the camera behind you, close to the ground, looking at the trail and terrain ahead. Button on the map during the hike.',
+  'Vue de marche : la petite carte du tracé, avec ta position, en haut à droite ; les boutons restent visibles.': 'Walking view: the small map of the route, with your position, top right; buttons stay visible.',
 };
