@@ -1,5 +1,5 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
-import { KEEP_M, pruneText, visibleFrom } from "../../../tools/ville/prune.ts";
+import { KEEP_M, coversRoute, pruneText, visibleFrom } from "../../../tools/ville/prune.ts";
 const loop = [[10, 50], [10.01, 50], [10.01, 50]];
 /** Un point à `m` mètres au nord du tracé. */
 const north = (m) => [10.005, 50 + m / 111_195];
@@ -21,5 +21,14 @@ describe("extrait allégé à ce qui se voit du parcours (gen-12)", () => {
         expect(JSON.parse(text)).toMatchObject({ type: "FeatureCollection", attribution: "© OSM" });
         expect(JSON.parse(text).features).toHaveLength(1);
         expect(text.split("\n")).toHaveLength(4);
+    });
+    it("une eau qui recouvre le parcours (lagune coupée à l'emprise) est écartée ; un bassin à côté, ou percé d'une île sous le parcours, reste", () => {
+        const loop = [[10, 50], [10.001, 50], [10.002, 50]];
+        const square = (w, s, e, n) => [[w, s], [e, s], [e, n], [w, n], [w, s]];
+        const water = (rings) => ({ properties: { kind: "water" }, geometry: { type: "Polygon", coordinates: rings } });
+        const lagoon = water([square(9.99, 49.99, 10.01, 50.01)]), pond = water([square(10.0005, 50.0001, 10.0008, 50.0003)]);
+        const island = water([square(9.99, 49.99, 10.01, 50.01), square(9.995, 49.995, 10.005, 50.005)]);
+        expect(visibleFrom([lagoon, pond, island], loop)).toEqual([pond, island]);
+        expect(coversRoute(lagoon.geometry.coordinates, loop)).toBe(true);
     });
 });

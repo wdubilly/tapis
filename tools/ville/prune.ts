@@ -1,6 +1,7 @@
 // Allège l'extrait d'une ville (gen-12) : seul ce qui peut se voir du parcours est gardé. Un banc ne se voit pas à 200 m, une tour si ;
 // la mer, les rivières et les jetées restent entières. Les voies du parcours sont à distance nulle : elles restent toujours (APP-002).
 import { toLocalMetres, type LonLat } from "../../ville/js/route/geo.js";
+import { inRing, type Pt } from "./osm-rings.ts";
 
 interface Feature { properties: { kind: string; heightM?: number }; geometry: { type: string; coordinates: unknown } }
 type Local = { x: number; z: number };
@@ -18,12 +19,20 @@ function toSegment(p: Local, a: Local, b: Local): number {
   return Math.hypot(a.x + dx * t - p.x, a.z + dz * t - p.z);
 }
 
+/** Une eau qui contient plus de la moitié du parcours est fausse (une lagune coupée à l'emprise, dont les îles ne sont pas
+ *  des trous) : on ne marche pas sur l'eau. */
+export function coversRoute([outer, ...holes]: readonly Pt[][], loop: readonly LonLat[]): boolean {
+  const wet = loop.filter((p) => inRing(p as Pt, outer as Pt[]) && !holes.some((h) => inRing(p as Pt, h))).length;
+  return wet > loop.length / 2;
+}
+
 /** Les entités visibles du tracé `loop`. */
 export function visibleFrom<F extends Feature>(features: readonly F[], loop: readonly LonLat[]): F[] {
   const origin = loop[0] as LonLat;
   const line = loop.map((p) => toLocalMetres(origin, p) as Local);
   const distance = (p: Local): number => Math.min(...line.slice(1).map((b, i) => toSegment(p, line[i] as Local, b)));
   return features.filter(({ properties, geometry }) => {
+    if (properties.kind === "water" && geometry.type === "Polygon" && coversRoute(geometry.coordinates as Pt[][], loop)) return false;
     const reach = KEEP_M[properties.kind];
     if (reach === undefined) return true;
     const limit = Math.max(reach, (properties.heightM ?? 0) * PER_HEIGHT_M);
