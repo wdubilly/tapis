@@ -3,6 +3,9 @@
 import { headingAt } from "../route/path.js";
 /** Au-delà, ce n'est plus un pas mais un saut (reprise d'une séance) : la ville s'y place aussitôt. */
 export const JUMP_M = 15;
+/** En arrière, seul un vrai retour compte : la ville qui a pris de l'avance sur un compteur en retard ne recule jamais
+ *  (sinon elle bouclait sur quinze mètres). Plus que 40 s d'avance à 12 km/h. */
+export const BACK_JUMP_M = 150;
 /** Sans nouvelle mesure depuis ce temps, le marcheur est arrêté. */
 export const STALE_S = 2.5;
 /** Vitesse du tapis connue : la ville avance jusqu'à ce temps sans nouveau palier de distance (un palier de dix mètres à 1 km/h). */
@@ -22,7 +25,7 @@ export function createGlide(route) {
          * déduire la vitesse des écarts la faisait tomber à zéro entre deux paliers, d'où des saccades).
          */
         target: (d, t, v) => {
-            const jump = Math.abs(d - shown) > JUMP_M;
+            const jump = d - shown > JUMP_M || shown - d > BACK_JUMP_M;
             if (jump) {
                 shown = d;
                 angle = angleOf(headingAt(route, d));

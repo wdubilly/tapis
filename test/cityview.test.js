@@ -55,10 +55,10 @@ test('réglages de la ville : transmis au moteur ; changés pendant la séance (
   e.el('cpanel').hidden = true; e.el('cset').onclick(); assert.equal(e.el('cpanel').hidden, false); assert.deepEqual(e.el('rcq').calls.at(-1), ['focus']); e.el('cset').onclick(); assert.equal(e.el('cpanel').hidden, true); assert.deepEqual(e.el('cset').calls.at(-1), ['focus']);
   e.el('cset').onclick(); e.el('cpx').onclick(); assert.equal(e.el('cpanel').hidden, true); Ct.load(null); done();
 });
-test('affichage de la séance : la ville suit la distance du tapis (FTMS) ou celle calculée', async () => {
+test('affichage de la séance : la ville suit la distance tirée de la vitesse, même quand le tapis envoie son compteur', async () => {
   const e = await init(); ctx.progs = [prog()]; e.el('psel').value = 'v1'; Ct.load(prog()); await flush(); await flush();
   run.dist = .3; ui(); assert.equal(opened[0].at.at(-1), 300);
-  ctx.dev = FTMS; live.dist = 1.2; run.on = true; ui(); assert.equal(opened[0].at.at(-1), 1200);
+  ctx.dev = FTMS; live.dist = 1.2; run.on = true; ui(); assert.equal(opened[0].at.at(-1), 300);   // compteur du tapis par paliers ou en retard : ignoré
   run.on = false; ctx.dev = null; live.dist = null; run.dist = 0; done();
 });
 test('le vrai moteur 3D (ville/js/walk.js) se charge à la demande et ouvre une ville', async () => {

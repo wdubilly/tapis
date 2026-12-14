@@ -1,6 +1,6 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { createPath } from "../../../ville/js/route/path.js";
-import { JUMP_M, createGlide } from "../../../ville/js/pc/glide.js";
+import { BACK_JUMP_M, JUMP_M, createGlide } from "../../../ville/js/pc/glide.js";
 const route = createPath([{ x: 0, z: 0 }, { x: 0, z: -100 }, { x: 100, z: -100 }], false);
 /** Dessine de `from` à `to` (s), soixante fois par seconde, avec une mesure par seconde à `speed` m/s. */
 function run(glide, from, to, speed, start = 0) {
@@ -58,5 +58,13 @@ describe("marche continue dans la ville", () => {
         glide.target(20, 0.25, -3);
         const a = glide.at(10).distanceM, b = glide.at(12).distanceM;
         expect(Math.abs(b - a)).toBeLessThan(0.01);
+    });
+    it("compteur du tapis bloqué ou en retard : la ville ne recule jamais (elle bouclait sur quinze mètres)", () => {
+        const glide = createGlide(route), seen = [];
+        for (let i = 0; i <= 60 * 60; i++) { const t = i / 60; if (i % 60 === 0) glide.target(0, t, 1.25); seen.push(glide.at(t).distanceM); }
+        expect(Math.min(...seen.slice(1).map((d, i) => d - seen[i]))).toBeGreaterThanOrEqual(0);
+        expect(seen.at(-1)).toBeGreaterThan(JUMP_M);
+        glide.target(seen.at(-1) - BACK_JUMP_M - 1, 61, 0);   // un vrai retour en arrière place la ville d'un coup
+        expect(glide.at(61).distanceM).toBeCloseTo(seen.at(-1) - BACK_JUMP_M - 1);
     });
 });
