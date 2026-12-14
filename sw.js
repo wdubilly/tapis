@@ -60,6 +60,7 @@ const SHELL = [
   './src/drivers.js',
   './src/lifespan.js',
   './src/pafers.js',
+  './src/thanks.js',
   './src/generator.js',
   './src/geo.js',
   './src/gpx.js',

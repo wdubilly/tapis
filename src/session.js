@@ -10,6 +10,7 @@ import { M } from './music.js';
 import { km, total } from './program.js';
 import { recordSession } from './record.js';
 import { keepPlace, resumeAt } from './resume.js';
+import { bindThanks, thanksHtml } from './thanks.js';
 import { curProg, elapsed, run } from './runstate.js';
 import { snap } from './snapshot.js';
 import { beep } from './sound.js';
@@ -69,5 +70,7 @@ export async function stopRun(done) {
   if (saved) recordSession(done);
   $('stepnow').innerHTML = '<b>' + t(done ? 'Parcours terminé' : 'Séance arrêtée') + '</b> · ' + fmt(dur) + ' · ' + t('{n} pas', {n: nf(run.steps)}) + ' · ' + n1(dst(run.dist)) + ' ' + dU() + ' · ' + t('D+ {m} m', {m: Math.round(run.climb)}) + ' · ' + Math.round(run.kcal) + ' kcal' +
     (run.hrT > 30 ? ' · ♥ ' + t('{v} moy.', {v: Math.round(run.hrSum / run.hrT)}) : '') + (saved ? '<br><span class="mute">' + t('Séance enregistrée dans l\'historique.') + '</span>' : '') +
-    (kept ? '<br><span class="mute">' + t('Endroit gardé : la prochaine fois, tu pourras reprendre ce parcours ici.') + '</span>' : '');
+    (kept ? '<br><span class="mute">' + t('Endroit gardé : la prochaine fois, tu pourras reprendre ce parcours ici.') + '</span>' : '') +
+    (done && saved ? thanksHtml(ctx.hist) : '');   // merci discret, après un parcours terminé seulement
+  bindThanks();
 }

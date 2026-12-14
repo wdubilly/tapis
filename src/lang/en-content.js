@@ -95,4 +95,5 @@ export const EN_CONTENT = {
   'Nouveaux tapis pilotés : Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan et Pafers (en cours de validation). D\'autres marques sont reconnues (ProForm, Bowflex…) : leur rapport de compatibilité nous aide à les ajouter.': 'Newly supported treadmills: Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan and Pafers (being validated). Other brands are recognised (ProForm, Bowflex…): their compatibility report helps us add them.',
   'Pilote pas encore validé sur un vrai tapis : garde le bouton d\'arrêt ou la télécommande du tapis à portée de main.': 'Driver not yet validated on a real treadmill: keep the treadmill\'s stop button or remote within reach.',
   'Pilote non encore validé : {n}': 'Driver not yet validated: {n}',
+  'Treadtrek reste gratuit et sans pub. Pour soutenir le projet : Réglages › Soutenir Treadtrek.': 'Treadtrek stays free and ad-free. To support the project: Settings › Support Treadtrek.',
 };
