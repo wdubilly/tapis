@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done, flush } from './helpers/setup.js';
 import { useProg, begin, mkProg } from './helpers/prog.js';
-import { snap, recover, bindSnapshot, SNAP } from '../src/snapshot.js';
+import { snap, recover, bindSnapshot, SNAP, guard } from '../src/snapshot.js';
 import { ctx } from '../src/store.js';
 import { run } from '../src/runstate.js';
 
@@ -29,4 +29,9 @@ test('bindSnapshot : sauvegarde à la fermeture et quand la page se cache', asyn
   const e = await setup(); useProg(e); await begin(e); bindSnapshot(); e.win.pagehide[0](); assert.ok(e.storage.getItem('tapis.cur'));
   e.storage.removeItem('tapis.cur'); e.doc.visibilityState = 'visible'; e.doc.emit('visibilitychange'); assert.equal(e.storage.getItem('tapis.cur'), null);
   e.doc.visibilityState = 'hidden'; e.doc.emit('visibilitychange'); assert.ok(e.storage.getItem('tapis.cur')); done();
+});
+test('quitter la page pendant une séance demande confirmation ; hors séance, rien', async () => {
+  await setup(); const ev = () => ({prevented: false, returnValue: undefined, preventDefault() { this.prevented = true; }});
+  run.on = false; const a = ev(); guard(a); assert.equal(a.prevented, false);
+  run.on = true; const b = ev(); guard(b); assert.equal(b.prevented, true); assert.equal(b.returnValue, ''); run.on = false; done();
 });

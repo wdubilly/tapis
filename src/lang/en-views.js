@@ -15,7 +15,7 @@ export const EN_VIEWS = {
   'Tous les parcours partent à cette vitesse ; leurs étapes gardent leurs écarts (plus vite, plus lentement). Vide : la vitesse prévue par chaque parcours.': 'Every route starts at this speed; its steps keep their differences (faster, slower). Empty: the speed planned by each route.',
   // en-tête, onglets, dialogues
   'Plein écran (paysage)': 'Full screen (landscape)', 'Plein écran': 'Full screen', 'Réglages': 'Settings', 'Non connecté': 'Not connected',
-  'Connexion au tapis perdue. La séance est en pause. Reconnecte-toi depuis l\'onglet Tapis.': 'Connection to the treadmill lost. The session is paused. Reconnect from the Treadmill tab.',
+  'Connexion au tapis perdue. La séance est en pause. Appuie sur « Connecter le tapis », en haut.': 'Connection to the treadmill lost. The session is paused. Tap “Connect the treadmill” at the top.',
   'Annuler': 'Cancel', 'Séance': 'Session', 'Parcours': 'Routes', 'Médias': 'Media', 'Historique': 'History', 'Tapis': 'Treadmill',
   'Treadtrek : randonnées réelles sur ton tapis de marche': 'Treadtrek: real hikes on your treadmill',
   // Tapis

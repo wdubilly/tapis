@@ -92,7 +92,7 @@ export async function connect() {
     // Annuler le choix de l'appareil n'est pas un échec ; sinon, le tapis est souvent occupé ailleurs (un seul lien à la fois).
     if (e.name !== 'NotFoundError') { $('proto').innerHTML = ''; busyNote(t('Connexion refusée. Le tapis est peut-être déjà connecté à un autre téléphone ou à une autre appli : déconnecte-le là-bas, puis réessaie.')); } }
 }
-/** Un avertissement ajouté sous le protocole, dans l'onglet Tapis. */
+/** Un avertissement ajouté sous le protocole, dans la page du tapis. */
 export const busyNote = (msg) => { $('proto').innerHTML += '<div class="note">' + esc(msg) + '</div>'; };
 const TAKEN = 'Le tapis est déjà piloté par un autre appareil ou une autre appli (appli du fabricant, Kinomap, Zwift…). Ferme-la pour que Treadtrek puisse régler la vitesse et la pente.';
 // (re)branche le pilote sur l'appareil déjà choisi
@@ -144,7 +144,7 @@ export async function reconnect() {
       catch (e) { log('Reconnexion, essai ' + (k + 1) + ' :', e.message); }
     }
     setConn('', t('Connecter le tapis'));
-    if (run.on) lostMsg(t('Impossible de se reconnecter. Rallume le Bluetooth du tapis puis reconnecte-toi depuis l\'onglet Tapis : la séance reprendra où elle en était.'));
+    if (run.on) lostMsg(t('Impossible de se reconnecter. Rallume le Bluetooth du tapis puis appuie sur « Connecter le tapis », en haut : la séance reprendra où elle en était.'));
   } finally { ctx.reconnecting = false; ctx.userDisc = false; }
 }
 export async function startSim() { await SIM.init(); ctx.dev = SIM; setConn('sim', t('Simulateur'));

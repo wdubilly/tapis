@@ -22,9 +22,12 @@ export async function recover() {
   const go = await ask(t('Une séance interrompue a été retrouvée : « {nom} », {d} de marche. La reprendre ?', {nom: c.prog.name, d: fmt(c.acc)}), t('Reprendre'), t('Enregistrer et terminer'));
   if (!go) { stopRun(false); return; }
   ctx.lastStep = null; tick();
-  $('stepnow').innerHTML = '<b>' + t('Séance retrouvée, en pause.') + '</b> ' + t('Connecte le tapis (onglet Tapis) si besoin, puis appuie sur Reprendre.');
+  $('stepnow').innerHTML = '<b>' + t('Séance retrouvée, en pause.') + '</b> ' + t('Connecte le tapis (« Connecter le tapis », en haut) si besoin, puis appuie sur Reprendre.');
 }
+/** Pendant une séance, quitter la page (autre adresse, actualisation) demande confirmation au navigateur. */
+export const guard = e => { if (!run.on) return; e.preventDefault(); e.returnValue = ''; };
 export function bindSnapshot() {
   addEventListener('pagehide', snap);
+  addEventListener('beforeunload', guard);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') snap(); });
 }

@@ -42,8 +42,8 @@ export const EN_APP = {
   'Protocole détecté :': 'Protocol detected:',
   'Connexion au tapis perdue. La séance est en pause. Reconnexion automatique en cours…': 'Connection to the treadmill lost. The session is paused. Reconnecting automatically…',
   'Attention, connexion au tapis perdue. Je tente de me reconnecter.': 'Warning, connection to the treadmill lost. Trying to reconnect.',
-  'Impossible de se reconnecter. Rallume le Bluetooth du tapis puis reconnecte-toi depuis l\'onglet Tapis : la séance reprendra où elle en était.':
-    'Could not reconnect. Turn the treadmill Bluetooth back on, then reconnect from the Treadmill tab: the session will resume where it left off.',
+  'Impossible de se reconnecter. Rallume le Bluetooth du tapis puis appuie sur « Connecter le tapis », en haut : la séance reprendra où elle en était.':
+    'Could not reconnect. Turn the treadmill Bluetooth back on, then tap “Connect the treadmill” at the top: the session will resume where it left off.',
   'Mode simulateur : aucune commande n\'est envoyée à un vrai tapis.': 'Simulator mode: no command is sent to a real treadmill.',
   'Journal du tapis': 'Treadmill log', 'Copié': 'Copied', 'Échec': 'Failed',
   'Safari ne gère pas le Bluetooth web. Sur iPhone, ouvre cette page dans l\'appli gratuite Bluefy. Le simulateur fonctionne quand même.':
@@ -142,7 +142,7 @@ export const EN_APP = {
   'Capteur': 'Sensor', 'en attente…': 'waiting…', 'Pouls du tapis : {v} bpm': 'Treadmill pulse: {v} bpm',
   'Une séance interrompue a été retrouvée : « {nom} », {d} de marche. La reprendre ?': 'An interrupted session was found: “{nom}”, {d} of walking. Resume it?',
   'Enregistrer et terminer': 'Save and finish', 'Séance retrouvée, en pause.': 'Session recovered, paused.',
-  'Connecte le tapis (onglet Tapis) si besoin, puis appuie sur Reprendre.': 'Connect the treadmill (Treadmill tab) if needed, then press Resume.',
+  'Connecte le tapis (« Connecter le tapis », en haut) si besoin, puis appuie sur Reprendre.': 'Connect the treadmill (“Connect the treadmill”, at the top) if needed, then tap Resume.',
   // Quoi de neuf
   'Langue et unités dans leur propre carte, en haut des Réglages.': 'Language and units in their own card, at the top of Settings.',
   'Le lien vers la présentation marche aussi depuis l\'appli installée.': 'The link to the overview page now also works from the installed app.',
