@@ -12,6 +12,7 @@ import { cityMap } from "./city/minimap.js";
 import { applySkinRendering, skin } from "./city/skin.js";
 import { createGlide } from "./pc/glide.js";
 import { EYE_HEIGHT_M, NO_LOOK, lookOrientation, turn } from "./pc/look.js";
+import { frameFor } from "./pc/frame.js";
 import { clockFor } from "./render/daylight.js";
 import { FALLBACK_PROFILE, appliedPixelRatio, isProfileId, settingsOf } from "./render/profiles.js";
 import { createAdaptive } from "./render/adaptive.js";
@@ -49,8 +50,10 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     const resize = () => {
         const w = box.clientWidth || 1, h = box.clientHeight || 1;
         renderer.setSize(w, h, false);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
+        const f = frameFor(w, h);   // champ horizontal constant, horizon abaissé (pc/frame.js)
+        camera.fov = f.fov;
+        camera.aspect = f.aspect;
+        camera.setViewOffset(w, f.fullH, 0, f.offY, w, h);
     };
     const sizes = new ResizeObserver(resize);
     sizes.observe(box);

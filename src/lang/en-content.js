@@ -117,4 +117,5 @@ export const EN_CONTENT = {
   "Soutien plus discret : la question ne vient qu'après plusieurs jours de marche, plutôt à un moment fort (50 km, record), au plus tous les 2 à 3 mois, et commence par « Treadtrek te plaît ? ».": 'More discreet support: the question only comes after several days of walking, ideally at a high point (50 km, a record), at most every 2 to 3 months, and starts with “Do you like Treadtrek?”.',
   'Vue de marche : en lecteur réduit, seul le bouton de vue reste, en haut à gauche ; la petite carte s\'affiche en plein écran.': 'Walking view: in the small player, only the view button remains, top left; the small map shows in full screen.',
   'Plan d\'entraînement en anglais : le titre du plan en cours est maintenant traduit.': 'Training plan in English: the title of the current plan is now translated.',
+  'Ville en 3D : cadrage plus large, horizon plus bas pour voir les façades, et les passants s\'écartent au lieu de te boucher la vue.': 'City in 3D: wider framing, a lower horizon to show the façades, and passers-by step aside instead of blocking your view.',
 };
