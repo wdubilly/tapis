@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.2', ['Soutien plus discret : la question ne vient qu\'après plusieurs jours de marche, plutôt à un moment fort (50 km, record), au plus tous les 2 à 3 mois, et commence par « Treadtrek te plaît ? ».', 'Vue de marche : en lecteur réduit, seul le bouton de vue reste, en haut à gauche ; la petite carte s\'affiche en plein écran.']],
   ['2.1.1', ['Vue de marche : la petite carte du tracé, avec ta position, en haut à droite ; les boutons restent visibles.']],
   ['2.1.0', ['Randonnée sur carte : nouvelle « Vue de marche », la caméra derrière toi, près du sol, qui regarde le chemin et le relief devant. Bouton sur la carte pendant la randonnée.']],
   ['2.0.9', ['Le menu ☰ s\'ouvre sur quatre thèmes : Moi, Pendant la marche, L\'appli, Treadtrek. Chacun mène à ses réglages.']],

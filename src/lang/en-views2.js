@@ -67,4 +67,9 @@ export const EN_VIEWS2 = {
   'Moi': 'Me', 'Pendant la marche': 'While walking', 'L\'appli': 'The app', 'Treadtrek': 'Treadtrek',
   'Menu': 'Menu',
   '← Menu': '← Menu', 'Coach, tapis et sécurité, ville en 3D': 'Coach, treadmill and safety, 3D city', 'Langue et unités, apparence, mes données': 'Language and units, appearance, my data', 'Présentation, auteur, soutien, contact, à propos': 'Presentation, author, support, contact, about',
+  // soutien (thanks.js)
+  'Treadtrek est gratuit et sans pub : tu peux soutenir le projet.': 'Treadtrek is free and ad-free: you can support the project.',
+  'Dis-nous ce qui manque : chaque retour aide à améliorer Treadtrek.': 'Tell us what is missing: every bit of feedback helps improve Treadtrek.', 'Écrire un message': 'Write a message',
+  'Bravo, {n} km avec Treadtrek !': 'Well done, {n} km with Treadtrek!', 'Bravo, ta plus longue marche avec Treadtrek !': 'Well done, your longest walk with Treadtrek!',
+  'Merci pour ton soutien ! Il aide Treadtrek à rester gratuit et sans pub.': 'Thank you for your support! It helps keep Treadtrek free and ad-free.',
 };
