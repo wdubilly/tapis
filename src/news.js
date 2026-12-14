@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.0', ['Randonnée sur carte : nouvelle « Vue de marche », la caméra derrière toi, près du sol, qui regarde le chemin et le relief devant. Bouton sur la carte pendant la randonnée.']],
   ['2.0.9', ['Le menu ☰ s\'ouvre sur quatre thèmes : Moi, Pendant la marche, L\'appli, Treadtrek. Chacun mène à ses réglages.']],
   ['2.0.8', ['Le bouton ⚙ devient un menu ☰, rangé par sujet : Moi, Pendant la marche, L\'appli, Treadtrek.', 'Lien ouvert depuis un SMS ou une autre appli : si le navigateur ne gère pas le Bluetooth, l\'appli l\'explique et propose de rouvrir la page dans Chrome (ou de copier le lien pour Bluefy).', 'Plus de rapport de compatibilité envoyé quand le test n\'a rien pu mesurer.']],
   ['2.0.7', ['La pastille de mise à jour mène jusqu\'à la ligne « À propos » des réglages, marquée elle aussi.']],

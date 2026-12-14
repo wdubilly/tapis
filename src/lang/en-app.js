@@ -1,5 +1,6 @@
 // Anglais : messages du code (accueil, connexion, partage, sauvegarde). Clé = texte français ; {x} = valeur insérée.
 export const EN_APP = {
+  'Vue de marche': 'Walking view', 'Vue du dessus': 'View from above',
   'Ce navigateur ne permet pas le Bluetooth (c\'est souvent celui qui s\'ouvre depuis un SMS ou une autre appli). Ouvre Treadtrek dans Chrome pour connecter ton tapis.': 'This browser does not allow Bluetooth (often the one that opens from a text message or another app). Open Treadtrek in Chrome to connect your treadmill.',
   'Ouvrir dans Chrome': 'Open in Chrome', 'Plus tard': 'Later', 'Copier le lien': 'Copy the link', 'Lien copié : {u}': 'Link copied: {u}', 'Le lien à ouvrir : {u}': 'The link to open: {u}',
   'Sur iPhone, Safari et les autres navigateurs ne gèrent pas le Bluetooth. Installe l\'appli gratuite Bluefy (App Store), puis ouvre-y ce lien.': 'On iPhone, Safari and other browsers do not support Bluetooth. Install the free Bluefy app (App Store), then open this link in it.',

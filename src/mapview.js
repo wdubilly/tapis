@@ -4,6 +4,7 @@ import { $ } from './dom.js';
 import { along, cumul } from './geo.js';
 import { t } from './i18n.js';
 import { DEM } from './terrain.js';
+import { saveSet, set } from './store.js';
 
 // version exacte + empreintes (SRI) : le navigateur refuse un fichier modifié. Pour changer de version, recalculer :
 // curl -sL <url> | openssl dgst -sha384 -binary | base64
@@ -51,6 +52,8 @@ function drawRoute(m, route) {
 const fit = (m, route) => { const la = route.map(q => q[0]), lo = route.map(q => q[1]);
   m.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], {padding:40, duration:0}); };
 
+/** Vue de marche : recul derrière le marcheur et hauteur au-dessus du relief (mètres), inclinaison (degrés). */
+export const WALK_BACK_M = 150, WALK_UP_M = 40, WALK_PITCH = 81;   // horizon vers le haut de l'écran, marcheur au-dessus des mesures
 export const Mp = {
   p:null, map:null, pin:null, cum:null, ready:false, free:0, at:null,
   load(p) {
@@ -65,7 +68,8 @@ export const Mp = {
   // pas de carte (hors ligne) : retour à l'illustration
   fail() { this.p = null; $('mapbox').hidden = true; if ($('vid').hidden && $('ytbox').hidden) { $('vwrap').hidden = true; $('scnWrap').hidden = false; } },
   make(gl, p) {
-    const m = this.map = new gl.Map({container:$('mapbox'), style:mapStyle(), center:ll(p.route[0]), zoom:14, pitch:60, maxPitch:80, attributionControl:false});
+    const m = this.map = new gl.Map({container:$('mapbox'), style:mapStyle(), center:ll(p.route[0]), zoom:14, pitch:60, maxPitch:85, attributionControl:false});
+    this.viewBtn();
     m.addControl(new gl.AttributionControl({compact:true}), 'top-right');
     const el = document.createElement('div'); el.className = 'mpin';
     this.pin = new gl.Marker({element:el}).setLngLat(ll(p.route[0])).addTo(m);
@@ -86,7 +90,24 @@ export const Mp = {
     this.at = t; this.pin.setLngLat(here);
     this.map.getSource('done').setData(line([...p.route.slice(0, g.k).map(ll), here]));
     if (Date.now() - this.free < 8000) return;
+    if (set.mapWalk) { this.walkCam(p, progress(p, t) * this.cum.at(-1), g.brg); return; }
     this.map.easeTo({center:here, bearing:g.brg, pitch:62, zoom:16, duration:1000, easing:x => x});
+  },
+  // vue de marche : la caméra derrière le marcheur, au-dessus du relief, presque à l'horizontale vers le chemin (plus bas, la photo satellite est floue)
+  walkCam(p, d, brg) {
+    // recul à l'opposé du sens de marche (au départ aussi, quand le tracé n'a pas encore de « derrière »)
+    const m = this.map, g = along(p.route, this.cum, d), a = (brg + 180) * Math.PI / 180, k = WALK_BACK_M / 111320;
+    const cam = [g.lon + Math.sin(a) * k / Math.cos(g.lat * Math.PI / 180), g.lat + Math.cos(a) * k];
+    const opts = m.calculateCameraOptionsFromCameraLngLatAltRotation(cam, (m.queryTerrainElevation(cam) ?? 0) + WALK_UP_M, brg, WALK_PITCH);
+    // sans l'altitude du centre : MapLibre la tire du relief (la lui passer fait échouer son calcul de matrices pendant l'animation)
+    m.easeTo({center:opts.center, zoom:opts.zoom, bearing:opts.bearing, pitch:opts.pitch, duration:1000, easing:x => x});
+  },
+  // bouton de la carte : vue du dessus ou vue de marche (retenue)
+  viewBtn() {
+    const b = document.createElement('button'); b.className = 'mview'; b.type = 'button';
+    const say = () => { b.textContent = t(set.mapWalk ? 'Vue du dessus' : 'Vue de marche'); };
+    b.onclick = () => { set.mapWalk = !set.mapWalk; saveSet(); say(); this.free = 0; };
+    say(); $('mapbox').append(b);
   },
 };
 

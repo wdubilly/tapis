@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, tick, done, flush } from './helpers/setup.js';
-import { Mp, Pv, SAT, loadLib, mapStyle, progress } from '../src/mapview.js';
+import { Mp, Pv, SAT, WALK_PITCH, WALK_UP_M, loadLib, mapStyle, progress } from '../src/mapview.js';
+import { set } from '../src/store.js';
 import { DEM } from '../src/terrain.js';
 import { Vd } from '../src/video.js';
 import { run } from '../src/runstate.js';
@@ -11,6 +12,7 @@ class FakeMap {
   constructor(o) { this.o = o; this.on_ = {}; this.calls = []; this.src = {}; FakeMap.last = this; }
   on(t, f) { this.on_[t] = f; } addControl(c, pos) { this.calls.push(['ctl', c.o, pos]); }
   addSource(id, s) { this.src[id] = {...s, setData(d) { this.data = d; }}; } addLayer(l) { this.calls.push(['layer', l.id]); }
+  queryTerrainElevation(c) { return this.noTerrain ? null : 100; } calculateCameraOptionsFromCameraLngLatAltRotation(cam, alt, bearing, pitch) { this.cam = [cam, alt]; return {center: cam, zoom: 18, bearing, pitch, elevation: alt}; }
   getSource(id) { return this.src[id]; } easeTo(o) { this.calls.push(['ease', o]); } fitBounds(b, o) { this.calls.push(['fit', b, o]); } remove() { this.removed = true; }
 }
 class Marker { constructor(o) { this.o = o; } setLngLat(p) { this.at = p; return this; } addTo(m) { this.map = m; return this; } }
@@ -76,4 +78,14 @@ test('aperçu à l\'import : tracé en relief cadré, ancienne carte retirée, c
 test('aperçu hors ligne : la zone de carte disparaît, sauf si un autre aperçu a été demandé entre-temps', async () => {
   const e = await setup(); delete globalThis.maplibregl; Pv.show(route); e.doc.head.calls.at(-1)[1].onerror(); await flush(); assert.equal(e.el('gpxmap').hidden, true);
   Pv.show(route); Pv.n++; e.el('gpxmap').hidden = false; e.doc.head.calls.at(-1)[1].onerror(); await flush(); assert.equal(e.el('gpxmap').hidden, false); globalThis.maplibregl = GL; done();
+});
+test('vue de marche : bouton sur la carte, retenu ; caméra derrière le marcheur et au-dessus du relief, sans altitude de centre', async () => {
+  const e = await setup(); globalThis.maplibregl = GL; set.mapWalk = false; Mp.load(prog()); await flush(); const m = FakeMap.last; m.on_.load();
+  const b = e.el('mapbox').calls.find(c => c[0] === 'append')[1]; assert.equal(b.textContent, 'Vue de marche');
+  b.onclick(); assert.equal(set.mapWalk, true); assert.equal(b.textContent, 'Vue du dessus'); assert.equal(Mp.free, 0);
+  m.calls = []; Mp.sync(prog(), 160); const o = m.calls.at(-1)[1];
+  assert.equal(o.pitch, WALK_PITCH); assert.equal(o.easing(0.4), 0.4); assert.equal(o.zoom, 18); assert.equal(o.elevation, undefined); assert.equal(m.cam[1], 100 + WALK_UP_M);
+  assert.ok(m.cam[0][1] < Mp.pin.at[1]);   // au sud du marcheur, qui marche vers le nord : la caméra est derrière lui
+  m.noTerrain = true; Mp.sync(prog(), 170); assert.equal(m.cam[1], WALK_UP_M);   // relief pas encore chargé : hauteur depuis zéro
+  b.onclick(); assert.equal(set.mapWalk, false); assert.equal(b.textContent, 'Vue de marche'); done();
 });

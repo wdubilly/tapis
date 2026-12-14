@@ -68,3 +68,4 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 .cpanel label{font-size:12px;color:#fffb;margin-top:4px}.cpanel select{font-size:14px;background:#1b2129;color:#fff;border-color:#fff5}.cpanel option{background:#1b2129;color:#fff}.cpanel button{background:#fff2;color:#fff;border:1px solid #fff5;width:40px;min-height:40px;padding:0}.vwrap.theater .cpanel{top:112px}
 .cpanel :focus-visible{outline-color:#fff}
 @media(prefers-reduced-motion:no-preference){.mpin{animation:mpin 1.6s infinite}}
+.mview{position:absolute;z-index:3;right:8px;top:150px;min-height:36px;padding:0 12px;border:0;border-radius:99px;background:#000b;color:#fff;font-size:13px;font-weight:600;backdrop-filter:blur(4px)}
