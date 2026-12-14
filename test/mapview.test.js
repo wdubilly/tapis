@@ -82,10 +82,11 @@ test('aperçu hors ligne : la zone de carte disparaît, sauf si un autre aperçu
 test('vue de marche : bouton sur la carte, retenu ; caméra derrière le marcheur et au-dessus du relief, sans altitude de centre', async () => {
   const e = await setup(); globalThis.maplibregl = GL; set.mapWalk = false; Mp.load(prog()); await flush(); const m = FakeMap.last; m.on_.load();
   const b = e.el('mapbox').calls.find(c => c[0] === 'append')[1]; assert.equal(b.textContent, 'Vue de marche');
-  b.onclick(); assert.equal(set.mapWalk, true); assert.equal(b.textContent, 'Vue du dessus'); assert.equal(Mp.free, 0);
+  b.onclick(); assert.equal(set.mapWalk, true); assert.equal(b.textContent, 'Vue du dessus'); assert.equal(Mp.free, 0); assert.equal(e.el('vwrap').classList.contains('walkview'), true);
   m.calls = []; Mp.sync(prog(), 160); const o = m.calls.at(-1)[1];
   assert.equal(o.pitch, WALK_PITCH); assert.equal(o.easing(0.4), 0.4); assert.equal(o.zoom, 18); assert.equal(o.elevation, undefined); assert.equal(m.cam[1], 100 + WALK_UP_M);
   assert.ok(m.cam[0][1] < Mp.pin.at[1]);   // au sud du marcheur, qui marche vers le nord : la caméra est derrière lui
   m.noTerrain = true; Mp.sync(prog(), 170); assert.equal(m.cam[1], WALK_UP_M);   // relief pas encore chargé : hauteur depuis zéro
-  b.onclick(); assert.equal(set.mapWalk, false); assert.equal(b.textContent, 'Vue de marche'); done();
+  b.onclick(); assert.equal(set.mapWalk, false); assert.equal(b.textContent, 'Vue de marche'); assert.equal(e.el('vwrap').classList.contains('walkview'), false);
+  set.mapWalk = true; b.onclick(); Mp.load(null); assert.equal(e.el('vwrap').classList.contains('walkview'), false); set.mapWalk = false; done();   // carte fermée : plus de marque
 });

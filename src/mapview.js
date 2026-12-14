@@ -60,7 +60,7 @@ export const Mp = {
     const r = p?.route?.length > 1 ? p : null;
     if (r === this.p) return;
     this.map?.remove(); Object.assign(this, {p:r, map:null, pin:null, ready:false, at:null});
-    $('mapbox').hidden = !r;
+    $('mapbox').hidden = !r; this.mark();
     if (!r) return;
     this.cum = cumul(r.route);
     loadLib().then(gl => { if (this.p === r) this.make(gl, r); }, () => { if (this.p === r) this.fail(); });
@@ -102,11 +102,13 @@ export const Mp = {
     // sans l'altitude du centre : MapLibre la tire du relief (la lui passer fait échouer son calcul de matrices pendant l'animation)
     m.easeTo({center:opts.center, zoom:opts.zoom, bearing:opts.bearing, pitch:opts.pitch, duration:1000, easing:x => x});
   },
+  // lecteur en vue de marche : ses boutons restent pleinement visibles, sans pâlir (media.css)
+  mark() { $('vwrap').classList.toggle('walkview', !!(this.p && set.mapWalk)); },
   // bouton de la carte : vue du dessus ou vue de marche (retenue)
   viewBtn() {
     const b = document.createElement('button'); b.className = 'mview'; b.type = 'button';
     const say = () => { b.textContent = t(set.mapWalk ? 'Vue du dessus' : 'Vue de marche'); };
-    b.onclick = () => { set.mapWalk = !set.mapWalk; saveSet(); say(); this.free = 0; };
+    b.onclick = () => { set.mapWalk = !set.mapWalk; saveSet(); say(); this.mark(); this.free = 0; };
     say(); $('mapbox').append(b);
   },
 };
