@@ -29,7 +29,9 @@ export function planFacade(building, region, variant, district) {
     const paletteIndex = paletteIndexOf(building);
     const palette = palettesOf(region, district)[family][paletteIndex];
     const shop = shopOf(building, region, floors);
-    const hasShutters = family === "provencale" || family === "village" || (family === "ancien" && shutterDigit !== 2);
+    // Amérique du Nord : ni volets ni balcons, mais des escaliers de secours sur la brique (facade-parts.js)
+    const american = region === "amerique-nord";
+    const hasShutters = !american && (family === "provencale" || family === "village" || (family === "ancien" && shutterDigit !== 2));
     const cornice = family === "provencale" ? Math.max(corniceDigit, 1) : family === "recent" ? (corniceDigit === 2 ? 1 : 0) : corniceDigit;
     return {
         family,
@@ -42,7 +44,9 @@ export function planFacade(building, region, variant, district) {
         windowStyle,
         shutters: hasShutters ? palette.shutters[shutterDigit] : undefined,
         door: palette.doors[doorDigit],
-        balcony: family === "village" ? 0 : balconyDigit,
+        balcony: american || family === "village" ? 0 : balconyDigit,
+        fireEscape: american && family !== "recent" && floors >= 3,
+        signs: american,
         cornice,
         shop: shop.shop,
         shopOrigin: shop.origin,

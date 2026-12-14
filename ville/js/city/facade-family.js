@@ -26,6 +26,8 @@ const MODERN_KINDS = new Set(["apartments", "commercial", "retail", "office", "i
 export const SHOP_KINDS = new Set(["commercial", "retail", "supermarket", "kiosk", "shop"]);
 /** Au-delà, un immeuble est une construction récente, quelle que soit sa balise. */
 const TALL_FLOORS = 6;
+/** Amérique du Nord : jusque-là, un immeuble peut être en brique. */
+const AMERICAN_BRICK_FLOORS = 16;
 /** Le côté d'un quartier, en mètres : les bâtiments d'une même case partagent famille (balise inconnue) et palette. */
 export const NEIGHBOURHOOD_M = 60;
 export function neighbourhoodOf(building) {
@@ -36,6 +38,9 @@ export function neighbourhoodOf(building) {
 export function familyFor(building, floors, region) {
     const kind = building.kind ?? "";
     const hood = neighbourhoodOf(building) % 100;
+    // New York : la brique d'avant-guerre monte jusqu'à une quinzaine d'étages, le verre et l'acier au-delà
+    if (region === "amerique-nord")
+        return floors > AMERICAN_BRICK_FLOORS || hood >= 70 ? "recent" : "ancien";
     const village = region === "provence" && hood % 2 === 0 ? "provencale" : "village";
     if (floors >= TALL_FLOORS || MODERN_KINDS.has(kind))
         return "recent";

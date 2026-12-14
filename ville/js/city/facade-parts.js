@@ -8,6 +8,8 @@ import { LIT_SHARE } from "./toon.js";
 /** Tailles de fenêtre (largeur, hauteur) selon le style : étroite, haute, large. */
 const WINDOWS = [[1, 1.3], [0.9, 1.7], [1.4, 1.2]];
 const SILL_M = 0.9;
+/** Les couleurs des enseignes lumineuses. */
+const NEON = [0xe8303a, 0x2f9be8, 0xf2c230, 0x3ad17a, 0xe84fc0, 0xffffff];
 const UP = [0, 1, 0];
 const DOWN = [0, -1, 0];
 export const spend = (d, triangles) => {
@@ -38,8 +40,15 @@ function opening(d, w, centre, floor) {
     panel(d, w, [centre - half, centre + half], [y0, y1], 0.09, plan.palette.glass);
     // La nuit, une vitre sur trois environ s'allume (toon.js) : toujours la même, tirée de sa place.
     const [x, , z] = at(w, centre, y0, 0);
-    if (hash32(Math.round(x * 10) * 7919 + Math.round(z * 10) * 104729 + floor) % 100 < LIT_SHARE * 100)
+    const seed = hash32(Math.round(x * 10) * 7919 + Math.round(z * 10) * 104729 + floor);
+    if (seed % 100 < LIT_SHARE * 100)
         (d.soup.lit ??= []).push([first, d.soup.positions.length / 3]);
+    // New York : une enseigne au-dessus de chaque vitrine, qui brille de sa couleur la nuit
+    if (shop && plan.signs && spend(d, 2)) {
+        const from = d.soup.positions.length / 3;
+        panel(d, w, [centre - half, centre + half], [y1 + 0.25, y1 + 0.85], 0.14, NEON[seed % NEON.length]);
+        (d.soup.signs ??= []).push([from, d.soup.positions.length / 3]);
+    }
     return true;
 }
 function shutters(d, w, centre, floor) {
@@ -84,6 +93,22 @@ function cornice(d, w) {
     if (style === 2 && d.plan.floors >= 2 && spend(d, 2))
         panel(d, w, [0, w.length], [d.plan.floorM - 0.06, d.plan.floorM + 0.06], 0.12, trim);
 }
+/** Escalier de secours en fer (New York) : un palier par étage sur deux travées, et la volée qui monte au suivant, en zigzag. */
+const IRON = 0x1d1f21;
+const LANDING_OUT_M = 1.1;
+function fireEscape(d, w, a0, a1) {
+    for (let floor = 1; floor < d.plan.floors; floor++) {
+        if (!spend(d, 8))
+            return;
+        const y = floor * d.plan.floorM, iron = paint(d, IRON, y);
+        addQuad(d.soup, at(w, a0, y, 0.05), at(w, a1, y, 0.05), at(w, a1, y, LANDING_OUT_M), at(w, a0, y, LANDING_OUT_M), iron, UP);
+        addQuad(d.soup, at(w, a0, y - 0.08, LANDING_OUT_M), at(w, a1, y - 0.08, LANDING_OUT_M), at(w, a1, y, LANDING_OUT_M), at(w, a0, y, LANDING_OUT_M), iron, [w.nx, 0, w.nz]);
+        panel(d, w, [a0, a1], [y + 0.85, y + 0.95], LANDING_OUT_M, IRON);
+        const [from, to] = floor % 2 === 1 ? [a0 + 0.3, a1 - 0.3] : [a1 - 0.3, a0 + 0.3];
+        if (floor + 1 < d.plan.floors)
+            addQuad(d.soup, at(w, from, y, 0.3), at(w, to, y + d.plan.floorM, 0.3), at(w, to, y + d.plan.floorM, 0.9), at(w, from, y, 0.9), iron, UP);
+    }
+}
 /** Tout un mur : corniche, porte, fenêtres, puis volets et balcons (ce qui manque de plafond tombe en dernier). */
 export function addWall(d, w, withDoor) {
     const bays = Math.max(1, Math.floor(w.length / d.plan.bayM));
@@ -105,6 +130,8 @@ export function addWall(d, w, withDoor) {
     for (const { centre, floor } of lit)
         if (floor === 0)
             addAwning(d, w, centre);
+    if (d.plan.fireEscape && bays >= 2)
+        fireEscape(d, w, centres[0] - d.plan.bayM * 0.4, centres[1] + d.plan.bayM * 0.4);
     if (d.plan.floors >= 2 && d.plan.balcony > 0)
         centres.forEach((centre, i) => { if (d.plan.balcony === 2 || i % 2 === 0)
             balcony(d, w, centre); });

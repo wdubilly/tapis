@@ -9,7 +9,7 @@ const SHOP_RULES = {
     "france-nord": { share: 0.15, awnings: ["striped", "none"], entryM: 1.1 },
     inde: { share: 0.5, awnings: ["striped", "striped", "flat"], entryM: 1.6 },
     golfe: { share: 0.35, awnings: ["arcade", "flat", "arcade"], entryM: 1.3 },
-    "amerique-nord": { share: 0.6, awnings: ["flat", "none", "flat"], entryM: 1.4 },
+    "amerique-nord": { share: 0.7, awnings: ["flat", "none", "flat"], entryM: 1.4, maxFloors: 80 },
     ailleurs: { share: 0.2, awnings: ["flat", "none", "striped"], entryM: 1.1 },
 };
 /** Les balises sans usage précis : seules elles peuvent recevoir une boutique par règle (jamais une église ni une maison). */
@@ -23,7 +23,7 @@ export function shopOf(building, region, floors) {
     const relevé = building.usage !== undefined || SHOP_KINDS.has(building.kind ?? "");
     const origin = relevé
         ? "releve"
-        : UNDECIDED_KINDS.has(building.kind ?? "") && floors <= MAX_SHOP_FLOORS && share < rule.share
+        : UNDECIDED_KINDS.has(building.kind ?? "") && floors <= (rule.maxFloors ?? MAX_SHOP_FLOORS) && share < rule.share
             ? "regle"
             : undefined;
     const awning = origin === undefined ? "none" : rule.awnings[Math.floor(pick * rule.awnings.length)];

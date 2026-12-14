@@ -34,12 +34,15 @@ const LIT_GLOW = "vec3(1.0, 0.78, 0.45)";
 export const NIGHT = { value: 0 };
 /** Valeur de l'attribut `noWindows` d'une vitre dessinée par la façade détaillée qui s'allume la nuit. */
 export const LIT_GLASS = 3;
+/** Valeur d'une enseigne lumineuse (New York) : la nuit, elle brille de sa propre couleur. */
+export const LIT_SIGN = 4;
 /**
  * Sur un mur seulement (normale presque horizontale), au-dessus du rez-de-chaussée : une fenêtre au centre de chaque case.
  * Jamais là où la géométrie dessine ses propres fenêtres (attribut `noWindows`, façades détaillées et ajouts).
  */
 const FRAGMENT_WINDOWS = `#include <color_fragment>
-float litWindow = step(${(LIT_GLASS - 0.5).toFixed(1)}, vNoWindows) * uNight;
+float litSign = step(${(LIT_SIGN - 0.5).toFixed(1)}, vNoWindows) * uNight;
+float litWindow = step(${(LIT_GLASS - 0.5).toFixed(1)}, vNoWindows) * uNight - litSign;
 if (vNoWindows < 0.5 && abs(vLocalNormal.y) < 0.5 && vLocalPos.y > ${WINDOW_CELL_M.toFixed(1)}) {
   float along = dot(vLocalPos.xz, vec2(-vLocalNormal.z, vLocalNormal.x)) / ${WINDOW_CELL_M.toFixed(1)};
   vec2 cell = vec2(fract(along), fract(vLocalPos.y / ${WINDOW_CELL_M.toFixed(1)}));
@@ -51,7 +54,7 @@ if (vNoWindows < 0.5 && abs(vLocalNormal.y) < 0.5 && vLocalPos.y > ${WINDOW_CELL
   }
 }`;
 const FRAGMENT_GLOW = `#include <emissivemap_fragment>
-totalEmissiveRadiance += litWindow * ${LIT_GLOW};`;
+totalEmissiveRadiance += litWindow * ${LIT_GLOW} + litSign * diffuseColor.rgb * 1.6;`;
 /** Ajoute le motif de fenêtres au shader d'un matériau (appelé par three.js à la compilation). */
 export function addWindows(shader) {
     shader.vertexShader = shader.vertexShader.replace("#include <common>", VERTEX_DECL).replace("#include <begin_vertex>", VERTEX_SET);
