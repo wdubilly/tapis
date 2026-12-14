@@ -4,6 +4,7 @@ import { ui } from './display.js';
 import { $ } from './dom.js';
 import { esc, sleep } from './format.js';
 import { ask } from './dialog.js';
+import { browserFault, browserHelp } from './browser-help.js';
 import { diagnose, report } from './diag.js';
 import { FAMILY_SVCS, familyOf } from './families.js';
 import { driverFor } from './drivers.js';
@@ -70,6 +71,8 @@ export async function firstCheck(dev, wait) {
   const says = (ready ? t('« {n} » est connecté et prêt à l\'emploi.', {n}) + '\n' : '') + t(FIRST_SAYS[c.verdict], {n}) + '\n\n' +
     (ready ? t(SAFETY) + '\n\n' + t('Pour commencer : onglet Marcher, puis une ville en 3D, une randonnée sur carte, un parcours illustré ou un plan d\'entraînement.') + '\n\n' : '');
   // rapport réduit (jour, navigateur, ce que sait faire le tapis) envoyé tout seul, sauf si décoché dans les réglages
+  // rien de mesuré (aucune donnée, navigateur bloqué) : rien d'utile à envoyer, seulement quoi faire
+  if (c.verdict === 'incomplet') { await ask(says.trim(), 'OK', ''); return; }
   if (set.diagauto !== false) {
     const ok = await sendDiag(undefined, report(c, new Date(), true));
     await ask(says + t(ok ? 'Son rapport technique (rien de ton profil) nous a été envoyé : merci, il aide à prendre en charge plus de tapis. (Désactivable dans Réglages › Tapis et sécurité.)' : 'Son rapport technique n\'a pas pu être envoyé (hors ligne ?).'), 'OK', '');
@@ -89,6 +92,7 @@ export async function connect() {
     }
     await open(await pick());
   } catch (e) { log('Échec :', e.message); setConn('', t('Connecter le tapis'));
+    if (browserFault(e)) { browserHelp(); return; }   // le navigateur bloque le Bluetooth (navigateur intégré d'une appli) : pas la faute du tapis
     // Annuler le choix de l'appareil n'est pas un échec ; sinon, le tapis est souvent occupé ailleurs (un seul lien à la fois).
     if (e.name !== 'NotFoundError') { $('proto').innerHTML = ''; busyNote(t('Connexion refusée. Le tapis est peut-être déjà connecté à un autre téléphone ou à une autre appli : déconnecte-le là-bas, puis réessaie.')); } }
 }

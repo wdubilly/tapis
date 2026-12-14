@@ -1,5 +1,10 @@
 // Anglais : messages du code (accueil, connexion, partage, sauvegarde). Clé = texte français ; {x} = valeur insérée.
 export const EN_APP = {
+  'Ce navigateur ne permet pas le Bluetooth (c\'est souvent celui qui s\'ouvre depuis un SMS ou une autre appli). Ouvre Treadtrek dans Chrome pour connecter ton tapis.': 'This browser does not allow Bluetooth (often the one that opens from a text message or another app). Open Treadtrek in Chrome to connect your treadmill.',
+  'Ouvrir dans Chrome': 'Open in Chrome', 'Plus tard': 'Later', 'Copier le lien': 'Copy the link', 'Lien copié : {u}': 'Link copied: {u}', 'Le lien à ouvrir : {u}': 'The link to open: {u}',
+  'Sur iPhone, Safari et les autres navigateurs ne gèrent pas le Bluetooth. Installe l\'appli gratuite Bluefy (App Store), puis ouvre-y ce lien.': 'On iPhone, Safari and other browsers do not support Bluetooth. Install the free Bluefy app (App Store), then open this link in it.',
+  'Ce navigateur ne gère pas le Bluetooth. Ouvre ce lien dans Chrome ou Edge pour connecter ton tapis.': 'This browser does not support Bluetooth. Open this link in Chrome or Edge to connect your treadmill.',
+  'Ce navigateur ne gère pas le Bluetooth : le tapis ne peut pas être testé ici.': 'This browser does not support Bluetooth: the treadmill cannot be tested here.',
   'Version {v}': 'Version {v}', 'Nouveautés de la version {v}': 'What\'s new in version {v}',
   'Tu as aimé ta marche ? Treadtrek est gratuit et sans pub : tu peux soutenir le projet.': 'Enjoyed your walk? Treadtrek is free and ad-free: you can support the project.', 'Ne plus afficher': 'Don\'t show again',
   'À la première connexion d\'un tapis, son test de compatibilité se fait tout seul, sans le démarrer : le bilan s\'affiche aussitôt et un rapport technique (rien de ton profil) nous aide à prendre en charge plus de tapis (désactivable).': 'When a treadmill connects for the first time, its compatibility test runs by itself, without starting it: the result shows at once and a technical report (nothing from your profile) helps us support more treadmills (can be turned off).',

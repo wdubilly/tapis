@@ -38,12 +38,12 @@ test('checkBluetooth : message adapté au navigateur, rien si disponible', async
 test('checkBluetooth : navigateur compatible', async () => {
   const e = await setup({bluetooth: {}}); checkBluetooth(); assert.equal(e.el('nobt').hidden, false); assert.equal(e.el('nobt').textContent, ''); done();
 });
-test('pastille d\'état : déconnecté, un appui connecte ; connecté, en reconnexion ou sans Bluetooth, il ouvre l\'onglet Tapis', async () => {
+test('pastille d\'état : déconnecté, un appui connecte ; connecté ou en reconnexion, il ouvre la page du tapis ; sans Bluetooth, il explique', async () => {
   const e = await setup(); bindDevice(); const asked = []; const bt = navigator.bluetooth;
   navigator.bluetooth = { requestDevice: async () => { asked.push(1); throw new Error('annulé'); } };
   e.el('v-dev').hidden = true; ctx.dev = null; ctx.reconnecting = false; await e.el('cbtn').onclick(); assert.equal(asked.length, 1); assert.equal(e.el('v-dev').hidden, true);
   ctx.dev = {}; e.el('cbtn').onclick(); assert.equal(e.el('v-dev').hidden, false); assert.equal(asked.length, 1);
   e.el('v-dev').hidden = true; ctx.dev = null; ctx.reconnecting = true; e.el('cbtn').onclick(); assert.equal(e.el('v-dev').hidden, false);
-  e.el('v-dev').hidden = true; ctx.reconnecting = false; navigator.bluetooth = undefined; e.el('cbtn').onclick(); assert.equal(e.el('v-dev').hidden, false); assert.equal(asked.length, 1);
+  e.el('v-dev').hidden = true; ctx.reconnecting = false; navigator.bluetooth = undefined; e.el('cbtn').onclick(); assert.equal(e.el('v-dev').hidden, true); assert.match(e.el('dlgt').textContent, /Bluetooth/); assert.equal(asked.length, 1); e.el('dlgno').onclick();
   navigator.bluetooth = bt; done();
 });

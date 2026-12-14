@@ -108,4 +108,6 @@ export const EN_CONTENT = {
   'Ville en 3D : les voitures gardent leurs distances et ne se cognent plus.': '3D city: cars keep their distance and no longer bump into each other.',
   'Pendant une séance, Présentation, Contact et mentions légales s\'ouvrent dans un nouvel onglet : la séance continue. Quitter la page demande confirmation.': 'During a session, Presentation, Contact and legal notice open in a new tab: the session goes on. Leaving the page asks for confirmation.',
   'La pastille de mise à jour mène jusqu\'à la ligne « À propos » des réglages, marquée elle aussi.': 'The update dot now leads to the “About” line in the settings, marked too.',
+  'Lien ouvert depuis un SMS ou une autre appli : si le navigateur ne gère pas le Bluetooth, l\'appli l\'explique et propose de rouvrir la page dans Chrome (ou de copier le lien pour Bluefy).': 'Link opened from a text message or another app: if the browser does not support Bluetooth, the app explains it and offers to reopen the page in Chrome (or to copy the link for Bluefy).',
+  'Plus de rapport de compatibilité envoyé quand le test n\'a rien pu mesurer.': 'No more compatibility report sent when the test could not measure anything.',
 };

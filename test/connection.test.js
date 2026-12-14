@@ -69,13 +69,13 @@ test('appareil au protocole inconnu : jamais retenu comme tapis connu', async ()
   assert.equal(e.storage.getItem('tapis.known'), null); done();
 });
 test('premier contact : test de compatibilité en lecture seule, rapport réduit envoyé tout seul (sans e-mail), bilan annoncé aussitôt', async () => {
-  const e = await setup(); const d = withBt(e, device('KT', ftmsSvc())); d.id = 'abc'; await connect();
+  const e = await setup(); const d = withBt(e, device('KT', propSvc())); d.id = 'abc'; await connect();   // FitShow : bilan « partiel », un vrai résultat
   e.storage.setItem('tapis.known', JSON.stringify([{id: 'abc', name: 'KT'}, {id: 'z', name: 'Autre'}]));
   let sent; globalThis.fetch = async (u, o) => { sent = o.body; return {ok: true}; }; e.el('diagmail').value = 'moi@exemple.fr';
-  let p = firstCheck(d, async () => {}); await flush(); assert.match(e.el('dlgt').textContent, /Le test de « KT » n'a reçu aucune donnée[\s\S]*nous a été envoyé/);
+  let p = firstCheck(d, async () => {}); await flush(); assert.match(e.el('dlgt').textContent, /« KT » est partiellement compatible[\s\S]*nous a été envoyé/);
   assert.match(sent, /form-name=diagnostic/); assert.match(sent, /email=$/); assert.doesNotMatch(sent, /T\d\d%3A|T\d\d:/);   // ni e-mail, ni heure
-  e.el('dlgok').onclick(); await p; assert.equal(e.el('diagverdict').textContent, 'Diagnostic incomplet');
-  const known = JSON.parse(e.storage.getItem('tapis.known')); assert.equal(known[0].bilan, 'incomplet'); assert.equal(known[1].bilan, undefined);
+  e.el('dlgok').onclick(); await p; assert.equal(e.el('diagverdict').textContent, 'Partiellement compatible'); assert.equal(e.el('diagsendrow').hidden, false);
+  const known = JSON.parse(e.storage.getItem('tapis.known')); assert.equal(known[0].bilan, 'partiel'); assert.equal(known[1].bilan, undefined);
   globalThis.fetch = async () => ({ok: false, status: 500}); d.name = '';
   p = firstCheck(d, async () => {}); await flush(); assert.match(e.el('dlgt').textContent, /« Tapis »[\s\S]*n'a pas pu être envoyé/); e.el('dlgok').onclick(); await p;
   // envoi automatique décoché : l'envoi est proposé, rien ne part sans « Envoyer le rapport »
@@ -83,5 +83,11 @@ test('premier contact : test de compatibilité en lecture seule, rapport réduit
   p = firstCheck(d, async () => {}); await flush(); assert.equal(e.el('dlgok').textContent, 'Envoyer le rapport'); e.el('dlgno').onclick(); await p; assert.equal(sent, null);
   p = firstCheck(d, async () => {}); await flush(); e.el('dlgok').onclick(); await p; assert.match(sent, /email=moi%40exemple.fr/); set.diagauto = undefined;
   ctx.diagRun = true; e.el('dlgt').textContent = ''; await firstCheck(d, async () => {}); assert.equal(e.el('dlgt').textContent, ''); ctx.diagRun = false;   // test lancé à la main : pas de seconde fenêtre
-  await connect(); assert.equal(JSON.parse(e.storage.getItem('tapis.known'))[0].bilan, 'incomplet'); done();   // tapis déjà connu : pas de nouveau test
+  await connect(); assert.equal(JSON.parse(e.storage.getItem('tapis.known'))[0].bilan, 'partiel'); done();   // tapis déjà connu : pas de nouveau test
+});
+test('premier contact sans aucune donnée mesurée : la fenêtre dit quoi faire, aucun rapport ne part, pas de bouton d\'envoi', async () => {
+  const e = await setup(); const d = withBt(e, device('KT', ftmsSvc())); d.id = 'f'; await connect();
+  let sent = null; globalThis.fetch = async (u, o) => { sent = o.body; return {ok: true}; };
+  const p = firstCheck(d, async () => {}); await flush(); assert.match(e.el('dlgt').textContent, /n'a reçu aucune donnée/); assert.doesNotMatch(e.el('dlgt').textContent, /rapport/);
+  e.el('dlgok').onclick(); await p; assert.equal(sent, null); assert.equal(e.el('diagsendrow').hidden, true); done();
 });

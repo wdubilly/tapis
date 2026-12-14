@@ -3,6 +3,7 @@
 import { connect } from './connection.js';
 import { VERDICTS, checks, diagnose, report } from './diag.js';
 import { $ } from './dom.js';
+import { browserHelp } from './browser-help.js';
 import { esc } from './format.js';
 import { t } from './i18n.js';
 import { run } from './runstate.js';
@@ -17,8 +18,10 @@ export function bindDiag() {
 /** Le diagnostic : connexion d'abord si aucun tapis n'est relié (choix de l'appareil, comme l'onglet Tapis), puis le bilan. */
 export async function runDiag(wait) {
   if (run.on) { $('diagst').textContent = t('Termine d\'abord la séance en cours.'); return; }
+  // sans Bluetooth, le navigateur est en cause et non le tapis : on l'explique, sans bilan « incomplet » ni rapport
+  if (!navigator.bluetooth) { $('diagst').textContent = t('Ce navigateur ne gère pas le Bluetooth : le tapis ne peut pas être testé ici.'); $('diagres').hidden = true; browserHelp(); return; }
   $('bdiag').disabled = true;
-  if (navigator.bluetooth && !ctx.dev) { $('diagst').textContent = t('Choisis ton tapis dans la liste…'); await connect(); }
+  if (!ctx.dev) { $('diagst').textContent = t('Choisis ton tapis dans la liste…'); await connect(); }
   $('diagst').textContent = t('Écoute des données du tapis pendant quelques secondes. Le tapis ne bouge pas.');
   ctx.diagRun = true; const c = await diagnose(wait); ctx.diagRun = false;
   showResult(c);
@@ -26,6 +29,7 @@ export async function runDiag(wait) {
 /** Le bilan d'un test dans la carte des réglages (lancé ici, ou tout seul au premier contact avec un tapis). */
 export function showResult(c) {
   ctx.diagReport = report(c);
+  $('diagsendrow').hidden = c.verdict === 'incomplet';   // un test qui n'a rien mesuré n'apprend rien : pas d'envoi
   $('diagverdict').textContent = t(VERDICTS[c.verdict]); $('diagverdict').className = 'diagv ' + c.verdict;
   $('diaglist').innerHTML = checks(c).map(([m, l]) => '<li><b>' + m + '</b>' + esc(l) + '</li>').join('');
   $('diagtech').textContent = ctx.diagReport; $('diagsent').textContent = '';

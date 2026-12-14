@@ -2,6 +2,7 @@
 import { APP_V } from './config.js';
 import { connect, disconnect, startSim } from './connection.js';
 import { $ } from './dom.js';
+import { browserHelp } from './browser-help.js';
 import { download } from './format.js';
 import { t } from './i18n.js';
 import { log, logEl } from './log.js';
@@ -17,7 +18,8 @@ export function bindDevice() {
   // navigateur sans Bluetooth), il ouvre l'onglet Tapis, qui détaille l'état et propose de se déconnecter ou le simulateur.
   // « Reprendre celles du tapis » (rappel des limites, limits.js) : le bouton est dans la note du protocole, refaite à chaque connexion.
   $('proto').onclick = e => { if (e.target.id !== 'blim') return; adoptLimits(ctx.dev?.ranges); e.target.disabled = true; e.target.textContent = t('Limites reprises ✓'); };
-  $('cbtn').onclick = () => (!ctx.dev && !ctx.reconnecting && navigator.bluetooth ? connect() : showView('dev'));
+  // sans Bluetooth (navigateur d'un SMS, Safari…) : l'explication et la sortie vers Chrome ou Bluefy, pas une page muette
+  $('cbtn').onclick = () => (!navigator.bluetooth ? browserHelp() : !ctx.dev && !ctx.reconnecting ? connect() : showView('dev'));
   $('bshare').onclick = async () => {
     const f = new File([logText()], 'journal-tapis.txt', {type:'text/plain'});
     if (navigator.canShare?.({files:[f]})) { try { await navigator.share({files:[f], title:t('Journal du tapis')}); return; } catch (e) { if (e.name === 'AbortError') return; } }
