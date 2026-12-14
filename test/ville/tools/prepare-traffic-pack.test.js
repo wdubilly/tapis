@@ -107,6 +107,8 @@ describe("préparation des modèles de figurants", () => {
         const plain = flatten("essai", [{ ...part, uvs: [] }], undefined);
         expect(plain.palette).toEqual([1, 0.5, 1]);
         expect(flatten("essai", [{ ...part, material: { color: [0.25, 0.25, 0.25] } }], texture).palette).toEqual([0.25, 0.25, 0.25]);
+        // nez vers -Z (moto Poly Pizza) : demi-tour, x et z changent de signe, la hauteur reste
+        expect(flatten("essai", [part], texture, true).positions).toEqual([1, 0, 1, -1, 0, 1, 1, 0, -1]);
     });
     it("APP-014: les sources du catalogue sont lues hors du dépôt ; modèles et licences des archives écrits dans app/assets", () => {
         const png = makePng(1, 1, 2, [[0, 200, 100, 50]]);

@@ -20,6 +20,8 @@ interface Source {
   pose?: string;
   /** Nom du modèle embarqué → fichier .glb dans l'archive (ou le fichier lui-même). */
   models: Record<string, string>;
+  /** Le modèle a le nez vers -Z : demi-tour, pour qu'il roule dans le bon sens comme ceux des packs Kenney. */
+  turned?: boolean;
 }
 
 const KENNEY = "Models/GLB format/";
@@ -37,7 +39,7 @@ export const SOURCES: Source[] = [
     pose: "idle",
     models: Object.fromEntries(["female-a", "female-b", "female-d", "male-a", "male-c", "male-e"].map((n) => [`character-${n}`, `${KENNEY}character-${n}.glb`])),
   },
-  { file: "polypizza_cartoony-purple-motorcycle.glb", models: { motorcycle: "polypizza_cartoony-purple-motorcycle.glb" } },
+  { file: "polypizza_cartoony-purple-motorcycle.glb", models: { motorcycle: "polypizza_cartoony-purple-motorcycle.glb" }, turned: true },
 ];
 
 const linear = (srgb: number): number => ((srgb / 255 + 0.055) / 1.055) ** 2.4;
@@ -56,7 +58,7 @@ export interface Model {
  * Un modèle d'un seul tenant : couleur de chaque sommet (texture au point du sommet, fois la couleur du matériau ; une palette par modèle), sommets
  * identiques fusionnés, posé au sol (y = 0) et centré, le nez vers +Z comme dans les packs.
  */
-export function flatten(name: string, parts: GlbPart[], texture: Image | undefined): Model {
+export function flatten(name: string, parts: GlbPart[], texture: Image | undefined, turned = false): Model {
   const all = parts.flatMap((p) => p.positions);
   const axis = (k: number): number[] => all.filter((_, i) => i % 3 === k);
   const xs = axis(0);
@@ -69,7 +71,8 @@ export function flatten(name: string, parts: GlbPart[], texture: Image | undefin
     const vertex = (v: number): number => {
       const tint = part.material.image !== undefined && texture ? sample(texture, part.uvs[v * 2] ?? 0, part.uvs[v * 2 + 1] ?? 0).map(linear) : [1, 1, 1];
       const colour = part.material.color.map((c, k) => round(2)(c * (tint[k] as number)));
-      const position = [0, 1, 2].map((k) => round(2)((part.positions[v * 3 + k] as number) + (shift[k] as number)));
+      // demi-tour autour de l'axe vertical (x et z changent de signe) : le nez passe de -Z à +Z
+      const position = [0, 1, 2].map((k) => round(2)(((part.positions[v * 3 + k] as number) + (shift[k] as number)) * (turned && k !== 1 ? -1 : 1)));
       const key = [...position, ...colour].join();
       const known = seen.get(key);
       if (known !== undefined) return known;
@@ -89,11 +92,11 @@ export function flatten(name: string, parts: GlbPart[], texture: Image | undefin
 export function prepareSource(source: Source, read: (file: string) => Uint8Array): { models: Model[]; licence?: [string, string] } {
   const bytes = read(source.file);
   if (!source.file.endsWith(".zip")) {
-    return { models: Object.keys(source.models).map((name) => flatten(name, readGlbScene(bytes, source.pose), undefined)) };
+    return { models: Object.keys(source.models).map((name) => flatten(name, readGlbScene(bytes, source.pose), undefined, source.turned)) };
   }
   const zip = openZip(bytes);
   const texture = source.texture ? readPng(zip.read(source.texture)) : undefined;
-  const models = Object.entries(source.models).map(([name, entry]) => flatten(name, readGlbScene(zip.read(entry), source.pose), texture));
+  const models = Object.entries(source.models).map(([name, entry]) => flatten(name, readGlbScene(zip.read(entry), source.pose), texture, source.turned));
   return { models, ...(source.licence && { licence: [source.licence.out, zip.read(source.licence.entry).toString("utf8")] as [string, string] }) };
 }
 
