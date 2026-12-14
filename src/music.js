@@ -33,9 +33,13 @@ export const M = {
     if (this.held) { this.cur = null; this.bar(); return; }
     if (this.mode === 'beat') this.beatStart(); else this.playMine(true); this.bar(); },
   pause() { if (!this.playing) return; this.aud.pause(); clearInterval(this.timer); this.timer = null; },
-  resume() { if (!this.playing || this.held) return; if (this.mode === 'beat') this.beatStart(); else if (!this.cur) this.playMine(true); else this.aud.play().catch(() => {}); },
+  // reprise par un geste de l'utilisateur : le son peut repartir (prime réveille le son du navigateur)
+  resume() { if (!this.playing || this.held) return; this.prime(); if (this.mode === 'beat') this.beatStart(); else if (!this.cur) this.playMine(true); else this.aud.play().catch(() => {}); },
   // bouton pause / lecture du lecteur : ne touche pas à la séance
-  hold() { this.held = !this.held; if (this.held) this.pause(); else if (!run.paused) this.resume(); this.bar(); },
+  // musique censée jouer mais muette (bloquée par le navigateur faute de geste récent) : un appui la relance
+  hold() { this.prime();
+    if (!this.held && this.playing && this.cur && this.mode !== 'beat' && this.aud.paused && !run.paused) { this.aud.play().catch(() => {}); this.bar(); return; }
+    this.held = !this.held; if (this.held) this.pause(); else if (!run.paused) this.resume(); this.bar(); },
   stop() { this.playing = false; this.aud.pause(); clearInterval(this.timer); this.timer = null; this.bar(); },
   // rythme intégré : un temps = un pas
   beatStart() { clearInterval(this.timer); this.next = this.ctx.currentTime + .1; this.timer = setInterval(() => this.sched(), 50); },

@@ -27,6 +27,8 @@ import { dU, dst } from './units.js';
 
 export async function startRun() {
   const p = paced(curProg()); if (!p || !p.steps.length) return;
+  // le son se prépare pendant l'appui sur « Démarrer » : après les questions et le compte à rebours, le navigateur le refuserait
+  if (M.mode !== 'off') M.prime();
   if (!ctx.dev) { if (!await ask(t('Aucun tapis connecté. Lancer quand même la séance en minuteur seul ?'), t('Lancer'))) return; }
   else if (!await ask(t('Le tapis va démarrer. Pose les pieds sur les bords latéraux et vérifie que la clé de sécurité est attachée.'), t('C\'est parti'))) return;
   beep(1);

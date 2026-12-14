@@ -88,3 +88,9 @@ test('musiques de Treadtrek : lues depuis le site, tempo connu d\'avance, suivan
   M.aud.error = {code: 2}; M.barTick(); assert.equal(e.el('mnow').textContent, '♪ Trip hop · pas de réseau'); M.aud.error = null;
   M.cur = null; M.barTick(); assert.match(e.el('mnow').textContent, /^♪ Trip hop · \d+ pas\/min$/); M.stop(); done();
 });
+test('musique muette (bloquée faute de geste récent) : un appui sur lecture la relance au lieu de la mettre en pause ; le son se réveille', async () => {
+  await setup(); reset(); await tracks(); M.mode = 'mine'; run.paused = false; M.start(); await flush(); assert.ok(M.cur);
+  M.aud.pause(); const plays = M.aud.plays; M.ctx.resumed = false;
+  M.hold(); assert.equal(M.held, false); assert.equal(M.aud.plays, plays + 1); assert.ok(M.ctx.resumed);
+  M.hold(); assert.equal(M.held, true); M.hold(); assert.equal(M.held, false); M.stop(); done();   // en lecture : pause et reprise comme avant
+});
