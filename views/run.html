@@ -7,6 +7,7 @@
     <div><label for="zsel">Zone cardio</label><select id="zsel"></select></div>
     <div class="keep"><label for="msel">Musique</label><select id="msel"></select></div>
     <div><label for="vsel">Vidéo du parcours</label><select id="vsel"></select></div>
+    <div class="wide vmorebox" id="vmorebox" hidden><span id="vmore"></span><select id="vadd" aria-label="Ajouter une vidéo à la suite"></select></div>
   </div>
   </details>
   <div class="scene" id="scnWrap"><svg id="scn" aria-hidden="true"></svg><div class="cap" id="scap"></div></div>
@@ -24,7 +25,7 @@
       <button id="vgo" aria-label="Démarrer ou pause">▶</button><button id="vstop" aria-label="Stop" disabled>■</button><button id="vori" class="wide" hidden></button><button id="vsnd" class="wide" hidden>🔇 Son</button>
     </div>
     <button class="vfull" id="vfull" aria-label="Plein écran">⤢</button>
-    <div class="vbar" id="vbar" hidden><button id="vrw" aria-label="Reculer de 30 secondes">−30</button><button id="vpp" aria-label="Vidéo : lecture ou pause">▶</button><button id="vff" aria-label="Avancer de 30 secondes">+30</button><button id="vsrc" aria-label="Son de la vidéo ou musique">🎬</button></div>
+    <div class="vbar" id="vbar" hidden><button id="vprev" aria-label="Vidéo précédente" hidden>⏮</button><button id="vrw" aria-label="Reculer de 30 secondes">−30</button><button id="vpp" aria-label="Vidéo : lecture ou pause">▶</button><button id="vff" aria-label="Avancer de 30 secondes">+30</button><button id="vnext" aria-label="Vidéo suivante" hidden>⏭</button><button id="vsrc" aria-label="Son de la vidéo ou musique">🎬</button></div>
     <div class="vmsg" id="vmsg" hidden></div>
   </div>
   <div class="mbar" id="mbar">

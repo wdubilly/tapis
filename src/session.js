@@ -24,6 +24,7 @@ import { who } from './who.js';
 import { zoneRange } from './zone.js';
 import { paced } from './pace.js';
 import { dU, dst } from './units.js';
+import { bindFeel, feelHtml, feelTip } from './feel.js';
 
 export async function startRun() {
   const p = paced(curProg()); if (!p || !p.steps.length) return;
@@ -33,7 +34,7 @@ export async function startRun() {
   else if (!await ask(t('Le tapis va démarrer. Pose les pieds sur les bords latéraux et vérifie que la clé de sécurité est attachée.'), t('C\'est parti'))) return;
   beep(1);
   V.say(t('On y va{who}. {nom}. {duree}, {dist}{lest}.', {who: who(), nom: p.name, duree: minutes(total(p)), dist: sayDist(km(p)),
-    lest: set.load > 0 ? t(', avec {kg} kilos de lest', {kg: sn(set.load)}) : ''}), true);
+    lest: set.load > 0 ? t(', avec {kg} kilos de lest', {kg: sn(set.load)}) : ''}) + feelTip(p.name), true);
   // long parcours GPX arrêté en route : on peut repartir de l'endroit atteint (sans refaire l'échauffement)
   const at = resumeAt(p), off = at && await ask(t('Reprendre « {nom} » là où tu t\'étais arrêté ({pc} % du parcours) ou recommencer depuis le départ ?', {nom: p.name, pc: Math.round(at / total(p) * 100)}), t('Reprendre'), t('Recommencer')) ? at : 0;
   if (Vd.at() >= 1 && !await ask(t('Reprendre la vidéo à {at} ou la recommencer ?', {at: fmt(Vd.at())}), t('Reprendre'), t('Recommencer'))) Vd.forget();
@@ -73,6 +74,6 @@ export async function stopRun(done) {
   $('stepnow').innerHTML = '<b>' + t(done ? 'Parcours terminé' : 'Séance arrêtée') + '</b> · ' + fmt(dur) + ' · ' + t('{n} pas', {n: nf(run.steps)}) + ' · ' + n1(dst(run.dist)) + ' ' + dU() + ' · ' + t('D+ {m} m', {m: Math.round(run.climb)}) + ' · ' + Math.round(run.kcal) + ' kcal' +
     (run.hrT > 30 ? ' · ♥ ' + t('{v} moy.', {v: Math.round(run.hrSum / run.hrT)}) : '') + (saved ? '<br><span class="mute">' + t('Séance enregistrée dans l\'historique.') + '</span>' : '') +
     (kept ? '<br><span class="mute">' + t('Endroit gardé : la prochaine fois, tu pourras reprendre ce parcours ici.') + '</span>' : '') +
-    (done && saved ? thanksHtml(ctx.hist) : '');   // merci discret, après un parcours terminé seulement
-  bindThanks();
+    (saved ? feelHtml() : '') + (done && saved ? thanksHtml(ctx.hist) : '');   // merci discret, après un parcours terminé seulement
+  bindThanks(); if (saved) bindFeel();
 }

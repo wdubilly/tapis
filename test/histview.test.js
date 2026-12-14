@@ -15,7 +15,7 @@ test('renderHist : historique vide', async () => {
 });
 test('renderHist : semaine, graphique hebdomadaire, totaux et séances', async () => {
   const e = await setup(); const wk = weekStart(Date.now());
-  ctx.hist = [sess('a', wk + 1000, {load: 5, hrAvg: 110, hrMax: 130}), sess('b', wk - 2 * 864e5, {done: false, theme: 'inconnu', steps: 0}), sess('c', wk - 40 * 864e5)]; renderHist();
+  ctx.hist = [sess('a', wk + 1000, {load: 5, hrAvg: 110, hrMax: 130, feel: 3}), sess('b', wk - 2 * 864e5, {done: false, theme: 'inconnu', steps: 0}), sess('c', wk - 40 * 864e5)]; renderHist(); assert.match(e.el('hbody').innerHTML, /title="Dur">😤/);
   const h = e.el('hbody').innerHTML; assert.match(h, /Cette semaine · 1 séance</); assert.match(h, /3<\/b><span>séances au total/); assert.match(h, /\(arrêtée\)/);
   assert.match(h, /Cœur moyen <b>110/); assert.match(h, /class="cur"/); assert.equal((h.match(/<details/g) || []).length, 3); assert.match(h, /data-tcx="a"/); done();
 });

@@ -16,7 +16,8 @@ export const sessName = ([m, l, ty]) => t(GEN_N[ty]) + ' · ' + m + ' min · ' +
 export function planDone(key) { if (ctx.plan && !ctx.plan.done.includes(key)) { ctx.plan.done.push(key); savePlan(); renderToday(); } }
 export function preparePlan() {
   const n = planNext(); if (!n || n.end || n.idx < 0) return;
-  const g = genProg(...n.ss[n.idx]); g.id = 'plan'; g.planKey = n.w + '-' + n.idx; g.name = t('Plan S{w}', {w: n.w + 1}) + ' · ' + g.name;
+  const [m, l, ty] = n.ss[n.idx], g = genProg(m, Math.max(0, Math.min(2, l + (ctx.plan.adj || 0))), ty);   // niveau ajusté au ressenti (feel.js)
+  g.id = 'plan'; g.planKey = n.w + '-' + n.idx; g.name = t('Plan S{w}', {w: n.w + 1}) + ' · ' + g.name;
   const k = ctx.progs.findIndex(p => p.id === 'plan'); if (k >= 0) ctx.progs[k] = g; else ctx.progs.unshift(g); saveProgs();
   if (n.load != null) { set.load = n.load; $('pload').value = n.load; saveSet(); }
   fillSelect(); $('psel').value = 'plan'; $('psel').onchange(); showView('run');

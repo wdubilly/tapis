@@ -8,6 +8,7 @@ import { curProg } from './runstate.js';
 import { ctx } from './store.js';
 import { Vd } from './video.js';
 import { inSpd, sU } from './units.js';
+import { renderVmore } from './vlist.js';
 
 export const busy = new Set();
 const has = f => ctx.media.some(m => m.lib === f);
@@ -36,5 +37,5 @@ export function fillMediaSelects() {
   const p = curProg(), vs = ctx.media.filter(m => m.type !== 'audio');
   $('vsel').innerHTML = '<option value="">' + t('Relief illustré') + '</option>' + vs.map(m => '<option value="' + esc(m.id) + '">' + esc(m.name) + '</option>').join('');
   $('vsel').value = vs.some(m => m.id === p?.video) ? p.video : '';
-  Vd.load(p); M.bar();
+  renderVmore(p); Vd.load(p); M.bar();
 }

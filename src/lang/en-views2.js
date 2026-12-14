@@ -74,5 +74,13 @@ export const EN_VIEWS2 = {
   'Bravo, {n} km avec Treadtrek !': 'Well done, {n} km with Treadtrek!', 'Bravo, ta plus longue marche avec Treadtrek !': 'Well done, your longest walk with Treadtrek!',
   'Merci pour ton soutien ! Il aide Treadtrek à rester gratuit et sans pub.': 'Thank you for your support! It helps keep Treadtrek free and ad-free.',
   'Ça monte : {v} % de pente.': 'Uphill: {v}% grade.',
+  'Comment c\'était ?': 'How was it?', 'Bien': 'Good', 'Dur': 'Hard', 'Trop dur': 'Too hard', 'Noté.': 'Noted.',
+  'La prochaine fois, tu peux monter d\'un cran.': 'Next time, you can step it up a notch.', 'Bonne séance !': 'Good session!', 'Bel effort !': 'Great effort!',
+  'La prochaine fois, n\'hésite pas à baisser la vitesse ou la pente.': 'Next time, feel free to lower the speed or incline.',
+  'Plan ajusté : les prochaines séances seront un peu plus faciles.': 'Plan adjusted: the next sessions will be a little easier.',
+  'Plan ajusté : les prochaines séances seront un peu plus soutenues.': 'Plan adjusted: the next sessions will be a little harder.',
+  'La dernière fois, c\'était facile : tu peux monter d\'un cran avec le bouton plus.': 'Last time it was easy: you can step it up with the plus button.',
+  'La dernière fois, c\'était trop dur : n\'hésite pas à ralentir avec le bouton moins.': 'Last time it was too hard: feel free to slow down with the minus button.',
+  '+ Ajouter une vidéo à la suite': '+ Add a video after it', 'Ajouter une vidéo à la suite': 'Add a video after it', 'Retirer': 'Remove', 'Vidéo précédente': 'Previous video', 'Vidéo suivante': 'Next video',
   'Reculer de 30 secondes': 'Back 30 seconds', 'Avancer de 30 secondes': 'Forward 30 seconds', 'Vidéo : lecture ou pause': 'Video: play or pause', 'Son de la vidéo ou musique': 'Video sound or music',
 };

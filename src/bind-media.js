@@ -15,6 +15,7 @@ import { curProg, run } from './runstate.js';
 import { ctx, saveMedia, saveProgs, saveSet, set } from './store.js';
 import { Vd } from './video.js';
 import { toKmh } from './units.js';
+import { bindVmore, renderVmore } from './vlist.js';
 
 // enregistre un morceau sur le téléphone puis analyse son tempo (lib : fichier d'une musique de Treadtrek)
 async function addAudio(blob, name, lib) {
@@ -67,11 +68,12 @@ export function bindMedia() {
   // ♪ du lecteur : liste de lecture (playlist, puis morceau)
   bindPanel(mode);
   $('mplay').onclick = () => { M.hold(); if (Vd.cur && !M.held && !Vd.music()) Vd.swap(); };   // relancer la musique pendant une vidéo : la musique prend le son
-  $('vsel').onchange = e => { const p = curProg(); if (!p) return; if (e.target.value) p.video = e.target.value; else delete p.video; saveProgs(); Vd.load(p); ui(); };
+  $('vsel').onchange = e => { const p = curProg(); if (!p) return; if (e.target.value) p.video = e.target.value; else delete p.video; saveProgs(); renderVmore(p); Vd.load(p); ui(); };
+  bindVmore(curProg, p => { renderVmore(p); Vd.load(p); ui(); });
   $('mvol').oninput = e => { M.vol = +e.target.value; set.mvol = M.vol; saveSet(); M.apply(); };
   $('mnext').onclick = () => M.skip(); $('mprev').onclick = () => M.prev();
   $('vsnd').onclick = () => Vd.unmute();
-  $('vpp').onclick = () => Vd.playKey(); $('vrw').onclick = () => Vd.seek(-30); $('vff').onclick = () => Vd.seek(30); $('vsrc').onclick = () => Vd.swap(); $('vid').onended = () => Vd.ended();
+  $('vpp').onclick = () => Vd.playKey(); $('vrw').onclick = () => Vd.seek(-30); $('vff').onclick = () => Vd.seek(30); $('vsrc').onclick = () => Vd.swap(); $('vprev').onclick = () => Vd.next(-1); $('vnext').onclick = () => Vd.next(1); $('vid').onended = () => Vd.ended();
   $('vfull').onclick = () => Vd.theater(!$('vwrap').classList.contains('theater'));
   // en plein écran, les infos s'estompent après 4 s sans toucher l'écran
   let idle; $('vwrap').addEventListener('pointerdown', () => { const w = $('vwrap'); w.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => w.classList.add('idle'), 4000); });

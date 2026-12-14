@@ -12,24 +12,29 @@ import { run, stepEnd } from './runstate.js';
 import { ctx, load, save } from './store.js';
 import { flash } from './flash.js';
 import { M } from './music.js';
+import { vlist } from './vlist.js';
 /** Plein écran épuré : toutes les mesures après un appui, le coach en bulle, pendant ce temps (ms). */
 export const ALL_MS = 8000, SAY_MS = 6000;
 
 export const Vd = {
   cur:null, yt:null, url:null, level:1, goal:1, fade:null, saved:0,
   // held : vidéo mise en pause (bouton ⏯) ; over : vidéo finie (pas de boucle) ; free : lue hors séance (après la fin, ou ▶) ; snd : son de la vidéo ou musique ; hush : musique tue par la vidéo
-  held:false, over:false, free:false, snd:'video', hush:false,
+  held:false, over:false, free:false, snd:'video', hush:false, list:[], idx:0,   // list : les vidéos du parcours (vlist.js), idx : celle en cours
   load(p) {
-    const m = ctx.media.find(x => x.id === p?.video) || null;
+    const list = vlist(p), keep = !!this.cur && list[this.idx] === this.cur.id; this.list = list; if (!keep) this.idx = 0;
+    const m = keep ? this.cur : ctx.media.find(x => x.id === list[0]) || null;
     Mp.load(m ? null : p); Ct.load(m ? null : p);   // pas de vidéo mais un tracé ou une ville : carte ou ville 3D à la place de l'illustration
     $('vwrap').hidden = !m && !Mp.p && !Ct.p; $('scnWrap').hidden = !$('vwrap').hidden;
-    if (m === this.cur) return;
+    if (m === this.cur) { this.bar(); return; }
+    this.show(m);
+  },
+  show(m) {
     this.cur = m; this.saved = 0; $('vmsg').hidden = true; Object.assign(this, {held:false, over:false, free:false, snd:load('tapis.vsnd', 'video')}); this.bar();
     $('vid').hidden = m?.type !== 'video'; $('ytbox').hidden = m?.type !== 'yt';
     $('vid').pause(); this.yt?.pauseVideo?.();
     if (!m) return;
     if (m.type === 'video') DB.get(m.id).then(b => { if (!b) return this.msg(tr('Fichier vidéo introuvable.')); if (this.cur !== m) return;
-      if (this.url) URL.revokeObjectURL(this.url); this.url = URL.createObjectURL(b); $('vid').src = this.url; });
+      if (this.url) URL.revokeObjectURL(this.url); this.url = URL.createObjectURL(b); $('vid').src = this.url; this.sync(); });
     else this.loadYt(m.yt);
   },
   loadYt(id) {
@@ -102,10 +107,17 @@ export const Vd = {
   // fin de séance : la vidéo en cours continue, à vitesse normale et avec son son (la musique s'arrête)
   finish() { this.save(); this.free = !!this.cur && !this.held && !this.over && this.pos() > 0; if (this.free) this.unmute(); this.sync(); this.bar(); },
   // vidéo finie : elle ne recommence pas, la musique prend le relais
-  ended() { this.over = true; this.forget(); if (!this.music() && M.mode !== 'off') { this.snd = 'music'; this.sound(); } this.bar(); },
+  // vidéo précédente ou suivante de la liste (la même vidéo deux fois de suite : elle repart du début) ; false s'il n'y en a pas
+  next(d) {
+    const m = ctx.media.find(x => x.id === this.list[this.idx + d]); if (!m) return false;
+    this.idx += d; if (m === this.cur) { this.seek(-this.pos()); return true; }
+    const free = this.free; this.show(m); this.free = free; this.sync(); this.bar(); return true;
+  },
+  ended() { this.over = true; this.forget(); if (this.next(1)) return; if (!this.music() && M.mode !== 'off') { this.snd = 'music'; this.sound(); } this.bar(); },
   playKey() { if (this.go()) this.held = true; else { this.held = this.over = false; if (!run.on) { this.free = true; this.unmute(); } } this.sync(); this.bar(); },
   seek(d) { if (!this.cur) return; const t = Math.max(0, this.pos() + d); if (this.cur.type === 'video') $('vid').currentTime = t; else this.yt?.seekTo?.(t, true); this.over = false; this.sync(); this.bar(); },
-  bar() { $('vbar').hidden = !this.cur; if (!this.cur) return; $('vpp').innerHTML = this.go() ? PAUSE : '▶'; const s = $('vsrc'); s.hidden = M.mode === 'off'; s.textContent = this.music() ? '🎵' : '🎬'; },
+  bar() { $('vbar').hidden = !this.cur; if (!this.cur) return; $('vpp').innerHTML = this.over ? '↻' : this.go() ? PAUSE : '▶';
+    for (const [id, off] of [['vprev', this.idx < 1], ['vnext', this.idx >= this.list.length - 1]]) { $(id).hidden = this.list.length < 2; $(id).disabled = off; } const s = $('vsrc'); s.hidden = M.mode === 'off'; s.textContent = this.music() ? '🎵' : '🎬'; },
   // `km` : la distance parcourue (celle du tapis si FTMS la donne), comme l'écran Séance.
   hud(p, t, tot, k, km = 0) {
     if (!this.cur && !Mp.p && !Ct.p) return;

@@ -8,6 +8,7 @@ import { ctx, saveHist, saveSet, set } from './store.js';
 import { tcx } from './tcx.js';
 import { THEMES } from './themes.js';
 import { U, dU, dst, sU, spd, toKm } from './units.js';
+import { FEELS, feelIcon } from './feel.js';
 
 export function renderHist() {
   renderGoals();
@@ -28,7 +29,7 @@ export function renderHist() {
       '<div><b>' + hm(sum(ctx.hist, 'dur')) + '</b><span>' + t('au total') + '</span></div><div><b>' + Math.round(sum(ctx.hist, 'climb')) + ' m</b><span>' + t('de D+ au total') + '</span></div></div>' +
     ctx.hist.map(r => '<details class="card sess" data-id="' + esc(r.id) + '"><summary><span class="sw" style="background:' + (THEMES[r.theme] || THEMES.foret).ground + '"></span><div class="grow">' +
       '<b>' + esc(retr(r.name)) + '</b>' + (r.done ? '' : ' <span class="mute">' + t('(arrêtée)') + '</span>') + '<div class="mute">' + esc(dfmt(r.at)) + '</div>' +
-      '<div class="chips"><span><b>' + fmt(r.dur) + '</b></span><span><b>' + n1(dst(r.km)) + '</b> ' + dU() + '</span><span>' + t('D+ {m} m', {m: '<b>' + r.climb + '</b>'}) + '</span><span><b>' + r.kcal + '</b> kcal</span>' + (r.steps ? '<span>' + t('{n} pas', {n: '<b>' + nf(r.steps) + '</b>'}) + '</span>' : '') + (r.load ? '<span>' + t('Lest {kg} kg', {kg: '<b>' + n0(r.load) + '</b>'}) + '</span>' : '') + '</div></div></summary>' +
+      '<div class="chips">' + (r.feel ? '<span title="' + esc(t(FEELS[r.feel - 1][1])) + '">' + feelIcon(r) + '</span>' : '') + '<span><b>' + fmt(r.dur) + '</b></span><span><b>' + n1(dst(r.km)) + '</b> ' + dU() + '</span><span>' + t('D+ {m} m', {m: '<b>' + r.climb + '</b>'}) + '</span><span><b>' + r.kcal + '</b> kcal</span>' + (r.steps ? '<span>' + t('{n} pas', {n: '<b>' + nf(r.steps) + '</b>'}) + '</span>' : '') + (r.load ? '<span>' + t('Lest {kg} kg', {kg: '<b>' + n0(r.load) + '</b>'}) + '</span>' : '') + '</div></div></summary>' +
       '<div class="body"><div class="chips"><span>' + t('Vitesse moyenne') + ' <b>' + n1(spd(r.avg)) + '</b> ' + sU() + '</span><span>' + t('Vitesse max') + ' <b>' + n1(spd(r.maxS)) + '</b> ' + sU() + '</span><span>' + t('Pente max') + ' <b>' + n0(r.maxI) + '</b> %</span>' +
       (r.hrAvg ? '<span>' + t('Cœur moyen') + ' <b>' + r.hrAvg + '</b> bpm</span><span>' + t('Cœur max') + ' <b>' + r.hrMax + '</b> bpm</span>' : '') + '</div>' +
       '<svg aria-label="' + t('Vitesse, pente et fréquence cardiaque pendant la séance') + '"></svg><div class="row"><div class="legend grow"><span><i style="background:var(--acc)"></i>' + t('Vitesse') + '</span><span><i style="background:var(--mute)"></i>' + t('Pente') + '</span>' +
