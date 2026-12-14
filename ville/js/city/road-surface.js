@@ -4,11 +4,27 @@ export const SURFACE_ID = { asphalt: 0, pave: 1, terre: 2 };
 export const NO_GRAIN = -1;
 /** Côté d'un pavé, en mètres. */
 export const COBBLE_M = 0.3;
-const VERTEX_DECL = "attribute float surfaceKind;\nvarying float vSurfaceKind;\nvarying vec2 vGround;\n#include <common>";
-const VERTEX_SET = "#include <begin_vertex>\nvSurfaceKind = surfaceKind;\nvGround = transformed.xz;";
-const FRAGMENT_DECL = "varying float vSurfaceKind;\nvarying vec2 vGround;\n#include <common>";
+/** Côté d'une dalle de trottoir, et hauteur des trottoirs (dessus des bordures) où elles se dessinent. */
+export const SLAB_M = 0.6;
+export const SLAB_FROM_M = 0.1;
+export const SLAB_TO_M = 0.2;
+/**
+ * Dalles des trottoirs : leurs joints défilent sous les pieds, seul repère de mouvement au milieu d'une grande place (Erevan).
+ * Sur le dessus seulement (hauteur constante : pas les bords verticaux), estompées au loin ; gardées en profil « performance ».
+ */
+const slabs = `if (vSurfaceKind < -0.5 && vHeight > ${SLAB_FROM_M.toFixed(2)} && vHeight < ${SLAB_TO_M.toFixed(2)} && fwidth(vHeight) < 0.002) {
+  float slabFoot = fwidth(vGround.x) + fwidth(vGround.y);
+  float slabNear = 1.0 - smoothstep(${(SLAB_M / 4).toFixed(2)}, ${SLAB_M.toFixed(2)}, slabFoot);
+  vec2 s = fract(vGround / ${SLAB_M.toFixed(2)});
+  float slabJoint = max(step(s.x, 0.05), step(s.y, 0.05));
+  diffuseColor.rgb *= 1.0 - 0.22 * slabJoint * slabNear;
+}`;
+const VERTEX_DECL = "attribute float surfaceKind;\nvarying float vSurfaceKind;\nvarying vec2 vGround;\nvarying float vHeight;\n#include <common>";
+const VERTEX_SET = "#include <begin_vertex>\nvSurfaceKind = surfaceKind;\nvGround = transformed.xz;\nvHeight = transformed.y;";
+const FRAGMENT_DECL = "varying float vSurfaceKind;\nvarying vec2 vGround;\nvarying float vHeight;\n#include <common>";
 /** Le détail s'efface avec la distance (fwidth) : pas de moiré, et le profil « performance » le coupe tout à fait. */
 const grain = (detail) => `#include <color_fragment>
+${slabs}
 ${detail ? `if (vSurfaceKind > -0.5) {
   float footprint = fwidth(vGround.x) + fwidth(vGround.y);
   float near = 1.0 - smoothstep(${COBBLE_M.toFixed(2)}, ${(COBBLE_M * 3).toFixed(2)}, footprint);

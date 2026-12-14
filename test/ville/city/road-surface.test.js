@@ -1,5 +1,5 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
-import { COBBLE_M, NO_GRAIN, SURFACE_ID, addGrain, roadMaterial } from "../../../ville/js/city/road-surface.js";
+import { COBBLE_M, NO_GRAIN, SLAB_M, SURFACE_ID, addGrain, roadMaterial } from "../../../ville/js/city/road-surface.js";
 import { buildRoadsGeometry } from "../../../ville/js/city/roads.js";
 const shaderOf = () => ({ vertexShader: "#include <common>\n#include <begin_vertex>", fragmentShader: "#include <common>\n#include <color_fragment>" });
 describe("grain des revêtements", () => {
@@ -13,7 +13,9 @@ describe("grain des revêtements", () => {
     it("APP-006: le profil « performance » coupe le grain : aplat, sans appel de rendu en plus", () => {
         const shader = shaderOf();
         roadMaterial(false).onBeforeCompile(shader, undefined);
-        expect(shader.fragmentShader).not.toContain("vGround / ");
+        expect(shader.fragmentShader).not.toContain(`vGround / ${COBBLE_M.toFixed(2)}`);
+        // les dalles des trottoirs restent : seul repère de mouvement sur une grande place
+        expect(shader.fragmentShader).toContain(`vGround / ${SLAB_M.toFixed(2)}`);
         const on = shaderOf();
         roadMaterial(true).onBeforeCompile(on, undefined);
         expect(on.fragmentShader).toContain("vGround / ");
