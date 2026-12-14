@@ -24,18 +24,23 @@ const SUM = {
   auteur: () => t('Une appli née d\'une passion'),
   apropos: () => unseen().length ? t('Nouveautés de la version {v}', {v: APP_V}) : t('Version {v} · mentions légales', {v: APP_V}),
 };
-// sub : rubrique de l'adresse ; vide ou inconnue → le menu, avec les résumés à jour
+/** Les thèmes du menu ☰ qui ouvrent une liste (« Moi » ouvre directement le profil). */
+export const GROUPS = ['marche', 'appli', 'treadtrek'];
+// sub : rubrique de l'adresse (une page, ou « g-<thème> ») ; vide ou inconnue → le menu des thèmes, avec les résumés à jour
 export function showReg(sub) {
-  const k = PAGES.includes(sub) ? sub : '';
-  $('rmenu').hidden = !!k;
+  const k = PAGES.includes(sub) ? sub : '', g = sub?.startsWith?.('g-') && GROUPS.includes(sub.slice(2)) ? sub.slice(2) : '';
+  $('rmenu').hidden = !!k; $('rthemes').hidden = !!(k || g);
+  for (const x of GROUPS) $('rg-' + x).hidden = x !== g;
   for (const p of PAGES) { $('rp-' + p).hidden = p !== k; if (!k) $('rs-' + p).textContent = SUM[p](); }
   if (k === 'apropos') renderHistory();
-  $('rowapropos').classList.toggle('fresh', unseen().length > 0);   // la pastille du menu ☰ mène à cette ligne
+  // la pastille du menu ☰ mène au thème Treadtrek, puis à la ligne À propos
+  const fresh = unseen().length > 0; $('rowapropos').classList.toggle('fresh', fresh); $('rowtreadtrek').classList.toggle('fresh', fresh);
 }
 export function bindRegNav() {
   $('v-reg').onclick = e => {
-    const go = e.target.closest?.('[data-rp]'), back = e.target.closest?.('[data-rback]');
-    if (go) { toUrl('reg', false, go.dataset.rp); showReg(go.dataset.rp); scrollTo(0, 0); }
+    const go = e.target.closest?.('[data-rp]'), grp = e.target.closest?.('[data-rg]'), back = e.target.closest?.('[data-rback]');
+    const sub = go ? go.dataset.rp : grp ? 'g-' + grp.dataset.rg : null;
+    if (sub) { toUrl('reg', false, sub); showReg(sub); scrollTo(0, 0); }
     else if (back) { showReg(''); leaveSub('reg'); }
   };
 }

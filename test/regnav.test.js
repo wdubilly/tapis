@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
-import { PAGES, bindRegNav, showReg } from '../src/regnav.js';
-import { set } from '../src/store.js';
+import { GROUPS, PAGES, bindRegNav, showReg } from '../src/regnav.js';
+import { ctx, set } from '../src/store.js';
+import { APP_V } from '../src/config.js';
 import { U } from '../src/units.js';
 import { L } from '../src/i18n.js';
 
-const click = (e, o) => e.el('v-reg').onclick({target: {closest: s => (s === '[data-rp]' && o.rp) ? {dataset: {rp: o.rp}} : (s === '[data-rback]' && o.back) ? {} : null}});
+const click = (e, o) => e.el('v-reg').onclick({target: {closest: s => (s === '[data-rp]' && o.rp) ? {dataset: {rp: o.rp}} : (s === '[data-rg]' && o.rg) ? {dataset: {rg: o.rg}} : (s === '[data-rback]' && o.back) ? {} : null}});
 test('réglages : menu avec un résumé par rubrique ; rubrique inconnue → le menu', async () => {
   const e = await setup(); Object.assign(set, {name: 'Léa', age: 41, weight: 62, sex: 'f', height: 168, voice: true, cd: 3, smin: 1, smax: 12, imax: 15, ui: 'nature', lastBackup: 0});
   showReg('inconnue'); assert.equal(e.el('rmenu').hidden, false); assert.equal(e.el('appver').hidden, false); for (const p of PAGES) assert.equal(e.el('rp-' + p).hidden, true);
@@ -23,4 +24,13 @@ test('réglages : une rubrique ouvre sa page (#reglages/<rubrique>), « ← Rég
   click(e, {rp: 'apropos'}); assert.equal(e.el('rp-apropos').hidden, false); assert.equal(e.el('rmenu').hidden, true);
   click(e, {rp: 'coach'}); assert.equal(location.hash, '#reglages/coach'); assert.equal(e.el('rmenu').hidden, true); assert.equal(e.el('rp-coach').hidden, false); assert.equal(e.el('rp-profil').hidden, true);
   click(e, {back: true}); assert.equal(e.el('rmenu').hidden, false); assert.equal(e.el('rp-coach').hidden, true); assert.deepEqual(e.hist.calls.at(-1), ['back']); done();
+});
+test('menu ☰ : quatre thèmes ; un thème ouvre sa liste (#reglages/g-<thème>), « Moi » ouvre le profil, la pastille de mise à jour marque Treadtrek', async () => {
+  const e = await setup(); bindRegNav(); showReg('');
+  assert.equal(e.el('rthemes').hidden, false); for (const g of GROUPS) assert.equal(e.el('rg-' + g).hidden, true);
+  click(e, {rg: 'marche'}); assert.equal(location.hash, '#reglages/g-marche'); assert.equal(e.el('rthemes').hidden, true); assert.equal(e.el('rg-marche').hidden, false); assert.equal(e.el('rg-appli').hidden, true);
+  click(e, {rp: 'coach'}); assert.equal(e.el('rmenu').hidden, true); assert.equal(e.el('rp-coach').hidden, false);
+  showReg('g-inconnu'); assert.equal(e.el('rthemes').hidden, false);
+  set.seenV = '0.0.1'; ctx.hist = [{at: 1}]; showReg(''); assert.equal(e.el('rowtreadtrek').classList.contains('fresh'), true);
+  set.seenV = APP_V; ctx.hist = []; showReg(''); assert.equal(e.el('rowtreadtrek').classList.contains('fresh'), false); done();
 });

@@ -1,27 +1,35 @@
   <div id="rmenu">
-  <h3 class="rgroup">Moi</h3>
-  <div class="card rmenu">
-    <button data-rp="profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span><b>Profil</b><small id="rs-profil"></small></span><i aria-hidden="true">›</i></button>
+  <div class="card rmenu" id="rthemes">
+    <button data-rp="profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span><b>Moi</b><small id="rs-profil"></small></span><i aria-hidden="true">›</i></button>
+    <button data-rg="marche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 19 6-9 4 5 3-3 5 7z"/></svg><span><b>Pendant la marche</b><small>Coach, tapis et sécurité, ville en 3D</small></span><i aria-hidden="true">›</i></button>
+    <button data-rg="appli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span><b>L'appli</b><small>Langue et unités, apparence, mes données</small></span><i aria-hidden="true">›</i></button>
+    <button data-rg="treadtrek" id="rowtreadtrek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span><b>Treadtrek</b><small>Présentation, auteur, soutien, contact, à propos</small></span><i aria-hidden="true">›</i></button>
   </div>
-  <h3 class="rgroup">Pendant la marche</h3>
+  <div class="rgrp" id="rg-marche" hidden>
+    <div class="libh"><button data-rback>← Menu</button><h2>Pendant la marche</h2></div>
   <div class="card rmenu">
     <button data-rp="coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span><b>Coach et séance</b><small id="rs-coach"></small></span><i aria-hidden="true">›</i></button>
     <button data-rp="tapis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span><b>Tapis et sécurité</b><small id="rs-tapis"></small></span><i aria-hidden="true">›</i></button>
     <button data-rp="ville"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13M14 10v.01M14 14v.01M14 18v.01"/></svg><span><b>Ville en 3D</b><small id="rs-ville"></small></span><i aria-hidden="true">›</i></button>
   </div>
-  <h3 class="rgroup">L'appli</h3>
+  </div>
+  <div class="rgrp" id="rg-appli" hidden>
+    <div class="libh"><button data-rback>← Menu</button><h2>L'appli</h2></div>
   <div class="card rmenu">
     <button data-rp="langue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg><span><b>Langue et unités</b><small id="rs-langue"></small></span><i aria-hidden="true">›</i></button>
     <button data-rp="apparence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span><b>Apparence</b><small id="rs-apparence"></small></span><i aria-hidden="true">›</i></button>
     <button data-rp="donnees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span><b>Mes données</b><small id="rs-donnees"></small></span><i aria-hidden="true">›</i></button>
   </div>
-  <h3 class="rgroup">Treadtrek</h3>
+  </div>
+  <div class="rgrp" id="rg-treadtrek" hidden>
+    <div class="libh"><button data-rback>← Menu</button><h2>Treadtrek</h2></div>
   <div class="card rmenu">
     <a id="lkpres" href="./?site" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Présentation</b><small>Ce que fait l'appli, questions fréquentes</small></span><i aria-hidden="true">›</i></a>
     <button data-rp="auteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="m17 3 1 2 2 .5-1.5 1.5.5 2-2-1-2 1 .5-2L14 5.5l2-.5z"/></svg><span><b>L'auteur</b><small id="rs-auteur"></small></span><i aria-hidden="true">›</i></button>
     <a id="lkdon" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg><span><b>Soutenir Treadtrek</b><small>Gratuit et sans pub : un café pour aider à ajouter des tapis</small></span><i aria-hidden="true">›</i></a>
     <a id="lkcontact" href="contact.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>Contact</b><small>Une question, une idée, une collaboration</small></span><i aria-hidden="true">›</i></a>
     <button data-rp="apropos" id="rowapropos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span><b>À propos</b><small id="rs-apropos"></small></span><i aria-hidden="true">›</i></button>
+  </div>
   </div>
   </div>
   <div class="rpage" id="rp-profil" hidden>
