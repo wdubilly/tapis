@@ -41,7 +41,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | Voix et sons | `voice`, `sound`, `music`, `bpm`, `video`, `mediadb`, `mediaview`, `bind-media`, `bind-voice` |
 | Historique | `history`, `histview`, `tcx`, `backup` |
 | Langue et unités | `i18n` (`t`, `trHtml`, `relang`), `lang/en*` (dictionnaires anglais), `units` (km ou miles) |
-| Affichage | `display`, `scene`, `mapview`, `themes`, `dialog`, `log`, `dom`, `format`, `bind-run`, `bind-profile` |
+| Affichage | `display`, `hudopts` (panneau ⚙ du lecteur : mesures, commandes, audio), `scene`, `mapview`, `themes`, `dialog`, `log`, `dom`, `format`, `bind-run`, `bind-profile` |
 
 ## Principes
 

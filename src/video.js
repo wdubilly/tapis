@@ -10,6 +10,7 @@ import { Mp } from './mapview.js';
 import { DB } from './mediadb.js';
 import { run, stepEnd } from './runstate.js';
 import { ctx, load, save } from './store.js';
+import { metric, shown } from './hudopts.js';
 import { flash } from './flash.js';
 import { M } from './music.js';
 import { vlist } from './vlist.js';
@@ -126,14 +127,12 @@ export const Vd = {
     const hud = $('hud'); hud.onclick = () => flash(hud, ALL_MS, 'all');   // plein écran : un appui montre toutes les mesures
     if (st?.say && st.say !== this.said) flash(hud, SAY_MS, 'said');   // le coach, en bulle quelques secondes (il est aussi dit)
     this.said = st?.say;
-    hud.innerHTML = (st ? '<div class="x"><b>' + fmt(stepEnd(p, k) - t) + '</b><span>' + tr('étape {k}/{n}', {k: k + 1, n: p.steps.length}) + '</span></div>' : '') +
-      '<div><b>' + fmt(tot - t) + '</b><span>' + tr('restant') + '</span></div><div><b>' + n1(spd(sp)) + '</b><span>' + sU() + '</span></div><div><b>' + n0(inc) + ' %</b><span>' + tr('pente') + '</span></div>' +
-      (hb ? '<div><b>' + hb.v + '</b><span>♥ bpm</span></div>' : '') +
-      // en plein écran seulement (classe f) : le petit lecteur garde l'essentiel, l'écran Séance montre le reste en dessous
-      '<div class="f"><b>' + dst(km).toLocaleString(L.loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</b><span>' + dU() + '</span></div>' +
-      '<div class="f x"><b>' + Math.round(run.climb) + ' m</b><span>' + tr('dénivelé') + '</span></div><div class="f x"><b>' + Math.round(run.kcal) + '</b><span>kcal</span></div>' +
-      '<div class="x"><b>' + nf(run.steps || 0) + '</b><span>' + tr('pas') + '</span></div>' +
-      (st?.say ? '<div class="say">' + esc(st.say) + '</div>' : '') +
-      '<div class="bar">' + segs(p, t, false) + '</div>';
+    hud.innerHTML = (st ? metric('etape', fmt(stepEnd(p, k) - t), tr('étape {k}/{n}', {k: k + 1, n: p.steps.length})) : '') +
+      metric('restant', fmt(tot - t), tr('restant')) + metric('vitesse', n1(spd(sp)), sU()) + metric('pente', n0(inc) + ' %', tr('pente')) +
+      (hb ? metric('coeur', hb.v, '♥ bpm') : '') +
+      metric('distance', dst(km).toLocaleString(L.loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}), dU()) +
+      metric('denivele', Math.round(run.climb) + ' m', tr('dénivelé')) + metric('kcal', Math.round(run.kcal), 'kcal') + metric('pas', nf(run.steps || 0), tr('pas')) +
+      (st?.say && shown('coach') ? '<div class="say">' + esc(st.say) + '</div>' : '') +
+      (shown('barre') ? '<div class="bar">' + segs(p, t, false) + '</div>' : '');
   },
 };

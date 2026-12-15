@@ -84,4 +84,6 @@ export const EN_VIEWS2 = {
   '+ Ajouter une vidéo à la suite': '+ Add a video after it', 'Ajouter une vidéo à la suite': 'Add a video after it', 'Retirer': 'Remove', 'Vidéo précédente': 'Previous video', 'Vidéo suivante': 'Next video',
   'Partager anonymement mes ressentis de fin de séance, une fois par semaine, pour améliorer les programmes (seulement pour les parcours, villes et plans de Treadtrek ; rien de ton profil ni de tes propres parcours)': 'Anonymously share how my sessions felt, once a week, to improve the programs (only for Treadtrek\'s routes, cities and plans; nothing from your profile or your own routes)',
   'Reculer de 30 secondes': 'Back 30 seconds', 'Avancer de 30 secondes': 'Forward 30 seconds', 'Vidéo : lecture ou pause': 'Video: play or pause', 'Son de la vidéo ou musique': 'Video sound or music',
+  'Options du lecteur': 'Player options', 'Mesures et commandes': 'Measures and controls', 'Temps de l\'étape': 'Step time', 'Phrase du coach': 'Coach\'s line', 'Barre des étapes': 'Step bar',
+  'Commandes du tapis (vitesse, pente, ▶ ■)': 'Treadmill controls (speed, incline, ▶ ■)', 'Barre audio complète en plein écran': 'Full audio bar in full screen',
 };

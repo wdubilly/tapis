@@ -81,7 +81,7 @@ test('theater : sans vidéo rien ne change ; avec vidéo plein écran, puis sort
 });
 test('hud : distance, dénivelé et calories comme l\'écran Séance, la distance du tapis quand elle est donnée', async () => {
   const e = await setup(); init(); const p = useProg(e); await begin(e); Vd.cur = media[0]; run.climb = 42.4; run.kcal = 87.6; Vd.hud(p, 5, 100, 0, 1.234); const h = e.el('hud').innerHTML;
-  assert.match(h, /<div class="f"><b>1,23<\/b><span>km/); assert.match(h, /<b>42 m<\/b><span>dénivelé/); assert.match(h, /<b>88<\/b><span>kcal/);
+  assert.match(h, /<div class="off"><b>1,23<\/b><span>km/); assert.match(h, /<b>42 m<\/b><span>dénivelé/); assert.match(h, /<b>88<\/b><span>kcal/);
   Vd.hud(p, 5, 100, 0); assert.match(e.el('hud').innerHTML, /<b>0,00<\/b><span>km/); done();
 });
 test('vidéo avec son : lue avec le son ; si le navigateur refuse, repli sans le son plutôt que pas d\'image', async () => {

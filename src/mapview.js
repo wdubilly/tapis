@@ -123,7 +123,7 @@ export const Mp = {
   mark() {
     const on = !!(this.p && set.mapWalk); $('vwrap').classList.toggle('walkview', on);
     if (on) { $('cmapr').setAttribute('d', ''); $('cmapp').setAttribute('d', this.mini.d); $('cmapw').setAttribute('d', this.mini.d); $('cmaps').textContent = ''; }
-    if (on || this.miniOn) { $('cmap').hidden = !on; $('cset').hidden = on; }
+    if (on || this.miniOn) { $('cmap').hidden = !on; }
     this.miniOn = on;
     if (this.btn) (on ? $('cmap') : $('mapbox')).append(this.btn);
   },

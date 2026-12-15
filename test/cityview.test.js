@@ -54,7 +54,7 @@ test('réglages de la ville : transmis au moteur ; changés pendant la séance (
   Ct.load(prog()); await flush(); await flush(); assert.deepEqual(opened[0].opts, {quality: 'equilibre', light: 'reel', rain: true});
   e.el('rcl').onchange({target: {value: 'nuit'}}); await flush(); await flush(); assert.equal(opened[0].stopped, 1); assert.equal(opened[1].opts.light, 'nuit'); assert.equal(e.el('cvl').value, 'nuit');
   assert.match(e.storage.getItem('tapis.settings.v1'), /"cityL":"nuit"/);
-  e.el('cpanel').hidden = true; e.el('cset').onclick(); assert.equal(e.el('cpanel').hidden, false); assert.deepEqual(e.el('rcq').calls.at(-1), ['focus']); e.el('cset').onclick(); assert.equal(e.el('cpanel').hidden, true); assert.deepEqual(e.el('cset').calls.at(-1), ['focus']);
+  e.el('cpanel').hidden = true; e.el('cset').onclick(); assert.equal(e.el('cpanel').hidden, false); assert.deepEqual(e.el('cpx').calls.at(-1), ['focus']); e.el('cset').onclick(); assert.equal(e.el('cpanel').hidden, true); assert.deepEqual(e.el('cset').calls.at(-1), ['focus']);
   e.el('cset').onclick(); e.el('cpx').onclick(); assert.equal(e.el('cpanel').hidden, true); Ct.load(null); done();
 });
 test('affichage de la séance : la ville suit la distance tirée de la vitesse, même quand le tapis envoie son compteur', async () => {
