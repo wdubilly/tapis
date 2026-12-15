@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.25', ['Tapis sans pente motorisée : si ton tapis ne gère pas la pente, Treadtrek ne lui en envoie plus et te dit de la régler à la main.']],
   ['2.1.24', ['Ville en 3D : les piétons devant toi gardent leur côté quand tu les dépasses, au lieu de passer d\'un côté à l\'autre.']],
   ['2.1.23', ['Ville en 3D : le regard tourne plus doucement dans les passages en zigzag (parvis de Notre-Dame, à Paris), au lieu de balayer la rue de gauche à droite.']],
   ['2.1.22', ['Fin de séance : la musique baisse doucement au lieu de s\'arrêter net, des applaudissements saluent un parcours terminé, et le ressenti se choisit dans une fenêtre (ou plus tard, dans le bilan).', 'Séance : un rappel indique que tu peux régler vitesse et pente à ta guise.', 'Randonnée sur carte : les sept exemples de parcours GPX sont de retour.']],

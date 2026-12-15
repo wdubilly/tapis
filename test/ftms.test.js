@@ -46,3 +46,12 @@ test('parse : vitesse seule, sans pouls ni champs optionnels', async () => {
 test('parse : écoute des données via la caractéristique', async () => {
   await setup(); const c = full(); await FTMS.init(server(c)); c.data.emit(frame(0x0000, 0x90, 0x01)); assert.equal(live.speed, 4); await flush(); done();
 });
+test('tapis sans pente motorisée : consigne de pente absente des fonctions, ou plage nulle → aucune commande de pente', async () => {
+  await setup(); const feat = bits => { const d = new DataView(new ArrayBuffer(8)); d.setUint32(4, bits, true); return d; };
+  const run = async (bits, inc = [0, 150, 10]) => { const c = full(); c.inc.val = dv16(...inc); const f = new Chr(0x2acc); if (bits !== null) f.val = feat(bits);
+    await FTMS.init(new Server([svc(0x1826, {0x2ad9: c.cp, 0x2acd: c.data, 0x2ada: c.st, 0x2ad4: c.sp, 0x2ad5: c.inc, ...(bits === null ? {} : {0x2acc: f})})])); return c; };
+  let c = await run(0b11); assert.equal(FTMS.noIncline, false); await FTMS.setIncline(5); assert.equal(c.cp.writes.at(-1)[1][0], 3);
+  c = await run(0b01); assert.equal(FTMS.noIncline, true); const n = c.cp.writes.length; await FTMS.setIncline(5); assert.equal(c.cp.writes.length, n); assert.match(logEl().textContent, /Pas de pente motorisée/);
+  c = await run(0b11, [0, 0, 10]); assert.equal(FTMS.noIncline, true);
+  c = await run(null); assert.equal(FTMS.noIncline, false); done();
+});

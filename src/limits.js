@@ -34,6 +34,8 @@ export function limitsNote(ranges, tightened = false) {
     t(tightened ? 'Limites de Treadtrek ajustées à ton tapis : vitesse de {a} à {b} {u}, pente jusqu\'à {i} %.' : 'Limites de Treadtrek : vitesse de {a} à {b} {u}, pente jusqu\'à {i} %.', {a: sp(set.smin), b: sp(set.smax), u, i: set.imax}) +
     (differs(a) ? ' <button id="blim">' + t('Reprendre celles du tapis') + '</button>' : '') + '</div>';
 }
+/** Un tapis sans pente motorisée : la pente des programmes devient un repère, à régler à la main (les pieds du tapis, une cale). */
+export const noInclineNote = (dev) => dev?.noIncline ? '<div class="note">' + t('Ton tapis n\'a pas de pente motorisée : Treadtrek ne la commande pas. Les pentes du programme sont des repères, à régler à la main si ton tapis le permet.') + '</div>' : '';
 /** Reprend les limites annoncées par le tapis, les enregistre et met à jour les champs des réglages. */
 export function adoptLimits(ranges) {
   const a = announced(ranges);

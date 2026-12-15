@@ -12,7 +12,7 @@ import { sendDiag, showResult } from './bind-diag.js';
 import { toast } from './toast.js';
 import { FTMS } from './ftms.js';
 import { t } from './i18n.js';
-import { limitsNote, tighten } from './limits.js';
+import { limitsNote, noInclineNote, tighten } from './limits.js';
 import { live } from './live.js';
 import { log } from './log.js';
 import { run } from './runstate.js';
@@ -124,7 +124,7 @@ export async function attach(first) {
   $('proto').innerHTML = '<div class="note">' + t('Protocole détecté :') + ' <b>' + esc(t(ctx.dev.name)) + '</b></div>';
   if (d.exp) $('proto').innerHTML += '<div class="note">' + t('Pilote pas encore validé sur un vrai tapis : garde le bouton d\'arrêt ou la télécommande du tapis à portée de main.') + '</div>';
   if (ctx.taken) busyNote(t(TAKEN));
-  $('proto').innerHTML += limitsNote(d.ranges, tighten(d.ranges));   // limites du tapis : celles de Treadtrek resserrées si plus larges
+  $('proto').innerHTML += limitsNote(d.ranges, tighten(d.ranges)) + noInclineNote(d);   // limites du tapis : celles de Treadtrek resserrées si plus larges
   setConn('on', ctx.btDevice.name || t('Tapis'));
 }
 export function onLost() {

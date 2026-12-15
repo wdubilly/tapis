@@ -28,6 +28,11 @@ export const FTMS = {
       this.ranges[nm] = [v[f](0, true) / k, v[f](2, true) / k, v.getUint16(4, true) / k];
       log('Plage ' + nm + ' :', ...this.ranges[nm].slice(0, 2).flatMap((x, i) => i ? ['→', x] : [x]), 'pas', this.ranges[nm][2]);
     } catch {}
+    // Pas de pente motorisée : le tapis ne la déclare pas parmi ses consignes (0x2ACC), ou sa plage de pente est nulle.
+    this.noIncline = false;
+    try { this.noIncline = !((await (await svc.getCharacteristic(0x2acc)).readValue()).getUint32(4, true) >> 1 & 1); } catch {}
+    if (this.ranges.inclinaison && this.ranges.inclinaison[1] <= 0) this.noIncline = true;
+    if (this.noIncline) log('Pas de pente motorisée : aucune consigne de pente envoyée');
     await this.cmd([0x00]);
   },
   cmd(bytes) {
@@ -55,5 +60,5 @@ export const FTMS = {
   stop() { return this.cmd([0x08, 0x01]); },
   pause() { return this.cmd([0x08, 0x02]); },
   setSpeed(k) { const v = Math.round(k * 100); return this.cmd([0x02, v & 255, v >> 8]); },
-  setIncline(p) { const v = Math.round(p * 10) & 0xffff; return this.cmd([0x03, v & 255, v >> 8]); },
+  setIncline(p) { if (this.noIncline) return Promise.resolve(); const v = Math.round(p * 10) & 0xffff; return this.cmd([0x03, v & 255, v >> 8]); },
 };

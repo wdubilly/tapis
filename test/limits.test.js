@@ -37,3 +37,7 @@ test('resserrer : jamais élargir ; une vitesse min au-delà de la max du tapis 
   assert.equal(tighten({}), false); done();
 });
 
+test('tapis sans pente motorisée : une note le dit, rien pour les autres', async () => {
+  await setup(); const { noInclineNote } = await import('../src/limits.js');
+  assert.equal(noInclineNote(undefined), ''); assert.equal(noInclineNote({noIncline: false}), ''); assert.match(noInclineNote({noIncline: true}), /pas de pente motorisée/); done();
+});
