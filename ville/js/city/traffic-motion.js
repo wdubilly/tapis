@@ -11,6 +11,9 @@ export const NEAR_FADE_M = 1;
 /** Un piéton qui approche s'écarte de SIDESTEP_M sur le côté où il est déjà, progressivement de STEP_FROM_M à STEP_FULL_M :
  *  on le croise au lieu de le traverser, et il ne bouche plus la vue droit devant. */
 export const SIDESTEP_M = 1.1, STEP_FROM_M = 9, STEP_FULL_M = 4;
+/** Sous cet écart latéral (mètres), le côté d'un piéton ne dépend plus de la position exacte de l'utilisateur : il garde celui qui lui est propre.
+ *  Sans cela, l'utilisateur qui marche dans l'axe d'un piéton le voyait passer de droite à gauche à chaque petit écart. */
+export const SIDE_DEAD_M = 0.5;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 /** La pose d'un figurant `timeS` secondes après le chargement, l'utilisateur étant en `user` (repère de la ville). */
 export function poseAt(agent, timeS, user) {
@@ -24,7 +27,9 @@ export function poseAt(agent, timeS, user) {
     const sign = agent.reverse ? -1 : 1;
     const d = Math.hypot(at.x - user.x, at.z - user.z), nx = heading.z, nz = -heading.x;   // normale au trajet
     const step = agent.lieu === "chaussee" ? 0 : SIDESTEP_M * clamp01((STEP_FROM_M - d) / (STEP_FROM_M - STEP_FULL_M));
-    const side = nx * (at.x - user.x) + nz * (at.z - user.z) < 0 ? -1 : 1;
+    // Le côté : celui où le piéton est déjà par rapport à l'utilisateur ; dans l'axe (écart sous SIDE_DEAD_M), son côté propre, fondu en continu.
+    const lateral = nx * (at.x - user.x) + nz * (at.z - user.z), own = Math.floor(agent.startM) % 2 === 0 ? 1 : -1;
+    const w = Math.min(1, Math.abs(lateral) / SIDE_DEAD_M), side = w * (lateral < 0 ? -1 : 1) + (1 - w) * own;
     const x = at.x + side * step * nx, z = at.z + side * step * nz;
     const nearUser = Math.hypot(x - user.x, z - user.z) - KEEP_OUT_M;
     return {

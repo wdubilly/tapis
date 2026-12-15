@@ -1,6 +1,6 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { createPath } from "../../../ville/js/route/path.js";
-import { FADE_M, KEEP_OUT_M, NEAR_FADE_M, SIDESTEP_M, STEP_FROM_M, STEP_FULL_M, poseAt } from "../../../ville/js/city/traffic-motion.js";
+import { FADE_M, KEEP_OUT_M, NEAR_FADE_M, SIDESTEP_M, SIDE_DEAD_M, STEP_FROM_M, STEP_FULL_M, poseAt } from "../../../ville/js/city/traffic-motion.js";
 const agent = (extra = {}) => ({
     type: "berline",
     model: "sedan",
@@ -42,11 +42,20 @@ describe("mouvement des figurants", () => {
     });
     it("APP-014: un piéton qui approche s'écarte sur le côté où il est déjà ; une voiture garde sa voie", () => {
         const walker = agent({ lieu: "trottoir" });   // à x = 50, z = 0 au départ, trajet le long de x (normale : -z)
-        expect(poseAt(walker, 0, { x: 50 - STEP_FROM_M - 1, z: 0.2 }).z).toBe(0);                       // encore loin : rien
-        const mid = poseAt(walker, 0, { x: 44, z: 0.2 });                                               // à 6 m : à mi-chemin
-        expect(mid.z).toBeCloseTo(-SIDESTEP_M * (STEP_FROM_M - 6) / (STEP_FROM_M - STEP_FULL_M), 2);  // loin du marcheur (z > 0)
-        expect(poseAt(walker, 0, { x: 47, z: -0.2 }).z).toBeCloseTo(SIDESTEP_M);                       // marcheur de l'autre côté
+        expect(poseAt(walker, 0, { x: 50 - STEP_FROM_M - 1, z: 0.6 }).z).toBe(0);                       // encore loin : rien
+        const mid = poseAt(walker, 0, { x: 44, z: 0.6 });                                               // à 6 m : à mi-chemin
+        expect(mid.z).toBeCloseTo(-SIDESTEP_M * (STEP_FROM_M - 6) / (STEP_FROM_M - STEP_FULL_M), 1);  // loin du marcheur (z > 0)
+        expect(poseAt(walker, 0, { x: 47, z: -0.6 }).z).toBeCloseTo(SIDESTEP_M);                       // marcheur de l'autre côté
         expect(poseAt(walker, 0, { x: 47, z: 0 }).z).toBeCloseTo(-SIDESTEP_M);                          // pile dans l'axe : un côté fixe
         expect(poseAt(agent(), 0, { x: 47, z: 0.2 }).z).toBe(0);                                        // voiture : jamais
+    });
+    it("APP-014: dans l'axe du piéton, le côté reste le sien et change en continu : plus de passage brusque de droite à gauche", () => {
+        const walker = (startM) => agent({ lieu: "trottoir", startM });
+        const zAt = (w, uz) => poseAt(w, 0, { x: 47, z: uz }).z;
+        expect(zAt(walker(50), 0.01)).toBeCloseTo(zAt(walker(50), -0.01), 1);            // même côté, de part et d'autre de l'axe
+        expect(zAt(walker(51), 0.01)).toBeCloseTo(zAt(walker(51), -0.01), 1);
+        expect(zAt(walker(50), 0)).toBeCloseTo(-zAt(walker(51), 0), 5);                  // deux piétons, deux côtés propres
+        const steps = Array.from({ length: 41 }, (_, k) => zAt(walker(50), (k - 20) * SIDE_DEAD_M / 10));
+        for (let k = 1; k < steps.length; k++) expect(Math.abs(steps[k] - steps[k - 1])).toBeLessThan(0.5 * SIDESTEP_M);   // jamais de saut
     });
 });
