@@ -40,6 +40,7 @@ export const EN_APP = {
   'Bonjour': 'Good morning', 'Bon après-midi': 'Good afternoon', 'Bonsoir': 'Good evening',
   'Une petite marche pour lancer la semaine ?': 'A short walk to start the week?',
   '{n} séances cette semaine, continue comme ça !': '{n} sessions this week, keep it up!', '1 séance cette semaine, continue comme ça !': '1 session this week, keep it up!',
+  'Première visite ?': 'First visit?', 'Connecte ton tapis pour marcher, ou essaie tout de suite avec le simulateur : rien à brancher.': 'Connect your treadmill to walk, or try everything right now with the simulator: nothing to plug in.', 'Connecter mon tapis': 'Connect my treadmill', 'Essayer sans tapis': 'Try without a treadmill',
   'Complète ton profil ({champs}) pour des calories justes.': 'Complete your profile ({champs}) for accurate calories.', 'Compléter': 'Complete',
   'prénom': 'first name', 'âge': 'age', 'sexe': 'sex', 'taille': 'height',
   // connexion

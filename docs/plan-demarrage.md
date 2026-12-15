@@ -104,15 +104,15 @@ Critère : pages indexées (suivi dans la Search Console) ; aucune page orphelin
 
 Critère : tests et `npm run check` verts ; mesure Lighthouse inchangée ou meilleure ; recherche par l'ancien nom qui retombe sur le nouveau.
 
-## Suivi
+## Suivi (état au 2026-12-15, branches empilées, rien de fusionné)
 
 | Phase | Branche | État |
 |---|---|---|
-| 1 Mesurer | `demarrage` | en cours |
-| 2 Correctifs techniques | à créer | à faire |
-| 3 Accessibilité | à créer | à faire |
-| 4 Page d'accueil | à créer | à faire |
-| 5 Premier lancement | à créer | à faire |
-| 6 Référencement et contenu | à créer | à faire |
-| 7 Confiance et suivi | à créer | à faire |
-| 8 Nom de domaine | à créer | en dernier |
+| 1 Mesurer | `demarrage-1-audit` | faite : [audit-demarrage.md](audit-demarrage.md), 98 à 100 partout |
+| 2 Correctifs techniques | `demarrage-2-technique` | faite : plan du site complété (pages légales, dates) et test de cohérence ; le reste était déjà bon |
+| 3 Accessibilité | `demarrage-3-accessibilite` | faite pour ce qui se corrige par le code : nom accessible de la carte ; reste le lecteur d'écran réel (voir [accessibilite.md](accessibilite.md)) |
+| 4 Page d'accueil | sans objet | déjà en place : promesse, compatibilité, iPhone/Bluefy, FAQ et FAQPage, captures. Rien à ajouter sans retour de visiteurs |
+| 5 Premier lancement | `demarrage-3-accessibilite` | faite : carte « Première visite ? » (connecter son tapis, essayer sans tapis, plus tard), 2.1.18 |
+| 6 Référencement et contenu | à faire | demande du contenu rédigé et vérifié (pages par marque de tapis) : à cadrer avec toi |
+| 7 Confiance et suivi | à faire | Search Console et Umami demandent ton compte ; mesure de terrain à faire en ligne |
+| 8 Nom de domaine | en dernier | décision et achat par toi |

@@ -49,7 +49,7 @@ est à fort contraste et le titre a un nom accessible « Treadtrek ».
   vérifiés par l'outil, pas leur annonce réelle ni les messages d'état pendant une séance.
 - **Zoom à 200 % et texte agrandi** (10.4, 10.11, 10.12) : non mesurés écran par écran.
 - **Médias de l'utilisateur** (thématique 4) : sous-titres et transcriptions dépendent des vidéos importées ou YouTube.
-- **Carte MapLibre** : son nom accessible est celui de la bibliothèque (« Map »), en anglais.
+- **Carte MapLibre** : son nom accessible est maintenant « Carte » / « Map » selon la langue (`MAP_LOCALE`, `src/mapview.js`, version 2.1.18) ; l'annonce réelle reste à écouter sur un lecteur d'écran.
 - **Séance en cours avec un vrai tapis** : annonces vocales et alertes vues seulement dans les tests.
 - **Déclaration d'accessibilité** : non publiée. Elle n'est obligatoire que pour les services publics et les grandes
   entreprises, mais elle est recommandée ; ce document peut en servir de base.

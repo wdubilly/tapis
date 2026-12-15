@@ -1,9 +1,11 @@
-// Accueil de l'écran Séance : bonjour à son prénom, encouragement, rappel tant que le profil est incomplet.
+// Accueil de l'écran Séance : bonjour à son prénom, encouragement, rappel tant que le profil est incomplet,
+// et, à la toute première visite (ni séance, ni tapis connecté), le choix : connecter son tapis ou essayer sans tapis.
 import { $ } from './dom.js';
 import { esc } from './format.js';
 import { weekStart } from './history.js';
 import { t } from './i18n.js';
-import { ctx, set } from './store.js';
+import { startSim } from './connection.js';
+import { ctx, saveSet, set } from './store.js';
 import { showView } from './nav.js';
 
 const FIELDS = [['name', 'prénom'], ['age', 'âge'], ['sex', 'sexe'], ['height', 'taille']];   // libellés traduits à l'affichage
@@ -11,9 +13,21 @@ export const greeting = h => t(h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' :
 export const missing = () => FIELDS.filter(([k]) => !set[k]).map(([, l]) => l);
 const cheer = n => !n ? t('Une petite marche pour lancer la semaine ?') : n > 1 ? t('{n} séances cette semaine, continue comme ça !', {n}) : t('1 séance cette semaine, continue comme ça !');
 
+/** Première visite : personne n'a encore marché ni connecté de tapis, et n'a pas dit « plus tard ». */
+export const firstVisit = () => !set.welcomed && !ctx.dev && !ctx.hist.length;
+const FIRST = () => '<div class="note" id="wfirst"><b>' + t('Première visite ?') + '</b> ' + t('Connecte ton tapis pour marcher, ou essaie tout de suite avec le simulateur : rien à brancher.') +
+  ' <div class="row"><button id="wconn" class="pri">' + t('Connecter mon tapis') + '</button><button id="wsim">' + t('Essayer sans tapis') + '</button><button id="wlater">' + t('Plus tard') + '</button></div></div>';
+const seen = () => { set.welcomed = true; saveSet(); renderWelcome(); };
+
 export function renderWelcome(now = new Date()) {
   const n = ctx.hist.filter(r => r.at >= weekStart(now.getTime())).length, miss = missing();
   $('welcome').innerHTML = '<b class="big">' + esc(greeting(now.getHours())) + '</b><div class="mute">' + cheer(n) + '</div>' +
-    (miss.length ? '<div class="note">' + t('Complète ton profil ({champs}) pour des calories justes.', {champs: miss.map(m => t(m)).join(', ')}) + ' <button id="wprof" class="pri">' + t('Compléter') + '</button></div>' : '');
-  $('welcome').onclick = e => { if (e.target.id === 'wprof') showView('reg', false, 'profil'); };   // directement la page Profil des réglages
+    (firstVisit() ? FIRST() : '') + (miss.length ? '<div class="note">' + t('Complète ton profil ({champs}) pour des calories justes.', {champs: miss.map(m => t(m)).join(', ')}) + ' <button id="wprof" class="pri">' + t('Compléter') + '</button></div>' : '');
+  $('welcome').onclick = async e => {
+    const id = e.target.id;
+    if (id === 'wprof') showView('reg', false, 'profil');   // directement la page Profil des réglages
+    else if (id === 'wconn') $('cbtn').onclick();   // comme la pastille du bandeau : connexion, ou explication si le navigateur n'a pas de Bluetooth
+    else if (id === 'wsim') { await startSim(); seen(); }
+    else if (id === 'wlater') seen();
+  };
 }

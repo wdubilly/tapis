@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, tick, done, flush } from './helpers/setup.js';
-import { Mp, Pv, SAT, WALK_PITCH, WALK_UP_M, loadLib, miniMap, mapStyle, progress } from '../src/mapview.js';
+import { MAP_LOCALE, Mp, Pv, SAT, WALK_PITCH, WALK_UP_M, loadLib, miniMap, mapStyle, progress } from '../src/mapview.js';
 import { set } from '../src/store.js';
 import { DEM } from '../src/terrain.js';
 import { Vd } from '../src/video.js';
@@ -97,4 +97,9 @@ test('petite carte du tracé : nord en haut, tracé centré dans le carré, rien
   assert.ok(b.y < a.y); assert.ok(c.x > b.x); assert.ok(Math.abs(a.y - 92) < 0.1 && Math.abs(b.y - 8) < 0.1);
   assert.match(mm.d, /^M[\d.]+ [\d.]+L[\d.]+ [\d.]+L/);
   const one = miniMap([[45, 6], [45, 6]]); assert.equal(one.at(45, 6).x, 50);   // tracé d'un seul point : au centre
+});
+test('nom accessible de la carte : « Carte » en français, pour la carte de séance comme pour l\'aperçu du tracé', async () => {
+  const e = await setup(); globalThis.maplibregl = GL; assert.deepEqual(MAP_LOCALE(), {'Map.Title': 'Carte'});
+  Mp.load(prog()); await flush(); assert.deepEqual(FakeMap.last.o.locale, {'Map.Title': 'Carte'});
+  Pv.show(route); await flush(); assert.deepEqual(FakeMap.last.o.locale, {'Map.Title': 'Carte'}); Pv.hide(); done();
 });

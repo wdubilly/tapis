@@ -6,6 +6,7 @@ import { initVoice } from '../src/voice.js';
 import { greeting, missing, renderWelcome } from '../src/welcome.js';
 import { who } from '../src/who.js';
 import { ctx, set } from '../src/store.js';
+import { firstVisit } from '../src/welcome.js';
 
 test('accueil : bonjour, bon après-midi ou bonsoir, avec le prénom si on le connaît', async () => {
   await setup(); set.name = ''; assert.equal(greeting(8), 'Bonjour'); assert.equal(who(), '');
@@ -27,4 +28,21 @@ test('accueil : profil complet, encouragement selon les séances de la semaine, 
 test('voix : le coach s\'adresse à la personne par son prénom', async () => {
   const e = await setup(); initVoice(); set.name = 'Wilfried'; useProg(e); await begin(e);
   assert.ok(e.speech.spoken.some(u => /^On y va, Wilfried\./.test(u.text))); done();
+});
+test('première visite : le choix s\'affiche seulement sans séance, sans tapis et sans « plus tard »', async () => {
+  const e = await setup(); ctx.hist = []; ctx.dev = null; set.welcomed = false; assert.equal(firstVisit(), true);
+  renderWelcome(new Date(2026, 11, 12, 9)); assert.match(e.el('welcome').innerHTML, /Première visite \?/); assert.match(e.el('welcome').innerHTML, /id="wsim"/);
+  ctx.hist = [{at: 1}]; assert.equal(firstVisit(), false); ctx.hist = []; ctx.dev = {name: 'FTMS'}; assert.equal(firstVisit(), false);
+  ctx.dev = null; set.welcomed = true; assert.equal(firstVisit(), false); renderWelcome(); assert.doesNotMatch(e.el('welcome').innerHTML, /Première visite/); done();
+});
+test('première visite : « Plus tard » masque le choix pour de bon, « Essayer sans tapis » lance le simulateur', async () => {
+  const e = await setup(); ctx.hist = []; ctx.dev = null; set.welcomed = false; renderWelcome();
+  await e.el('welcome').onclick({target: {id: 'wlater'}}); assert.equal(set.welcomed, true); assert.doesNotMatch(e.el('welcome').innerHTML, /Première visite/);
+  assert.equal(JSON.parse(e.storage.getItem('tapis.settings.v1')).welcomed, true);
+  set.welcomed = false; renderWelcome(); await e.el('welcome').onclick({target: {id: 'wsim'}}); assert.equal(ctx.dev.name, 'Simulateur'); assert.equal(set.welcomed, true);
+  assert.doesNotMatch(e.el('welcome').innerHTML, /Première visite/); done();
+});
+test('première visite : « Connecter mon tapis » fait comme la pastille du bandeau', async () => {
+  const e = await setup(); ctx.hist = []; ctx.dev = null; set.welcomed = false; renderWelcome(); let n = 0; e.el('cbtn').onclick = () => n++;
+  await e.el('welcome').onclick({target: {id: 'wconn'}}); assert.equal(n, 1); assert.equal(set.welcomed, false); done();
 });

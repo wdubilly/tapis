@@ -12,6 +12,8 @@ const LIB = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
 const SRI = {js:'sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL', css:'sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK'};
 export const SAT = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const dem = {type:'raster-dem', tiles:[DEM], tileSize:256, maxzoom:14, encoding:'terrarium'};
+// nom accessible de la carte pour les lecteurs d'écran (MapLibre l'écrit en anglais : « Map »)
+export const MAP_LOCALE = () => ({'Map.Title': t('Carte')});
 export const mapStyle = () => ({version:8,
   sources:{sat:{type:'raster', tiles:[SAT], tileSize:256, maxzoom:18, attribution:'Imagerie © Esri, Maxar, Earthstar Geographics'},
     dem:{...dem, attribution:'Relief © Mapzen, AWS Terrain Tiles'}, hs:{...dem}},
@@ -81,7 +83,7 @@ export const Mp = {
   // pas de carte (hors ligne) : retour à l'illustration
   fail() { this.p = null; $('mapbox').hidden = true; if ($('vid').hidden && $('ytbox').hidden) { $('vwrap').hidden = true; $('scnWrap').hidden = false; } },
   make(gl, p) {
-    const m = this.map = new gl.Map({container:$('mapbox'), style:mapStyle(), center:ll(p.route[0]), zoom:14, pitch:60, maxPitch:85, attributionControl:false});
+    const m = this.map = new gl.Map({container:$('mapbox'), style:mapStyle(), center:ll(p.route[0]), zoom:14, pitch:60, maxPitch:85, attributionControl:false, locale:MAP_LOCALE()});
     this.viewBtn();
     m.addControl(new gl.AttributionControl({compact:true}), 'top-right');
     const el = document.createElement('div'); el.className = 'mpin';
@@ -140,7 +142,7 @@ export const Pv = {
   show(route) {
     this.hide(); const n = this.n; $('gpxmap').hidden = false;
     loadLib().then(gl => { if (n !== this.n) return;
-      const m = this.map = new gl.Map({container:$('gpxmap'), style:mapStyle(), center:ll(route[0]), zoom:12, pitch:50, maxPitch:80, attributionControl:{compact:true}});
+      const m = this.map = new gl.Map({container:$('gpxmap'), style:mapStyle(), center:ll(route[0]), zoom:12, pitch:50, maxPitch:80, locale:MAP_LOCALE(), attributionControl:{compact:true}});
       m.on('load', () => { drawRoute(m, route); fit(m, route); });
     }, () => { if (n === this.n) $('gpxmap').hidden = true; });
   },
