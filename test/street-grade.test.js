@@ -20,3 +20,8 @@ test('ville en 3D : le tapis suit la pente de la rue, la montée est annoncée, 
   g = CLIMB_SAY; run.tAt = -1e12; terrainCtl([4, 1]); assert.equal(said.length, 2);
   V.say = say; Ct.walk = null; Object.assign(run, {tu: 0, tg: 0, tAt: 0}); done();
 });
+test('ville en 3D : une étape « à plat » (retour au calme) ne suit pas la pente de la rue, mais garde la pente ajoutée à la main', async () => {
+  await setup(); set.imax = 15; Object.assign(run, {dist: .2, tu: 0, tg: 0, tAt: -1e12, i: 6, s: 3.5});
+  Ct.walk = {hasRelief: true, gradeAt: () => 6}; terrainCtl([3.5, 0], true); assert.equal(run.i, 0); assert.equal(run.tg, 0);
+  run.tu = 1; run.tAt = -1e12; terrainCtl([3.5, 0], true); assert.equal(run.i, 1); Ct.walk = null; Object.assign(run, {tu: 0, tg: 0, tAt: 0}); done();
+});

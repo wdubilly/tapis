@@ -116,6 +116,7 @@ export const EN_APP = {
   'Ce sont des estimations.': 'These are estimates.', 'Libre (pas de régulation)': 'Free (no regulation)', '(renseigne ton âge)': '(enter your age)',
   'Zone perso': 'Custom zone', '(à régler dans Menu ☰ › Profil)': '(set it in Menu ☰ › Profile)',
   // éditeur, Mes parcours, décors
+  'On accélère un peu.': 'Pick it up a little.', 'On ralentit un peu, respire.': 'Ease off a little, breathe.',
   'Supprimer « {nom} » ?': 'Delete “{nom}”?', 'Mon parcours': 'My route', 'Échauffement, on démarre en douceur.': 'Warm-up, starting gently.', 'Retour au calme.': 'Cool-down.',
   'Sans nom': 'Untitled', '(copie)': '(copy)', 'Arrêter le plan en cours ? Les séances déjà faites restent dans l\'historique.': 'Stop the current plan? Sessions already done stay in your history.',
   'Arrêter': 'Stop', 'Carte': 'Map', 'Choisir': 'Choose', 'Modifier': 'Edit', 'Pente (%)': 'Incline (%)', 'Monter': 'Move up', 'Descendre': 'Move down', 'Dupliquer': 'Duplicate',

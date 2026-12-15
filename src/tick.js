@@ -45,7 +45,7 @@ export function tick() {
     V.say((st.say ? st.say + ' ' : k ? tr('Étape {k}.', {k: k + 1}) + ' ' : '') + tr('{etape}, pendant {duree}.', {etape: phrase(run.s, run.i), duree: minutes(st.d)}), k > 0);
     if (k > 0) { beep(2); setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3000); }
   }
-  if (!run.paused) { coach(p, k, t); if (run.zr) zoneCtl(p, k, t); terrainCtl(tgtOf(p, k)); stepCoach(); if (Date.now() - run.snapAt > 5000) snap(); }
+  if (!run.paused) { coach(p, k, t); if (run.zr) zoneCtl(p, k, t); terrainCtl(tgtOf(p, k), p.steps[k].flat === true); stepCoach(); if (Date.now() - run.snapAt > 5000) snap(); }
   transition(p, k, t); M.update(); Vd.sync();
   ui();
   run.timer = setTimeout(tick, 250);

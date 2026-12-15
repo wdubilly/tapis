@@ -26,7 +26,10 @@ test('choisir une ville : son parcours plat (créé une seule fois, supprimable)
   run.on = true; e.el('pvils').onclick(btn('doha-souq-waqif')); assert.equal(ctx.progs.length, 1); run.on = false;
   e.el('plib').hidden = false; e.el('pvils').onclick(btn('doha-souq-waqif')); await flush();
   const p = ctx.progs[0]; assert.equal(p.city, 'doha-souq-waqif'); assert.equal(p.name, 'Doha, souk Waqif'); assert.equal(p.theme, 'ville');
-  assert.deepEqual(p.steps.map(s => [s.d, s.s, s.i]), [[300, 3.5, 0], [1500, 4.5, 0], [300, 3.5, 0]]);
+  assert.deepEqual(p.steps.map(s => [s.d, s.s, s.i]), [[180, 3.5, 0], ...Array(5).fill([[180, 4.2, 0], [120, 5, 0]]).flat(), [180, 3.5, 0]]);
+  assert.deepEqual(p.steps.map(s => s.flat === true), [...Array(11).fill(false), true]);
+  assert.equal(p.steps.reduce((a, s) => a + s.d, 0), 1860); assert.equal(p.steps.slice(1, -1).reduce((a, s) => a + s.d * s.s, 0) / 1500, 4.52);
+  assert.deepEqual([p.steps[1].say, p.steps[2].say, p.steps[3].say], ['', 'On accélère un peu.', 'On ralentit un peu, respire.']);
   assert.equal(e.el('plib').hidden, true); assert.equal(e.el('psel').value, p.id); assert.equal(psel, 1); assert.equal(e.el('v-run').hidden, false);
   assert.match(e.el('psel').innerHTML, /Doha, souk Waqif/); assert.match(e.storage.getItem('tapis.programs.v1'), /"city":"doha-souq-waqif"/);
   assert.match(e.el('plist').innerHTML, new RegExp('data-d="' + p.id + '">Supprimer'));

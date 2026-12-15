@@ -12,11 +12,11 @@ export const TERRAIN_EVERY_MS = 4000;
 /** À partir de cette pente (%), la montée est annoncée. */
 export const CLIMB_SAY = 3;
 
-/** `base` : la consigne de l'étape [vitesse, pente], zone cardiaque comprise. */
-export function terrainCtl(base) {
+/** `base` : la consigne de l'étape [vitesse, pente], zone cardiaque comprise. `flat` : étape « à plat » (retour au calme) : la pente de la rue n'est pas suivie. */
+export function terrainCtl(base, flat = false) {
   const w = Ct.walk;
   if (!w?.hasRelief) return;
-  const g = w.gradeAt(run.dist * 1000);
+  const g = flat ? 0 : w.gradeAt(run.dist * 1000);
   if (g >= CLIMB_SAY && run.tg < CLIMB_SAY) V.say(tr('Ça monte : {v} % de pente.', {v: g}));
   run.tg = g;
   const want = Math.round((base[1] + run.tu + g) * 2) / 2, now = Date.now();
