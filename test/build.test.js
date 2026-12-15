@@ -25,6 +25,14 @@ test('assemblage : le service worker ne garde hors ligne que des fichiers prése
 test('assemblage : le moteur de la ville porte l\'empreinte de son code (calculs gardés sur l\'appareil), jamais « dev »', () => {
   const js = read('ville/js/walk.js'); assert.doesNotMatch(js, /__ENGINE_V__/); assert.match(js, /"[0-9a-f]{12}"/);
 });
+test('référencement : chaque adresse du plan du site existe, et chaque page publique y figure', () => {
+  const urls = [...read('sitemap.xml').matchAll(/<loc>https:\/\/treadtrek\.netlify\.app([^<]*)<\/loc>/g)].map(m => m[1]);
+  const file = u => u === '/app' ? 'app.html' : u.endsWith('/') ? u.slice(1) + 'index.html' : u.slice(1);
+  for (const u of urls) assert.ok(existsSync(join(out, file(u))), u);
+  for (const page of ['/', '/en/', '/app', '/contact.html', '/en/contact.html', '/legal.html', '/en/legal.html'])
+    assert.ok(urls.includes(page), page);
+  assert.equal(new Set(urls).size, urls.length);
+});
 test('assemblage : présentation, parcours d\'exemple, manifeste et référencement présents', () => {
   for (const f of ['index.html', 'en/index.html', 'legal.html', 'en/legal.html', 'contact.html', 'en/contact.html', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'og.png', 'gpx/vidauban-chateauneuf.gpx', 'music/sluv.mp3', 'views/run.html', 'img/mode-ville.webp'])
     assert.ok(existsSync(join(out, f)), f);
