@@ -1,4 +1,5 @@
 // Boucle de la séance (toutes les 250 ms) et annonces du coach.
+import { adoptTreadmill } from './adopt.js';
 import { applyTarget } from './control.js';
 import { ui } from './display.js';
 import { kcalPerSec, stepLen } from './energy.js';
@@ -37,6 +38,7 @@ export function tick() {
     if (sp > .3) { run.kcal += kcalPerSec(sp, inc, hr) * dt; run.steps += sp / 3.6 * dt / stepLen(sp); }
     if (hr) { run.hrSum += hr * dt; run.hrT += dt; run.hrMax = Math.max(run.hrMax, hr); }
     if (t >= run.nextSample) { run.samples.push([Math.round(t - run.off), Math.round(sp * 10) / 10, Math.round(inc * 10) / 10, hr]); run.nextSample = t + 10; } }
+  adoptTreadmill();
   if (k === -1 || p.stopSteps && run.steps >= p.stopSteps) { stopRun(true); return; }   // séance au nombre de pas : finie au compte
   if (k !== run.idx) {
     run.idx = k; const st = p.steps[k]; applyTarget(...tgtOf(p, k));

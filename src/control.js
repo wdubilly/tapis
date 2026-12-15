@@ -5,7 +5,7 @@ import { run } from './runstate.js';
 import { ctx } from './store.js';
 
 export async function applyTarget(s, i) {
-  run.s = clampS(s); run.i = clampI(i);
+  run.s = clampS(s); run.i = clampI(i); run.cmdAt = Date.now();   // cmdAt : adopt.js attend que le tapis ait rejoint la consigne
   if (ctx.dev && run.on && !run.paused) { await ctx.dev.setSpeed(run.s); await ctx.dev.setIncline(run.i); }
 }
 // le tapis fait souvent un compte à rebours de 3 s au démarrage : on renvoie la consigne ensuite
