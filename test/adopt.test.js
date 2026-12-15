@@ -8,12 +8,12 @@ import { run } from '../src/runstate.js';
 import { ctx, set } from '../src/store.js';
 
 let base = 1e9;   // le temps ne revient jamais en arrière : la mémoire de adopt.js sert d'un test à l'autre
-const go = async (o = {}) => { const e = await setup(); base += 1e6; Object.assign(run, {on: true, paused: false, s: 4, i: 3, tu: 0, cmdAt: base - 60000}); ctx.dev = {name: 'FTMS', async setSpeed() {}, async setIncline() {}}; Object.assign(live, {speed: 4, incline: 3}, o); set.smin = 1; set.smax = 12; set.imax = 15; return e; };
+const go = async (o = {}) => { const e = await setup(); base += 1e6; Object.assign(run, {on: true, paused: false, s: 4, i: 3, tu: 0, su: 0, cmdAt: base - 60000}); ctx.dev = {name: 'FTMS', async setSpeed() {}, async setIncline() {}}; Object.assign(live, {speed: 4, incline: 3}, o); set.smin = 1; set.smax = 12; set.imax = 15; return e; };
 const at = ms => adoptTreadmill(base + ms);
 
 test('réglage fait sur le tapis : repris seulement quand la mesure ne bouge plus (pas pendant une montée en vitesse)', async () => {
   await go(); at(0); live.speed = 5.1; at(1000); live.speed = 5.4; at(2000); live.speed = 5.6; at(4000);
-  assert.equal(run.s, 4); at(4000 + STEADY_MS - 1); assert.equal(run.s, 4); at(4000 + STEADY_MS); assert.equal(run.s, 5.6); done();
+  assert.equal(run.s, 4); at(4000 + STEADY_MS - 1); assert.equal(run.s, 4); at(4000 + STEADY_MS); assert.equal(run.s, 5.6); assert.equal(run.su, 1.6); done();
 });
 test('pente réglée sur le tapis : reprise comme la pente ajoutée à la main, que la rue et l\'étape complètent', async () => {
   await go(); at(0); live.incline = 5.5; at(100); at(100 + STEADY_MS);

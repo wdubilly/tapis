@@ -25,6 +25,6 @@ export function zoneCtl(p, k, t) {
   else if (hr < lo) { if (ci < set.imax) { run.zi = ci + 1 - st.i; msg = tr('un peu plus de pente'); } else if (cs < Math.min(set.smax, st.s + 1.5)) { run.zs = cs + .2 - st.s; msg = tr('j\'accélère un peu'); } }
   if (!msg) { run.nextZ = t + 15; return; }
   run.nextZ = t + 40;   // le cœur met 30 à 60 s à réagir à un changement
-  applyTarget(st.s + run.zs, st.i + run.zi);
+  applyTarget(st.s + run.zs + run.su, st.i + run.zi + run.tu);
   if (t >= run.nextZSay) { run.nextZSay = t + 90; V.say(tr(hr > hi ? 'Cœur à {v}, au-dessus de ta zone : {m}.' : 'Cœur à {v}, en dessous de ta zone : {m}.', {v: hr, m: msg})); }
 }

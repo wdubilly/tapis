@@ -21,10 +21,11 @@ export function adoptTreadmill(now = Date.now()) {
   const ds = live.speed == null ? 0 : steady('s', live.speed, now), di = live.incline == null ? 0 : steady('i', live.incline, now);
   if (now - (run.cmdAt || 0) < SETTLE_MS) return;
   if (ds >= STEADY_MS && live.speed > MIN_DS && Math.abs(live.speed - run.s) >= MIN_DS) {
-    log('Vitesse réglée sur le tapis, reprise :', live.speed); run.s = clampS(live.speed);
+    const to = clampS(live.speed); log('Vitesse réglée sur le tapis, reprise :', live.speed);
+    run.su = Math.round((run.su + to - run.s) * 100) / 100; run.s = to;   // gardée comme la vitesse ajoutée à la main
   }
   if (di >= STEADY_MS && Math.abs(live.incline - run.i) >= MIN_DI) {
     const to = clampI(live.incline); log('Pente réglée sur le tapis, reprise :', live.incline);
-    run.tu += to - run.i; run.i = to;   // gardée comme la pente ajoutée à la main : la rue et l'étape s'y ajoutent
+    run.tu = Math.round((run.tu + to - run.i) * 100) / 100; run.i = to;   // gardée comme la pente ajoutée à la main : la rue et l'étape s'y ajoutent
   }
 }

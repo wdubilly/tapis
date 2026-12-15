@@ -10,4 +10,4 @@ export async function applyTarget(s, i) {
 }
 // le tapis fait souvent un compte à rebours de 3 s au démarrage : on renvoie la consigne ensuite
 export const resend = () => setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3500);
-export const nudge = (ds, di) => { if (!run.on || run.paused) return; run.tu += di; applyTarget(run.s + ds, run.i + di); ui(); };   // tu : la pente ajoutée à la main, gardée quand la rue monte ou descend
+export const nudge = (ds, di) => { if (!run.on || run.paused) return; run.tu += di; run.su += ds; applyTarget(run.s + ds, run.i + di); ui(); };   // tu et su : la pente et la vitesse ajoutées à la main, gardées quand la rue monte ou descend et d'une étape à l'autre

@@ -17,7 +17,8 @@ Notes prises le 2026-12-15 (essai réel, ville 3D de Paris, tapis connecté). Ri
   zone cardio). Un réglage fait **sur le tapis** n'était pas connu de l'appli : la consigne suivante l'écrasait en quelques secondes.
 - Correction : `src/adopt.js` reprend la vitesse et la pente du tapis quand sa mesure est stable depuis 3 s, que l'appli n'a rien envoyé depuis
   6 s et que l'écart dépasse 0,3 km/h ou 0,5 point. La pente reprise s'ajoute à la pente « à la main » (`run.tu`).
-- Reste : avec les boutons de l'**appli**, la pente ajoutée est gardée au changement d'étape et la vitesse ne l'est pas ; la voix annonce
+- Fait en 2.1.20 : la vitesse ajoutée à la main est gardée comme la pente (`run.su`, `run.tu`) d'une étape à l'autre, et la voix annonce les valeurs appliquées.
+- Avant 2.1.20 : avec les boutons de l'**appli**, la pente ajoutée est gardée au changement d'étape et la vitesse ne l'est pas ; la voix annonce
   la pente du programme (3 %) alors que l'écran montre 4 % (programme + 1 ajouté). À décider : garder aussi un écart de vitesse, et annoncer
   la pente réellement appliquée.
 

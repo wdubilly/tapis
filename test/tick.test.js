@@ -6,6 +6,7 @@ import { coach, tick as loop } from '../src/tick.js';
 import { initVoice } from '../src/voice.js';
 import { ctx, set } from '../src/store.js';
 import { run } from '../src/runstate.js';
+import { nudge } from '../src/control.js';
 import { live } from '../src/live.js';
 
 const said = e => e.speech.spoken.map(u => u.text);
@@ -52,4 +53,9 @@ test('coach : fréquence cardiaque annoncée toutes les 5 minutes, loin des chan
   const e = await setup(); initVoice(); const p = long(); coach(p, 0, 400); assert.equal(said(e).length, 0);
   live.hrT = 120; live.hrTAt = Date.now(); coach(p, 0, 400); assert.deepEqual(said(e), ['Cœur à 120.']); assert.equal(run.nextHrSay, 700); coach(p, 0, 410); assert.equal(said(e).length, 1);
   run.nextHrSay = 0; coach(p, 1, 605); assert.equal(said(e).length, 1); coach(p, 0, 588); assert.equal(said(e).length, 1); assert.ok(ctx); done();
+});
+test('tick : vitesse et pente ajoutées à la main sont gardées à l\'étape suivante, et la voix annonce ce qui est appliqué', async () => {
+  const e = await setup(); initVoice(); useProg(e); await begin(e); nudge(.5, 1); await flush(); assert.deepEqual([run.su, run.tu], [.5, 1]);
+  tick(61000); await flush(); assert.deepEqual([run.s, run.i], [4.5, 6]);
+  assert.ok(said(e).some(t => /^Étape 2\. 4 virgule 5 kilomètres heure, pente 6 pour cent/.test(t))); tick(3000); done();
 });
