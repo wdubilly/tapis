@@ -1,6 +1,6 @@
 // La scène du souk : sol, voies et bâtiments OpenStreetMap, mention d'attribution. L'utilisateur reste sur son tapis, à
 // l'origine : c'est la ville qui glisse et pivote pour amener le point courant du parcours sous ses pieds.
-import { Color, DirectionalLight, DoubleSide, Group, HemisphereLight, Line, LineBasicMaterial, LineSegments, Mesh, PerspectiveCamera, PlaneGeometry, Scene, } from "three";
+import { Color, DirectionalLight, DoubleSide, Group, HemisphereLight, Line, LineBasicMaterial, LineSegments, Mesh, PerspectiveCamera, PlaneGeometry, Scene, Vector4, } from "three";
 import { headingAt, pointAt } from "../route/path.js";
 import { createAttributionLabel } from "./attribution.js";
 import { FOOT_LIGHT, buildBuildingsGeometry } from "./buildings.js";
@@ -26,6 +26,7 @@ import { buildingMaterial, toonMaterial } from "./toon.js";
 import { buildTraffic } from "./traffic.js";
 import { bundledCatalogue } from "./traffic-assets.js";
 import { skin } from "./skin.js";
+import { remember } from "./memo.js";
 import { MAX_TRAFFIC_MODELS } from "./traffic-pack.js";
 import { DEFAULT_CAPS } from "./traffic-rule.js";
 /** La caméra voit à partir de 30 cm : trois fois plus de précision de profondeur qu'à 10 cm (fenêtres et visages ne clignotent
@@ -55,7 +56,8 @@ export function createSouqScene(doc, souq, options = {}) {
     buildings.name = "batiments";
     const greenery = new Mesh(buildVegetation(rich ? souq.areas : [], souq.route), toonMaterial({ vertexColors: true, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
     greenery.name = "verdure";
-    const lamps = options.generatedLamps !== false ? generateLamps(souq.roads, souq.buildings, souq.props, souq.route) : [];
+    // Les placements (lampadaires, arbres alignés, passages) ne dépendent que de la ville : gardés avec elle (options.memo, memo.js)
+    const lamps = options.generatedLamps !== false ? remember(options.memo, "lamps", () => generateLamps(souq.roads, souq.buildings, souq.props, souq.route)) : [];
     const furniture = buildFurniture(options.liveLamps ? souq.props.filter((p) => p.kind !== "lamp") : souq.props, souq.route, options.maxFurniture, options.liveLamps ? [] : lamps, options.maxGeneratedLamps);
     const sources = furniture.userData["sources"];
     // Le relevé est écrit sur la page, comme l'ambiance : on y lit ce qui est réel et ce qui est produit.
@@ -64,7 +66,7 @@ export function createSouqScene(doc, souq, options = {}) {
         page.dataset["mobilier"] = `${String(sources.osm)} d'OpenStreetMap · ${String(sources.generated)} produits`;
     const osm = new Group();
     osm.name = "osm";
-    const trees = buildTrees(souq.props, souq.route, options.trees, options.maxTrees, alignedTrees(souq.roads, souq.buildings, souq.props, souq.route), vegetation);
+    const trees = buildTrees(souq.props, souq.route, options.trees, options.maxTrees, remember(options.memo, "trees", () => alignedTrees(souq.roads, souq.buildings, souq.props, souq.route)), vegetation);
     osm.add(ground, greenery, roads, buildings, trees, furniture);
     // repères et eau (gen-09, gen-10) : dans tous les profils, c'est ce qui fait reconnaître un lieu
     const style = styleOf(souq.origin);
@@ -96,7 +98,7 @@ export function createSouqScene(doc, souq, options = {}) {
     const traffic = options.traffic === true ? buildTraffic(doc, souq, { caps, catalogue: bundledCatalogue, loadModels: options.trafficModels ?? skin().loadTraffic }) : undefined;
     if (traffic)
         osm.add(traffic.group);
-    const passages = routePassages(souq.buildings, souq.route);
+    const passages = remember(options.memo, "passages", () => routePassages(souq.buildings, souq.route).map((v) => v.toArray())).map((a) => new Vector4().fromArray(a));
     for (const name of ["batiments", "reperes", LOCAL_MATERIALS_NAME])
         osm.getObjectByName(name)?.traverse((o) => { if (o instanceof Mesh) openPassages(o.material, passages); });
     city.add(osm);

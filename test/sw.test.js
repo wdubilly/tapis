@@ -10,7 +10,7 @@ globalThis.self = { addEventListener: (t, f) => { handlers[t] = f; }, skipWaitin
 globalThis.location = { origin: 'https://wdubilly.github.io' };
 // rangements gardés d'une version à l'autre (musiques, carte) : un faux par nom
 const named = {}, mk = () => { const m = new Map(); return { m, match: async u => m.get(u)?.clone(), put: async (u, v) => { m.set(u, v); }, keys: async () => [...m.keys()], delete: async k => m.delete(k) }; };
-globalThis.caches = { open: async n => n.startsWith('tapis-v') ? cache : (named[n] ||= mk()), keys: async () => ['tapis-v2', 'tapis-v' + APP_V, 'tapis-musique', 'tapis-carte', 'autre'], delete: async k => { log.deleted.push(k); },
+globalThis.caches = { open: async n => /^tapis-v\d/.test(n) ? cache : (named[n] ||= mk()), keys: async () => ['tapis-v2', 'tapis-v' + APP_V, 'tapis-musique', 'tapis-carte', 'tapis-ville', 'autre'], delete: async k => { log.deleted.push(k); },
   match: async r => store.get(r === './app.html' ? 'https://wdubilly.github.io/tapis/app.html' : r.url) };
 await import('../sw.js');
 const req = (url, method = 'GET') => ({ url, method });
@@ -67,4 +67,17 @@ test('carte (relief, photos satellite, bibliothèque) : gardée, au plus 600 él
   net('t'); for (let i = 0; i < 601; i++) await fire('fetch', { request: R('https://server.arcgisonline.com/tile/' + i) }).p;
   const m = named['tapis-carte'].m; assert.equal(m.size, 600); assert.equal(m.has('https://server.arcgisonline.com/tile/0'), false); assert.ok(m.has('https://server.arcgisonline.com/tile/600'));
   await fire('fetch', { request: R('https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js') }).p; assert.ok(m.has('https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js'));
+});
+
+// morceaux de la ville 3D : leur nom porte l'empreinte du contenu, ils sont gardés d'une version à l'autre et jamais retéléchargés
+test('ville 3D : un morceau est téléchargé une fois puis gardé (rangement à part), au plus 120, les plus anciens partent', async () => {
+  const u = 'https://wdubilly.github.io/tapis/ville/js/morceaux/manhattan-ABCD1234.js'; let calls = net('export default 1');
+  assert.equal(await txt(fire('fetch', { request: R(u) }).p), 'export default 1'); assert.equal(calls.length, 1); assert.ok(named['tapis-ville'].m.has(u));
+  calls = net('autre'); assert.equal(await txt(fire('fetch', { request: R(u) }).p), 'export default 1'); assert.equal(calls.length, 0);
+  net('x'); for (let i = 0; i < 125; i++) await fire('fetch', { request: R('https://wdubilly.github.io/tapis/ville/js/morceaux/c' + i + '.js') }).p;
+  assert.equal(named['tapis-ville'].m.size, 120); assert.equal(named['tapis-ville'].m.has(u), false);
+});
+test('ville 3D : le moteur lui-même (walk.js, sans empreinte) reste revérifié à chaque fois, comme le reste de l\'appli', async () => {
+  let opt; globalThis.fetch = async (_, o) => { opt = o; return res(); };
+  await fire('fetch', { request: req('https://wdubilly.github.io/tapis/ville/js/walk.js') }).p; assert.deepEqual(opt, { cache: 'no-cache' });
 });

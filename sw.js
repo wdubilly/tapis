@@ -1,7 +1,8 @@
 // Mode hors ligne : l'appli est servie depuis le cache si le réseau manque.
 // Pages de l'appli : réseau d'abord, toujours revalidé (jamais de mélange ancien/nouveau avec le cache HTTP), cache en secours.
 // Polices Google : cache d'abord. YouTube et le reste : jamais mis en cache.
-const C = 'tapis-v2.1.16';   // = APP_V de src/config.js (vérifié par un test)
+// Morceaux de la ville 3D (nom = empreinte du contenu : jamais périmé) : téléchargés une fois, gardés d'une version à l'autre.
+const C = 'tapis-v2.1.17';   // = APP_V de src/config.js (vérifié par un test)
 const SHELL = [
   './',
   './index.html',
@@ -35,7 +36,12 @@ const SHELL = [
   './src/bind-profile.js',
   './src/bind-run.js',
   './ville/data/villes.json',
-  './src/bind-city.js', './src/pace.js', './src/diag.js', './src/bind-diag.js', './src/limits.js', './src/modes.js',
+  './src/bind-city.js',
+  './src/pace.js',
+  './src/diag.js',
+  './src/bind-diag.js',
+  './src/limits.js',
+  './src/modes.js',
   './src/bind-voice.js',
   './src/bpm.js',
   './src/cityview.js',
@@ -132,8 +138,8 @@ const SHELL = [
 ];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 // gardés d'une version à l'autre (sobriété) : musiques de Treadtrek, et carte des randonnées (relief, photos satellite, bibliothèque)
-const MUS = 'tapis-musique', MAP = 'tapis-carte', MAPMAX = 600, MAPHOSTS = ['s3.amazonaws.com', 'server.arcgisonline.com', 'unpkg.com'];
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![C, MUS, MAP].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+const MUS = 'tapis-musique', MAP = 'tapis-carte', VIL = 'tapis-ville', VILMAX = 120, MAPMAX = 600, MAPHOSTS = ['s3.amazonaws.com', 'server.arcgisonline.com', 'unpkg.com'];
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![C, MUS, MAP, VIL].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // lecture audio : le navigateur demande des morceaux du fichier (Range) ; on les découpe dans le fichier complet gardé
 const part = async (r, res) => { const m = /bytes=(\d+)-(\d*)/.exec(r.headers.get('range') || ''); if (!m) return res;
   const b = await res.blob(), a = +m[1], z = m[2] ? Math.min(+m[2], b.size - 1) : b.size - 1;
@@ -148,6 +154,7 @@ self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin === location.origin && u.pathname.includes('/music/')) e.respondWith(keep(MUS, r));
+  else if (u.origin === location.origin && u.pathname.includes('/ville/js/morceaux/')) e.respondWith(keep(VIL, r, VILMAX));
   else if (MAPHOSTS.includes(u.host)) e.respondWith(keep(MAP, r, MAPMAX));
   else if (u.origin === location.origin)
     e.respondWith(fetch(r, {cache:'no-cache'}).then(res => put(r, res)).catch(() => caches.match(r, {ignoreSearch:true}).then(m => m || caches.match('./app.html'))));

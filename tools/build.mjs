@@ -2,11 +2,14 @@
 // et les feuilles de style de l'appli en une seule, soit une quinzaine de requêtes au lieu de plus de 80.
 // Le dépôt, lui, reste sans compilation : on développe et on teste les fichiers d'origine.
 import { build } from 'esbuild';
-import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 
 const OUT = process.argv[2] || 'dist';
 const COPY = ['index.html', 'legal.html', 'contact.html', 'en', 'app.html', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'llms.txt', 'og.png', 'og-en.png', 'favicon.ico', 'favicon-32.png',
   'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'css', 'fonts', 'img', 'gpx', 'music', 'views'];
+// empreinte du moteur de la ville (tout ville/js) : les calculs gardés sur l'appareil ne servent que pour le code qui les a produits
+const engine = createHash('sha1'); for (const f of readdirSync('ville/js', {recursive: true}).filter(f => f.endsWith('.js')).sort()) engine.update(f + readFileSync('ville/js/' + f));
 rmSync(OUT, {recursive: true, force: true});
 for (const f of COPY) cpSync(f, OUT + '/' + f, {recursive: true});
 
@@ -19,7 +22,8 @@ await build({entryPoints: ['src/entry.js'], bundle: true, minify: true, format: 
 // à la demande ; le transcodeur de textures (WebAssembly) copié tel quel. Sans compilation, app.html trouve three.js par sa carte
 // d'import (node_modules) : inutile en ligne, elle est retirée plus bas.
 await build({entryPoints: ['ville/js/walk.js'], bundle: true, splitting: true, minify: true, format: 'esm', target: 'es2022',
-  outdir: OUT + '/ville/js', chunkNames: 'morceaux/[name]-[hash]', legalComments: 'none', logLevel: 'warning'});
+  outdir: OUT + '/ville/js', chunkNames: 'morceaux/[name]-[hash]', legalComments: 'none', logLevel: 'warning',
+  define: {'globalThis.__ENGINE_V__': JSON.stringify(engine.digest('hex').slice(0, 12))}});
 cpSync('ville/basis', OUT + '/ville/basis', {recursive: true});
 
 // CSS : les feuilles de app.html, dans leur ordre, regroupées dans css/bundle.css (les polices restent des fichiers à part)

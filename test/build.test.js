@@ -17,10 +17,13 @@ test('assemblage : un seul fichier de code, sans import restant ; une seule feui
   assert.match(app, /<script type="module" src="src\/entry.js">/); for (const p of [app, read('index.html'), read('en/index.html')]) assert.match(p, /cloud\.umami\.is\/script\.js" data-website-id="[0-9a-f-]{36}" data-domains="treadtrek\.netlify\.app"/); assert.match(read('css/bundle.css'), /url\(\.\.\/fonts\/inter\.woff2\)/);
 });
 test('assemblage : le service worker ne garde hors ligne que des fichiers présents, dont le code et la feuille regroupés', () => {
-  const sw = read('sw.js'), files = [...sw.matchAll(/^ {2}'(\.\/[^']+)',$/gm)].map(m => m[1]).filter(f => f !== './');
+  const sw = read('sw.js'), files = [...sw.match(/const SHELL = \[([\s\S]*?)\];/)[1].matchAll(/'(\.\/[^']*)'/g)].map(m => m[1]).filter(f => f !== './');   // toutes les entrées, même plusieurs par ligne
   for (const f of files) assert.ok(existsSync(join(out, f)), f + ' absent de la version en ligne');
   for (const f of ['./src/entry.js', './css/bundle.css', './app.html', './index.html', './fonts/inter.woff2']) assert.ok(files.includes(f), f);
   assert.match(sw, /const C = 'tapis-v\d+\.\d+\.\d+'/);
+});
+test('assemblage : le moteur de la ville porte l\'empreinte de son code (calculs gardés sur l\'appareil), jamais « dev »', () => {
+  const js = read('ville/js/walk.js'); assert.doesNotMatch(js, /__ENGINE_V__/); assert.match(js, /"[0-9a-f]{12}"/);
 });
 test('assemblage : présentation, parcours d\'exemple, manifeste et référencement présents', () => {
   for (const f of ['index.html', 'en/index.html', 'legal.html', 'en/legal.html', 'contact.html', 'en/contact.html', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'og.png', 'gpx/vidauban-chateauneuf.gpx', 'music/sluv.mp3', 'views/run.html', 'img/mode-ville.webp'])

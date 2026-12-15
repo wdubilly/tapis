@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.17', ['Ville en 3D : la ville n\'est plus téléchargée ni recalculée à chaque ouverture. Le moteur et les calculs lourds (rues, lampadaires, arbres, passages) sont gardés sur l\'appareil, et refaits seulement si la ville ou le moteur a été mis à jour.']],
   ['2.1.16', ['Petite carte : la partie déjà parcourue s\'affiche aussi sur iPhone, iPad et les navigateurs où elle restait orange.']],
   ['2.1.15', ['Ville en 3D et vue de marche : sur la petite carte, la partie du parcours déjà faite change de couleur.']],
   ['2.1.14', ['Pas : objectif par jour (10 000 par défaut, réglable avec les objectifs de l\'historique), qui additionne toutes les séances de la journée, avec une jauge sur l\'écran Séance et le coach qui dit ce qu\'il reste. Séances au nombre de pas (3 400, 5 000 ou 10 000), finies au compte ; plan « 10 000 pas » revu, jusqu\'à 10 000 pas d\'un coup.']],

@@ -15,7 +15,7 @@ Règle du dépôt : **200 lignes au maximum par fichier**, code comme documentat
 | `css/hist.css` | historique, objectifs, plan |
 | `css/media.css` | vidéo, plein écran, musique |
 | `views/*.html` | les cinq écrans (séance, parcours, médias, historique, tapis), chargés au démarrage |
-| `sw.js` | service worker : réseau d'abord pour l'appli, cache en secours ; polices en cache ; musiques de Treadtrek (`tapis-musique`) et carte des randonnées (`tapis-carte`, 600 éléments max) gardées d'une version à l'autre, sans nouveau téléchargement |
+| `sw.js` | service worker : réseau d'abord pour l'appli, cache en secours ; polices en cache ; musiques de Treadtrek (`tapis-musique`) et carte des randonnées (`tapis-carte`, 600 éléments max) et morceaux du moteur de la ville 3D (`tapis-ville`, 120 max) gardés d'une version à l'autre, sans nouveau téléchargement |
 | `manifest.webmanifest`, `icon-*.png` | appli installable |
 | `og.png`, `sitemap.xml`, `robots.txt` | référencement : image d'aperçu des liens partagés (1200 × 630), plan du site pour la Search Console ; titre, description et données structurées dans le `<head>` de `index.html` et `app.html` |
 | mesure d'audience | script Umami Cloud dans `index.html` et `app.html` (site partagé avec un autre projet : filtrer par *Hostname* `treadtrek.netlify.app`) ; `data-domains` : rien n'est compté en local ni ailleurs ; les onglets (`#…`) comptent comme des pages |
