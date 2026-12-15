@@ -30,8 +30,8 @@ test('parcours de ville : la ville 3D prend le cadre de la séance, puis avance 
   // la carte de la boucle : tracé posé, point à la position atteinte, nom de la rue où l'on marche
   assert.equal(e.el('cmap').hidden, false); assert.equal(e.el('cmapp').getAttribute('d'), 'M0 0L10 10'); assert.equal(e.el('cmapr').getAttribute('d'), 'M0 5L10 5');
   assert.equal(e.el('cmapd').getAttribute('cx'), '25.0'); assert.equal(e.el('cmaps').textContent, 'Rue Haute');
-  assert.equal(e.el('cmapw').getAttribute('d'), 'M0 0L10 10'); assert.equal(e.el('cmapw').style.strokeDashoffset, '0.7500');   // un quart de la boucle parcouru
-  Ct.sync(1.1); assert.equal(e.el('cmapw').style.strokeDashoffset, '0.9000'); Ct.walk.map.lengthM = 0; Ct.sync(.3); assert.equal(e.el('cmapw').style.strokeDashoffset, '1.0000');   // deuxième tour ; longueur inconnue
+  assert.equal(e.el('cmapw').getAttribute('d'), 'M0 0L10 10'); assert.equal(e.el('cmapw').style.strokeDasharray, '25.0 101.0');   // un quart de la boucle parcouru
+  Ct.sync(1.1); assert.equal(e.el('cmapw').style.strokeDasharray, '10.0 101.0'); Ct.walk.map.lengthM = 0; Ct.sync(.3); assert.equal(e.el('cmapw').style.strokeDasharray, '0.0 101.0');   // deuxième tour ; longueur inconnue
   Vd.load(prog({id: 'copie'})); assert.equal(opened.length, 1);   // même ville (la séance travaille sur une copie) : rien n'est rechargé
   Vd.load(prog({city: 'rome'})); await flush(); await flush(); assert.equal(opened[0].stopped, 1); assert.equal(opened[1].city, 'rome');
   Vd.load({id: 'x', name: 'Plat', steps: [{d: 60, s: 4, i: 0}]}); assert.equal(opened[1].stopped, 1); assert.equal(Ct.p, null);

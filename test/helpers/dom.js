@@ -12,6 +12,7 @@ export class El {
   }
   setAttribute(k, v) { this.attrs[k] = v; }
   getAttribute(k) { return this.attrs[k] ?? null; }
+  getTotalLength() { return 100; }   // longueur d'un tracé SVG
   addEventListener(t, f) { (this.listeners[t] ||= []).push(f); }
   emit(t, e = {}) { for (const f of this.listeners[t] || []) f(e); }
   querySelector(s) { return this.one[s] ?? null; }

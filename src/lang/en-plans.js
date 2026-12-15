@@ -23,6 +23,7 @@ export const EN_PLANS = {
   'Pas : objectif par jour (10 000 par défaut, réglable avec les objectifs de l\'historique), qui additionne toutes les séances de la journée, avec une jauge sur l\'écran Séance et le coach qui dit ce qu\'il reste. Séances au nombre de pas (3 400, 5 000 ou 10 000), finies au compte ; plan « 10 000 pas » revu, jusqu\'à 10 000 pas d\'un coup.':
     'Steps: daily goal (10,000 by default, set with the history goals), adding up all of the day\'s sessions, with a gauge on the Session screen and the coach telling you how many are left. Sessions by number of steps (3,400, 5,000 or 10,000), ending at the count; “10,000 steps” plan reworked, up to 10,000 steps in one go.',
   'Ville en 3D et vue de marche : sur la petite carte, la partie du parcours déjà faite change de couleur.': '3D city and walking view: on the small map, the part of the route already walked changes colour.',
+  'Petite carte : la partie déjà parcourue s\'affiche aussi sur iPhone, iPad et les navigateurs où elle restait orange.': 'Small map: the part already walked now also shows on iPhone, iPad and the browsers where it stayed orange.',
   'Google Agenda': 'Google Calendar',
   '{n} / {g} pas aujourd\'hui': '{n} / {g} steps today', '{n} pas': '{n} steps', 'Pas par jour': 'Steps per day',
   'Aujourd\'hui, {n} pas déjà : encore {r} pour tes {g}.': 'Today, {n} steps already: {r} more to reach your {g}.', '{g} pas aujourd\'hui, bravo !': '{g} steps today, well done!',

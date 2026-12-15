@@ -54,8 +54,12 @@ const fit = (m, route) => { const la = route.map(q => q[0]), lo = route.map(q =>
 
 /** Vue de marche : recul derrière le marcheur et hauteur au-dessus du relief (mètres), inclinaison (degrés). */
 /** Petite carte du tracé (carré 100 × 100, nord en haut, comme celle de la ville) : le chemin SVG et la place d'un point. */
-/** Petite carte : la part `f` (0 à 1) du tracé déjà parcourue, d'une autre couleur (le tracé est en pathLength 1). */
-export function walkedTo(f) { $('cmapw').style.strokeDashoffset = (1 - Math.min(1, Math.max(0, f))).toFixed(4); }
+/** Petite carte : la part `f` (0 à 1) du tracé déjà parcourue, d'une autre couleur. Longueur mesurée sur le tracé lui-même :
+ *  pathLength n'est pas appliqué aux pointillés par tous les navigateurs. */
+export function walkedTo(f) {
+  const w = $('cmapw'), L = w.getTotalLength(), k = Math.min(1, Math.max(0, f));
+  w.style.strokeDasharray = (L * k).toFixed(1) + ' ' + (L + 1).toFixed(1); w.style.strokeDashoffset = '0';
+}
 export function miniMap(route) {
   const k = Math.cos(route[0][0] * Math.PI / 180), xs = route.map(q => q[1] * k), ys = route.map(q => -q[0]);
   const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, sc = 84 / (Math.max(w, h) || 1);
