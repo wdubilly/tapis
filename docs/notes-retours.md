@@ -39,3 +39,11 @@ Notes prises le 2026-12-15 (essai réel, ville 3D de Paris, tapis connecté). Ri
 - Aujourd'hui : vue entièrement subjective. Un marcheur animé derrière ou à côté de la caméra donnerait du mouvement.
 - Coûts à peser : un modèle animé (ou un corps simple articulé au rythme des pas), une caméra plus reculée qui voit moins bien la rue, et
   une charge de plus pour le téléphone. À proposer comme option du réglage d'image, pas par défaut.
+
+## Point 1 : suivi (2.1.23)
+
+- Mesuré sur `paris-boucle.json` : la marche simulée avance sans s'arrêter (distance affichée = distance reçue jusqu'à 490 m et au-delà).
+- Le tracé zigzague sur les 150 premiers mètres (parvis de Notre-Dame : tronçons de 1 à 8 m qui changent de cap de 90°) : le regard
+  balayait jusqu'à 15° par mètre. La fenêtre de lissage du cap passe de 4 à 8 m (7° par mètre au plus).
+- Cause du blocage réel **non confirmée** : à revérifier sur le tapis. Si la ville s'arrête quand même, noter la distance du compteur
+  et si l'image bouge encore.

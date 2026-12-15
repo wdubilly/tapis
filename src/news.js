@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.23', ['Ville en 3D : le regard tourne plus doucement dans les passages en zigzag (parvis de Notre-Dame, à Paris), au lieu de balayer la rue de gauche à droite.']],
   ['2.1.22', ['Fin de séance : la musique baisse doucement au lieu de s\'arrêter net, des applaudissements saluent un parcours terminé, et le ressenti se choisit dans une fenêtre (ou plus tard, dans le bilan).', 'Séance : un rappel indique que tu peux régler vitesse et pente à ta guise.', 'Randonnée sur carte : les sept exemples de parcours GPX sont de retour.']],
   ['2.1.21', ['Ville en 3D : la séance proposée à l\'ouverture d\'une ville commence par 3 minutes d\'échauffement, alterne 3 minutes tranquilles (4,2 km/h) et 2 minutes plus soutenues (5 km/h), pour la même vitesse moyenne de 4,5 km/h, et finit par 3 minutes de retour au calme à plat, sans suivre la pente de la rue. Les villes déjà choisies gardent leur séance.']],
   ['2.1.20', ['Séance : la vitesse et la pente que tu ajoutes à la main sont gardées d\'une étape à l\'autre, et la voix annonce les valeurs réellement appliquées.']],

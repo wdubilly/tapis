@@ -1,5 +1,5 @@
 /** Demi-fenêtre qui lisse la direction : le monde tourne autour de l'utilisateur, jamais d'un coup sec. */
-export const HEADING_WINDOW_M = 4;
+export const HEADING_WINDOW_M = 8;
 export function createPath(points, loop = true) {
     if (points.length < 2)
         throw new Error("Un parcours demande au moins deux points.");
