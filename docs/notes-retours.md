@@ -11,15 +11,15 @@ Notes prises le 2026-12-15 (essai réel, ville 3D de Paris, tapis connecté). Ri
   (`ville/js/pc/glide.js`, avance de la ville à la vitesse donnée) ou de la distance reçue (`run.dist`, `Ct.sync` dans `src/display.js`).
 - Piste de mesure : faire avancer la ville de Paris pas à pas dans un test (distance → position) et relever où la position cesse de bouger.
 
-## 2. Vitesse et pente ramenées à celles du programme
+## 2. Vitesse et pente ramenées à celles du programme (cause trouvée, corrigée en 2.1.19)
 
-- Constaté : `src/tick.js` ne rappelle la consigne de l'étape qu'au changement d'étape (`tgtOf`), avec un renvoi 3 s après (`setTimeout` →
-  `applyTarget(run.s, run.i)`, qui reprend les valeurs courantes). `nudge` (`src/control.js`) garde la pente ajoutée à la main dans `run.tu`.
-  La ville 3D rajoute la pente de la rue (`src/street-grade.js`, au plus un changement toutes les 4 s) et la zone cardio ajuste toutes les 40 s
-  (`zoneCtl`).
-- Non constaté : rien dans ce code ne remet la vitesse du programme « deux secondes après » un changement de l'utilisateur.
-- À vérifier : le changement est-il fait avec les boutons de l'appli ou avec ceux du tapis ? Dans quel mode (ville, parcours, séance générée,
-  zone cardio active) ? Le journal détaillé (réglage « Journal détaillé ») dira quelle consigne est envoyée et quand.
+- Cause : l'appli renvoie `setSpeed(run.s)` et `setIncline` à chaque consigne (pente de la rue toutes les 4 s en ville avec relief, étape,
+  zone cardio). Un réglage fait **sur le tapis** n'était pas connu de l'appli : la consigne suivante l'écrasait en quelques secondes.
+- Correction : `src/adopt.js` reprend la vitesse et la pente du tapis quand sa mesure est stable depuis 3 s, que l'appli n'a rien envoyé depuis
+  6 s et que l'écart dépasse 0,3 km/h ou 0,5 point. La pente reprise s'ajoute à la pente « à la main » (`run.tu`).
+- Reste : avec les boutons de l'**appli**, la pente ajoutée est gardée au changement d'étape et la vitesse ne l'est pas ; la voix annonce
+  la pente du programme (3 %) alors que l'écran montre 4 % (programme + 1 ajouté). À décider : garder aussi un écart de vitesse, et annoncer
+  la pente réellement appliquée.
 
 ## 3. Personnages qui marchent devant, trop près
 
