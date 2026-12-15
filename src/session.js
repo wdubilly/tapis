@@ -13,7 +13,7 @@ import { keepPlace, resumeAt } from './resume.js';
 import { bindThanks, thanksHtml } from './thanks.js';
 import { curProg, elapsed, run } from './runstate.js';
 import { snap } from './snapshot.js';
-import { beep } from './sound.js';
+import { applause, beep } from './sound.js';
 import { countdown } from './countdown.js';
 import { ctx, set } from './store.js';
 import { tick } from './tick.js';
@@ -24,7 +24,11 @@ import { who } from './who.js';
 import { zoneRange } from './zone.js';
 import { paced } from './pace.js';
 import { dU, dst } from './units.js';
-import { bindFeel, feelHtml, feelTip } from './feel.js';
+import { toast } from './toast.js';
+import { bindFeel, feelDialog, feelHtml, feelTip } from './feel.js';
+
+/** Le bilan, la voix et les applaudissements passent d'abord : la fenêtre du ressenti s'ouvre un peu après. */
+export const FEEL_DELAY_MS = 1500;
 import { stepTip } from './steps.js';
 
 export async function startRun() {
@@ -33,7 +37,7 @@ export async function startRun() {
   if (M.mode !== 'off') M.prime();
   if (!ctx.dev) { if (!await ask(t('Aucun tapis connecté. Lancer quand même la séance en minuteur seul ?'), t('Lancer'))) return; }
   else if (!await ask(t('Le tapis va démarrer. Pose les pieds sur les bords latéraux et vérifie que la clé de sécurité est attachée.'), t('C\'est parti'))) return;
-  beep(1);
+  beep(1); toast(t('Tu peux changer ta vitesse et ta pente quand tu veux, avec les boutons de l\'appli ou ceux du tapis, pour plus ou moins de difficulté : l\'appli garde ton choix pendant tout le parcours.'), 7000);
   V.say(t('On y va{who}. {nom}. {duree}, {dist}{lest}.', {who: who(), nom: p.name, duree: minutes(total(p)), dist: sayDist(km(p)),
     lest: set.load > 0 ? t(', avec {kg} kilos de lest', {kg: sn(set.load)}) : ''}) + feelTip(p.name) + stepTip(), true);
   // long parcours GPX arrêté en route : on peut repartir de l'endroit atteint (sans refaire l'échauffement)
@@ -60,12 +64,12 @@ export async function pauseRun(silent) {
 }
 export async function stopRun(done) {
   if (!run.on) return;
-  run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer); M.stop(); Vd.finish(); Vd.theater(false); Orient.stop(); lostMsg('');
+  run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer); M.fadeOut(); Vd.finish(); Vd.theater(false); Orient.stop(); lostMsg('');
   localStorage.removeItem('tapis.cur'); keepPlace(run.prog, run.acc, done);
   const dur = run.acc - run.off;   // temps marché aujourd'hui (une reprise part du milieu du parcours)
   try { await run.wake?.release(); } catch {} run.wake = null;
   if (ctx.dev) await ctx.dev.stop();
-  beep(done ? 3 : 1);
+  beep(done ? 3 : 1); if (done) applause();
   V.say((done ? t('Parcours terminé, bravo{who} !', {who: who()}) : t('Séance arrêtée.')) + ' ' + t('{duree}, {pas} pas, {dist}', {duree: minutes(dur), pas: Math.round(run.steps), dist: sayDist(run.dist)}) +
     (run.climb >= 1 ? ' ' + t('et {m} mètres de dénivelé.', {m: Math.round(run.climb)}) : '.') +
     (run.hrT > 30 ? ' ' + t('Fréquence cardiaque moyenne : {v}.', {v: Math.round(run.hrSum / run.hrT)}) : ''), true);
@@ -76,5 +80,5 @@ export async function stopRun(done) {
     (run.hrT > 30 ? ' · ♥ ' + t('{v} moy.', {v: Math.round(run.hrSum / run.hrT)}) : '') + (saved ? '<br><span class="mute">' + t('Séance enregistrée dans l\'historique.') + '</span>' : '') +
     (kept ? '<br><span class="mute">' + t('Endroit gardé : la prochaine fois, tu pourras reprendre ce parcours ici.') + '</span>' : '') +
     (saved ? feelHtml() : '') + (done && saved ? thanksHtml(ctx.hist) : '');   // merci discret, après un parcours terminé seulement
-  bindThanks(); if (saved) bindFeel();
+  bindThanks(); if (saved) { bindFeel(); setTimeout(() => !run.on && feelDialog(), FEEL_DELAY_MS); }
 }

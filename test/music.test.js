@@ -94,3 +94,9 @@ test('musique muette (bloquée faute de geste récent) : un appui sur lecture la
   M.hold(); assert.equal(M.held, false); assert.equal(M.aud.plays, plays + 1); assert.ok(M.ctx.resumed);
   M.hold(); assert.equal(M.held, true); M.hold(); assert.equal(M.held, false); M.stop(); done();   // en lecture : pause et reprise comme avant
 });
+test('fondu de fin de séance : le son baisse puis la musique s\'arrête ; un nouveau départ annule l\'arrêt ; rien à baisser = arrêt immédiat', async () => {
+  const e = await setup(); reset(); M.fadeOut(); assert.equal(M.playing, false);
+  M.mode = 'beat'; M.start(); const sets = []; M.gain.gain.setTargetAtTime = (...a) => sets.push(a);
+  M.fadeOut(2400); assert.equal(sets[0][0], 0); assert.equal(sets[0][2], .8); assert.equal(M.playing, true); tick(2400); assert.equal(M.playing, false); assert.equal(M.fading, null);
+  M.start(); M.fadeOut(1000); M.start(); tick(1000); assert.equal(M.playing, true); assert.ok(e); M.stop(); done();
+});

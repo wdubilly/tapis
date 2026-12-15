@@ -41,7 +41,11 @@ export const M = {
   hold() { this.prime();
     if (!this.held && this.playing && this.cur && this.mode !== 'beat' && this.aud.paused && !run.paused) { this.aud.play().catch(() => {}); this.bar(); return; }
     this.held = !this.held; if (this.held) this.pause(); else if (!run.paused) this.resume(); this.bar(); },
-  stop() { this.playing = false; this.aud.pause(); clearInterval(this.timer); this.timer = null; this.bar(); },
+  // fin de séance : le son baisse doucement, puis s'arrête (un nouveau départ pendant ce temps annule l'arrêt : start appelle stop)
+  fadeOut(ms = 2500) { if (!this.playing || !this.gain) { this.stop(); return; }
+    const token = this.fading = {}; this.gain.gain.setTargetAtTime(0, this.ctx.currentTime, ms / 3000);
+    setTimeout(() => { if (this.fading === token) { this.stop(); this.apply(); } }, ms); },
+  stop() { this.fading = null; this.playing = false; this.aud.pause(); clearInterval(this.timer); this.timer = null; this.bar(); },
   // rythme intégré : un temps = un pas
   beatStart() { clearInterval(this.timer); this.next = this.ctx.currentTime + .1; this.timer = setInterval(() => this.sched(), 50); },
   sched() { const spb = 60 / cadence(); while (this.next < this.ctx.currentTime + .25) { this.note(this.next, this.beat, spb); this.next += spb; this.beat++; } },

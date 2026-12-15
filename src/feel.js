@@ -28,9 +28,19 @@ export function feel(v) {
   return [t('Noté.'), [t('La prochaine fois, tu peux monter d\'un cran.'), t('Bonne séance !'), t('Bel effort !'), t('La prochaine fois, n\'hésite pas à baisser la vitesse ou la pente.')][v - 1],
     d < 0 ? t('Plan ajusté : les prochaines séances seront un peu plus faciles.') : d > 0 ? t('Plan ajusté : les prochaines séances seront un peu plus soutenues.') : ''].filter(Boolean).join(' ');
 }
+/** Note le ressenti, le partage si on l'a choisi, et remplace les boutons du bilan (s'ils sont encore là) par le mot. */
+const answered = v => { const msg = feel(v), row = $('feel'); shareFeels(); if (row) row.innerHTML = '<span>' + esc(msg) + '</span>'; return msg; };
 export function bindFeel() {
   const el = $('feel');   // appelé seulement quand le bilan montre les boutons (séance enregistrée)
-  el.onclick = e => { const b = e.target.closest('button[data-feel]'); if (b) { el.innerHTML = '<span>' + esc(feel(+b.dataset.feel)) + '</span>'; shareFeels(); } };
+  el.onclick = e => { const b = e.target.closest('button[data-feel]'); if (b) answered(+b.dataset.feel); };
+}
+/** Le même choix en fenêtre, à la fin d'une séance enregistrée : un appui, ou « Plus tard » (le bilan garde les boutons). */
+export const FEEL_CLOSE_MS = 2500;
+export function feelDialog() {
+  const d = $('feeldlg'); $('feeldlgt').textContent = t('Comment c\'était ?'); $('feeldlgm').textContent = '';
+  $('feeldlgb').innerHTML = FEELS.map(([e, n], i) => '<button data-feel="' + (i + 1) + '">' + e + '<small>' + esc(t(n)) + '</small></button>').join('');
+  $('feeldlgb').onclick = e => { const b = e.target.closest('button[data-feel]'); if (!b) return; $('feeldlgb').innerHTML = ''; $('feeldlgm').textContent = answered(+b.dataset.feel); setTimeout(() => d.close(), FEEL_CLOSE_MS); };
+  $('feelskip').onclick = () => d.close(); d.showModal();
 }
 /** Au départ d'un parcours déjà fait : le conseil tiré du dernier ressenti noté, ou rien. */
 export function feelTip(name) {

@@ -85,7 +85,7 @@ test('exemples sous « Mes parcours » : cartes d\'aperçu des seuls exemples pa
   e.el('plib').hidden = false; e.el('plibs').onclick(b('vidauban-thoronet.gpx')); await flush(); await flush();
   assert.equal(e.el('plib').hidden, true); assert.equal(e.el('pgpx').hidden, false); assert.equal(ctx.progs[0].src, 'vidauban-thoronet.gpx');
   assert.doesNotMatch(e.el('plibs').innerHTML, /thoronet/); assert.match(e.el('samples').innerHTML, /thoronet/);
-  let go = 0; const xr = e.el('xrun').onclick; e.el('xrun').onclick = () => go++; e.el('plibs').onclick(b('vidauban-thoronet.gpx', '1')); await flush(); await flush(); e.el('xrun').onclick = xr;
-  assert.equal(go, 1); assert.equal(ctx.progs[0].src, 'vidauban-thoronet.gpx');
+  let go = 0; const xr = e.el('xrun').onclick; e.el('xrun').onclick = () => go++; e.el('plibs').onclick(b('vidauban-hauteurs.gpx', '1')); await flush(); await flush(); e.el('xrun').onclick = xr;
+  assert.equal(go, 1); assert.equal(ctx.progs[0].src, 'vidauban-hauteurs.gpx');
   for (const [f] of SAMPLES) ctx.progs.push({id: f, route: [[45, 6], [45.01, 6]], src: f, steps: [{d: 60, s: 4, i: 2}]}); renderList(); assert.equal(e.el('plibx').hidden, true); done();
 });

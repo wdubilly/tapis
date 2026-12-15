@@ -36,3 +36,12 @@ test('plan ajusté : la séance préparée change de niveau, sans sortir des niv
   preparePlan(); const easy = ctx.progs[0].name; ctx.plan.adj = 1; preparePlan(); assert.notEqual(ctx.progs[0].name, easy);
   ctx.plan.adj = 0; preparePlan(); assert.ok(ctx.progs[0].name); done();
 });
+test('ressenti en fenêtre : un appui note, remplace les boutons du bilan et referme ; « Plus tard » referme sans noter', async () => {
+  const e = await setup(); ctx.hist = [sess(1)]; ctx.plan = null; const { feelDialog, FEEL_CLOSE_MS } = await import('../src/feel.js'); const { tick } = await import('./helpers/setup.js');
+  feelDialog(); const d = e.el('feeldlg'); assert.equal(d.open, true); assert.equal((e.el('feeldlgb').innerHTML.match(/data-feel/g) || []).length, 4);
+  e.el('feeldlgb').onclick({target: {closest: () => null}}); assert.equal(ctx.hist[0].feel, undefined);
+  e.el('feeldlgb').onclick({target: {closest: () => ({dataset: {feel: '1'}})}}); assert.equal(ctx.hist[0].feel, 1);
+  assert.match(e.el('feeldlgm').textContent, /Noté/); assert.equal(e.el('feeldlgb').innerHTML, ''); assert.equal(d.open, true); tick(FEEL_CLOSE_MS); assert.equal(d.open, false);
+  feelDialog(); assert.equal(e.el('feeldlgm').textContent, ''); e.el('feelskip').onclick(); assert.equal(d.open, false); assert.equal(ctx.hist[0].feel, 1);
+  e.el('feel')?.remove?.(); done();
+});

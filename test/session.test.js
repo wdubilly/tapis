@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, tick, done, flush } from './helpers/setup.js';
 import { useProg, begin, mkProg } from './helpers/prog.js';
-import { startRun, pauseRun, stopRun } from '../src/session.js';
+import { startRun, pauseRun, stopRun, FEEL_DELAY_MS } from '../src/session.js';
 import { initVoice } from '../src/voice.js';
 import { ctx, set } from '../src/store.js';
 import { run } from '../src/runstate.js';
@@ -59,7 +59,8 @@ test('stopRun après une minute : enregistrée, bilan avec dénivelé et fréque
 });
 test('stopRun : parcours terminé, verrou d\'écran qui échoue à se libérer', async () => {
   const e = await setup(); initVoice(); useProg(e); await begin(e); run.wake = {release: async () => { throw new Error('x'); }}; tick(181000); await flush();
-  assert.equal(run.on, false); assert.equal(run.wake, null); assert.ok(said(e).some(t => /^Parcours terminé, bravo/.test(t))); assert.equal(ctx.hist[0].done, true); done();
+  assert.equal(run.on, false); assert.equal(run.wake, null); assert.ok(said(e).some(t => /^Parcours terminé, bravo/.test(t))); assert.equal(ctx.hist[0].done, true);
+  assert.equal(e.el('feeldlg').open, false); tick(FEEL_DELAY_MS); assert.equal(e.el('feeldlg').open, true); done();
 });
 test('avec une vidéo, la séance passe en plein écran puis en sort à l\'arrêt', async () => {
   const e = await setup(); const { Vd } = await import('../src/video.js'); Vd.cur = {id: 'v', type: 'video'}; useProg(e); await begin(e); assert.equal(e.el('vwrap').classList.contains('theater'), true);

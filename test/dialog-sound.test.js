@@ -24,3 +24,7 @@ test('beep : repli sur webkitAudioContext, puis vibration', async () => {
 test('beep : une erreur de vibration ou d\'audio est ignorée', async () => {
   const e = await setup(); set.beep = true; e.nav.vibrate = () => { throw new Error('refusé'); }; beep(1); done();
 });
+import { applause } from '../src/sound.js';
+test('applaudissements : rien si les bips sont coupés ; sinon des claquements planifiés ; une erreur audio est ignorée', async () => {
+  await setup(); const R = Math.random; set.beep = false; applause(); set.beep = true; applause(); applause(1); Math.random = () => 1; applause(1); Math.random = () => 0; applause(1); Math.random = R; Math.random = () => { throw new Error('refusé'); }; applause(); Math.random = R; done();
+});
