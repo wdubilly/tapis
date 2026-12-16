@@ -63,6 +63,6 @@ test('changement annoncé 10 s avant (valeurs réglées à la main comprises), c
   const e = await setup(); initVoice(); useProg(e, [{d: 40, s: 3, i: 0, say: ''}, {d: 40, s: 4, i: 2, say: 'Plus fort.'}]); await begin(e);
   run.su = .5; run.tu = 1; for (let k = 0; k < 41; k++) tick(1000); await flush(); const l = said(e);
   assert.ok(l.includes('Prochaine étape dans 10 secondes : 4 virgule 5 kilomètres heure, pente 3 pour cent, pendant 40 secondes.'), l.join(' | '));
-  assert.deepEqual(l.filter(x => /^[123]$/.test(x)), ['3', '2', '1']); assert.equal(l.at(-1), 'C\'est appliqué. Plus fort.');
+  assert.deepEqual(l.filter(x => /^[123]$/.test(x)), ['3', '2', '1']); assert.equal(l.at(-1), 'C\'est parti. Plus fort.');
   assert.ok(!l.some(x => /^Étape 2/.test(x))); assert.deepEqual([run.s, run.i], [4.5, 3]); tick(3000); done();
 });

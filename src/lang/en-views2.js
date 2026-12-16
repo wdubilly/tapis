@@ -89,7 +89,7 @@ export const EN_VIEWS2 = {
   'Timbre': 'Pitch', 'Naturel': 'Natural', 'Plus grave (voix d\'homme)': 'Lower (male-sounding voice)', 'Plus aigu (voix de femme)': 'Higher (female-sounding voice)', 'Timbre de la voix': 'Voice pitch', 'Tester la voix': 'Test the voice',
   'Vue': 'View', 'À hauteur d\'yeux': 'Eye level', 'Avec un personnage (vue de derrière)': 'With a character (view from behind)',
   'Personnage': 'Character', 'Automatique (selon le profil)': 'Automatic (from the profile)', 'Drwil': 'Drwil', 'Ley': 'Ley', 'Un chien': 'A dog',
-  'C\'est appliqué.': 'Done.', 'Je marche': 'I walk', 'Seul(e), à hauteur d\'yeux': 'Alone, at eye level', 'Avec un personnage (selon mon profil)': 'With a character (from my profile)', 'Avec drwil': 'With drwil', 'Avec Ley': 'With Ley', 'Avec mon chien': 'With my dog',
+  'C\'est parti.': 'Here we go.', 'Je marche': 'I walk', 'Seul(e), à hauteur d\'yeux': 'Alone, at eye level', 'Avec un personnage (selon mon profil)': 'With a character (from my profile)', 'Avec drwil': 'With drwil', 'Avec Ley': 'With Ley', 'Avec mon chien': 'With my dog',
   'Calories de l\'effort seul : le tapis ou une montre en affichent souvent plus, parfois le double, car ils comptent aussi le repos ou un poids par défaut.':
     'Calories from the effort only: the treadmill or a watch often show more, sometimes twice as much, because they also count resting calories or a default weight.',
 };
