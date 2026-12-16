@@ -6,14 +6,14 @@ import { bindCity } from '../src/bind-city.js';
 import { Vd } from '../src/video.js';
 import { live } from '../src/live.js';
 import { run } from '../src/runstate.js';
-import { ctx } from '../src/store.js';
+import { ctx, set } from '../src/store.js';
 import { FTMS } from '../src/ftms.js';
 import { ui } from '../src/display.js';
 
 // faux moteur 3D : enregistre les villes ouvertes, les distances et les arrêts
 const realOpen = Ct.open;
 const opened = [];
-const walker = city => { const w = {city, at: [], stopped: 0, walk: d => w.at.push(d), views: [], view: (v, c, sx) => w.views.push([v, c, sx]), stop: () => { w.stopped++; },
+const walker = city => { const w = {city, at: [], stopped: 0, walk: d => w.at.push(d), views: [], view: (v, sx) => w.views.push([v, sx]), stop: () => { w.stopped++; },
   map: {path: 'M0 0L10 10', streets: 'M0 5L10 5', lengthM: 1000, at: d => ({x: d / 10, y: 5, street: d > 100 ? 'Rue Haute' : ''})}}; opened.push(w); return w; };
 const engine = {startWalk: async (box, city, opts) => Object.assign(walker(city), {opts})};
 const prog = (o = {}) => ({id: 'v1', name: 'Souk', theme: 'ville', city: 'doha-souq-waqif', steps: [{d: 300, s: 3.5, i: 0, say: ''}, {d: 600, s: 4.5, i: 0, say: ''}], ...o});
@@ -51,15 +51,15 @@ test('moteur 3D introuvable (hors ligne, WebGL absent) : retour à l\'illustrati
 test('réglages de la ville : transmis au moteur ; changés pendant la séance (Réglages ou panneau ⚙ du lecteur), la ville est refaite', async () => {
   const e = await init(); bindCity(); assert.equal(e.el('cvq').value, 'equilibre'); assert.equal(e.el('rcq').value, 'equilibre');
   e.el('cvw').onchange({target: {value: 'pluie'}}); assert.equal(opened.length, 0); assert.equal(e.el('rcw').value, 'pluie');   // aucune ville ouverte : rien à refaire
-  Ct.load(prog()); await flush(); await flush(); assert.deepEqual(opened[0].opts, {quality: 'equilibre', light: 'reel', rain: true, view: 'moi', character: 'auto', sex: ''});
+  Ct.load(prog()); await flush(); await flush(); assert.deepEqual(opened[0].opts, {quality: 'equilibre', light: 'reel', rain: true, view: 'moi', sex: ''});
   e.el('rcl').onchange({target: {value: 'nuit'}}); await flush(); await flush(); assert.equal(opened[0].stopped, 1); assert.equal(opened[1].opts.light, 'nuit'); assert.equal(e.el('cvl').value, 'nuit');
   assert.match(e.storage.getItem('tapis.settings.v1'), /"cityL":"nuit"/);
   // la vue (à hauteur d'yeux / avec un personnage) change sans recharger la ville, dans Réglages comme dans le panneau
-  const n = opened.length; e.el('rcv').onchange({target: {value: 'perso'}}); assert.equal(opened.length, n); assert.deepEqual(opened.at(-1).views, [['perso', 'auto', '']]); assert.equal(e.el('cvv').value, 'perso'); assert.match(e.storage.getItem('tapis.settings.v1'), /"cityV":"perso"/);
-  e.el('cvv').onchange({target: {value: 'moi'}}); assert.deepEqual(opened.at(-1).views, [['perso', 'auto', ''], ['moi', 'auto', '']]);
-  // le personnage : au choix (Réglages ou panneau), ou « auto » selon le sexe du profil, sans recharger la ville
-  e.el('rcp').onchange({target: {value: 'ley'}}); assert.equal(e.el('cvp').value, 'ley'); assert.deepEqual(opened.at(-1).views.at(-1), ['moi', 'ley', '']); assert.match(e.storage.getItem('tapis.settings.v1'), /"cityP":"ley"/);
-  e.el('cvp').onchange({target: {value: 'chien'}}); assert.equal(e.el('rcp').value, 'chien'); assert.deepEqual(opened.at(-1).views.at(-1), ['moi', 'chien', '']); assert.equal(e.el('rcv').value, 'moi');
+  const n = opened.length; e.el('rcv').onchange({target: {value: 'auto'}}); assert.equal(opened.length, n); assert.deepEqual(opened.at(-1).views, [['auto', '']]); assert.equal(e.el('cvv').value, 'auto'); assert.match(e.storage.getItem('tapis.settings.v1'), /"cityV":"auto"/);
+  e.el('cvv').onchange({target: {value: 'moi'}}); assert.deepEqual(opened.at(-1).views, [['auto', ''], ['moi', '']]); assert.equal(e.el('rcv').value, 'moi');
+  // avec qui on marche : seul, un personnage selon le profil, drwil, Ley ou le chien, sans recharger la ville
+  for (const who of ['ley', 'chien', 'drwil']) { e.el('rcv').onchange({target: {value: who}}); assert.deepEqual(opened.at(-1).views.at(-1), [who, '']); assert.equal(e.el('cvv').value, who); }
+  assert.match(e.storage.getItem('tapis.settings.v1'), /"cityV":"drwil"/);
   e.el('cpanel').hidden = true; e.el('cset').onclick(); assert.equal(e.el('cpanel').hidden, false); assert.deepEqual(e.el('cpx').calls.at(-1), ['focus']); e.el('cset').onclick(); assert.equal(e.el('cpanel').hidden, true); assert.deepEqual(e.el('cset').calls.at(-1), ['focus']);
   e.el('cset').onclick(); e.el('cpx').onclick(); assert.equal(e.el('cpanel').hidden, true); Ct.load(null); done();
 });
@@ -73,5 +73,8 @@ test('le vrai moteur 3D (ville/js/walk.js) se charge à la demande et ouvre une 
   assert.equal(typeof (await realOpen()).startWalk, 'function');
 });
 test('vue de la ville : choisie sans ville ouverte, elle est gardée et transmise à la prochaine', async () => {
-  const e = await init(); bindCity(); e.el('cvv').onchange({target: {value: 'perso'}}); assert.equal(opened.length, 0); Ct.load(prog()); await flush(); await flush(); assert.equal(opened[0].opts.view, 'perso'); Ct.load(null); done();
+  const e = await init(); bindCity(); e.el('cvv').onchange({target: {value: 'chien'}}); assert.equal(opened.length, 0); Ct.load(prog()); await flush(); await flush(); assert.equal(opened[0].opts.view, 'chien'); Ct.load(null); done();
+});
+test('ancien choix « perso » : devient « un personnage selon le profil »', async () => {
+  const e = await init(); set.cityV = 'perso'; bindCity(); assert.equal(set.cityV, 'auto'); assert.equal(e.el('cvv').value, 'auto'); set.cityV = 'moi'; done();
 });

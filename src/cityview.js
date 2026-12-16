@@ -17,7 +17,7 @@ export const Ct = {
     $('citybox').hidden = !c; $('cmap').hidden = true;
     if (!c) return;
     $('citymsg').textContent = t('Chargement de la ville…'); $('citymsg').hidden = false;
-    this.open().then(m => m.startWalk($('citybox'), c.city, {quality:set.cityQ, light:set.cityL, rain:set.cityW === 'pluie', view:set.cityV, character:set.cityP, sex:set.sex})).then(w => {
+    this.open().then(m => m.startWalk($('citybox'), c.city, {quality:set.cityQ, light:set.cityL, rain:set.cityW === 'pluie', view:set.cityV, sex:set.sex})).then(w => {
       if (n !== this.n) return w.stop();
       this.walk = w; $('citymsg').hidden = true;
       // la carte de la boucle : le tracé une fois, la position et le nom de la rue à chaque pas (sync)

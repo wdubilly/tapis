@@ -89,4 +89,5 @@ export const EN_VIEWS2 = {
   'Timbre': 'Pitch', 'Naturel': 'Natural', 'Plus grave (voix d\'homme)': 'Lower (male-sounding voice)', 'Plus aigu (voix de femme)': 'Higher (female-sounding voice)', 'Timbre de la voix': 'Voice pitch', 'Tester la voix': 'Test the voice',
   'Vue': 'View', 'À hauteur d\'yeux': 'Eye level', 'Avec un personnage (vue de derrière)': 'With a character (view from behind)',
   'Personnage': 'Character', 'Automatique (selon le profil)': 'Automatic (from the profile)', 'Drwil': 'Drwil', 'Ley': 'Ley', 'Un chien': 'A dog',
+  'Je marche': 'I walk', 'Seul(e), à hauteur d\'yeux': 'Alone, at eye level', 'Avec un personnage (selon mon profil)': 'With a character (from my profile)', 'Avec drwil': 'With drwil', 'Avec Ley': 'With Ley', 'Avec mon chien': 'With my dog',
 };

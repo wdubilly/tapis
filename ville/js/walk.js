@@ -33,9 +33,9 @@ import { preloadTrees } from "./xr/trees-load.js";
 
 /**
  * Ouvre la ville dans `box` ; rend `{ lengthM, walk(distanceM), stop() }`. `sound` : volume des sons du lieu, 0 à 100 ;
- * `light` : « reel » (l'heure du téléphone), « jour » ou « nuit » ; `rain` : pluie ; `view` : « moi » (à hauteur d'yeux) ou « perso » (un personnage vu de derrière) ; `character` : « auto » (selon `sex` : drwil, Ley, ou un chien sans sexe renseigné), « drwil », « ley » ou « chien » ; `quality` : un profil de `profiles.js`.
+ * `light` : « reel » (l'heure du téléphone), « jour » ou « nuit » ; `rain` : pluie ; `view` : « moi » (seul, à hauteur d'yeux) ou un personnage vu de derrière : « auto » (selon `sex` : drwil, Ley, ou un chien sans sexe renseigné), « drwil », « ley » ou « chien » ; `quality` : un profil de `profiles.js`.
  */
-export async function startWalk(box, itinerary, { sound = 0, light = "reel", rain = false, quality = FALLBACK_PROFILE, view = "moi", character = "auto", sex = "" } = {}) {
+export async function startWalk(box, itinerary, { sound = 0, light = "reel", rain = false, quality = FALLBACK_PROFILE, view = "moi", sex = "" } = {}) {
     const doc = box.ownerDocument, win = doc.defaultView;
     const profile = isProfileId(quality) ? quality : FALLBACK_PROFILE, settings = settingsOf(profile);
     // les calculs déjà faits pour cette ville sont relus de l'appareil (city/memo.js) : la ville ne se recalcule que si elle a changé
@@ -94,7 +94,7 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
         }
         return made.get(kind);
     };
-    let behind = view === "perso", kind = characterFor(character, sex), walker = walkerOf(kind), phase = 0, speed = 0, lastD = 0, lastT;
+    let behind = view !== "moi", kind = characterFor(view, sex), walker = walkerOf(kind), phase = 0, speed = 0, lastD = 0, lastT;
     const show = () => { for (const w of made.values()) w.root.visible = behind && w === walker; };
     const gestures = createGestures();   // il te regarde, te fait signe, t'invite à repartir quand tu t'arrêtes (pc/gesture.js)
     show();
@@ -134,7 +134,7 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
         hasRelief: souq.profile !== undefined,
         // d mètres depuis le départ ; kmh : vitesse du tapis (la ville avance à cette allure entre deux paliers de distance)
         // « moi » ou « perso » : change de vue sans recharger la ville
-        view: (v, c = character, s = sex) => { behind = v === "perso"; kind = characterFor(c, s); walker = walkerOf(kind); show(); },
+        view: (v, s = sex) => { behind = v !== "moi"; kind = characterFor(v, s); walker = walkerOf(kind); show(); },
         walk: (d, kmh) => { glide.target(d, seconds(), kmh === undefined ? undefined : kmh / 3.6); },
         stop: () => {
             renderer.setAnimationLoop(null);

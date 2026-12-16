@@ -46,6 +46,6 @@ test('vitesse de départ préférée : bornée aux limites du tapis, virgule acc
 test('sexe du profil : le personnage « auto » de la ville ouverte est redemandé, sans recharger la ville', async () => {
   const e = await setup(); bindProfile(); const calls = []; const was = Ct.walk;
   e.el('lsex').onchange({target: {value: 'f'}}); assert.deepEqual(calls, []);   // aucune ville ouverte : rien à faire
-  Ct.walk = {view: (...a) => calls.push(a)}; set.cityV = 'perso'; set.cityP = 'auto'; e.el('lsex').onchange({target: {value: 'h'}});
-  assert.deepEqual(calls, [['perso', 'auto', 'h']]); Ct.walk = was; set.cityV = 'moi'; done();
+  Ct.walk = {view: (...a) => calls.push(a)}; set.cityV = 'auto'; e.el('lsex').onchange({target: {value: 'h'}});
+  assert.deepEqual(calls, [['auto', 'h']]); Ct.walk = was; set.cityV = 'moi'; done();
 });
