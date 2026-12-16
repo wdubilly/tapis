@@ -11,6 +11,8 @@ describe("familles de façades", () => {
         expect(regionOf([2.35, 48.85])).toBe("france-nord");
         expect(regionOf([73.856, 18.516])).toBe("inde");
         expect(regionOf([51.533, 25.287])).toBe("golfe");
+        expect(regionOf([57.502, -20.162])).toBe("ocean-indien");   // Port-Louis
+        expect(regionOf([55.45, -21.0])).toBe("ocean-indien");      // La Réunion
     });
     it("APP-008: une origine hors de toute région connue retombe sur « ailleurs »", () => {
         for (const origin of [[139.69, 35.69], [-58.4, -34.6], [4.83, 45.76], [0, 0]])

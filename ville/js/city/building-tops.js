@@ -17,6 +17,7 @@ export const TOPS = {
     "amerique-nord": { cornice: { out: 0.45, depth: 0.7, up: 0.2 } },
     golfe: { cornice: { out: 0.08, depth: 0.25, up: 0.9 } },
     inde: { cornice: { out: 0.1, depth: 0.3, up: 0.8 } },
+    "ocean-indien": { cornice: { out: 0.25, depth: 0.3, up: 0 }, roof: { rise: 2, inset: 2.4, colour: 0x8e3b2e } },
     ailleurs: { cornice: { out: 0.3, depth: 0.4, up: 0 } },
 };
 const CORNICE_LIGHT = 1.12;

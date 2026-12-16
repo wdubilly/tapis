@@ -61,9 +61,9 @@ describe("eau et rivage (gen-10)", () => {
             expect(() => surface.onBeforeRender()).not.toThrow();
         }
     });
-    it("APP-003: la Corniche a la mer, le souk ses bassins ; l'extrait est converti en mètres", async () => {
+    it("APP-003: la Corniche et Port-Louis ont la mer, le souk ses bassins ; l'extrait est converti en mètres", async () => {
         const cities = await Promise.all(CATALOG.map((c) => loadCity(c.itinerary)));
-        expect(cities.filter((c) => c.water.some((w) => w.kind === "mer"))).toHaveLength(1);
+        expect(cities.filter((c) => c.water.some((w) => w.kind === "mer"))).toHaveLength(2);
         expect(cities.every((c) => c.water.length > 0)).toBe(true);
         const loop = { geometry: { coordinates: [[51.53, 25.285], [51.531, 25.285]] } };
         const ring = [[51.53, 25.285], [51.531, 25.285], [51.531, 25.286], [51.53, 25.285]];

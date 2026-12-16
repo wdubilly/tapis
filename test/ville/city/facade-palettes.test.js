@@ -2,7 +2,7 @@ import { describe, expect, it } from "../../helpers/vitest.js";
 import { RECIPE, districtAt, figurantsKeyOf, figurantsTable, paletteOf, placeOf, readRecipe, recipeFor } from "../../../ville/js/city/region-palette.js";
 import { readFacadeSets, usedSetsOf } from "../../../ville/js/city/recipe-data.js";
 import { PALETTES, PALETTES_PER_FAMILY, palettesOf } from "../../../ville/js/city/facade-palettes.js";
-const OWN = ["italie", "caucase", "france-nord", "inde", "golfe"];
+const OWN = ["italie", "caucase", "france-nord", "inde", "golfe", "ocean-indien"];
 const COMMON = ["village", "ancien", "recent"];
 const colours = (p) => [p.trim, p.glass, p.accent, ...p.shutters, ...p.doors];
 const key = (p) => colours(p).join(",");
