@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.43', ['Ville en 3D : nouvelle ville, Podgorica (Monténégro), de la tour de l\'horloge de la vieille ville à la place de l\'Indépendance et au pont du Millénaire, puis la montée sur la colline de Gorica.', 'Ville en 3D : nouvelle région Balkans : maisons de pierre et de crépi, toits de tuiles et immeubles de l\'époque yougoslave.']],
   ['2.1.42', ['Ville en 3D : nouvelle ville, Porto, avec du dénivelé : de la Ribeira à la tour des Clérigos et à la cathédrale, puis le pont Dom-Luís par le haut, les quais de Gaia et le retour par le bas.', 'Ville en 3D : nouvelle région Portugal : façades d\'azulejos, encadrements de granit, toits de tuiles et rues pavées.']],
   ['2.1.41', ['Ville en 3D : nouvelle ville, Port-Louis (île Maurice), du Caudan à la citadelle par la place d\'Armes et le jardin de la Compagnie, retour par Chinatown et l\'Aapravasi Ghat.', 'Ville en 3D : nouvelle région océan Indien (Maurice, La Réunion, Seychelles, Madagascar) : cases créoles aux volets colorés, toits de tôle, vérandas, palmiers et eau de lagon.']],
   ['2.1.40', ['Ville 3D : des voitures aux formes arrondies (capot, pare-brise, roues), plus légères à afficher.', 'Ville 3D : les immeubles proches du parcours ont une corniche, et des toits en pente à Paris (zinc) et en Italie (tuiles).']],

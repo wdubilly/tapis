@@ -21,6 +21,16 @@
       "sols": {"value":{"chaussee":"pave","pieton":"pave"},"origin":"regle"},
       "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1,"trottoir":1.5,"voie-pietonne":3},"poids":{"berline":4,"utilitaire":1,"taxi":1,"deux-roues":2,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
+    "balkans": {
+      "hauteur": {"value":14,"origin":"regle"},
+      "sons": {"value":{"cloche":0.4,"klaxon":2,"oiseau":5},"origin":"regle"},
+      "eau": { "value": 5214086, "origin": "regle" },
+      "vegetation": {"value":{"essences":{"feuillu":4,"cypres":1},"jardinieres":1,"buissons":1},"origin":"regle"},
+      "palette": {"value":{"ground":9078390,"road":5131594,"buildings":[14537663,13350026,12170152,14206112,11117722,15129803]},"origin":"regle"},
+      "facadeSet": {"value":"balkans","origin":"regle"},
+      "sols": {"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"},
+      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1.2,"trottoir":1.5,"voie-pietonne":3},"poids":{"berline":5,"4x4":2,"utilitaire":1,"taxi":1,"deux-roues":1,"pieton":1,"flaneur":1}},"origin":"regle"}
+    },
     "ailleurs": {
       "sons": {"value":{"oiseau":4},"origin":"regle"},
       "reperes": { "value": { "eglise": "clocher" }, "origin": "regle" },

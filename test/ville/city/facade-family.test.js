@@ -13,6 +13,8 @@ describe("familles de façades", () => {
         expect(regionOf([51.533, 25.287])).toBe("golfe");
         expect(regionOf([57.502, -20.162])).toBe("ocean-indien");   // Port-Louis
         expect(regionOf([-8.611, 41.143])).toBe("portugal");       // Porto
+        expect(regionOf([19.26, 42.44])).toBe("balkans");          // Podgorica
+        expect(regionOf([18.09, 42.65])).toBe("italie");           // Dubrovnik, côte croate inchangée
         expect(regionOf([55.45, -21.0])).toBe("ocean-indien");      // La Réunion
     });
     it("APP-008: une origine hors de toute région connue retombe sur « ailleurs »", () => {

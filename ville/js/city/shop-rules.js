@@ -10,6 +10,7 @@ const SHOP_RULES = {
     inde: { share: 0.5, awnings: ["striped", "striped", "flat"], entryM: 1.6 },
     golfe: { share: 0.35, awnings: ["arcade", "flat", "arcade"], entryM: 1.3 },
     "amerique-nord": { share: 0.7, awnings: ["flat", "none", "flat"], entryM: 1.4, maxFloors: 80 },
+    balkans: { share: 0.3, awnings: ["flat", "none", "striped"], entryM: 1.2 },
     portugal: { share: 0.3, awnings: ["none", "flat", "none"], entryM: 1.1 },
     "ocean-indien": { share: 0.4, awnings: ["arcade", "flat", "arcade"], entryM: 1.3 },
     ailleurs: { share: 0.2, awnings: ["flat", "none", "striped"], entryM: 1.1 },
