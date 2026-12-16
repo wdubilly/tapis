@@ -35,7 +35,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 |---|---|
 | Démarrage | `entry` (point d'entrée), `main` (`boot`, `start`), `views` (chargement des écrans), `nav`, `router` |
 | État partagé | `store` (réglages, `ctx`, sauvegardes), `runstate` (séance en cours), `live` (mesures du tapis), `config` |
-| Séance | `session` (démarrer, pause, arrêt), `tick` (boucle et coach), `control`, `zone` (zone cardio), `energy` (calories), `snapshot` (reprise après plantage), `resume`, `record` |
+| Séance | `session` (démarrer, pause, arrêt), `tick` (boucle et coach), `control`, `zone` (zone cardio), `energy` (calories), `snapshot` (reprise après plantage), `resume`, `record`, `route-pace` (parcours : la position suit la distance marchée, temps restant selon la vitesse) |
 | Parcours | `program`, `courses`, `editor`, `generator`, `gpx`, `geo`, `plan`, `plans`, `bind-editor`, `bind-gpx` |
 | Appareils | `connection`, `ftms`, `proprio`, `families`, `drivers`, `domyos`, `sole`, `walkingpad`, `walkingpad-r2`, `lifespan`, `pafers`, `sim`, `hrsensor`, `bind-device` |
 | Voix et sons | `voice`, `sound`, `music`, `bpm`, `video`, `mediadb`, `mediaview`, `bind-media`, `bind-voice` |

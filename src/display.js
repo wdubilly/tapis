@@ -7,7 +7,8 @@ import { L, t as tr } from './i18n.js';   // t est le temps écoulé dans gaugeU
 import { dU, dst, sU, spd } from './units.js';
 import { heart, live } from './live.js';
 import { total } from './program.js';
-import { curProg, elapsed, run, stepEnd } from './runstate.js';
+import { clock, curProg, elapsed, run, stepEnd } from './runstate.js';
+import { byDist, leftSec, remainSec } from './route-pace.js';
 import { caption, scene } from './scene.js';
 import { ctx, load } from './store.js';
 import { Ct } from './cityview.js';
@@ -20,7 +21,8 @@ export function ui() {
   const p = run.prog && (run.on || run.acc) ? run.prog : paced(curProg());
   if (!p) return;
   const tot = total(p), t = Math.min(elapsed(), tot), k = run.on ? run.idx : -1;
-  $('rem').textContent = fmt(tot - t); $('ela').textContent = fmt(t); stepGauge();
+  const sp = live.speed ?? (run.on && !run.paused ? run.s : 0);
+  $('rem').textContent = fmt(remainSec(p, t, sp)); $('ela').textContent = fmt(byDist(p) && run.on ? clock() : t); stepGauge();
   const km = ctx.dev === FTMS && live.dist != null && run.on ? live.dist : run.dist;
   $('dist').textContent = dst(km).toLocaleString(L.loc, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' ' + dU();
   $('climb').textContent = Math.round(run.climb) + ' m';
@@ -61,7 +63,7 @@ export function gaugeUi(p, t, k) {
   const kk = run.on ? k : run.acc ? p.steps.length - 1 : 0, st = p.steps[kk]; if (!st) return;
   const left = run.on ? stepEnd(p, kk) - t : run.acc ? 0 : st.d, nx = p.steps[kk + 1];
   $('gf').style.strokeDashoffset = 326.73 * (1 - left / st.d);
-  $('gt').textContent = fmt(left);
+  $('gt').textContent = fmt(run.on ? leftSec(p, t, stepEnd(p, kk), live.speed ?? run.s) : left);
   $('gauge').classList.toggle('soon', run.on && !run.paused && left <= 10 && !!nx);
   $('gi').innerHTML = '<span class="mute">' + (run.on ? tr('Étape {k} / {n}', {k: kk + 1, n: p.steps.length}) : tr(run.acc ? 'Parcours terminé' : 'Première étape')) + '</span>' +
     '<b>' + n1(spd(st.s)) + ' ' + sU() + ' · ' + n0(st.i) + ' %</b>' +

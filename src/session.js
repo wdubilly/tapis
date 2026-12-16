@@ -11,7 +11,8 @@ import { km, total } from './program.js';
 import { recordSession } from './record.js';
 import { keepPlace, resumeAt } from './resume.js';
 import { bindThanks, thanksHtml } from './thanks.js';
-import { curProg, elapsed, run } from './runstate.js';
+import { curProg, elapsed, run, walked } from './runstate.js';
+import { kmAtTime } from './route-pace.js';
 import { snap } from './snapshot.js';
 import { applause, beep } from './sound.js';
 import { countdown } from './countdown.js';
@@ -46,7 +47,7 @@ export async function startRun() {
   if (!await countdown()) return;
   V.say(t(off ? 'On reprend là où tu t\'étais arrêté. C\'est parti !' : 'C\'est parti !'));
   const zr = zoneRange(set.zone);
-  Object.assign(run, {load:set.load,on:true, paused:false, acc:off, off, t0:Date.now(), idx:-1, prog:JSON.parse(JSON.stringify(p)), dist:0, climb:0, kcal:0, lastT:Date.now(), said:new Set(), samples:[], startAt:Date.now(), nextSample:off, hrSum:0, hrT:0, hrMax:0, nextHrSay:off + 300, steps:0,
+  Object.assign(run, {load:set.load,on:true, paused:false, acc:off, off, real:0, d0:kmAtTime(p, off), t0:Date.now(), idx:-1, prog:JSON.parse(JSON.stringify(p)), dist:0, climb:0, kcal:0, lastT:Date.now(), said:new Set(), samples:[], startAt:Date.now(), nextSample:off, hrSum:0, hrT:0, hrMax:0, nextHrSay:off + 300, steps:0,
     zr, zone:zr ? set.zone : '', zs:0, zi:0, tu:0, su:0, tg:0, tAt:0, nextZ:off + (p.steps.length >= 3 && !off ? p.steps[0].d + 60 : 60), nextZSay:0, planKey:p.planKey || null, snapAt:0});
   if (zr) V.say(t('Zone cardio : entre {a} et {b} battements. J\'ajuste la pente et la vitesse pour t\'y garder.', {a: zr[0], b: zr[1]}));
   try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
@@ -66,7 +67,7 @@ export async function stopRun(done) {
   if (!run.on) return;
   run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer); M.fadeOut(); Vd.finish(); Vd.theater(false); Orient.stop(); lostMsg('');
   localStorage.removeItem('tapis.cur'); keepPlace(run.prog, run.acc, done);
-  const dur = run.acc - run.off;   // temps marché aujourd'hui (une reprise part du milieu du parcours)
+  const dur = walked();   // temps marché aujourd'hui (une reprise part du milieu du parcours)
   try { await run.wake?.release(); } catch {} run.wake = null;
   if (ctx.dev) await ctx.dev.stop();
   beep(done ? 3 : 1); if (done) applause();
