@@ -28,6 +28,8 @@ import { dU, dst } from './units.js';
 import { bindFeel, feelDialog, feelHtml, feelTip } from './feel.js';
 
 /** Le bilan, la voix et les applaudissements passent d'abord : la fenêtre du ressenti s'ouvre un peu après. */
+/** Pourquoi le tapis ou la montre disent souvent plus de calories (l'écart déroute). */
+export const KCAL_WHY = 'Calories de l\'effort seul : le tapis ou une montre en affichent souvent plus, parfois le double, car ils comptent aussi le repos ou un poids par défaut.';
 export const FEEL_DELAY_MS = 1500;
 import { stepTip } from './steps.js';
 
@@ -79,7 +81,7 @@ export async function stopRun(done) {
   const saved = dur >= 60, kept = resumeAt(run.prog) > 0;
   if (saved) recordSession(done);
   $('stepnow').innerHTML = '<b>' + t(done ? 'Parcours terminé' : 'Séance arrêtée') + '</b> · ' + fmt(dur) + ' · ' + t('{n} pas', {n: nf(run.steps)}) + ' · ' + n1(dst(run.dist)) + ' ' + dU() + ' · ' + t('D+ {m} m', {m: Math.round(run.climb)}) + ' · ' + Math.round(run.kcal) + ' kcal' +
-    (run.hrT > 30 ? ' · ♥ ' + t('{v} moy.', {v: Math.round(run.hrSum / run.hrT)}) : '') + (saved ? '<br><span class="mute">' + t('Séance enregistrée dans l\'historique.') + '</span>' : '') +
+    (run.hrT > 30 ? ' · ♥ ' + t('{v} moy.', {v: Math.round(run.hrSum / run.hrT)}) : '') + (saved ? '<br><span class="mute">' + t('Séance enregistrée dans l\'historique.') + ' ' + t(KCAL_WHY) + '</span>' : '') +
     (kept ? '<br><span class="mute">' + t('Endroit gardé : la prochaine fois, tu pourras reprendre ce parcours ici.') + '</span>' : '') +
     (saved ? feelHtml() : '') + (done && saved ? thanksHtml(ctx.hist) : '');   // merci discret, après un parcours terminé seulement
   bindThanks(); if (saved) { bindFeel(); setTimeout(() => !run.on && feelDialog(), FEEL_DELAY_MS); }

@@ -4,16 +4,19 @@ import catalog from '../ville/data/villes.json' with { type: 'json' };
 import { mkStep } from './courses.js';
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
-import { n1 } from './format.js';
+import { hm, n1 } from './format.js';
 import { L, t } from './i18n.js';
+import { total } from './program.js';
 import { ctx, saveProgs } from './store.js';
 import { dU, dst } from './units.js';
 
 // itinéraire, nom dans la langue de l'appli, longueur de la boucle (km) : lus du catalogue, où `npm run city` ajoute une ville
 export const VILLES = () => Object.values(catalog).map(c => [c.itinerary, L.lang === 'en' ? c.labelEn : c.label, c.lengthKm]);
 const card = ([id, n, km]) => '<div class="card pitem"><div class="scene vil"><div class="cap"><b>' + n + '</b><span>' +
-  t('Ville en 3D · boucle de {d}', {d: n1(dst(km)) + ' ' + dU()}) + '</span></div></div>' +
+  t('Ville en 3D · boucle de {d} · environ {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(secondsOf(id, km))}) + '</span></div></div>' +
   '<div class="row"><button class="pri grow" data-city="' + id + '">' + t('Choisir') + '</button></div></div>';
+// la durée prévue : celle du parcours déjà choisi (réglages compris), sinon celle qu'il aura (au rythme prévu, 4,5 km/h en moyenne)
+const secondsOf = (id, km) => { const p = ctx.progs.find(x => x.city === id); return p ? total(p) : (6 + 5 * cyclesFor(km)) * 60; };
 export const renderVilles = () => { $('pvils').innerHTML = VILLES().map(card).join(''); };
 // échauffement de 3 min, puis des cycles de 5 min (3 min tranquilles à 4,2 km/h, 2 min plus soutenues à 5 km/h : 4,5 km/h en moyenne),
 // retour au calme de 3 min, à plat (`flat` : le tapis ne suit pas la pente de la rue). Assez de cycles pour faire toute la boucle,
