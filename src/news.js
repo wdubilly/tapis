@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.29', ['Panneau d\'options du lecteur : la barre avec le bouton ✕ reste toujours visible en haut, même quand on fait défiler la liste.']],
   ['2.1.28', ['Voix du coach : un réglage de timbre (plus grave pour une voix d\'homme, plus aigu pour une voix de femme), dans Réglages et dans le panneau ⚙, avec un bouton pour essayer.']],
   ['2.1.27', ['Lecteur : le panneau ⚙ couvre tout l\'écran, avec son ✕ toujours en haut, et on y règle aussi la voix du coach.']],
   ['2.1.26', ['Lecteur : un panneau ⚙ qui se replie, commun à la ville 3D, à la carte et à la vidéo, pour choisir chaque mesure affichée, montrer les commandes du tapis et garder la barre audio complète en plein écran.']],
