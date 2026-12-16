@@ -2,6 +2,7 @@
 // pour tenir 72 images par seconde sur le Quest 3.
 import { BufferGeometry, Color, ExtrudeGeometry, Float32BufferAttribute, Path, Shape, ShapeUtils, Vector2 } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { MAX_TOPS, addTop } from "./building-tops.js";
 import { addFacades } from "./facades.js";
 import { closest } from "./near-route.js";
 import { AWNING_COLOUR_COUNT, MAX_AWNINGS, MAX_GABLED_ROOFS, addAwning, addGabledRoof } from "./roofs.js";
@@ -52,13 +53,15 @@ const hasVolume = (building) => building.footprint.length >= 4 && building.heigh
 const DRAWN_APART = new Set(["treillis", "obelisque"]);
 /**
  * Tous les bâtiments en un seul maillage : murs et toits plats extrudés, puis, pour les plus proches du parcours, les toits à
- * deux pans (`roof:shape`), les auvents (budgets de roofs.ts) et les façades procédurales (APP-008, budgets de facades.ts).
- * Sans `facades`, aucun détail de façade : les murs gardent le motif de fenêtres du shader.
+ * deux pans (`roof:shape`), la corniche et le toit en pente de la région (building-tops.js), les auvents (budgets de roofs.ts) et les façades procédurales (APP-008, budgets de facades.ts).
+ * Sans `facades`, aucun détail de façade : les murs gardent le motif de fenêtres du shader ; `facades.tops` ajoute corniches et toits.
  */
 export function buildBuildingsGeometry(buildings, tones, route, facades = { detail: "off", region: "ailleurs" }) {
     const colors = tones.map((hex) => new Color(hex));
     const solid = buildings.filter(hasVolume);
     const gabled = new Set(closest(solid.filter((b) => b.roofShape === "gabled"), route, MAX_GABLED_ROOFS, (b) => b.footprint[0]));
+    // corniche et toit en pente (building-tops.js) : les plus proches du parcours, hors toits à deux pans et monuments
+    const topped = new Set(facades.tops ? closest(solid.filter((b) => !gabled.has(b) && b.landmark === undefined), route, MAX_TOPS, (b) => b.footprint[0]) : []);
     const awned = new Set(closest(solid.filter((b) => b.landmark === undefined && !b.baseM), route, MAX_AWNINGS, (b) => b.footprint[0]));
     const extra = newSoup();
     const detailed = addFacades(extra, solid, { ...facades, route, footLight: FOOT_LIGHT });
@@ -66,6 +69,8 @@ export function buildBuildingsGeometry(buildings, tones, route, facades = { deta
         const { geometry, wall, roof } = extrude(b, colors[toneIndex(b, colors.length)], detailed.has(b) || b.landmark !== undefined);
         if (gabled.has(b))
             addGabledRoof(extra, b, roof, wall);
+        if (topped.has(b))
+            addTop(extra, b, wall, b.roof === undefined ? null : roof, facades.region);
         if (awned.has(b))
             addAwning(extra, b, route, toneIndex(b, AWNING_COLOUR_COUNT));
         return geometry;

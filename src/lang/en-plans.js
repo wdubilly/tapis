@@ -62,4 +62,7 @@ export const EN_PLANS = {
     'Sessions set by number of steps, done once or several times a day: from 3,000 steps up to 10,000 in one go in the last week. With the daily step goal, every step counts.', 'Autre calendrier (.ics)': 'Other calendar (.ics)',
   'Cinq nouveaux plans d\'entraînement : Perte de poids (8 semaines), Objectif 10 000 pas par jour, Marche rapide : 10 km, Côtes et cardio, et Entretien, sans fin. En fin de plan, un bilan (séances, distance, dénivelé, calories, ressentis) ; après des séances manquées, le plan peut se décaler d\'une semaine.':
     'Five new training plans: Weight loss (8 weeks), Goal: 10,000 steps a day, Brisk walking: 10 km, Hills and cardio, and the never-ending Maintenance. At the end of a plan, a summary (sessions, distance, climb, calories, feelings); after missed sessions, the plan can be pushed back a week.',
+  'Ville 3D : des voitures aux formes arrondies (capot, pare-brise, roues), plus légères à afficher.': '3D city: cars with rounded shapes (bonnet, windscreen, wheels), lighter to display.',
+  'Ville 3D : les immeubles proches du parcours ont une corniche, et des toits en pente à Paris (zinc) et en Italie (tuiles).':
+    '3D city: buildings near the route have a cornice, and sloped roofs in Paris (zinc) and Italy (tiles).',
 };

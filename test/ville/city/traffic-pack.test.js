@@ -14,7 +14,7 @@ const cube = (name = "cube", extra = {}) => ({
 describe("modèles des figurants", () => {
     it("APP-014: les modèles embarqués se lisent, chacun sous son plafond de triangles, couleurs par sommet", async () => {
         const pack = readTrafficPack(await loadBundledModels());
-        expect([...pack.keys()]).toEqual(expect.arrayContaining(["sedan", "taxi", "suv", "van", "delivery", "motorcycle", "character-male-a"]));
+        expect([...pack.keys()]).toEqual(expect.arrayContaining(["motorcycle", "character-male-a"]));
         for (const model of pack.values()) {
             expect(model.triangles).toBeLessThanOrEqual(MAX_MODEL_TRIANGLES);
             expect(model.geometry.getAttribute("color").count).toBe(model.geometry.getAttribute("position").count);
@@ -23,8 +23,8 @@ describe("modèles des figurants", () => {
         expect(pack.size).toBeLessThanOrEqual(MAX_TRAFFIC_MODELS);
     });
     it("APP-014: les fichiers embarqués restent légers (modèles, catalogue, licences)", () => {
-        const files = ["figurants.json", "figurants-catalogue.json", "kenney-car-kit-licence.txt", "kenney-mini-characters-licence.txt"];
-        expect(files.reduce((sum, name) => sum + statSync(new URL(name, assets)).size, 0)).toBeLessThan(600_000);
+        const files = ["figurants.json", "figurants-catalogue.json", "kenney-mini-characters-licence.txt"];
+        expect(files.reduce((sum, name) => sum + statSync(new URL(name, assets)).size, 0)).toBeLessThan(200_000);
     });
     it("APP-014: un fichier de modèles illisible ou hors plafond est refusé avec sa raison", () => {
         expect(readTrafficPack({ models: [cube()] }).get("cube")?.size).toEqual({ x: 1, y: 1, z: 1 });

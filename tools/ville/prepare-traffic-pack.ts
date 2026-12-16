@@ -25,13 +25,8 @@ interface Source {
 }
 
 const KENNEY = "Models/GLB format/";
+// les voitures ne viennent plus du Car Kit de Kenney : elles sont faites par code (ville/js/city/cars.js, gen-14)
 export const SOURCES: Source[] = [
-  {
-    file: "kenney_car-kit.zip",
-    texture: `${KENNEY}Textures/colormap.png`,
-    licence: { entry: "License.txt", out: "kenney-car-kit-licence.txt" },
-    models: Object.fromEntries(["sedan", "taxi", "suv", "van", "delivery"].map((n) => [n, `${KENNEY}${n}.glb`])),
-  },
   {
     file: "kenney_mini-characters.zip",
     texture: `${KENNEY}Textures/colormap.png`,
