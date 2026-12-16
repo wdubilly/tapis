@@ -65,8 +65,9 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 .cmap span{max-width:100%;font-size:12px;font-weight:600;color:#fff;background:#0009;padding:2px 8px;border-radius:99px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cmap span:empty{display:none}.vwrap.theater .cmap{top:164px;width:clamp(110px,16%,190px)}.vwrap.theater .cmap span{font-size:15px}
 .cset{pointer-events:auto;align-self:flex-end;width:34px;height:34px;min-height:0;padding:0;border-radius:99px;border:0;background:#0009;color:#fff;font-size:18px}
-.cpanel{position:fixed;z-index:60;top:0;bottom:0;right:0;width:min(300px,88vw);overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px 0 0 14px;background:#000e;color:#fff;backdrop-filter:blur(4px);animation:cpin .25s ease-out}
-@keyframes cpin{from{transform:translateX(100%)}to{transform:none}}
+.cpanel{position:fixed;z-index:60;inset:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:0 18px 24px;background:#000f;color:#fff;animation:cpin .22s ease-out}
+@keyframes cpin{from{opacity:0;transform:translateY(6%)}to{opacity:1;transform:none}}
+.cpanel .mshead{position:sticky;top:0;z-index:1;background:#000;padding:12px 0}
 .cpanel[hidden]{display:none}.cpanel .cpsec{display:block;margin-top:10px;padding-top:8px;border-top:1px solid #fff3}.cpanel #cpcity[hidden]{display:none}
 .vopt{position:absolute;z-index:3;top:56px;right:8px;width:44px;height:44px;border-radius:10px;background:#0008}.vwrap.theater .vopt{top:112px}.vwrap.theater.idle .vopt{opacity:.35}
 @media (prefers-reduced-motion:reduce){.cpanel{animation:none}}
@@ -88,4 +89,4 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 
 .vmorebox{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.vmorebox[hidden]{display:none}.vchip{display:inline-flex;align-items:center;gap:4px;padding:2px 4px 2px 10px;border-radius:99px;background:var(--bg);font-size:14px}.vchip button{min-height:32px;width:32px;padding:0;border:0;background:none}
 .vwrap.showctl.walkview:not(.theater) .cmap{top:60px}.vwrap.theater.audiofull+.mbar:not(.fresh) :is(#mnow,#mprev,#mnext,#mvol){display:revert}
-.cpchecks{display:flex;flex-direction:column;gap:2px}.cpanel .chk{display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px;margin:0;color:#fff}.cpanel .chk input{width:20px;height:20px;flex:none}
+.cpchecks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 16px}.cpanel .chk{display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px;margin:0;color:#fff}.cpanel .chk input{width:20px;height:20px;flex:none}

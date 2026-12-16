@@ -3,7 +3,7 @@
 // Les sons de la ville, synthétisés, ont été retirés : un souffle de bruit gâchait plus qu'il n'apportait.
 import { Ct } from './cityview.js';
 import { ui } from './display.js';
-import { bindOpts } from './hudopts.js';
+import { bindOpts, renderOpts } from './hudopts.js';
 import { $ } from './dom.js';
 import { saveSet, set } from './store.js';
 
@@ -15,7 +15,7 @@ export function bindCity() {
   }
   bindOpts(ui);
   // le focus suit le panneau : son premier réglage à l'ouverture, le bouton ⚙ à la fermeture (RGAA 7.1, 12.8)
-  const panel = on => { $('cpcity').hidden = !Ct.p; $('cpanel').hidden = !on; $('cset').setAttribute('aria-expanded', String(on)); $(on ? 'cpx' : 'cset').focus(); };
+  const panel = on => { if (on) renderOpts(); $('cpcity').hidden = !Ct.p; $('cpanel').hidden = !on; $('cset').setAttribute('aria-expanded', String(on)); $(on ? 'cpx' : 'cset').focus(); };
   $('cset').onclick = () => panel($('cpanel').hidden);
   $('cpx').onclick = () => panel(false);
 }
