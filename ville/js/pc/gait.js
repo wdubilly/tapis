@@ -5,7 +5,7 @@ export const STRIDE_M = 0.72;
 /** Sous cette vitesse (m/s), le personnage est à l'arrêt ; au-dessus de FULL_MS la marche est à pleine amplitude. */
 export const STILL_MS = 0.1, FULL_MS = 1.4;
 /** Amplitude maximale du balancement, en radians, jambes et bras (les bras vont à contre-temps des jambes). */
-export const LEG_SWING = 0.55, ARM_SWING = 0.5;
+export const LEG_SWING = 0.55, ARM_SWING = 0.5, KNEE_BEND = 0.9;
 /** Caméra : derrière le personnage, un peu au-dessus, regardant à hauteur de sa taille. */
 export const BACK_M = 3.2, UP_M = 2.0, AIM_M = 1.1;
 /** Temps de lissage de la vitesse tirée de la distance, en secondes. */
@@ -24,6 +24,9 @@ export function swing(phase, speedMs, gradePct = 0) {
         armL: -s * ARM_SWING * amp, armR: s * ARM_SWING * amp,
         bob: Math.abs(s) * 0.035 * amp,
         lean: 0.03 * amp + Math.min(0.25, Math.max(0, gradePct) * 0.012),
+        // les genoux plient quand la jambe passe vers l'avant ; les coudes, un peu, bras en avant
+        kneeL: KNEE_BEND * amp * Math.max(0, Math.cos(phase * 2 * Math.PI)), kneeR: KNEE_BEND * amp * Math.max(0, -Math.cos(phase * 2 * Math.PI)),
+        elbowL: 0.2 + 0.5 * Math.max(0, -s) * amp, elbowR: 0.2 + 0.5 * Math.max(0, s) * amp,
     };
 }
 /** Où poser la caméra pour regarder le personnage (en 0, 0, 0) depuis derrière, quand l'utilisateur a tourné de `yawRad`. */

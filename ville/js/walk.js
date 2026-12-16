@@ -15,6 +15,7 @@ import { createGlide } from "./pc/glide.js";
 import { EYE_HEIGHT_M, NO_LOOK, lookOrientation, turn } from "./pc/look.js";
 import { frameFor } from "./pc/frame.js";
 import { advance, followRig, smoothSpeed } from "./pc/gait.js";
+import { createGestures, stepGestures } from "./pc/gesture.js";
 import { buildWalker } from "./pc/walker.js";
 import { clockFor } from "./render/daylight.js";
 import { FALLBACK_PROFILE, appliedPixelRatio, isProfileId, settingsOf } from "./render/profiles.js";
@@ -82,6 +83,7 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     // vue de derrière : un personnage au point de marche, qui marche au rythme du tapis ; la caméra tourne autour de lui (pc/gait.js)
     const walker = buildWalker();
     let behind = view === "perso", phase = 0, speed = 0, lastD = 0, lastT;
+    const gestures = createGestures();   // il te regarde, te fait signe, t'invite à repartir quand tu t'arrêtes (pc/gesture.js)
     walker.root.visible = behind;
     scene.add(walker.root);
     renderer.setAnimationLoop(() => {
@@ -100,7 +102,7 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
         const rig = behind ? followRig(look.yawRad) : { x: 0, y: EYE_HEIGHT_M, z: 0, pitchRad: 0 };
         if (behind) {
             phase = advance(phase, speed, dt);
-            walker.pose(phase, speed, gradeAt(souq.profile, souq.route.lengthM, distanceM));
+            walker.pose(phase, speed, gradeAt(souq.profile, souq.route.lengthM, distanceM), stepGestures(gestures, now, dt, speed), now);
         }
         camera.position.set(rig.x, rig.y, rig.z);
         const q = lookOrientation({ ...look, pitchRad: look.pitchRad + tilt + rig.pitchRad });

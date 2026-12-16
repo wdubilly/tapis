@@ -28,6 +28,13 @@ describe("marche du personnage", () => {
         expect(swing(0.25, 1.4, 99).lean).toBeCloseTo(0.03 + 0.25);
         expect(swing(0.25, 1.4, -5).lean).toBeCloseTo(0.03);
     });
+    it("les genoux plient quand la jambe passe vers l'avant, les coudes un peu bras en avant ; tout est droit à l'arrêt", () => {
+        const a = swing(0, FULL_MS), b = swing(0.5, FULL_MS);
+        expect(a.kneeL).toBeGreaterThan(0.5); expect(a.kneeR).toBe(0); expect(b.kneeR).toBeGreaterThan(0.5); expect(b.kneeL).toBe(0);
+        const c = swing(0.25, FULL_MS); expect(c.elbowR).toBeGreaterThan(0.5); expect(c.elbowL).toBeCloseTo(0.2);
+        const d = swing(0.75, FULL_MS); expect(d.elbowL).toBeGreaterThan(0.5); expect(d.elbowR).toBeCloseTo(0.2);
+        expect(swing(0.25, 0).kneeL).toBe(0);
+    });
     it("la caméra est derrière le personnage, au-dessus, et tourne autour de lui avec le regard", () => {
         const r = followRig(0);
         expect(r.x).toBeCloseTo(0); expect(r.z).toBe(BACK_M); expect(r.y).toBe(UP_M); expect(r.pitchRad).toBeCloseTo(-Math.atan2(UP_M - AIM_M, BACK_M));
