@@ -1,4 +1,4 @@
-// L'inscription du sac à dos et l'étiquette au-dessus de la tête : le nom en blanc sur une plaque sombre, dessiné une fois sur un canevas.
+// L'inscription du sac à dos : le nom en blanc sur une plaque sombre, dessiné une fois sur un canevas.
 // Le fond sombre le garde lisible en plein jour comme de nuit.
 import { CanvasTexture, SRGBColorSpace } from "three";
 export const LABEL_TEXT = "drwil";
