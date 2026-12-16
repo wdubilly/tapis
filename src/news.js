@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.31', ['Ville en 3D : choisis ta vue, à hauteur d\'yeux ou avec un personnage qui marche devant toi, vu de derrière (Réglages › Ville en 3D, ou panneau ⚙ du lecteur).']],
   ['2.1.30', ['Parcours (carte, ville en 3D) : la position suit la distance réellement marchée. Si tu accélères, tu arrives plus tôt, et le temps restant se recalcule avec ta vitesse du moment.']],
   ['2.1.29', ['Panneau d\'options du lecteur : la barre avec le bouton ✕ reste toujours visible en haut, même quand on fait défiler la liste.']],
   ['2.1.28', ['Voix du coach : un réglage de timbre (plus grave pour une voix d\'homme, plus aigu pour une voix de femme), dans Réglages et dans le panneau ⚙, avec un bouton pour essayer.']],

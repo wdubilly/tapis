@@ -13,6 +13,10 @@ export function bindCity() {
     $(id).value = set[k];
     $(id).onchange = e => { set[k] = e.target.value; for (const other of ids) $(other).value = set[k]; saveSet(); Ct.reload(); };
   }
+  for (const id of ['cvv', 'rcv']) {   // la vue change sans recharger la ville
+    $(id).value = set.cityV;
+    $(id).onchange = e => { set.cityV = e.target.value; $('cvv').value = $('rcv').value = set.cityV; saveSet(); Ct.walk?.view(set.cityV); };
+  }
   bindOpts(ui);
   // le focus suit le panneau : son premier réglage à l'ouverture, le bouton ⚙ à la fermeture (RGAA 7.1, 12.8)
   const panel = on => { if (on) renderOpts(); $('cpcity').hidden = !Ct.p; $('cpanel').hidden = !on; $('cset').setAttribute('aria-expanded', String(on)); $(on ? 'cpx' : 'cset').focus(); };
