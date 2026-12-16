@@ -2,11 +2,14 @@
 // moteur 3D (ville/js/walk.js, avec three.js), puis la ville avance de la distance marchée. Échec (WebGL absent, hors ligne) :
 // retour à l'illustration du parcours.
 import { $ } from './dom.js';
-import { t } from './i18n.js';
+import catalog from '../ville/data/villes.json' with { type: 'json' };
+import { L, t } from './i18n.js';
 import { set } from './store.js';
 import { flash } from './flash.js';
 import { walkedTo } from './mapview.js';
 
+// le nom de la ville, dans la langue de l'appli (catalogue des villes) ; ville inconnue du catalogue : le nom du parcours
+export const cityName = p => { const c = Object.values(catalog).find(e => e.itinerary === p.city); return c ? (L.lang === 'en' ? c.labelEn : c.label) : p.name; };
 export const Ct = {
   p:null, walk:null, n:0,
   open: () => import('../ville/js/walk.js'),   // remplacé dans les tests
@@ -14,7 +17,7 @@ export const Ct = {
     const c = p?.city ? p : null;
     if (c?.city === this.p?.city) return;
     this.walk?.stop(); Object.assign(this, {p:c, walk:null}); const n = ++this.n;
-    $('citybox').hidden = !c; $('cmap').hidden = true;
+    $('citybox').hidden = !c; $('cmap').hidden = true; $('cmapn').textContent = c ? cityName(c) : '';   // on sait toujours où l'on marche, même en plein écran
     if (!c) return;
     $('citymsg').textContent = t('Chargement de la ville…'); $('citymsg').hidden = false;
     this.open().then(m => m.startWalk($('citybox'), c.city, {quality:set.cityQ, light:set.cityL, rain:set.cityW === 'pluie', view:set.cityV, sex:set.sex})).then(w => {
@@ -28,7 +31,7 @@ export const Ct = {
   reload() { const p = this.p; if (p) { this.load(null); this.load(p); } },
   // pas de ville : retour à l'illustration, si rien d'autre n'occupe le cadre
   fail() {
-    this.p = null; $('citybox').hidden = true;
+    this.p = null; $('citybox').hidden = true; $('cmapn').textContent = '';
     if ($('vid').hidden && $('ytbox').hidden && $('mapbox').hidden) { $('vwrap').hidden = true; $('scnWrap').hidden = false; }
   },
   // km parcourus depuis le début de la séance, et vitesse du tapis : la ville avance à son allure, le point de la carte suit

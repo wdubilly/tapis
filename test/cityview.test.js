@@ -9,6 +9,8 @@ import { run } from '../src/runstate.js';
 import { ctx, set } from '../src/store.js';
 import { FTMS } from '../src/ftms.js';
 import { ui } from '../src/display.js';
+import { L } from '../src/i18n.js';
+import { cityName } from '../src/cityview.js';
 
 // faux moteur 3D : enregistre les villes ouvertes, les distances et les arrêts
 const realOpen = Ct.open;
@@ -23,6 +25,7 @@ test('parcours de ville : la ville 3D prend le cadre de la séance, puis avance 
   const e = await init(); Vd.load(prog());
   assert.equal(e.el('citybox').hidden, false); assert.equal(e.el('vwrap').hidden, false); assert.equal(e.el('scnWrap').hidden, true);
   assert.equal(e.el('citymsg').hidden, false); assert.equal(e.el('citymsg').textContent, 'Chargement de la ville…');
+  assert.equal(e.el('cmapn').textContent, 'Doha, souk Waqif');   // le nom de la ville, au-dessus de la petite carte
   Ct.sync(.5); await flush(); await flush();
   assert.equal(e.el('cmapd').getAttribute('cx'), '0.0');   // avant le premier pas : le point au départ
   assert.equal(opened.length, 1); assert.equal(opened[0].city, 'doha-souq-waqif'); assert.equal(e.el('citymsg').hidden, true);
@@ -35,6 +38,7 @@ test('parcours de ville : la ville 3D prend le cadre de la séance, puis avance 
   Vd.load(prog({id: 'copie'})); assert.equal(opened.length, 1);   // même ville (la séance travaille sur une copie) : rien n'est rechargé
   Vd.load(prog({city: 'rome'})); await flush(); await flush(); assert.equal(opened[0].stopped, 1); assert.equal(opened[1].city, 'rome');
   Vd.load({id: 'x', name: 'Plat', steps: [{d: 60, s: 4, i: 0}]}); assert.equal(opened[1].stopped, 1); assert.equal(Ct.p, null);
+  assert.equal(e.el('cmapn').textContent, '');
   assert.equal(e.el('citybox').hidden, true); assert.equal(e.el('vwrap').hidden, true); done();
 });
 test('ville changée pendant le chargement : la ville arrivée trop tard est arrêtée aussitôt', async () => {
@@ -44,7 +48,7 @@ test('ville changée pendant le chargement : la ville arrivée trop tard est arr
 test('moteur 3D introuvable (hors ligne, WebGL absent) : retour à l\'illustration, sauf si autre chose occupe le cadre', async () => {
   const e = await init(); Ct.open = async () => { throw new Error('hors ligne'); };
   e.el('vid').hidden = e.el('ytbox').hidden = e.el('mapbox').hidden = true; Vd.load(prog()); await flush(); await flush();
-  assert.equal(Ct.p, null); assert.equal(e.el('citybox').hidden, true); assert.equal(e.el('vwrap').hidden, true); assert.equal(e.el('scnWrap').hidden, false);
+  assert.equal(Ct.p, null); assert.equal(e.el('citybox').hidden, true); assert.equal(e.el('vwrap').hidden, true); assert.equal(e.el('scnWrap').hidden, false); assert.equal(e.el('cmapn').textContent, '');
   e.el('vwrap').hidden = false; e.el('mapbox').hidden = false; Ct.fail(); assert.equal(e.el('vwrap').hidden, false);
   Ct.load(prog()); Ct.load(null); await flush(); await flush(); assert.equal(e.el('vwrap').hidden, false); done();   // échec d'une ville déjà quittée : ignoré
 });
@@ -77,4 +81,9 @@ test('vue de la ville : choisie sans ville ouverte, elle est gardée et transmis
 });
 test('ancien choix « perso » : devient « un personnage selon le profil »', async () => {
   const e = await init(); set.cityV = 'perso'; bindCity(); assert.equal(set.cityV, 'auto'); assert.equal(e.el('cvv').value, 'auto'); set.cityV = 'moi'; done();
+});
+test('nom de la ville : dans la langue de l\'appli, ou le nom du parcours pour une ville absente du catalogue', () => {
+  assert.equal(cityName(prog({city: 'manhattan'})), 'New York, Midtown');
+  L.lang = 'en'; assert.equal(cityName(prog()), 'Doha, Souq Waqif'); L.lang = 'fr';
+  assert.equal(cityName(prog({city: 'atlantide'})), 'Souk');
 });

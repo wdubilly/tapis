@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.37', ['Ville en 3D : le nom de la ville où tu marches s\'affiche au-dessus de la petite carte, aussi en plein écran.']],
   ['2.1.36', ['Ville en 3D : un seul choix « Je marche » — seul(e) à hauteur d\'yeux, avec un personnage selon ton profil, avec drwil, avec Ley ou avec ton chien (dans Réglages ou le panneau ⚙ du lecteur).']],
   ['2.1.35', ['Le nom du personnage n\'est plus écrit au-dessus de sa tête : il reste sur son sac à dos.']],
   ['2.1.34', ['Un personnage au choix devant toi dans la ville 3D : drwil, Ley, ou un chien (« Automatique » suit le sexe du profil, et prend le chien s\'il n\'est pas renseigné). Le nom est plus lisible, sur une plaque sombre au dos et au-dessus de la tête.']],
