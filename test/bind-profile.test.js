@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
 import { kcalNote, fillZones, bindProfile } from '../src/bind-profile.js';
 import { set } from '../src/store.js';
+import { Ct } from '../src/cityview.js';
 
 const ev = v => { const t = {value: v}; return {target: t}; };
 const check = (e, id, input, key, expected, shown = expected) => { const x = ev(input); e.el(id).onchange(x); assert.equal(set[key], expected, id + ' ' + input); assert.equal(x.target.value, shown); };
@@ -41,4 +42,10 @@ test('vitesse de départ préférée : bornée aux limites du tapis, virgule acc
   const e = await setup(); set.smin = 2; set.smax = 8; set.vdep = 4.5; bindProfile(); assert.equal(e.el('lvdep').value, 4.5);
   check(e, 'lvdep', '5,2', 'vdep', 5.2); check(e, 'lvdep', '12', 'vdep', 8); check(e, 'lvdep', '1', 'vdep', 2); check(e, 'lvdep', '', 'vdep', '');
   set.vdep = ''; bindProfile(); assert.equal(e.el('lvdep').value, ''); done();
+});
+test('sexe du profil : le personnage « auto » de la ville ouverte est redemandé, sans recharger la ville', async () => {
+  const e = await setup(); bindProfile(); const calls = []; const was = Ct.walk;
+  e.el('lsex').onchange({target: {value: 'f'}}); assert.deepEqual(calls, []);   // aucune ville ouverte : rien à faire
+  Ct.walk = {view: (...a) => calls.push(a)}; set.cityV = 'perso'; set.cityP = 'auto'; e.el('lsex').onchange({target: {value: 'h'}});
+  assert.deepEqual(calls, [['perso', 'auto', 'h']]); Ct.walk = was; set.cityV = 'moi'; done();
 });

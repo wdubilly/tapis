@@ -1,5 +1,5 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
-import { AIM_M, BACK_M, FULL_MS, STILL_MS, STRIDE_M, UP_M, advance, followRig, smoothSpeed, swing } from "../../../ville/js/pc/gait.js";
+import { AIM_M, BACK_M, RIGS, FULL_MS, STILL_MS, STRIDE_M, UP_M, advance, followRig, smoothSpeed, swing } from "../../../ville/js/pc/gait.js";
 describe("marche du personnage", () => {
     it("la vitesse tirée de la distance se lisse, sans reculer ni diviser par zéro", () => {
         expect(smoothSpeed(0, 1.4, 1)).toBeCloseTo(1.4);
@@ -38,6 +38,7 @@ describe("marche du personnage", () => {
     it("la caméra est derrière le personnage, au-dessus, et tourne autour de lui avec le regard", () => {
         const r = followRig(0);
         expect(r.x).toBeCloseTo(0); expect(r.z).toBe(BACK_M); expect(r.y).toBe(UP_M); expect(r.pitchRad).toBeCloseTo(-Math.atan2(UP_M - AIM_M, BACK_M));
+        const dog = followRig(0, "chien"); expect(dog.z).toBe(RIGS.chien.back); expect(dog.y).toBe(RIGS.chien.up); expect(dog.pitchRad).toBeCloseTo(-Math.atan2(RIGS.chien.up - RIGS.chien.aim, RIGS.chien.back));
         const side = followRig(Math.PI / 2);
         expect(side.x).toBeCloseTo(BACK_M); expect(side.z).toBeCloseTo(0);
     });

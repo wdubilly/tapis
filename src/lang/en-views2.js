@@ -88,4 +88,5 @@ export const EN_VIEWS2 = {
   'Commandes du tapis (vitesse, pente, ▶ ■)': 'Treadmill controls (speed, incline, ▶ ■)', 'Barre audio complète en plein écran': 'Full audio bar in full screen',
   'Timbre': 'Pitch', 'Naturel': 'Natural', 'Plus grave (voix d\'homme)': 'Lower (male-sounding voice)', 'Plus aigu (voix de femme)': 'Higher (female-sounding voice)', 'Timbre de la voix': 'Voice pitch', 'Tester la voix': 'Test the voice',
   'Vue': 'View', 'À hauteur d\'yeux': 'Eye level', 'Avec un personnage (vue de derrière)': 'With a character (view from behind)',
+  'Personnage': 'Character', 'Automatique (selon le profil)': 'Automatic (from the profile)', 'Drwil': 'Drwil', 'Ley': 'Ley', 'Un chien': 'A dog',
 };

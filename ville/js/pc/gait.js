@@ -6,8 +6,9 @@ export const STRIDE_M = 0.72;
 export const STILL_MS = 0.1, FULL_MS = 1.4;
 /** Amplitude maximale du balancement, en radians, jambes et bras (les bras vont à contre-temps des jambes). */
 export const LEG_SWING = 0.55, ARM_SWING = 0.5, KNEE_BEND = 0.9;
-/** Caméra : derrière le personnage, un peu au-dessus, regardant à hauteur de sa taille. */
-export const BACK_M = 3.2, UP_M = 2.0, AIM_M = 1.1;
+/** Caméra : derrière le personnage, un peu au-dessus, regardant à hauteur de sa taille ; plus près d'un chien, qui est plus bas. */
+export const RIGS = { humain: { back: 2.8, up: 1.9, aim: 1.1 }, chien: { back: 1.9, up: 1.0, aim: 0.35 } };
+export const BACK_M = RIGS.humain.back, UP_M = RIGS.humain.up, AIM_M = RIGS.humain.aim;
 /** Temps de lissage de la vitesse tirée de la distance, en secondes. */
 const SMOOTH_S = 0.3;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -30,9 +31,10 @@ export function swing(phase, speedMs, gradePct = 0) {
     };
 }
 /** Où poser la caméra pour regarder le personnage (en 0, 0, 0) depuis derrière, quand l'utilisateur a tourné de `yawRad`. */
-export function followRig(yawRad) {
+export function followRig(yawRad, kind = "humain") {
+    const { back, up, aim } = RIGS[kind];
     return {
-        x: Math.sin(yawRad) * BACK_M, y: UP_M, z: Math.cos(yawRad) * BACK_M,
-        pitchRad: -Math.atan2(UP_M - AIM_M, BACK_M),   // regard un peu vers le bas, vers le personnage
+        x: Math.sin(yawRad) * back, y: up, z: Math.cos(yawRad) * back,
+        pitchRad: -Math.atan2(up - aim, back),   // regard un peu vers le bas, vers le personnage
     };
 }

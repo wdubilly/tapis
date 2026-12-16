@@ -1,6 +1,6 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { Box3 } from "three";
-import { WALKER_NAME, buildWalker } from "../../../ville/js/pc/walker.js";
+import { STYLES, WALKER_NAME, buildWalker } from "../../../ville/js/pc/walker.js";
 describe("personnage", () => {
     it("un adulte debout en (0, 0, 0), de taille humaine, qui projette une ombre", () => {
         const w = buildWalker();
@@ -29,13 +29,23 @@ describe("personnage", () => {
         w.pose(0.25, 1.4, 0, { kind: "salut", e: 1 }, 0); expect(w.parts.armR.rotation.z).toBeCloseTo(2.6);
         w.pose(0.25, 1.4, 0); expect(w.parts.armR.rotation.z).toBe(0); expect(Math.abs(w.parts.head.rotation.y)).toBeLessThan(0.01);
     });
-    it("avec une texture de nom : une étiquette sur la face arrière du sac, tournée vers l'arrière (+z)", () => {
+    it("avec une texture de nom : une étiquette sur la face arrière du sac (vers +z) et le nom au-dessus de la tête", () => {
         const label = { isTexture: true }, w = buildWalker(label);
-        let tag; w.root.traverse((o) => { if (o.material?.map === label) tag = o; });
-        expect(tag).toBeDefined(); expect(tag.material.transparent).toBe(true);
-        const pack = tag.parent, front = pack.position.z + tag.position.z;
-        expect(front).toBeGreaterThan(pack.position.z + 0.065);
-        let withoutTag = 0; buildWalker().root.traverse((o) => { if (o.material?.map) withoutTag++; });
-        expect(withoutTag).toBe(0);
+        const tags = []; w.root.traverse((o) => { if (o.material?.map === label) tags.push(o); });
+        expect(tags).toHaveLength(2);
+        const plate = tags.find((o) => o.isMesh), sprite = tags.find((o) => o.isSprite);
+        expect(plate.material.transparent).toBe(true); expect(plate.position.z).toBeGreaterThan(0.065);
+        expect(sprite.parent).toBe(w.parts.head); expect(sprite.position.y).toBeGreaterThan(0.3);
+        let without = 0; buildWalker().root.traverse((o) => { if (o.material?.map) without++; });
+        expect(without).toBe(0);
+    });
+    it("Ley : mêmes proportions humaines, autres couleurs, queue de cheval qui suit la tête ; drwil n'en a pas", () => {
+        const ley = buildWalker(undefined, "ley"), drwil = buildWalker(undefined, "drwil");
+        const box = new Box3().setFromObject(ley.root);
+        expect(box.max.y).toBeGreaterThan(1.6); expect(box.max.y).toBeLessThan(1.9);
+        const count = (w) => { let n = 0; w.parts.head.traverse(() => { n++; }); return n; };
+        expect(count(ley)).toBe(count(drwil) + 1);
+        expect(STYLES.ley.shirt).not.toBe(STYLES.drwil.shirt); expect(STYLES.ley.shoulder).toBeLessThan(STYLES.drwil.shoulder);
+        ley.pose(0.25, 1.4, 0, { kind: "regard", e: 1 }, 0); expect(ley.parts.head.rotation.y).toBeCloseTo(-2);
     });
 });

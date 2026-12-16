@@ -13,9 +13,11 @@ export function bindCity() {
     $(id).value = set[k];
     $(id).onchange = e => { set[k] = e.target.value; for (const other of ids) $(other).value = set[k]; saveSet(); Ct.reload(); };
   }
-  for (const id of ['cvv', 'rcv']) {   // la vue change sans recharger la ville
-    $(id).value = set.cityV;
-    $(id).onchange = e => { set.cityV = e.target.value; $('cvv').value = $('rcv').value = set.cityV; saveSet(); Ct.walk?.view(set.cityV); };
+  // la vue et le personnage changent sans recharger la ville (« auto » : selon le sexe du profil ; sans sexe renseigné, un chien)
+  const look = () => Ct.walk?.view(set.cityV, set.cityP, set.sex);
+  for (const [k, ids] of [['cityV', ['cvv', 'rcv']], ['cityP', ['cvp', 'rcp']]]) for (const id of ids) {
+    $(id).value = set[k];
+    $(id).onchange = e => { set[k] = e.target.value; for (const other of ids) $(other).value = set[k]; saveSet(); look(); };
   }
   bindOpts(ui);
   // le focus suit le panneau : son premier réglage à l'ouverture, le bouton ⚙ à la fermeture (RGAA 7.1, 12.8)
