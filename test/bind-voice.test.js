@@ -22,8 +22,14 @@ test('bindVoice : navigateur sans écouteur d\'événements de voix', async () =
   const e = await setup({voices}); initVoice(); e.speech.addEventListener = undefined; bindVoice(); assert.match(e.el('vname').innerHTML, /Thomas/); done();
 });
 test('bindVoice : synthèse vocale absente', async () => {
-  const e = await setup({speech: false}); initVoice(); bindVoice(); assert.match(e.el('vnote').textContent, /ne propose pas de synthèse vocale/); assert.equal(e.el('von').disabled, true); assert.equal(e.el('vtest').disabled, true); assert.equal(V.ok, false); done();
+  const e = await setup({speech: false}); initVoice(); bindVoice(); assert.match(e.el('vnote').textContent, /ne propose pas de synthèse vocale/); assert.equal(e.el('von').disabled, true); assert.equal(e.el('vtest').disabled, true); assert.equal(e.el('rtest').disabled, true); assert.equal(V.ok, false); done();
 });
 test('test de la voix : phrase prononcée même coach coupé, réglage restauré', async () => {
   const e = await setup({voices}); initVoice(); set.voice = false; set.rate = 1; bindVoice(); e.el('vtest').onclick(); assert.equal(e.speech.spoken.length, 1); assert.match(e.speech.spoken[0].text, /^Bonjour ! Prêt pour la montée au col \?/); assert.equal(set.voice, false); assert.equal(e.speech.cancels, 1); done();
+});
+test('timbre de la voix : grave, naturel ou aigu, le même réglage dans Réglages et dans le panneau ⚙ ; essai depuis le panneau', async () => {
+  const e = await setup({voices}); initVoice(); set.voice = true; set.pitch = 1; bindVoice();
+  assert.equal(e.el('vpitch').value, '1'); e.el('rpitch').onchange({target: {value: '0.7'}}); assert.equal(set.pitch, 0.7); assert.equal(e.el('vpitch').value, '0.7');
+  e.el('vpitch').onchange({target: {value: '1.3'}}); assert.equal(e.el('rpitch').value, '1.3');
+  e.el('rtest').onclick(); assert.equal(e.speech.spoken.at(-1).pitch, 1.3); done();
 });

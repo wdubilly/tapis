@@ -10,12 +10,17 @@ export const fillVoices = () => {
   $('vname').innerHTML = '<option value="">' + t('Automatique (français)') + '</option>' + list.map(v => '<option value="' + esc(v.name) + '">' + esc(v.name + ' · ' + v.lang) + '</option>').join('');
   $('vname').value = list.some(v => v.name === set.voiceName) ? set.voiceName : '';
 };
+/** Une phrase d'essai, même si la voix est coupée. */
+export const testVoice = () => { const was = set.voice; set.voice = true; V.say(t('Bonjour ! Prêt pour la montée au col ? {etape}.', {etape: phrase(4.5, 8)}), true); set.voice = was; };
+/** Timbre de la voix (plus grave / naturel / plus aigu) : le même réglage dans Réglages et dans le panneau du lecteur. */
+export const bindPitch = (...ids) => { const show = () => ids.forEach(i => { $(i).value = String(set.pitch); });
+  ids.forEach(i => { $(i).onchange = e => { set.pitch = +e.target.value; saveSet(); show(); }; }); show(); };
 export function bindVoice() {
   $('von').checked = set.voice; $('vrate').value = set.rate;
   if (V.ok) { fillVoices(); speechSynthesis.addEventListener?.('voiceschanged', fillVoices); }
-  else { $('vnote').textContent = t('Ce navigateur ne propose pas de synthèse vocale.'); $('von').disabled = $('vtest').disabled = true; }
+  else { $('vnote').textContent = t('Ce navigateur ne propose pas de synthèse vocale.'); $('von').disabled = $('vtest').disabled = $('rtest').disabled = true; }
   $('von').onchange = e => { set.voice = e.target.checked; saveSet(); };
   $('vname').onchange = e => { set.voiceName = e.target.value; saveSet(); };
   $('vrate').onchange = e => { set.rate = +e.target.value; saveSet(); };
-  $('vtest').onclick = () => { const was = set.voice; set.voice = true; V.say(t('Bonjour ! Prêt pour la montée au col ? {etape}.', {etape: phrase(4.5, 8)}), true); set.voice = was; };
+  $('vtest').onclick = testVoice; bindPitch('vpitch', 'rpitch'); $('rtest').onclick = testVoice;
 }

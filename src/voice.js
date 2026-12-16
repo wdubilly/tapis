@@ -13,7 +13,7 @@ export const V = {
   say(txt, now) {
     if (!set.voice || !this.ok || !txt) return;
     if (now) speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(txt); u.lang = L.loc; u.rate = set.rate;
+    const u = new SpeechSynthesisUtterance(txt); u.lang = L.loc; u.rate = set.rate; u.pitch = set.pitch;   // plus grave ou plus aigu : le navigateur ne dit pas si une voix est d'homme ou de femme
     const v = this.pick(); if (v) u.voice = v;
     const duck = on => { M.duck(on); Vd.duck(on); };   // comme un DJ : musique et vidéo baissent pendant que le coach parle
     u.onstart = () => duck(true); u.onend = u.onerror = () => duck(false);
