@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.39', ['Ressenti de fin de séance : les quatre choix sont centrés et de même largeur.', 'Au départ, le rappel que tu peux changer la vitesse et la pente quand tu veux est dit à voix haute au lieu d\'être écrit.']],
   ['2.1.38', ['Ville en 3D : le nom de la rue où tu marches est toujours affiché sous le nom de la ville, aussi en plein écran.', 'Coach : la voix est plus aiguë par défaut (le timbre se change dans Réglages ou le panneau ⚙).', 'Changement d\'étape : la suite est annoncée 10 secondes avant, avec les valeurs qui seront vraiment appliquées, la voix compte 3, 2, 1, puis confirme « C\'est appliqué » sans tout redire.']],
   ['2.1.37', ['Ville en 3D : le nom de la ville où tu marches s\'affiche au-dessus de la petite carte, aussi en plein écran.']],
   ['2.1.36', ['Ville en 3D : un seul choix « Je marche » — seul(e) à hauteur d\'yeux, avec un personnage selon ton profil, avec drwil, avec Ley ou avec ton chien (dans Réglages ou le panneau ⚙ du lecteur).']],
