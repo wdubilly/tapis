@@ -106,5 +106,17 @@
     "file": "data/venise.json",
     "route": {"points":[[45.438,12.3357],[45.4362,12.3376],[45.4342,12.3386],[45.4337,12.3412],[45.4343,12.3445]],"return":"boucle"},
     "lengthKm": 2.27
+  },
+  "port-louis": {
+    "itinerary": "port-louis",
+    "label": "Port-Louis, le centre",
+    "labelEn": "Port Louis, city centre",
+    "place": "Caudan, place d'Armes, jardin de la Compagnie, citadelle, Chinatown, Aapravasi Ghat",
+    "name": "Port-Louis, front de mer et citadelle",
+    "bbox": {"south":-20.166,"west":57.4961,"north":-20.1563,"east":57.5127},
+    "userAgent": "city-extract/0.1",
+    "file": "data/port-louis.json",
+    "route": {"points":[[-20.16095,57.49854],[-20.16177,57.50206],[-20.16363,57.50196],[-20.16374,57.51033],[-20.15872,57.50651],[-20.15857,57.50311],[-20.16095,57.49854]],"return":"boucle"},
+    "lengthKm": 4.28
   }
 }

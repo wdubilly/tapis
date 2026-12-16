@@ -69,7 +69,8 @@ describe("façades de toutes les villes du catalogue", () => {
             const base = buildBuildingsGeometry(city.buildings, city.palette.buildings, city.route, { detail: "full", region: "ailleurs" });
             const { maxBuildings, trianglesPerBuilding } = FACADE_BUDGETS.full;
             expect(Math.abs(own.getAttribute("position").count - base.getAttribute("position").count) / 3).toBeLessThanOrEqual(maxBuildings * trianglesPerBuilding);
-            expect(Array.from(own.getAttribute("color").array)).not.toEqual(Array.from(base.getAttribute("color").array));
+            // une ville hors des régions connues (Port-Louis) a justement les teintes de base
+            if (expected !== "ailleurs") expect(Array.from(own.getAttribute("color").array)).not.toEqual(Array.from(base.getAttribute("color").array));
             const near = closest(city.buildings, city.route, FACADE_BUDGETS.full.maxBuildings, (x) => x.footprint[0]);
             for (const plan of planAll(near, expected).values())
                 expect(palettesOf(expected)[plan.family]).toContain(plan.palette);
