@@ -1,5 +1,5 @@
 // Boucle de la séance (toutes les 250 ms) et annonces du coach.
-import { adoptTreadmill } from './adopt.js';
+import { adoptTreadmill, inclineOf } from './adopt.js';
 import { applyTarget } from './control.js';
 import { ui } from './display.js';
 import { kcalPerSec, stepLen } from './energy.js';
@@ -35,7 +35,7 @@ export function coach(p, k, t) {
 export function tick() {
   if (!run.on) return;
   const p = run.prog, t = elapsed(), k = stepAt(p, t);
-  if (!run.paused) { const now = Date.now(), dt = (now - run.lastT) / 1000, sp = live.speed ?? run.s, inc = live.incline ?? run.i;
+  if (!run.paused) { const now = Date.now(), dt = (now - run.lastT) / 1000, sp = live.speed ?? run.s, inc = inclineOf();
     run.dist += sp * dt / 3600; run.real += dt; run.climb += sp / 3.6 * dt * Math.max(0, inc) / 100; run.lastT = now;
     const hr = heart()?.v || 0;
     if (sp > .3) { run.kcal += kcalPerSec(sp, inc, hr) * dt; run.steps += sp / 3.6 * dt / stepLen(sp); }

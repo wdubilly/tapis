@@ -12,10 +12,16 @@ export const STEADY_MS = 3000;
 export const SETTLE_MS = 6000;
 /** Écart minimal repris : vitesse (km/h) et pente (points). */
 export const MIN_DS = .3, MIN_DI = .5;
-const seen = {s: null, sAt: 0, i: null, iAt: 0};
-/** Mémorise la mesure et dit depuis combien de temps elle ne bouge plus. */
-const steady = (key, v, now) => { if (seen[key] !== v) { seen[key] = v; seen[key + 'At'] = now; } return now - seen[key + 'At']; };
+const seen = {s: null, sAt: 0, sMoved: 0, i: null, iAt: 0, iMoved: 0};
+/** Mémorise la mesure et dit depuis combien de temps elle ne bouge plus ; `Moved` : quand elle a changé de valeur pour la dernière fois. */
+const steady = (key, v, now) => {
+  if (seen[key] !== v) { if (seen[key] !== null) seen[key + 'Moved'] = now; seen[key] = v; seen[key + 'At'] = now; }
+  return now - seen[key + 'At'];
+};
 
+/** La pente pour les calories et le dénivelé : celle lue sur le tapis si elle a déjà bougé, sinon la consigne de l'appli (une pente
+ *  figée ne compte pas la montée) ; un tapis sans pente motorisée reste à sa mesure, à défaut à plat. */
+export const inclineOf = () => ctx.dev?.noIncline ? live.incline ?? 0 : live.incline != null && seen.iMoved > 0 ? live.incline : run.i;
 export function adoptTreadmill(now = Date.now()) {
   if (!ctx.dev || !run.on || run.paused) return;
   const ds = live.speed == null ? 0 : steady('s', live.speed, now), di = live.incline == null ? 0 : steady('i', live.incline, now);
@@ -24,7 +30,9 @@ export function adoptTreadmill(now = Date.now()) {
     const to = clampS(live.speed); log('Vitesse réglée sur le tapis, reprise :', live.speed);
     run.su = Math.round((run.su + to - run.s) * 100) / 100; run.s = to;   // gardée comme la vitesse ajoutée à la main
   }
-  if (di >= STEADY_MS && Math.abs(live.incline - run.i) >= MIN_DI) {
+  // la pente n'est reprise que si la mesure a bougé depuis la dernière consigne : certains tapis annoncent une pente figée (0 %)
+  // qui ne suit pas leur moteur, et la reprendre ramenait le tapis à plat sans qu'on puisse plus rien y faire
+  if (di >= STEADY_MS && seen.iMoved > (run.cmdAt || 0) && Math.abs(live.incline - run.i) >= MIN_DI) {
     const to = clampI(live.incline); log('Pente réglée sur le tapis, reprise :', live.incline);
     run.tu = Math.round((run.tu + to - run.i) * 100) / 100; run.i = to;   // gardée comme la pente ajoutée à la main : la rue et l'étape s'y ajoutent
   }

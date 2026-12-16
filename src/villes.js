@@ -15,14 +15,27 @@ const card = ([id, n, km]) => '<div class="card pitem"><div class="scene vil"><d
   t('Ville en 3D · boucle de {d}', {d: n1(dst(km)) + ' ' + dU()}) + '</span></div></div>' +
   '<div class="row"><button class="pri grow" data-city="' + id + '">' + t('Choisir') + '</button></div></div>';
 export const renderVilles = () => { $('pvils').innerHTML = VILLES().map(card).join(''); };
-// 31 min : échauffement de 3 min, puis 5 fois (3 min tranquilles à 4,2 km/h, 2 min plus soutenues à 5 km/h : 4,5 km/h en moyenne),
-// retour au calme de 3 min, à plat (`flat` : le tapis ne suit pas la pente de la rue)
-const CYCLES = 5, rythme = () => Array.from({length: CYCLES}, (_, k) => [mkStep([3, 4.2, 0, k ? 'On ralentit un peu, respire.' : '']), mkStep([2, 5, 0, 'On accélère un peu.'])]).flat();
+// échauffement de 3 min, puis des cycles de 5 min (3 min tranquilles à 4,2 km/h, 2 min plus soutenues à 5 km/h : 4,5 km/h en moyenne),
+// retour au calme de 3 min, à plat (`flat` : le tapis ne suit pas la pente de la rue). Assez de cycles pour faire toute la boucle,
+// au moins 5 (31 min) : une petite boucle se refait.
+export const MIN_CYCLES = 5;
+const EASE_KM = 2 * 3 * 3.5 / 60, CYCLE_KM = (3 * 4.2 + 2 * 5) / 60;
+export const cyclesFor = km => Math.max(MIN_CYCLES, Math.ceil(Math.round((km - EASE_KM) / CYCLE_KM * 100) / 100));
+const rythme = n => Array.from({length: n}, (_, k) => [mkStep([3, 4.2, 0, k ? 'On ralentit un peu, respire.' : '']), mkStep([2, 5, 0, 'On accélère un peu.'])]).flat();
+const stepsFor = n => [mkStep([3, 3.5, 0, 'Échauffement, on démarre en douceur.']), ...rythme(n), {...mkStep([3, 3.5, 0, 'Retour au calme.']), flat:true}];
+const kmOf = id => VILLES().find(v => v[0] === id)?.[2];
+const shape = steps => steps.map(s => [s.d, s.s, s.i].join()).join(';');
+/** Un parcours de ville resté tel qu'il a été créé (31 min, avant la 2.1.45) reçoit la durée de sa boucle ; vrai s'il a changé. */
+export function refit(p) {
+  if (!p.city || kmOf(p.city) === undefined || shape(p.steps) !== shape(stepsFor(MIN_CYCLES))) return false;
+  const n = cyclesFor(kmOf(p.city));
+  if (n === MIN_CYCLES) return false;
+  p.steps = stepsFor(n); return true;
+}
 // une ville déjà choisie garde son parcours (réglages compris) ; sinon celui-ci
 export function villeProg(id) {
   let p = ctx.progs.find(x => x.city === id);
   if (p) return p;
-  p = {id:'v' + Date.now(), theme:'ville', name:VILLES().find(v => v[0] === id)[1], city:id,
-    steps:[mkStep([3, 3.5, 0, 'Échauffement, on démarre en douceur.']), ...rythme(), {...mkStep([3, 3.5, 0, 'Retour au calme.']), flat:true}]};
+  p = {id:'v' + Date.now(), theme:'ville', name:VILLES().find(v => v[0] === id)[1], city:id, steps:stepsFor(cyclesFor(kmOf(id)))};
   ctx.progs.unshift(p); saveProgs(); fillSelect(); return p;
 }
