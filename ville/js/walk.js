@@ -14,6 +14,8 @@ import { applySkinRendering, skin } from "./city/skin.js";
 import { createGlide } from "./pc/glide.js";
 import { EYE_HEIGHT_M, NO_LOOK, lookOrientation, turn } from "./pc/look.js";
 import { frameFor } from "./pc/frame.js";
+import { advance, followRig, smoothSpeed } from "./pc/gait.js";
+import { buildWalker } from "./pc/walker.js";
 import { clockFor } from "./render/daylight.js";
 import { FALLBACK_PROFILE, appliedPixelRatio, isProfileId, settingsOf } from "./render/profiles.js";
 import { createAdaptive } from "./render/adaptive.js";
@@ -27,9 +29,9 @@ import { preloadTrees } from "./xr/trees-load.js";
 
 /**
  * Ouvre la ville dans `box` ; rend `{ lengthM, walk(distanceM), stop() }`. `sound` : volume des sons du lieu, 0 à 100 ;
- * `light` : « reel » (l'heure du téléphone), « jour » ou « nuit » ; `rain` : pluie ; `quality` : un profil de `profiles.js`.
+ * `light` : « reel » (l'heure du téléphone), « jour » ou « nuit » ; `rain` : pluie ; `view` : « moi » (à hauteur d'yeux) ou « perso » (un personnage vu de derrière) ; `quality` : un profil de `profiles.js`.
  */
-export async function startWalk(box, itinerary, { sound = 0, light = "reel", rain = false, quality = FALLBACK_PROFILE } = {}) {
+export async function startWalk(box, itinerary, { sound = 0, light = "reel", rain = false, quality = FALLBACK_PROFILE, view = "moi" } = {}) {
     const doc = box.ownerDocument, win = doc.defaultView;
     const profile = isProfileId(quality) ? quality : FALLBACK_PROFILE, settings = settingsOf(profile);
     // les calculs déjà faits pour cette ville sont relus de l'appareil (city/memo.js) : la ville ne se recalcule que si elle a changé
@@ -77,6 +79,11 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     cv.ondblclick = () => { look = NO_LOOK; };
     const adaptive = createAdaptive(renderer.getPixelRatio());
     let tilt = 0;   // le regard suit la pente, sans à-coup (route/profile.js)
+    // vue de derrière : un personnage au point de marche, qui marche au rythme du tapis ; la caméra tourne autour de lui (pc/gait.js)
+    const walker = buildWalker();
+    let behind = view === "perso", phase = 0, speed = 0, lastD = 0, lastT;
+    walker.root.visible = behind;
+    scene.add(walker.root);
     renderer.setAnimationLoop(() => {
         // téléphone à la peine : moins de pixels, pour garder une marche fluide
         const ratio = adaptive.frame(seconds());
@@ -86,7 +93,17 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
         }
         const { distanceM, angle } = glide.at(seconds());
         tilt += (tiltFor(gradeAt(souq.profile, souq.route.lengthM, distanceM)) - tilt) * 0.03;
-        const q = lookOrientation({ ...look, pitchRad: look.pitchRad + tilt });
+        const now = seconds(), dt = Math.min(0.25, now - (lastT ?? now));
+        speed = smoothSpeed(speed, distanceM - lastD, dt);
+        lastT = now;
+        lastD = distanceM;
+        const rig = behind ? followRig(look.yawRad) : { x: 0, y: EYE_HEIGHT_M, z: 0, pitchRad: 0 };
+        if (behind) {
+            phase = advance(phase, speed, dt);
+            walker.pose(phase, speed, gradeAt(souq.profile, souq.route.lengthM, distanceM));
+        }
+        camera.position.set(rig.x, rig.y, rig.z);
+        const q = lookOrientation({ ...look, pitchRad: look.pitchRad + tilt + rig.pitchRad });
         camera.quaternion.set(q.x, q.y, q.z, q.w);
         placeOnRoute(city, souq.route, distanceM, angle);
         aimSun(scene, ambience.daylight.sun, angle);
@@ -102,6 +119,8 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
         gradeAt: (d) => gradeAt(souq.profile, souq.route.lengthM, d),
         hasRelief: souq.profile !== undefined,
         // d mètres depuis le départ ; kmh : vitesse du tapis (la ville avance à cette allure entre deux paliers de distance)
+        // « moi » ou « perso » : change de vue sans recharger la ville
+        view: (v) => { behind = v === "perso"; walker.root.visible = behind; },
         walk: (d, kmh) => { glide.target(d, seconds(), kmh === undefined ? undefined : kmh / 3.6); },
         stop: () => {
             renderer.setAnimationLoop(null);
@@ -110,6 +129,8 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
             cv.remove();
             renderer.dispose();
             renderer.forceContextLoss(); // la mémoire graphique est rendue tout de suite
+            scene.remove(walker.root);
+            walker.root.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
             live.dispose();
         },
     };

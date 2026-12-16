@@ -87,4 +87,5 @@ export const EN_VIEWS2 = {
   'Options du lecteur': 'Player options', 'Voix du coach': 'Coach voice', 'Mesures et commandes': 'Measures and controls', 'Temps de l\'étape': 'Step time', 'Phrase du coach': 'Coach\'s line', 'Barre des étapes': 'Step bar',
   'Commandes du tapis (vitesse, pente, ▶ ■)': 'Treadmill controls (speed, incline, ▶ ■)', 'Barre audio complète en plein écran': 'Full audio bar in full screen',
   'Timbre': 'Pitch', 'Naturel': 'Natural', 'Plus grave (voix d\'homme)': 'Lower (male-sounding voice)', 'Plus aigu (voix de femme)': 'Higher (female-sounding voice)', 'Timbre de la voix': 'Voice pitch', 'Tester la voix': 'Test the voice',
+  'Vue': 'View', 'À hauteur d\'yeux': 'Eye level', 'Avec un personnage (vue de derrière)': 'With a character (view from behind)',
 };
