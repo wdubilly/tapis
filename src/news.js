@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.34', ['Un personnage au choix devant toi dans la ville 3D : drwil, Ley, ou un chien (« Automatique » suit le sexe du profil, et prend le chien s\'il n\'est pas renseigné). Le nom est plus lisible, sur une plaque sombre au dos et au-dessus de la tête.']],
   ['2.1.33', ['Le personnage porte « drwil » sur son sac à dos. Les clôtures et haies s\'ouvrent là où le chemin passe (plus de barrière traversée), et les piétons ne s\'écartent plus dans les murs.']],
   ['2.1.32', ['Le personnage de la ville en 3D est plus joli (formes arrondies, genoux, coudes, sac à dos, visage) et plus vivant : de temps en temps il tourne la tête vers toi, te fait signe de venir ou te salue, et si tu t\'arrêtes il t\'invite à repartir.']],
   ['2.1.31', ['Ville en 3D : choisis ta vue, à hauteur d\'yeux ou avec un personnage qui marche devant toi, vu de derrière (Réglages › Ville en 3D, ou panneau ⚙ du lecteur).']],
