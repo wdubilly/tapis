@@ -65,4 +65,8 @@ export const EN_PLANS = {
   'Ville 3D : des voitures aux formes arrondies (capot, pare-brise, roues), plus légères à afficher.': '3D city: cars with rounded shapes (bonnet, windscreen, wheels), lighter to display.',
   'Ville 3D : les immeubles proches du parcours ont une corniche, et des toits en pente à Paris (zinc) et en Italie (tuiles).':
     '3D city: buildings near the route have a cornice, and sloped roofs in Paris (zinc) and Italy (tiles).',
+  'Ville en 3D : la séance dure assez longtemps pour faire toute la boucle (environ une heure pour Porto ou Podgorica) ; une petite boucle garde ses 31 minutes.':
+    'City in 3D: the session now lasts long enough to walk the whole loop (about an hour for Porto or Podgorica); a short loop keeps its 31 minutes.',
+  'Pente : un tapis qui annonce une pente figée à 0 % n\'est plus ramené à plat par l\'appli au milieu d\'une montée, et ses calories et son dénivelé comptent la pente demandée.':
+    'Incline: a treadmill that reports an incline stuck at 0% is no longer brought back to flat by the app in the middle of a climb, and its calories and climb count the requested incline.',
 };

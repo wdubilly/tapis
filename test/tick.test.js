@@ -12,10 +12,10 @@ import { live } from '../src/live.js';
 const said = e => e.speech.spoken.map(u => u.text);
 test('tick hors séance : rien', async () => { await setup(); loop(); assert.equal(run.timer, null); done(); });
 test('tick : distance, dénivelé, calories, pas, pouls et échantillons toutes les 10 s', async () => {
-  const e = await setup(); useProg(e); await begin(e); live.speed = 4.8; live.incline = 6; live.hrS = 110; live.hrSAt = Date.now();
-  for (let k = 0; k < 10; k++) { live.hrSAt = Date.now(); tick(1000); }
+  const e = await setup(); useProg(e); await begin(e); ctx.dev = {name: 'FTMS', async setSpeed() {}, async setIncline() {}}; live.speed = 4.8; live.incline = 5; live.hrS = 110; live.hrSAt = Date.now();
+  for (let k = 0; k < 10; k++) { live.hrSAt = Date.now(); tick(1000); live.incline = 6; }   // la pente lue a bougé : elle est crue
   assert.ok(run.dist > 0.01); assert.ok(run.climb > 0.3); assert.ok(run.kcal > 0.1); assert.ok(run.steps > 5); assert.ok(run.hrT > 5); assert.equal(run.hrMax, 110);
-  assert.deepEqual(run.samples[0], [0, 0, 0, 0]); assert.equal(run.samples.length >= 1, true); assert.equal(e.el('stp').textContent, '1/3'); done();
+  assert.deepEqual(run.samples[0], [0, 0, 0, 0]); assert.equal(run.samples.length >= 1, true); assert.equal(e.el('stp').textContent, '1/3'); ctx.dev = null; done();
 });
 test('tick : sans mesure du tapis, la consigne sert de vitesse ; à l\'arrêt rien ne s\'accumule', async () => {
   const e = await setup(); useProg(e); await begin(e); run.s = 5; run.i = 4; tick(2000); assert.ok(run.dist > 0 && run.kcal > 0);

@@ -7,7 +7,7 @@ import { renderList } from '../src/editor.js';
 import { L } from '../src/i18n.js';
 import { run } from '../src/runstate.js';
 import { ctx } from '../src/store.js';
-import { VILLES, villeProg } from '../src/villes.js';
+import { MIN_CYCLES, VILLES, cyclesFor, refit, villeProg } from '../src/villes.js';
 
 let psel = 0;
 const init = async () => { const e = await setup(); bindEditor(); ctx.progs = [mkProg()]; psel = 0; e.el('psel').onchange = () => { psel++; }; return e; };
@@ -40,4 +40,15 @@ test('tuile « Ville en 3D » : ses villes prêtes à l\'emploi, avec leur adres
   const e = await init(); e.el('pvil').onclick();
   assert.equal(e.el('plib').hidden, false); assert.equal(e.el('plib').dataset.mode, 'ville'); assert.equal(e.el('plibh').textContent, 'Ville en 3D'); assert.equal(location.hash, '#parcours/mes-parcours/ville');
   e.el('pill').onclick(); assert.equal(e.el('plib').dataset.mode, 'illus'); assert.equal(e.el('plibh').textContent, 'Parcours illustrés'); done();
+});
+test('une grande boucle : assez de cycles pour la parcourir en entier ; un parcours de ville d\'avant (31 min) prend la durée de sa boucle', async () => {
+  await init(); assert.equal(cyclesFor(1.5), MIN_CYCLES); assert.equal(cyclesFor(4.83), 12);
+  const p = villeProg('porto'); assert.equal(p.steps.length, 2 + 2 * 12); assert.equal(p.steps.at(-1).flat, true);
+  assert.ok(p.steps.reduce((a, s) => a + s.s * s.d / 3600, 0) >= 4.83);
+  const old = {id: 'o', city: 'porto', steps: villeProg('rome').steps.slice(0, 2).concat(Array(8).fill(villeProg('rome').steps[1]))};
+  assert.equal(refit({...old, city: undefined}), false); assert.equal(refit({...old, city: 'nulle-part'}), false);
+  const legacy = {id: 'l', city: 'porto', steps: villeProg('doha-souq-waqif').steps.map(s => ({...s}))};
+  assert.equal(refit(old), false, 'parcours modifié : gardé'); assert.equal(refit({...legacy, city: 'doha-souq-waqif'}), false, 'petite boucle : 31 min suffisent');
+  assert.equal(refit(legacy), true); assert.equal(legacy.steps.length, 26);
+  done();
 });

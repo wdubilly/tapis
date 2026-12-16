@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
-import { adoptTreadmill, MIN_DI, MIN_DS, SETTLE_MS, STEADY_MS } from '../src/adopt.js';
+import { adoptTreadmill, inclineOf, MIN_DI, MIN_DS, SETTLE_MS, STEADY_MS } from '../src/adopt.js';
 import { applyTarget } from '../src/control.js';
 import { live } from '../src/live.js';
 import { run } from '../src/runstate.js';
@@ -33,8 +33,18 @@ test('rien n\'est repris en pause, sans tapis, séance arrêtée, ni quand le ta
   live.speed = null; live.incline = null; at(7e5); at(8e5); assert.equal(run.s, 4); assert.equal(run.i, 3); done();
 });
 test('la reprise reste dans les limites des réglages', async () => {
-  await go({speed: 30, incline: 40}); at(0); at(1e5); assert.equal(run.s, 12); assert.equal(run.i, 15); assert.equal(run.tu, 12); done();
+  await go({speed: 30}); at(0); live.incline = 40; at(10); at(1e5); assert.equal(run.s, 12); assert.equal(run.i, 15); assert.equal(run.tu, 12); done();
+});
+test('pente figée annoncée par le tapis (0 % pendant que son moteur monte) : jamais reprise, la consigne de l\'appli reste', async () => {
+  await go({incline: 0}); at(0); run.cmdAt = base + 10; at(1e5); assert.equal(run.i, 3); assert.equal(run.tu, 0);
+  run.i = 5; run.cmdAt = base + 1.5e5; at(2e5); at(3e5); assert.equal(run.i, 5); assert.equal(run.tu, 0);
+  live.incline = 2; at(4e5); at(5e5); assert.equal(run.i, 2, 'la mesure bouge : quelqu\'un a réglé le tapis'); done();
 });
 test('séance sans aucune consigne envoyée encore : la mesure stable du tapis est reprise', async () => {
   await go({speed: 6.6}); delete run.cmdAt; at(0); at(1e5); assert.equal(run.s, 6.6); done();
+});
+test('pente des calories : la mesure du tapis si elle a bougé, sinon la consigne ; sans pente motorisée, la mesure ou le plat', async () => {
+  await go({incline: null}); assert.equal(inclineOf(), 3);
+  live.incline = 4; at(0); live.incline = 6; at(10); assert.equal(inclineOf(), 6);
+  ctx.dev.noIncline = true; assert.equal(inclineOf(), 6); live.incline = null; assert.equal(inclineOf(), 0); done();
 });

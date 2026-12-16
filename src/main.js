@@ -29,14 +29,15 @@ import { subOf, viewOf } from './router.js';
 import { reloadOnUpdate } from './update.js';
 import { ctx, initStore, saveProgs } from './store.js';
 import { modernize } from './gpx.js';
+import { refit } from './villes.js';
 import { forgetPlace } from './resume.js';
 import { pickUnits } from './units.js';
 import { loadViews, parkViews } from './views.js';
 import { initVoice } from './voice.js';
 import { bindFeelShare } from './feelshare.js';
 
-// randonnées d'avant : échauffement converti pour se faire sur le sentier (une seule fois, enregistré)
-const upgrade = () => { const old = ctx.progs.filter(modernize); for (const p of old) forgetPlace(p.id); if (old.length) saveProgs(); };
+// randonnées d'avant : échauffement converti pour se faire sur le sentier ; villes d'avant : la durée de leur boucle (une seule fois, enregistré)
+const upgrade = () => { const old = ctx.progs.filter(modernize), fit = ctx.progs.filter(refit); for (const p of [...old, ...fit]) forgetPlace(p.id); if (old.length || fit.length) saveProgs(); };
 export async function boot() {
   initStore(); pickLang(); relang(ctx.progs); upgrade(); pickUnits(); trShell(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
   bindNav(); bindRegNav(); bindAppearance(); bindShare(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot(); bindCity(); bindDiag(); bindModes(); bindFeelShare();
