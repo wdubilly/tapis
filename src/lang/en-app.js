@@ -111,8 +111,8 @@ export const EN_APP = {
   // profil
   'Avec une fréquence cardiaque, formule de Keytel (sexe, âge, poids requis) ; sinon formule de marche. Elle surestime souvent la marche lente.':
     'With a heart rate, Keytel formula (sex, age and weight required); otherwise the walking formula. It often overestimates slow walking.',
-  'Formule de marche de l\'ACSM : vitesse, pente, poids + lest. Calories actives, sans celles du repos, comme le tapis et les montres. La plus fiable pour la marche.':
-    'ACSM walking formula: speed, incline, weight + load. Active calories, without resting ones, like the treadmill and watches. The most reliable for walking.',
+  'Formule de marche de l\'ACSM : vitesse, pente, poids + lest. Calories actives, sans celles du repos. La plus fiable pour la marche. Le tapis ou une montre affichent souvent plus, parfois le double : ils comptent aussi le repos, un poids par défaut ou leur propre formule.':
+    'ACSM walking formula: speed, incline, weight + load. Active calories, without resting ones. The most reliable for walking. The treadmill or a watch often show more, sometimes twice as much: they also count resting calories, a default weight or their own formula.',
   'FC max': 'Max HR', 'saisie': 'entered', 'estimée à {v} (208 − 0,7 × âge)': 'estimated at {v} (208 − 0.7 × age)', 'inconnue : renseigne ton âge': 'unknown: enter your age',
   'Ce sont des estimations.': 'These are estimates.', 'Libre (pas de régulation)': 'Free (no regulation)', '(renseigne ton âge)': '(enter your age)',
   'Zone perso': 'Custom zone', '(à régler dans Menu ☰ › Profil)': '(set it in Menu ☰ › Profile)',
@@ -195,6 +195,6 @@ export const EN_APP = {
   'Bonjour ! Prêt pour la montée au col ? {etape}.': 'Hello! Ready for the climb to the pass? {etape}.',
   'écran {v} introuvable': 'screen {v} not found', 'relief introuvable. Vérifie la connexion internet et réessaie': 'terrain not found. Check your internet connection and try again',
   'Image légère': 'Light picture', 'Image équilibrée': 'Balanced picture', 'Belle image': 'Beautiful picture', 'pluie': 'rain',
-  'Chargement de la ville…': 'Loading the city…', 'Ville en 3D · boucle de {d}': '3D city · {d} loop',
+  'Chargement de la ville…': 'Loading the city…', 'Ville en 3D · boucle de {d} · environ {t}': '3D city · {d} loop · about {t}',
   'carte indisponible': 'map unavailable', 'ce tracé n\'a pas d\'altitudes': 'this track has no elevation data', 'Prêt. Appuie sur Démarrer.': 'Ready. Press Start.',
 };

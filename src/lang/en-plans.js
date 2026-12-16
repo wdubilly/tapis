@@ -69,4 +69,8 @@ export const EN_PLANS = {
     'City in 3D: the session now lasts long enough to walk the whole loop (about an hour for Porto or Podgorica); a short loop keeps its 31 minutes.',
   'Pente : un tapis qui annonce une pente figée à 0 % n\'est plus ramené à plat par l\'appli au milieu d\'une montée, et ses calories et son dénivelé comptent la pente demandée.':
     'Incline: a treadmill that reports an incline stuck at 0% is no longer brought back to flat by the app in the middle of a climb, and its calories and climb count the requested incline.',
+  'Ville en 3D : chaque carte annonce la durée prévue du parcours (environ 1 h 06 pour Porto, au rythme prévu ; plus vite, tu finis plus tôt).':
+    'City in 3D: each card shows the planned duration of the route (about 1 h 06 for Porto at the planned pace; walk faster and you finish sooner).',
+  'Calories : le bilan de séance et le profil expliquent pourquoi le tapis ou une montre en affichent souvent plus, parfois le double (calories du repos, poids par défaut).':
+    'Calories: the session summary and the profile explain why the treadmill or a watch often show more, sometimes twice as much (resting calories, default weight).',
 };
