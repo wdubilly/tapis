@@ -142,5 +142,41 @@
     "file": "data/podgorica.json",
     "route": {"points":[[42.4356,19.26007],[42.44128,19.26292],[42.44506,19.25871],[42.44542,19.26714],[42.44878,19.27265],[42.4356,19.26007]],"return":"boucle"},
     "lengthKm": 5.27
+  },
+  "cisterna": {
+    "itinerary": "cisterna",
+    "label": "Cisterna di Latina, centre",
+    "labelEn": "Cisterna di Latina, town centre",
+    "place": "Piazza XIX Marzo, palais Caetani, Santa Maria Assunta, San Francesco, piazza della Libertà",
+    "name": "Cisterna di Latina, du palais Caetani aux places",
+    "bbox": {"south":41.5796,"west":12.8205,"north":41.594,"east":12.8362},
+    "userAgent": "city-extract/0.1",
+    "file": "data/cisterna.json",
+    "route": {"points":[[41.59142,12.82874],[41.59179,12.82954],[41.59167,12.83156],[41.59047,12.83074],[41.58892,12.82993],[41.58659,12.82924],[41.58186,12.83322],[41.58673,12.82792],[41.58987,12.82616],[41.59087,12.82349],[41.59139,12.8271],[41.59142,12.82874]],"return":"boucle"},
+    "lengthKm": 4.24
+  },
+  "porto-san-giorgio": {
+    "itinerary": "porto-san-giorgio",
+    "label": "Porto San Giorgio, vieille ville et bord de mer",
+    "labelEn": "Porto San Giorgio, old town and seafront",
+    "place": "Corso Castel San Giorgio, tour de l'horloge, bord de mer, arches colorées, piazza XXV Aprile, porte du Diable, Rocca Tiepolo",
+    "name": "Porto San Giorgio, de la vieille ville au bord de mer",
+    "bbox": {"south":43.1627,"west":13.7887,"north":43.1883,"east":13.8136},
+    "userAgent": "city-extract/0.1",
+    "file": "data/porto-san-giorgio.json",
+    "route": {"points":[[43.18018,13.79279],[43.18063,13.79276],[43.17977,13.79826],[43.174,13.80002],[43.16827,13.80414],[43.16914,13.79968],[43.17634,13.79513],[43.17911,13.7918],[43.17983,13.79226],[43.18018,13.79279]],"return":"boucle"},
+    "lengthKm": 4.96
+  },
+  "viana-do-castelo": {
+    "itinerary": "viana-do-castelo",
+    "label": "Viana do Castelo, centre historique et rive du Lima",
+    "labelEn": "Viana do Castelo, historic centre and Lima riverside",
+    "place": "Largo 9 de Abril, praça da República, praça da Galiza, rive du Lima, navire Gil Eanes, fort de Santiago da Barra, couvent São Domingos",
+    "name": "Viana do Castelo, du centre historique au fort",
+    "bbox": {"south":41.6868,"west":-8.8412,"north":41.6976,"east":-8.818},
+    "userAgent": "city-extract/0.1",
+    "file": "data/viana-do-castelo.json",
+    "route": {"points":[[41.69325,-8.83283],[41.69453,-8.82925],[41.69335,-8.82826],[41.69533,-8.821],[41.69203,-8.82672],[41.69073,-8.8278],[41.69013,-8.83031],[41.68901,-8.83817],[41.69121,-8.83429],[41.69325,-8.83283]],"return":"boucle"},
+    "lengthKm": 4.16
   }
 }
