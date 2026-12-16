@@ -8,7 +8,8 @@ import { t as tr } from './i18n.js';
 import { heart, live } from './live.js';
 import { M } from './music.js';
 import { total } from './program.js';
-import { elapsed, run, stepAt, stepEnd } from './runstate.js';
+import { clock, elapsed, run, stepAt, stepEnd } from './runstate.js';
+import { remainSec } from './route-pace.js';
 import { stopRun } from './session.js';
 import { snap } from './snapshot.js';
 import { beep } from './sound.js';
@@ -25,7 +26,7 @@ export function coach(p, k, t) {
   const once = (key, txt) => { if (!run.said.has(key)) { run.said.add(key); V.say(txt); } };
   if (nx && left <= 10 && p.steps[k].d >= 30) once('pre' + k, tr('Prochaine étape dans 10 secondes : {etape}, pendant {duree}.', {etape: phrase(nx.s, nx.i), duree: minutes(nx.d)}));
   if (tot >= 900 && t >= tot / 2 && left > 12) once('mid', tr('Mi-parcours{who}. Tu fais du bon travail, continue comme ça.', {who: who()}));
-  if (tot >= 300 && tot - t <= 60 && left > 12) once('last', tr('Plus qu\'une minute{who} !', {who: who()}));
+  if (tot >= 300 && remainSec(p, t, live.speed ?? run.s) <= 60 && left > 12) once('last', tr('Plus qu\'une minute{who} !', {who: who()}));
   const hr = heart();   // fréquence annoncée toutes les 5 minutes, hors des moments où le coach parle déjà
   if (hr && t >= run.nextHrSay && left > 15 && t - (stepEnd(p, k) - p.steps[k].d) > 15) { run.nextHrSay = t + 300; V.say(tr('Cœur à {v}.', {v: hr.v})); }
 }
@@ -33,11 +34,11 @@ export function tick() {
   if (!run.on) return;
   const p = run.prog, t = elapsed(), k = stepAt(p, t);
   if (!run.paused) { const now = Date.now(), dt = (now - run.lastT) / 1000, sp = live.speed ?? run.s, inc = live.incline ?? run.i;
-    run.dist += sp * dt / 3600; run.climb += sp / 3.6 * dt * Math.max(0, inc) / 100; run.lastT = now;
+    run.dist += sp * dt / 3600; run.real += dt; run.climb += sp / 3.6 * dt * Math.max(0, inc) / 100; run.lastT = now;
     const hr = heart()?.v || 0;
     if (sp > .3) { run.kcal += kcalPerSec(sp, inc, hr) * dt; run.steps += sp / 3.6 * dt / stepLen(sp); }
     if (hr) { run.hrSum += hr * dt; run.hrT += dt; run.hrMax = Math.max(run.hrMax, hr); }
-    if (t >= run.nextSample) { run.samples.push([Math.round(t - run.off), Math.round(sp * 10) / 10, Math.round(inc * 10) / 10, hr]); run.nextSample = t + 10; } }
+    const ck = clock(); if (ck >= run.nextSample) { run.samples.push([Math.round(ck - run.off), Math.round(sp * 10) / 10, Math.round(inc * 10) / 10, hr]); run.nextSample = ck + 10; } }
   adoptTreadmill();
   if (k === -1 || p.stopSteps && run.steps >= p.stopSteps) { stopRun(true); return; }   // séance au nombre de pas : finie au compte
   if (k !== run.idx) {

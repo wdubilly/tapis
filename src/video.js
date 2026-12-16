@@ -8,6 +8,7 @@ import { heart, live } from './live.js';
 import { Ct } from './cityview.js';
 import { Mp } from './mapview.js';
 import { DB } from './mediadb.js';
+import { leftSec, remainSec } from './route-pace.js';
 import { run, stepEnd } from './runstate.js';
 import { ctx, load, save } from './store.js';
 import { metric, shown } from './hudopts.js';
@@ -127,8 +128,8 @@ export const Vd = {
     const hud = $('hud'); hud.onclick = () => flash(hud, ALL_MS, 'all');   // plein écran : un appui montre toutes les mesures
     if (st?.say && st.say !== this.said) flash(hud, SAY_MS, 'said');   // le coach, en bulle quelques secondes (il est aussi dit)
     this.said = st?.say;
-    hud.innerHTML = (st ? metric('etape', fmt(stepEnd(p, k) - t), tr('étape {k}/{n}', {k: k + 1, n: p.steps.length})) : '') +
-      metric('restant', fmt(tot - t), tr('restant')) + metric('vitesse', n1(spd(sp)), sU()) + metric('pente', n0(inc) + ' %', tr('pente')) +
+    hud.innerHTML = (st ? metric('etape', fmt(leftSec(p, t, stepEnd(p, k), sp)), tr('étape {k}/{n}', {k: k + 1, n: p.steps.length})) : '') +
+      metric('restant', fmt(remainSec(p, t, sp)), tr('restant')) + metric('vitesse', n1(spd(sp)), sU()) + metric('pente', n0(inc) + ' %', tr('pente')) +
       (hb ? metric('coeur', hb.v, '♥ bpm') : '') +
       metric('distance', dst(km).toLocaleString(L.loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}), dU()) +
       metric('denivele', Math.round(run.climb) + ' m', tr('dénivelé')) + metric('kcal', Math.round(run.kcal), 'kcal') + metric('pas', nf(run.steps || 0), tr('pas')) +
