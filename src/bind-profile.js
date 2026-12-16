@@ -37,7 +37,7 @@ export function bindProfile() {
   $('lweight').onchange = e => { set.weight = Math.min(250, Math.max(30, +e.target.value || 70)); e.target.value = set.weight; saveSet(); };
   $('lname').value = set.name; $('lname').onchange = e => { set.name = e.target.value.trim().slice(0, 24); e.target.value = set.name; saveSet(); renderWelcome(); };
   $('lsex').value = set.sex; $('lage').value = set.age; $('lheight').value = set.height;
-  $('lsex').onchange = e => { set.sex = e.target.value; saveSet(); kcalNote(); renderWelcome(); Ct.walk?.view(set.cityV, set.cityP, set.sex); };   // le personnage « auto » suit le sexe du profil
+  $('lsex').onchange = e => { set.sex = e.target.value; saveSet(); kcalNote(); renderWelcome(); Ct.walk?.view(set.cityV, set.sex); };   // le personnage « auto » suit le sexe du profil
   $('lage').onchange = e => { const v = Math.round(+e.target.value); set.age = v >= 12 && v <= 100 ? v : ''; e.target.value = set.age; saveSet(); fillZones(); kcalNote(); renderWelcome(); };
   $('zsel').onchange = e => { set.zone = e.target.value; saveSet(); };
   $('lkcal').value = set.kcalM; $('lkcal').onchange = e => { set.kcalM = e.target.value; saveSet(); kcalNote(); };

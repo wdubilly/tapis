@@ -1,6 +1,6 @@
 // Le personnage de la vue « de derrière » : un marcheur ou une marcheuse aux formes arrondies (capsules et sphères), avec genoux, coudes,
 // cou, sac à dos portant son nom et visage, bâti avec three.js. Il marche au rythme du tapis (gait.js) et fait des gestes (gesture.js).
-import { BoxGeometry, CapsuleGeometry, CylinderGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, SphereGeometry, Sprite, SpriteMaterial } from "three";
+import { BoxGeometry, CapsuleGeometry, CylinderGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, SphereGeometry } from "three";
 import { swing } from "./gait.js";
 import { armGesture, headYaw } from "./gesture.js";
 export const WALKER_NAME = "personnage";
@@ -32,7 +32,7 @@ function limb(r, upper, lower, color, x, y) {
 const plate = (label, w, h) => new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ map: label, transparent: true }));
 /**
  * Le personnage debout en (0, 0, 0), de face vers -z : `root`, et `pose(phase, speedMs, gradePct, gesture, now)` pour l'animer.
- * `label` : la texture du nom (label.js), écrit sur le sac et flottant au-dessus de la tête ; sans elle, rien n'est écrit.
+ * `label` : la texture du nom (label.js), écrit sur le sac ; sans elle, rien n'est écrit.
  * `kind` : « drwil » ou « ley ».
  */
 export function buildWalker(label, kind = "drwil") {
@@ -62,12 +62,6 @@ export function buildWalker(label, kind = "drwil") {
         const pony = solid(new CapsuleGeometry(0.04, 0.2, 4, 8), st.hair, 0, 0.07, 0.14);
         pony.rotation.x = -0.25;
         head.add(pony);
-    }
-    if (label) {
-        const name = new Sprite(new SpriteMaterial({ map: label, transparent: true }));
-        name.scale.set(0.5, 0.1875, 1);
-        name.position.y = 0.45;
-        head.add(name);
     }
     body.add(torso, pack, neck, head, arms[0].top, arms[1].top);
     root.add(body, legs[0].top, legs[1].top);

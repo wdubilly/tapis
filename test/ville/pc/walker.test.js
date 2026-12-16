@@ -29,13 +29,12 @@ describe("personnage", () => {
         w.pose(0.25, 1.4, 0, { kind: "salut", e: 1 }, 0); expect(w.parts.armR.rotation.z).toBeCloseTo(2.6);
         w.pose(0.25, 1.4, 0); expect(w.parts.armR.rotation.z).toBe(0); expect(Math.abs(w.parts.head.rotation.y)).toBeLessThan(0.01);
     });
-    it("avec une texture de nom : une étiquette sur la face arrière du sac (vers +z) et le nom au-dessus de la tête", () => {
+    it("avec une texture de nom : une seule étiquette, sur la face arrière du sac (vers +z), rien au-dessus de la tête", () => {
         const label = { isTexture: true }, w = buildWalker(label);
         const tags = []; w.root.traverse((o) => { if (o.material?.map === label) tags.push(o); });
-        expect(tags).toHaveLength(2);
-        const plate = tags.find((o) => o.isMesh), sprite = tags.find((o) => o.isSprite);
-        expect(plate.material.transparent).toBe(true); expect(plate.position.z).toBeGreaterThan(0.065);
-        expect(sprite.parent).toBe(w.parts.head); expect(sprite.position.y).toBeGreaterThan(0.3);
+        expect(tags).toHaveLength(1);
+        const plate = tags[0];
+        expect(plate.isMesh).toBe(true); expect(plate.material.transparent).toBe(true); expect(plate.position.z).toBeGreaterThan(0.065);
         let without = 0; buildWalker().root.traverse((o) => { if (o.material?.map) without++; });
         expect(without).toBe(0);
     });
