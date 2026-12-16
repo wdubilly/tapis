@@ -10,6 +10,7 @@ import { labelOf, providedLabel, regionColours, sourcedColours, type PhotoImage 
 import { areaFor } from "./materials-areas.ts";
 import { DISK, download, readPhoto, writeLibrary, type Colours, type Files } from "./materials-run.ts";
 import { distanceM, type LonLat } from "../../ville/js/route/geo.js";
+import { nearBuildings } from "./photo-near.ts";
 import { searchPhotos, type PhotoSearch } from "./photo-search.ts";
 import { pruneText } from "./prune.ts";
 import { loopOf, loopText } from "./route-loop.ts";
@@ -54,10 +55,12 @@ async function coloursFor(deps: Deps, city: CityDescription, search: PhotoSearch
       lost.push(`vignette ${photo.source} ${photo.id} écartée : ${causeOf(error)}`);
     }
   }
-  if (images.length > 0) return { source: "photos", note: `${String(images.length)} photo(s) dont ${String(provided)} fournie(s) par le demandeur`, list: sourcedColours(images) };
+  // des photos sans aucun pixel de façade (feuillage seul) ne donnent pas de couleur : la palette de la région prend le relais
+  const seen = images.length > 0 ? sourcedColours(images) : [];
+  if (seen.length > 0) return { source: "photos", note: `${String(images.length)} photo(s) dont ${String(provided)} fournie(s) par le demandeur`, list: seen };
   const [lat, lon] = city.route.points[0] as number[];
   const { region, list } = regionColours([lon as number, lat as number]);
-  return { source: "provisoire", note: `aucune photo, même à 1 km du tracé : palette de la région « ${region} » (APP-008)`, list };
+  return { source: "provisoire", note: `${images.length > 0 ? "aucune façade sur les photos" : "aucune photo, même à 1 km du tracé"} : palette de la région « ${region} » (APP-008)`, list };
 }
 
 /** Au-delà, l'extrait pèse trop pour un téléphone (le test des façades le refuse aussi). */
@@ -98,7 +101,7 @@ export async function createCity(deps: Deps, city: CityDescription, photosDir?: 
   const lengthKm = Math.round(loop.slice(1).reduce((sum, p, i) => sum + distanceM(loop[i] as LonLat, p), 0) / 10) / 100;
   if (catalogOf) staged[CATALOG] = catalogOf({ ...city, lengthKm });
   const area = areaFor(city);
-  const search = await searchPhotos(deps.fetchFn, loop, city.userAgent, deps.token, deps.pause);
+  const search = nearBuildings(await searchPhotos(deps.fetchFn, loop, city.userAgent, deps.token, deps.pause), JSON.parse(staged[city.file] as string) as Parameters<typeof nearBuildings>[1]);
   staged[area.photos] = `${JSON.stringify(search.photos, null, 1)}\n`;
   const lost: string[] = [];
   const colours = await coloursFor(deps, city, search, photosDir, lost);

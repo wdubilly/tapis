@@ -142,4 +142,6 @@ export const EN_CONTENT = {
   'Ville en 3D : nouvelle ville, Viana do Castelo (Portugal), de la praça da República au bord du Lima, au navire Gil Eanes et au fort de Santiago da Barra.': 'City in 3D: new city, Viana do Castelo (Portugal), from Praça da República to the Lima riverside, the Gil Eanes ship and the Santiago da Barra fort.',
   'Ville en 3D : nouvelle ville, Cisterna di Latina (Italie), du palais Caetani et de la piazza XIX Marzo aux places du centre.': 'City in 3D: new city, Cisterna di Latina (Italy), from Palazzo Caetani and Piazza XIX Marzo through the squares of the town centre.',
   'Ville en 3D : nouvelle ville, Porto San Giorgio (Italie), de la Rocca Tiepolo et de la vieille ville au bord de mer, avec ses arches colorées.': 'City in 3D: new city, Porto San Giorgio (Italy), from the Rocca Tiepolo and the old town down to the seafront and its colourful arches.',
+  'Ville en 3D : première randonnée tirée d\'un tracé GPX, Vidauban et la colline de Châteauneuf (7,5 km, jusqu\'à 8 % de pente), du village aux chemins de la colline et retour.':
+    'City in 3D: first hike made from a GPX track, Vidauban and Châteauneuf hill (7.5 km, slopes up to 8%), from the village to the hill paths and back.',
 };

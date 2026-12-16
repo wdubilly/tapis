@@ -15,16 +15,19 @@ const ITINERARIES = CATALOG.map((c) => ({ id: c.itinerary, file: c.file.replace(
 const MAX_EXTRACT_BYTES = 3_000_000;
 const read = (file) => JSON.parse(readFileSync(new URL(`../../../ville/data/${file}`, import.meta.url), "utf8"));
 describe("façades de toutes les villes du catalogue", () => {
+    it("APP-008: les étages relevés sont gardés par l'extrait (un village peut n'en avoir aucun dans OpenStreetMap)", () => {
+        const tagged = ITINERARIES.filter(({ file }) => read(file).features.some((f) => f.properties.kind === "building" && f.properties.levels !== undefined));
+        expect(tagged.length).toBeGreaterThan(ITINERARIES.length / 2);
+    });
     for (const { id, file, region: expected } of ITINERARIES) {
         it(`APP-008: ${id}, l'extrait garde identifiant, balise building et étages, sous le plafond de poids`, () => {
             const buildings = read(file).features.filter((f) => f.properties.kind === "building");
             expect(buildings.length).toBeGreaterThan(50);
             expect(buildings.every((f) => Number.isInteger(f.id) && f.id > 0 && typeof f.properties.building === "string")).toBe(true);
             expect(new Set(buildings.map((f) => f.id)).size).toBe(buildings.length);
-            expect(buildings.some((f) => f.properties.levels !== undefined)).toBe(true);
             expect(statSync(new URL(`../../../ville/data/${file}`, import.meta.url)).size).toBeLessThan(MAX_EXTRACT_BYTES);
         });
-        it(`APP-008: ${id}, des façades valides, identiques à chaque chargement, sous le plafond de triangles, sans famille provençale`, () => {
+        it(`APP-008: ${id}, des façades valides, identiques à chaque chargement, sous le plafond de triangles, famille provençale en Provence seulement`, () => {
             const [first, second] = [cityFor(id), cityFor(id)];
             expect(first.buildings.every((b) => b.id !== undefined)).toBe(true);
             const region = regionOf(first.origin);
@@ -42,7 +45,7 @@ describe("façades de toutes les villes du catalogue", () => {
             expect(added).toBeLessThan(maxBuildings * trianglesPerBuilding + 300 * 12 + 80 * 8);
             const near = closest(first.buildings, first.route, maxBuildings, (x) => x.footprint[0]);
             const families = new Set([...planAll(near, region).values()].map((p) => p.family));
-            expect(families.has("provencale")).toBe(false);
+            expect(families.has("provencale")).toBe(region === "provence");
             expect(families.size).toBeGreaterThan(1);
         });
         it(`APP-013: ${id}, chaque boutique des façades dit son origine : relevée dans les données ou ajoutée par la règle`, () => {

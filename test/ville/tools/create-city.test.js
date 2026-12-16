@@ -34,7 +34,7 @@ const OVERPASS = {
     elements: [
         way(1, { highway: "residential" }, [10, 50], [10.001, 50], [10.002, 50]),
         way(2, { highway: "footway" }, [10.002, 50], [10.002, 50.001]),
-        way(3, { building: "yes" }, [10, 50.002], [10.001, 50.002], [10.001, 50.003], [10, 50.002]),
+        way(3, { building: "yes" }, [10, 50.0003], [10.001, 50.0003], [10.001, 50.0006], [10, 50.0003]),
     ],
 };
 /** Le réseau simulé : Overpass, Panoramax, les vignettes des photos et les archives CC0 d'ambientCG. */
@@ -127,9 +127,16 @@ describe("commande unique de création d'une ville (hors casque)", () => {
         expect(report).toMatch(/Durée : \d+ s$/);
     });
     it("utilise les seules photos fournies quand le réseau n'en rend aucune", async () => {
-        const disk = memory({}, { "/p/a.JPEG": jpeg([90, 120, 60], 64) });
+        const disk = memory({}, { "/p/a.JPEG": jpeg([140, 110, 80], 64) });
         const report = await createCity(deps(disk, network()), city, "/p");
         expect(report).toContain("(photos : 1 photo(s) dont 1 fournie(s) par le demandeur)");
+    });
+    it("gen-15: des photos de feuillage seul, ou prises loin de tout bâtiment, laissent la palette de la région", async () => {
+        const green = await createCity(deps(memory({}, { "/p/a.JPEG": jpeg([90, 120, 60], 64) }), network()), city, "/p");
+        expect(green).toContain("(provisoire : aucune façade sur les photos : palette");
+        const far = await createCity(deps(memory(), network([{ id: "loin", dLat: 0.004 }])), city);
+        expect(far).toContain("1 photo(s) écartée(s) : à plus de 40 m de tout bâtiment");
+        expect(far).toContain("provisoire");
     });
     it("dit l'origine non connue d'une couleur sans provenance", () => {
         const lines = reportOf(city, { photos: [], radiusM: 100, notes: [] }, { source: "photos", note: "n", list: [{ hex: "#aabbcc", share: 0.5 }] }, ["f"]);

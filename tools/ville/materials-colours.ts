@@ -1,5 +1,5 @@
 // Relevé des couleurs dominantes des façades sur des photos de rue (préparation, hors casque) : seule la bande centrale de
-// chaque photo est lue (ni le ciel ni le sol), le ciel bleu et les tons extrêmes sont écartés, puis un k-moyennes
+// chaque photo est lue (ni le ciel ni le sol), le ciel bleu, la végétation et les tons extrêmes sont écartés, puis un k-moyennes
 // déterministe regroupe les pixels. Les couleurs relevées sont relues par le demandeur avant d'entrer dans le casque.
 
 /** Une image décodée en RGBA, ligne par ligne. */
@@ -26,11 +26,14 @@ const MAX_LUMA = 245;
 
 export const luma = ([r, g, b]: Rgb): number => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
-/** Le ciel (bleu dominant) et les tons extrêmes (ombre noire, reflet blanc) ne disent rien du matériau. */
+/** Au-delà de cet écart, le vert domine : un feuillage, une haie, une pelouse (photos prises sur un sentier, gen-15). */
+export const GREEN_MARGIN = 8;
+/** Le ciel (bleu dominant), la végétation (vert dominant) et les tons extrêmes (ombre noire, reflet blanc) ne disent rien du matériau. */
 export function isFacadePixel(rgb: Rgb): boolean {
   const [r, g, b] = rgb;
   const y = luma(rgb);
-  return y >= MIN_LUMA && y <= MAX_LUMA && !(b > r + 10 && b >= g);
+  const leaf = g > r + GREEN_MARGIN && g > b + GREEN_MARGIN;
+  return y >= MIN_LUMA && y <= MAX_LUMA && !(b > r + 10 && b >= g) && !leaf;
 }
 
 /** Les pixels de façade d'une photo, dans la bande centrale. */
