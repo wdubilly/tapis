@@ -130,5 +130,17 @@
     "file": "data/porto.json",
     "route": {"points":[[41.14069,-8.61301],[41.14565,-8.61463],[41.14548,-8.61052],[41.1428,-8.61121],[41.13917,-8.6093],[41.13762,-8.60869],[41.138,-8.613],[41.14069,-8.61301]],"return":"boucle"},
     "lengthKm": 4.83
+  },
+  "podgorica": {
+    "itinerary": "podgorica",
+    "label": "Podgorica, la colline de Gorica",
+    "labelEn": "Podgorica, Gorica Hill",
+    "place": "Sahat kula, place de l'Indépendance, pont du Millénaire, église Saint-Georges, colline de Gorica",
+    "name": "Podgorica, vieille ville et colline de Gorica",
+    "bbox": {"south":42.4334,"west":19.2557,"north":42.451,"east":19.2757},
+    "userAgent": "city-extract/0.1",
+    "file": "data/podgorica.json",
+    "route": {"points":[[42.4356,19.26007],[42.44128,19.26292],[42.44506,19.25871],[42.44542,19.26714],[42.44878,19.27265],[42.4356,19.26007]],"return":"boucle"},
+    "lengthKm": 5.27
   }
 }
