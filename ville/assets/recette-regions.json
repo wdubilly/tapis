@@ -1,6 +1,16 @@
 {
   "regions": {
     "amerique-nord": {"hauteur":{"value":18,"origin":"regle"},"sons":{"value":{"klaxon":3,"oiseau":1},"origin":"regle"},"figurants":{"value":{"conduite":"droite","densites":{"chaussee":1.6,"trottoir":3,"voie-pietonne":4},"poids":{"berline":2,"4x4":2,"taxi":5,"utilitaire":2,"deux-roues":0.5,"pieton":1,"flaneur":1}},"origin":"regle"},"reperes":{"value":{"eglise":"clocher"},"origin":"regle"},"palette":{"value":{"ground":10131603,"road":3816254,"buildings":[9194040,7293755,12891290,9344411,6124422,11039578]},"origin":"regle"},"facadeSet":{"value":"amerique-nord","origin":"regle"},"sols":{"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"}},
+    "ocean-indien": {
+      "hauteur": {"value":10,"origin":"regle"},
+      "sons": {"value":{"klaxon":2,"oiseau":6},"origin":"regle"},
+      "eau": { "value": 3115663, "origin": "regle" },
+      "vegetation": {"value":{"essences":{"palmier":3,"feuillu":3},"jardinieres":1.5,"buissons":1.5},"origin":"regle"},
+      "palette": {"value":{"ground":10721922,"road":4868680,"buildings":[15722194,15124350,11129543,14920592,11454685,15855076]},"origin":"regle"},
+      "facadeSet": {"value":"ocean-indien","origin":"regle"},
+      "sols": {"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"},
+      "figurants": {"value":{"conduite":"gauche","densites":{"chaussee":1.4,"trottoir":2,"voie-pietonne":3},"poids":{"berline":4,"4x4":1,"taxi":1,"utilitaire":2,"deux-roues":3,"pieton":1,"flaneur":1}},"origin":"regle"}
+    },
     "ailleurs": {
       "sons": {"value":{"oiseau":4},"origin":"regle"},
       "reperes": { "value": { "eglise": "clocher" }, "origin": "regle" },
