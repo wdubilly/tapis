@@ -4,6 +4,8 @@ import { widthOf } from "./roads.js";
 export const SAMPLE_M = 2;
 export const MIN_RUN_M = 12;
 export const WALL_MARGIN_M = 0.3;
+/** Écarts latéraux testés (mètres) : un piéton qui s'écarte pour te croiser ne doit pas entrer dans un mur ; `room` du trajet, le plus grand qui laisse encore WALL_MARGIN_M. */
+export const ROOM_STEPS_M = [0.4, 0.8, 1.2];
 /** Écart du trottoir au bord de la chaussée, demi-largeur d'une voie de circulation au plus. */
 export const SIDEWALK_OFFSET_M = 1;
 export const MAX_HALF_LANE_M = 1.75;
@@ -71,6 +73,8 @@ export function resample(points) {
     return out;
 }
 const lengthOf = (points) => points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p.x - points[i].x, p.z - points[i].z), 0);
+/** La place libre de part et d'autre du trajet : le plus grand des ROOM_STEPS_M sans mur à ce écart plus la marge (0 si même le plus petit gêne). */
+const roomOf = (points, near) => ROOM_STEPS_M.reduce((room, r) => (points.every((p) => !nearBuilding(p, near(p), WALL_MARGIN_M + r)) ? r : room), 0);
 /** Le trajet coupé aux bâtiments : les tronçons hors de toute emprise, d'au moins MIN_RUN_M. */
 export function clearRuns(lane, buildings) {
     // `buildings` : une liste d'emprises, ou une grille qui donne celles d'un point (gridOf).
@@ -84,18 +88,19 @@ export function clearRuns(lane, buildings) {
     }
     return runs
         .filter((run) => run.length >= 2 && lengthOf(run) >= MIN_RUN_M)
-        .map((points, i) => ({ ...lane, points, seed: (lane.seed + i * 0x85ebca6b) >>> 0 }));
+        .map((points, i) => ({ ...lane, points, room: roomOf(points, near), seed: (lane.seed + i * 0x85ebca6b) >>> 0 }));
 }
 /** Côté d'une case de la grille des bâtiments. */
 export const GRID_M = 40;
+const REACH_M = WALL_MARGIN_M + Math.max(...ROOM_STEPS_M);
 /** La grille des emprises : pour un point, celles qui touchent sa case (élargies de la marge aux murs). */
 export function gridOf(footprints) {
     const cells = new Map();
     const key = (i, j) => `${i},${j}`;
     for (const f of footprints) {
         const [x0, z0, x1, z1] = f.box;
-        for (let i = Math.floor((x0 - WALL_MARGIN_M) / GRID_M); i <= Math.floor((x1 + WALL_MARGIN_M) / GRID_M); i += 1)
-            for (let j = Math.floor((z0 - WALL_MARGIN_M) / GRID_M); j <= Math.floor((z1 + WALL_MARGIN_M) / GRID_M); j += 1)
+        for (let i = Math.floor((x0 - REACH_M) / GRID_M); i <= Math.floor((x1 + REACH_M) / GRID_M); i += 1)
+            for (let j = Math.floor((z0 - REACH_M) / GRID_M); j <= Math.floor((z1 + REACH_M) / GRID_M); j += 1)
                 cells.set(key(i, j), [...(cells.get(key(i, j)) ?? []), f]);
     }
     return (p) => cells.get(key(Math.floor(p.x / GRID_M), Math.floor(p.z / GRID_M))) ?? [];

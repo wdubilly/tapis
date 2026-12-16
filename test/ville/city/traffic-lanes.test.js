@@ -2,7 +2,7 @@ import { describe, expect, it } from "../../helpers/vitest.js";
 import { bundledData as bundled } from "../../../ville/js/city/traffic-assets.js";
 import { footprintOf } from "../../../ville/js/city/lamp-rule.js";
 import { readCatalogue, regionSetting } from "../../../ville/js/city/traffic-catalog.js";
-import { MIN_RUN_M, SAMPLE_M, clearRuns, laneLengthOf, offsetLine, resample, roadLanes, trafficLanes } from "../../../ville/js/city/traffic-lanes.js";
+import { MIN_RUN_M, ROOM_STEPS_M, SAMPLE_M, WALL_MARGIN_M, clearRuns, laneLengthOf, offsetLine, resample, roadLanes, trafficLanes } from "../../../ville/js/city/traffic-lanes.js";
 const catalogue = readCatalogue(bundled);
 const golfe = regionSetting(catalogue, "golfe");
 const inde = regionSetting(catalogue, "inde");
@@ -53,6 +53,15 @@ describe("trajets des figurants", () => {
             expect(laneLengthOf(lane.points)).toBeGreaterThanOrEqual(MIN_RUN_M);
         }
         expect(clearRuns(roadLanes(east("pedestrian"), catalogue, golfe)[0], footprints).map((l) => l.seed)).toHaveLength(2);
+    });
+    it("la place libre de chaque trajet : le plus grand écart latéral qui n'approche aucun mur à moins de la marge, 0 si même le plus petit gêne", () => {
+        const lane = roadLanes(east("pedestrian"), catalogue, golfe)[0], room = (...walls) => clearRuns(lane, walls.map(footprintOf))[0].room;
+        const [small, mid, big] = ROOM_STEPS_M;
+        expect(room()).toBe(big);                                      // aucun mur
+        expect(room(box(0, 1.5, 100, 6))).toBe(big);                   // mur à 1,5 m : tout l'écart passe
+        expect(room(box(0, 0.3 + WALL_MARGIN_M + mid + 0.05, 100, 6))).toBe(mid);
+        expect(room(box(0, WALL_MARGIN_M + small + 0.05, 100, 6))).toBe(small);
+        expect(room(box(0, 0.05 + WALL_MARGIN_M, 100, 6))).toBe(0);
     });
     it("APP-014: le rééchantillonnage garde les extrémités et un pas régulier, le décalage se fait sur la droite", () => {
         const points = resample([{ x: 0, z: 0 }, { x: 3, z: 0 }, { x: 3, z: 4.5 }]);

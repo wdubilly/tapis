@@ -1,6 +1,6 @@
 // Le personnage de la vue « de derrière » : un marcheur aux formes arrondies (capsules et sphères), avec genoux, coudes, cou, sac à dos
 // et visage, bâti avec three.js. Il marche au rythme du tapis (gait.js) et fait des gestes (gesture.js).
-import { BoxGeometry, CapsuleGeometry, CylinderGeometry, Group, Mesh, MeshStandardMaterial, SphereGeometry } from "three";
+import { BoxGeometry, CapsuleGeometry, CylinderGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, SphereGeometry } from "three";
 import { swing } from "./gait.js";
 import { armGesture, headYaw } from "./gesture.js";
 export const WALKER_NAME = "personnage";
@@ -23,8 +23,9 @@ function limb(r, upper, lower, color, endColor, x, y) {
     top.add(low);
     return { top, low, end: -(lower + 1.7 * r), endColor };
 }
-/** Le personnage debout en (0, 0, 0), de face vers -z : `root`, et `pose(phase, speedMs, gradePct, gesture, now)` pour l'animer. */
-export function buildWalker() {
+/** Le personnage debout en (0, 0, 0), de face vers -z : `root`, et `pose(phase, speedMs, gradePct, gesture, now)` pour l'animer.
+ *  `label` : la texture du nom écrit sur le sac (label.js), sans elle le sac reste uni. */
+export function buildWalker(label) {
     const root = new Group();
     root.name = WALKER_NAME;
     const body = new Group(), head = new Group();
@@ -35,6 +36,11 @@ export function buildWalker() {
     const torso = solid(new CapsuleGeometry(0.17, 0.3, 6, 12), COLORS.shirt, 0, 1.2);
     torso.scale.set(1.1, 1, 0.72);
     const pack = solid(new BoxGeometry(0.28, 0.36, 0.13), COLORS.pack, 0, 1.22, 0.16);
+    if (label) {   // le nom, sur la face arrière du sac (vers +z), juste devant pour ne pas scintiller
+        const tag = new Mesh(new PlaneGeometry(0.26, 0.098), new MeshBasicMaterial({ map: label, transparent: true }));
+        tag.position.set(0, 0.05, 0.066);
+        pack.add(tag);
+    }
     const neck = solid(new CylinderGeometry(0.045, 0.05, 0.1, 10), COLORS.skin, 0, 1.55);
     head.position.y = 1.58;   // pivot : le cou ; la tête tourne par-dessus l'épaule
     head.add(solid(new SphereGeometry(0.115, 16, 12), COLORS.skin, 0, 0.12));
