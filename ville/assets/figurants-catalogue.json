@@ -4,10 +4,10 @@
     "voie-pietonne": ["pedestrian", "footway"]
   },
   "types": {
-    "berline": { "modeles": ["sedan"], "lieu": "chaussee", "vitesseKmh": 18, "gabarit": { "longueurM": 4.6, "largeurM": 1.8, "hauteurM": 1.45 } },
-    "taxi": { "modeles": ["taxi"], "lieu": "chaussee", "vitesseKmh": 18, "gabarit": { "longueurM": 4.7, "largeurM": 1.8, "hauteurM": 1.55 } },
-    "4x4": { "modeles": ["suv"], "lieu": "chaussee", "vitesseKmh": 18, "gabarit": { "longueurM": 4.9, "largeurM": 1.95, "hauteurM": 1.8 } },
-    "utilitaire": { "modeles": ["van", "delivery"], "lieu": "chaussee", "vitesseKmh": 15, "gabarit": { "longueurM": 5.2, "largeurM": 2, "hauteurM": 2.2 } },
+    "berline": { "modeles": ["berline-bleue", "berline-rouge", "berline-grise"], "lieu": "chaussee", "vitesseKmh": 18, "gabarit": { "longueurM": 4.6, "largeurM": 1.8, "hauteurM": 1.45 } },
+    "taxi": { "modeles": ["taxi-jaune"], "lieu": "chaussee", "vitesseKmh": 18, "gabarit": { "longueurM": 4.7, "largeurM": 1.8, "hauteurM": 1.55 } },
+    "4x4": { "modeles": ["4x4"], "lieu": "chaussee", "vitesseKmh": 18, "gabarit": { "longueurM": 4.9, "largeurM": 1.95, "hauteurM": 1.8 } },
+    "utilitaire": { "modeles": ["fourgon"], "lieu": "chaussee", "vitesseKmh": 15, "gabarit": { "longueurM": 5.2, "largeurM": 2, "hauteurM": 2.2 } },
     "rickshaw": { "modeles": ["rickshaw"], "lieu": "chaussee", "vitesseKmh": 17, "gabarit": { "longueurM": 2.7, "largeurM": 1.3, "hauteurM": 1.75 } },
     "deux-roues": { "modeles": ["motorcycle"], "lieu": "chaussee", "vitesseKmh": 20, "gabarit": { "longueurM": 2, "largeurM": 0.8, "hauteurM": 1.2 } },
     "pieton": {

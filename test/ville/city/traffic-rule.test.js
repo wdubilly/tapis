@@ -48,9 +48,9 @@ describe("moteur de la ville vivante", () => {
         lone.regions.golfe.densites = { chaussee: 1 };
         expect(plan([street("pedestrian", 5)], readCatalogue(lone))).toEqual([]);
         // Un type dont un seul modèle est chargé n'utilise que celui-là.
-        const vans = planTraffic([street("primary", 5)], [], route, catalogue, "golfe", new Set(["van"]), lots);
-        expect(vans.length).toBeGreaterThan(0);
-        expect(new Set(vans.map((a) => a.model))).toEqual(new Set(["van"]));
+        const reds = planTraffic([street("primary", 5)], [], route, catalogue, "golfe", new Set(["berline-rouge"]), lots);
+        expect(reds.length).toBeGreaterThan(0);
+        expect(new Set(reds.map((a) => a.model))).toEqual(new Set(["berline-rouge"]));
     });
     it("APP-014: le nombre est plafonné, véhicules et piétons à part, les plus proches du parcours gardés", () => {
         const roads = [street("primary", 1, 5), street("primary", 2, 300), street("pedestrian", 3, 10), street("pedestrian", 4, 400)];

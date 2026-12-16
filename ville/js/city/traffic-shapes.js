@@ -1,6 +1,7 @@
-// Les figurants produits par code (gen-11), en plus du pack : le rickshaw à moteur de l'Inde. Même forme qu'un modèle du pack
+// Les figurants produits par code (gen-11, gen-14), en plus du pack : le rickshaw à moteur de l'Inde et les voitures (cars.js). Même forme qu'un modèle du pack
 // (géométrie à couleurs par sommet, taille), tourné vers +z. Son type et son poids par région sont des données (catalogue, recette).
 import { BoxGeometry, CylinderGeometry } from "three";
+import { CARS } from "./cars.js";
 import { colored, mergeParts } from "./furniture.js";
 const GREEN = 0x2f7d46;
 const YELLOW = 0xf0c02c;
@@ -16,7 +17,7 @@ const rickshaw = () => [
     colored(new BoxGeometry(0.45, 0.5, 0.3), 0x8a6a4a, 0, 1.05, 0.35), // conducteur
     wheel(0, 0.95), wheel(-0.6, -0.8), wheel(0.6, -0.8),
 ];
-const SHAPES = { rickshaw };
+const SHAPES = { rickshaw, ...CARS };
 /** Les modèles faits par code, par nom, comme ceux que rend `readTrafficPack`. */
 export const codeModels = () => new Map(Object.entries(SHAPES).map(([name, parts]) => {
     const geometry = mergeParts(parts());

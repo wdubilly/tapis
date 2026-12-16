@@ -52,7 +52,7 @@ export function createSouqScene(doc, souq, options = {}) {
     const roads = new Mesh(buildRoadsGeometry(souq.roads, souq.palette.road, marks, placeOf(souq.origin)), roadMaterial(rich, { side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
     roads.name = "voies";
     // Couleurs par sommet : la teinte de chaque bâtiment vient de la géométrie, le matériau reste blanc.
-    const buildings = new Mesh(buildBuildingsGeometry(souq.buildings, souq.palette.buildings, souq.route, { detail: options.facades ?? "off", ...placeOf(souq.origin) }), buildingMaterial());
+    const buildings = new Mesh(buildBuildingsGeometry(souq.buildings, souq.palette.buildings, souq.route, { detail: options.facades ?? "off", tops: true, ...placeOf(souq.origin) }), buildingMaterial());
     buildings.name = "batiments";
     const greenery = new Mesh(buildVegetation(rich ? souq.areas : [], souq.route), toonMaterial({ vertexColors: true, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
     greenery.name = "verdure";

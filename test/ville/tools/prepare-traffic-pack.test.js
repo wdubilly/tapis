@@ -123,10 +123,10 @@ describe("préparation des modèles de figurants", () => {
         const read = vi.fn((path) => archive(SOURCES.find((s) => path.endsWith(s.file))));
         const write = vi.fn();
         prepareFiles("/hors-depot/packs", "assets", read, write);
-        expect(read).toHaveBeenCalledWith("/hors-depot/packs/kenney_car-kit.zip");
-        expect(write.mock.calls.map((c) => c[0])).toEqual(["assets/figurants.json", "assets/kenney-car-kit-licence.txt", "assets/kenney-mini-characters-licence.txt"]);
+        expect(read).toHaveBeenCalledWith("/hors-depot/packs/kenney_mini-characters.zip");
+        expect(write.mock.calls.map((c) => c[0])).toEqual(["assets/figurants.json", "assets/kenney-mini-characters-licence.txt"]);
         const models = JSON.parse(write.mock.calls[0]?.[1]).models.map((m) => m.name);
-        expect(models).toEqual(expect.arrayContaining(["sedan", "character-male-a", "motorcycle"]));
+        expect(models).toEqual(expect.arrayContaining(["character-male-a", "motorcycle"]));
         const bare = prepareSource({ file: "nu.zip", models: { a: "a.glb" } }, () => makeZip({ "a.glb": triangleGlb() }));
         expect(bare.licence).toBeUndefined();
         expect(bare.models[0]?.palette).toEqual([1, 1, 1]);
