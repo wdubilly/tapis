@@ -60,6 +60,7 @@ export function laneAgents(lane, catalogue, region, models) {
             model,
             lieu: lane.lieu,
             lane,
+            room: lane.room,
             path,
             startM: ((i + 0.5 + (random() - 0.5) * 0.5) * lengthM) / count,
             speedMs: Math.min(kmh, MAX_SPEED_KMH[lane.lieu]) / 3.6,

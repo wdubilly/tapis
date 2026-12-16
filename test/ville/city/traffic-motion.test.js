@@ -58,4 +58,10 @@ describe("mouvement des figurants", () => {
         const steps = Array.from({ length: 41 }, (_, k) => zAt(walker(50), (k - 20) * SIDE_DEAD_M / 10));
         for (let k = 1; k < steps.length; k++) expect(Math.abs(steps[k] - steps[k - 1])).toBeLessThan(0.5 * SIDESTEP_M);   // jamais de saut
     });
+    it("un piéton dont le trajet longe un mur s'écarte moins (agent.room), et pas du tout sans place ; sans `room`, comme avant", () => {
+        const user = (d) => ({ x: 50, z: d });
+        const lateral = (extra) => Math.abs(poseAt(agent({ lieu: "trottoir", startM: 50, speedMs: 0, ...extra }), 0, user(STEP_FULL_M)).z);
+        expect(lateral({})).toBeCloseTo(SIDESTEP_M); expect(lateral({ room: 5 })).toBeCloseTo(SIDESTEP_M);
+        expect(lateral({ room: 0.4 })).toBeCloseTo(0.4); expect(lateral({ room: 0 })).toBe(0);
+    });
 });
