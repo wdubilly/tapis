@@ -65,9 +65,10 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 .cmap span{max-width:100%;font-size:12px;font-weight:600;color:#fff;background:#0009;padding:2px 8px;border-radius:99px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cmap span:empty{display:none}.vwrap.theater .cmap{top:164px;width:clamp(110px,16%,190px)}.vwrap.theater .cmap span{font-size:15px}
 .cset{pointer-events:auto;align-self:flex-end;width:34px;height:34px;min-height:0;padding:0;border-radius:99px;border:0;background:#0009;color:#fff;font-size:18px}
-.cpanel{position:fixed;z-index:60;inset:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:0 18px 24px;background:#000f;color:#fff;animation:cpin .22s ease-out}
+.cpanel{position:fixed;z-index:60;inset:0;overflow:hidden;display:flex;flex-direction:column;padding:0 18px;background:#000f;color:#fff;animation:cpin .22s ease-out}
 @keyframes cpin{from{opacity:0;transform:translateY(6%)}to{opacity:1;transform:none}}
-.cpanel .mshead{position:sticky;top:0;z-index:1;background:#000;padding:12px 0}
+.cpanel .mshead{flex:none;background:#000;padding:calc(10px + env(safe-area-inset-top)) 0 10px;margin:0;border-bottom:1px solid #fff3}.cpanel #rtest{width:auto;align-self:flex-start;padding:0 16px;margin-top:6px}.cpanel #cpx{width:48px;min-height:48px;font-size:20px}
+.cpbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .cpanel[hidden]{display:none}.cpanel .cpsec{display:block;margin-top:10px;padding-top:8px;border-top:1px solid #fff3}.cpanel #cpcity[hidden]{display:none}
 .vopt{position:absolute;z-index:3;top:56px;right:8px;width:44px;height:44px;border-radius:10px;background:#0008}.vwrap.theater .vopt{top:112px}.vwrap.theater.idle .vopt{opacity:.35}
 @media (prefers-reduced-motion:reduce){.cpanel{animation:none}}

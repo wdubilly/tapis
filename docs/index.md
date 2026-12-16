@@ -20,3 +20,4 @@ Chaque document tient en moins de 200 lignes. Lire du plus général au plus pr�
 - changer un calcul de calories : `src/energy.js` puis [formules](protocoles.md#formules)
 - gérer un nouveau tapis : `src/connection.js` et un module comme `src/ftms.js`
 - ajouter un parcours ou un plan : `src/courses.js`, `src/plans.js`
+- voix d'homme pour le coach (en attente) : [voix-homme.md](voix-homme.md)
