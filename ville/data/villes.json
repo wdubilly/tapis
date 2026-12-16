@@ -118,5 +118,17 @@
     "file": "data/port-louis.json",
     "route": {"points":[[-20.16095,57.49854],[-20.16177,57.50206],[-20.16363,57.50196],[-20.16374,57.51033],[-20.15872,57.50651],[-20.15857,57.50311],[-20.16095,57.49854]],"return":"boucle"},
     "lengthKm": 4.28
+  },
+  "porto": {
+    "itinerary": "porto",
+    "label": "Porto, Ribeira et pont Dom-Luís",
+    "labelEn": "Porto, Ribeira and Dom Luís Bridge",
+    "place": "Ribeira, tour des Clérigos, gare São Bento, cathédrale, pont Dom-Luís, quais de Gaia",
+    "name": "Porto, de la Ribeira à Gaia",
+    "bbox": {"south":41.1354,"west":-8.6176,"north":41.1479,"east":-8.6057},
+    "userAgent": "city-extract/0.1",
+    "file": "data/porto.json",
+    "route": {"points":[[41.14069,-8.61301],[41.14565,-8.61463],[41.14548,-8.61052],[41.1428,-8.61121],[41.13917,-8.6093],[41.13762,-8.60869],[41.138,-8.613],[41.14069,-8.61301]],"return":"boucle"},
+    "lengthKm": 4.83
   }
 }

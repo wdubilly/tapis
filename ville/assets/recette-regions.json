@@ -11,6 +11,16 @@
       "sols": {"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"},
       "figurants": {"value":{"conduite":"gauche","densites":{"chaussee":1.4,"trottoir":2,"voie-pietonne":3},"poids":{"berline":4,"4x4":1,"taxi":1,"utilitaire":2,"deux-roues":3,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
+    "portugal": {
+      "hauteur": {"value":14,"origin":"regle"},
+      "sons": {"value":{"cloche":0.5,"klaxon":1,"oiseau":5},"origin":"regle"},
+      "eau": { "value": 4021338, "origin": "regle" },
+      "vegetation": {"value":{"essences":{"feuillu":4,"palmier":1},"jardinieres":1,"buissons":0.5},"origin":"regle"},
+      "palette": {"value":{"ground":9407104,"road":5591629,"buildings":[15328472,5208232,14267482,7248508,13201230,15921128]},"origin":"regle"},
+      "facadeSet": {"value":"portugal","origin":"regle"},
+      "sols": {"value":{"chaussee":"pave","pieton":"pave"},"origin":"regle"},
+      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1,"trottoir":1.5,"voie-pietonne":3},"poids":{"berline":4,"utilitaire":1,"taxi":1,"deux-roues":2,"pieton":1,"flaneur":1}},"origin":"regle"}
+    },
     "ailleurs": {
       "sons": {"value":{"oiseau":4},"origin":"regle"},
       "reperes": { "value": { "eglise": "clocher" }, "origin": "regle" },

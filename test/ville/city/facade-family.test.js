@@ -12,6 +12,7 @@ describe("familles de façades", () => {
         expect(regionOf([73.856, 18.516])).toBe("inde");
         expect(regionOf([51.533, 25.287])).toBe("golfe");
         expect(regionOf([57.502, -20.162])).toBe("ocean-indien");   // Port-Louis
+        expect(regionOf([-8.611, 41.143])).toBe("portugal");       // Porto
         expect(regionOf([55.45, -21.0])).toBe("ocean-indien");      // La Réunion
     });
     it("APP-008: une origine hors de toute région connue retombe sur « ailleurs »", () => {
