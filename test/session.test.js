@@ -19,7 +19,8 @@ test('startRun : rien à lancer sans parcours ou avec un parcours vide', async (
 test('startRun sans tapis : demande confirmation, refus puis acceptation', async () => {
   const e = await setup(); initVoice(); useProg(e); await begin(e, false); assert.equal(run.on, false); assert.match(e.el('dlgt').textContent, /Aucun tapis connecté/);
   set.load = 5; await begin(e); assert.equal(run.on, true); assert.equal(run.load, 5); assert.equal(run.prog.name, 'Test'); assert.notEqual(run.prog, ctx.progs[0]);
-  assert.match(said(e)[0], /Test\. 3 minutes, 0 virgule 2 kilomètres, avec 5 kilos de lest/); assert.equal(run.zr, null); done();
+  assert.match(said(e)[0], /Test\. 3 minutes, 0 virgule 2 kilomètres, avec 5 kilos de lest/); assert.equal(run.zr, null);
+  assert.match(said(e).at(-1), /^Tu peux changer la vitesse et la pente quand tu veux/); done();   // le rappel, dit après l'annonce de la première étape
 });
 test('startRun avec tapis : consigne de sécurité, démarrage et renvoi de la consigne', async () => {
   const e = await setup(); initVoice(); useProg(e); ctx.dev = fakeDev(); await begin(e, false); assert.match(e.el('dlgt').textContent, /clé de sécurité/); assert.equal(ctx.dev.calls.length, 0);

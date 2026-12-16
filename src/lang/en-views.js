@@ -45,7 +45,7 @@ export const EN_VIEWS = {
     'Music and videos stay on this phone, in the browser. YouTube videos play in the official player; some do not allow embedded playback.',
   // Parcours
   'Lancer un parcours': 'Start a route', '← Retour': '← Back',
-  'Tu peux changer ta vitesse et ta pente quand tu veux, avec les boutons de l\'appli ou ceux du tapis, pour plus ou moins de difficulté : l\'appli garde ton choix pendant tout le parcours.': 'You can change your speed and incline whenever you like, with the app buttons or the treadmill\'s own, for more or less effort: the app keeps your choice for the whole route.',
+  'Tu peux changer la vitesse et la pente quand tu veux, avec les boutons de l\'appli ou ceux du tapis : je garde ton choix jusqu\'à la fin.': 'You can change the speed and incline whenever you like, with the app buttons or the treadmill\'s own: I\'ll keep your choice until the end.',
   'Que veux-tu faire ?': 'What would you like to do?', 'Randonnée sur carte': 'Hike on a map',
   'Importe une vraie randonnée (GPX) : tu marches sur une carte en relief, la pente du tapis suit le terrain.': 'Import a real hike (GPX): you walk on a 3D map, and the treadmill incline follows the terrain.',
   'Randonnées sur carte à essayer': 'Map hikes to try', 'Mes parcours enregistrés': 'My saved routes',

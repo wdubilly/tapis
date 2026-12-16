@@ -25,7 +25,6 @@ import { who } from './who.js';
 import { zoneRange } from './zone.js';
 import { paced } from './pace.js';
 import { dU, dst } from './units.js';
-import { toast } from './toast.js';
 import { bindFeel, feelDialog, feelHtml, feelTip } from './feel.js';
 
 /** Le bilan, la voix et les applaudissements passent d'abord : la fenêtre du ressenti s'ouvre un peu après. */
@@ -38,7 +37,7 @@ export async function startRun() {
   if (M.mode !== 'off') M.prime();
   if (!ctx.dev) { if (!await ask(t('Aucun tapis connecté. Lancer quand même la séance en minuteur seul ?'), t('Lancer'))) return; }
   else if (!await ask(t('Le tapis va démarrer. Pose les pieds sur les bords latéraux et vérifie que la clé de sécurité est attachée.'), t('C\'est parti'))) return;
-  beep(1); toast(t('Tu peux changer ta vitesse et ta pente quand tu veux, avec les boutons de l\'appli ou ceux du tapis, pour plus ou moins de difficulté : l\'appli garde ton choix pendant tout le parcours.'), 7000);
+  beep(1);
   V.say(t('On y va{who}. {nom}. {duree}, {dist}{lest}.', {who: who(), nom: p.name, duree: minutes(total(p)), dist: sayDist(km(p)),
     lest: set.load > 0 ? t(', avec {kg} kilos de lest', {kg: sn(set.load)}) : ''}) + feelTip(p.name) + stepTip(), true);
   // long parcours GPX arrêté en route : on peut repartir de l'endroit atteint (sans refaire l'échauffement)
@@ -54,6 +53,8 @@ export async function startRun() {
   Vd.begin(); M.start(); Vd.resume(); Orient.start(); Vd.theater(true);
   if (ctx.dev) { await ctx.dev.start(); resend(); }
   clearTimeout(run.timer); tick();
+  // dit à voix haute, après l'annonce de la première étape (on marche, on ne lit pas l'écran)
+  V.say(t('Tu peux changer la vitesse et la pente quand tu veux, avec les boutons de l\'appli ou ceux du tapis : je garde ton choix jusqu\'à la fin.'));
 }
 export async function pauseRun(silent) {
   if (!run.on) return;
