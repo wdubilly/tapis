@@ -1,7 +1,7 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { shopOf } from "../../../ville/js/city/shop-rules.js";
 const base = (extra = {}) => ({ id: 101, heightM: 9, footprint: [{ x: 0, z: 0 }, { x: 8, z: 0 }, { x: 8, z: 8 }, { x: 0, z: 0 }], ...extra });
-const REGIONS = ["provence", "italie", "caucase", "france-nord", "inde", "golfe", "ocean-indien", "ailleurs"];
+const REGIONS = ["provence", "italie", "caucase", "france-nord", "inde", "golfe", "ocean-indien", "portugal", "ailleurs"];
 describe("boutiques par règle", () => {
     it("APP-013: un usage relevé ou une balise commerciale donne une boutique « relevée » dans toutes les régions", () => {
         for (const region of REGIONS) {

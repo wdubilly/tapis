@@ -13,6 +13,8 @@ const REGION_WINDOWS = [
     { region: "caucase", south: 38.8, north: 43.6, west: 40, east: 50.9 },
     { region: "inde", south: 6.5, north: 35.7, west: 68, east: 97.5 },
     { region: "golfe", south: 16, north: 30.5, west: 46, east: 60 },
+    // Le Portugal continental : façades d'azulejos, encadrements de granit, toits de tuiles.
+    { region: "portugal", south: 36.9, north: 42.2, west: -9.6, east: -6.2 },
     // Les îles de l'océan Indien, des Comores et de Madagascar à Rodrigues (Maurice, La Réunion, Seychelles) : cases créoles.
     { region: "ocean-indien", south: -26, north: -4, west: 39, east: 64 },
     // Des États-Unis et du Canada urbains : brique, pierre brune, verre et acier, taxis.
