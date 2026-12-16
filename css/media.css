@@ -63,6 +63,9 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 .cmap svg{width:100%;aspect-ratio:1;background:#0009;border-radius:10px;backdrop-filter:blur(3px)}
 .cmap path{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linejoin:round}.cmap #cmapr{stroke:#ffffff4d;stroke-width:1;stroke-linecap:round}.cmap #cmapw{stroke:#fff;stroke-opacity:.9;stroke-dasharray:0 99999}.cmap circle{fill:var(--acc);stroke:#fff;stroke-width:1.5}
 .cmap span{max-width:100%;font-size:12px;font-weight:600;color:#fff;background:#0009;padding:2px 8px;border-radius:99px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* le nom de la ville : en haut à gauche du cadre ; en plein écran, au-dessus de la petite carte */
+.cname{position:absolute;z-index:3;top:8px;left:8px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#fff;background:#0009;padding:4px 10px;border-radius:99px;backdrop-filter:blur(3px);pointer-events:none}.cname:empty{display:none}
+.vwrap.showctl .cname{top:60px}.vwrap.theater .cname{top:164px;left:auto;right:8px;font-size:15px}.vwrap.theater .cname:not(:empty)+.cmap{top:202px}
 .cmap span:empty{display:none}.vwrap.theater .cmap{top:164px;width:clamp(110px,16%,190px)}.vwrap.theater .cmap span{font-size:15px}
 .cset{pointer-events:auto;align-self:flex-end;width:34px;height:34px;min-height:0;padding:0;border-radius:99px;border:0;background:#0009;color:#fff;font-size:18px}
 .cpanel{position:fixed;z-index:60;inset:0;overflow:hidden;display:flex;flex-direction:column;padding:0 18px;background:#000f;color:#fff;animation:cpin .22s ease-out}
