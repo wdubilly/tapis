@@ -12,11 +12,11 @@ const souq = {
 };
 const doc = () => withCanvasContext(new Window().document);
 describe("la scène et la mémoire des calculs", () => {
-    it("MEM-006: lampadaires, arbres alignés et passages sont demandés à la mémoire ; les passages sont gardés en nombres simples, pas en objets three.js", () => {
+    it("MEM-006: lampadaires, arbres alignés, forêt et passages sont demandés à la mémoire ; les passages sont gardés en nombres simples, pas en objets three.js", () => {
         const values = {};
         const memo = { get: vi.fn((name, compute) => (values[name] = compute())) };
         createSouqScene(doc(), souq, { memo });
-        expect(memo.get.mock.calls.map((c) => c[0]).sort()).toEqual(["lamps", "passages", "trees"]);
+        expect(memo.get.mock.calls.map((c) => c[0]).sort()).toEqual(["forest", "lamps", "passages", "trees"]);
         expect(values.lamps.length).toBeGreaterThan(10);
         expect(values.passages.length).toBeGreaterThan(0);
         for (const piece of values.passages) {
@@ -25,7 +25,7 @@ describe("la scène et la mémoire des calculs", () => {
         }
     });
     it("MEM-006: des calculs déjà gardés sont repris tels quels : pas de lampadaire recalculé, le mur du passage est bien ouvert", () => {
-        const memo = { get: vi.fn((name) => ({ lamps: [], trees: [], passages: [[0, -100, 0, -90]] })[name]) };
+        const memo = { get: vi.fn((name) => ({ lamps: [], trees: [], forest: [], passages: [[0, -100, 0, -90]] })[name]) };
         const { furnitureSources, osm } = createSouqScene(doc(), souq, { memo });
         expect(furnitureSources.generated).toBe(0);
         expect(osm.getObjectByName("batiments")).toBeDefined();

@@ -23,6 +23,11 @@ describe("relevé des couleurs des façades sur les photos", () => {
         expect(isFacadePixel([252, 252, 252])).toBe(false);
         expect(luma([255, 255, 255])).toBeCloseTo(255);
     });
+    it("gen-15: écarte la végétation (vert dominant), garde un gris ou un vert pâle de volet", () => {
+        expect(isFacadePixel([84, 120, 70])).toBe(false);
+        expect(isFacadePixel([150, 150, 145])).toBe(true);
+        expect(isFacadePixel([120, 126, 110])).toBe(true);
+    });
     it("ne lit que la bande centrale de la photo, un pixel sur STRIDE", () => {
         // Le ciel en haut, l'ocre au milieu, la chaussée sombre en bas.
         const photo = image(40, (_, y) => (y < 40 * BAND.top ? SKY : y < 40 * BAND.bottom ? OCHRE : [20, 20, 20]));

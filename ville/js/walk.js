@@ -11,6 +11,8 @@ import { styleOf } from "./city/region-palette.js";
 import { placeOnRoute } from "./city/souq.js";
 import { cityMap } from "./city/minimap.js";
 import { applySkinRendering, skin } from "./city/skin.js";
+import { besideYaw, createGlance } from "./pc/glance.js";
+import { pointAt } from "./route/path.js";
 import { createGlide } from "./pc/glide.js";
 import { EYE_HEIGHT_M, NO_LOOK, lookOrientation, turn } from "./pc/look.js";
 import { frameFor } from "./pc/frame.js";
@@ -96,6 +98,10 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     };
     let behind = view !== "moi", kind = characterFor(view, sex), walker = walkerOf(kind), phase = 0, speed = 0, lastD = 0, lastT;
     const show = () => { for (const w of made.values()) w.root.visible = behind && w === walker; };
+    // de temps en temps, un coup d'œil sur le côté, et vers les repères qu'on longe (pc/glance.js), sauf si l'on a tourné la vue
+    const glance = createGlance();
+    const centre = (ring) => ({ x: ring.reduce((a, p) => a + p.x, 0) / ring.length, z: ring.reduce((a, p) => a + p.z, 0) / ring.length });
+    const spots = [...(souq.landmarks ?? []).map((l) => l.at), ...souq.buildings.filter((b) => b.landmark !== undefined).map((b) => centre(b.footprint))];
     const gestures = createGestures();   // il te regarde, te fait signe, t'invite à repartir quand tu t'arrêtes (pc/gesture.js)
     show();
     renderer.setAnimationLoop(() => {
@@ -111,13 +117,14 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
         speed = smoothSpeed(speed, distanceM - lastD, dt);
         lastT = now;
         lastD = distanceM;
-        const rig = behind ? followRig(look.yawRad, rigOf(kind)) : { x: 0, y: EYE_HEIGHT_M, z: 0, pitchRad: 0 };
+        const aside = glance.at(dt, speed, besideYaw(spots, pointAt(souq.route, distanceM), angle)), seen = look === NO_LOOK && !drag ? { ...look, yawRad: aside } : look;
+        const rig = behind ? followRig(seen.yawRad, rigOf(kind)) : { x: 0, y: EYE_HEIGHT_M, z: 0, pitchRad: 0 };
         if (behind) {
             phase = advance(phase, speed, dt);
             walker.pose(phase, speed, gradeAt(souq.profile, souq.route.lengthM, distanceM), stepGestures(gestures, now, dt, speed), now);
         }
         camera.position.set(rig.x, rig.y, rig.z);
-        const q = lookOrientation({ ...look, pitchRad: look.pitchRad + tilt + rig.pitchRad });
+        const q = lookOrientation({ ...seen, pitchRad: seen.pitchRad + tilt + rig.pitchRad });
         camera.quaternion.set(q.x, q.y, q.z, q.w);
         placeOnRoute(city, souq.route, distanceM, angle);
         aimSun(scene, ambience.daylight.sun, angle);

@@ -142,4 +142,14 @@ export const EN_CONTENT = {
   'Ville en 3D : nouvelle ville, Viana do Castelo (Portugal), de la praça da República au bord du Lima, au navire Gil Eanes et au fort de Santiago da Barra.': 'City in 3D: new city, Viana do Castelo (Portugal), from Praça da República to the Lima riverside, the Gil Eanes ship and the Santiago da Barra fort.',
   'Ville en 3D : nouvelle ville, Cisterna di Latina (Italie), du palais Caetani et de la piazza XIX Marzo aux places du centre.': 'City in 3D: new city, Cisterna di Latina (Italy), from Palazzo Caetani and Piazza XIX Marzo through the squares of the town centre.',
   'Ville en 3D : nouvelle ville, Porto San Giorgio (Italie), de la Rocca Tiepolo et de la vieille ville au bord de mer, avec ses arches colorées.': 'City in 3D: new city, Porto San Giorgio (Italy), from the Rocca Tiepolo and the old town down to the seafront and its colourful arches.',
+  'Ville en 3D : première randonnée tirée d\'un tracé GPX, Vidauban et la colline de Châteauneuf (7,5 km, jusqu\'à 8 % de pente), du village à la forêt de la colline et retour.':
+    'City in 3D: first hike made from a GPX track, Vidauban and Châteauneuf hill (7.5 km, slopes up to 8%), from the village to the hill forest and back.',
+  'Ville en 3D : quand le parcours traverse un bois, des chênes verts et des pins le bordent.':
+    'City in 3D: when the route goes through woods, holm oaks and pines line it.',
+  'Ville en 3D : le regard se tourne vers les monuments qu\'on longe, et de temps en temps vers un côté de la rue.':
+    'City in 3D: the view turns towards the monuments you walk past, and now and then towards one side of the street.',
+  'Temps restant : il compte chaque étape à sa vitesse prévue ; l\'échauffement, plus lent, ne l\'allonge plus (61 min annoncées, 61 min affichées).':
+    'Time left: each step is counted at its planned speed; the slower warm-up no longer stretches it (61 min announced, 61 min shown).',
+  'Coach : après le compte à rebours, la voix dit « C\'est parti » au lieu de « C\'est appliqué ».':
+    'Coach: after the countdown, the voice says “Here we go” instead of “Done”.',
 };

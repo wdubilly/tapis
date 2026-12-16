@@ -16,6 +16,7 @@ describe("familles de façades", () => {
         expect(regionOf([-8.828, 41.693])).toBe("portugal");       // Viana do Castelo
         expect(regionOf([12.829, 41.591])).toBe("italie");         // Cisterna di Latina
         expect(regionOf([13.792, 43.181])).toBe("italie");         // Porto San Giorgio
+        expect(regionOf([6.423, 43.416])).toBe("provence");        // Vidauban
         expect(regionOf([19.26, 42.44])).toBe("balkans");          // Podgorica
         expect(regionOf([18.09, 42.65])).toBe("italie");           // Dubrovnik, côte croate inchangée
         expect(regionOf([55.45, -21.0])).toBe("ocean-indien");      // La Réunion

@@ -16,8 +16,10 @@ test('kmAtTime et timeAtKm : conversion entre temps de programme et distance pr�
   assert.equal(kmAtTime(P, 1800), 1.5); assert.equal(kmAtTime(P, 4500), 3); assert.equal(kmAtTime(P, 3600 + 1800 + 1800), 3 + 3); assert.equal(kmAtTime(P, 99999), 9); assert.equal(kmAtTime(P, -5), 0);
   assert.equal(timeAtKm(P, 1.5), 1800); assert.equal(timeAtKm(P, 3), 3600 + 1800); assert.equal(timeAtKm(P, 6), 3600 + 1800 + 1800); assert.equal(timeAtKm(P, 50), 9000);
 });
-test('leftSec et remainSec : à la vitesse du moment sur un parcours, sinon l\'écart de programme', () => {
-  assert.equal(leftSec(P, 0, 3600, 6), 1800); assert.equal(remainSec(P, 0, 3), 9 / 3 * 3600); assert.equal(remainSec(P, 0, 9), 3600);
+test('leftSec et remainSec : chaque étape à sa vitesse prévue, décalée de l\'écart du moment ; sinon l\'écart de programme', () => {
+  assert.equal(leftSec(P, 0, 3600, 6), 1800); assert.equal(remainSec(P, 0, 3), 7200, 'au rythme prévu : la durée prévue, pause sautée');
+  assert.equal(remainSec(P, 0, 9), 3 * 3600 / 9 + 6 * 3600 / 12); assert.equal(remainSec(P, 5400, 6), 3600);
+  assert.equal(remainSec(P, 0, 0.4 + 0.1), 3 * 3600 / 0.5 + 6 * 3600 / 3.5, 'jamais sous 0,5 km/h');
   assert.equal(leftSec(P, 0, 3600, 0), 3600); assert.equal(remainSec({steps: P.steps}, 0, 9), 9000); assert.equal(remainSec(P, 9000, 9), 0);
 });
 test('séance sur un parcours : aller plus vite la fait finir plus tôt, le temps restant suit la vitesse, la durée marchée est réelle', async () => {

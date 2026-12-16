@@ -1,5 +1,5 @@
 // Parcours (tracé GPX, ville en 3D) : la position suit la distance réellement marchée, pas l'horloge.
-// Marcher plus vite fait finir plus tôt ; le « temps restant » est recalculé avec la vitesse du moment.
+// Marcher plus vite fait finir plus tôt ; le « temps restant » suit l'écart entre la vitesse du moment et celle prévue.
 // Le « temps de programme » est le temps qu'il aurait fallu en marchant exactement au rythme prévu : étapes, coach et carte s'y repèrent.
 import { total } from './program.js';
 
@@ -18,8 +18,22 @@ export function timeAtKm(p, d) {
   return t;
 }
 const live = sp => sp > .3;
-/** Secondes restantes jusqu'au temps de programme `to`, depuis `t`, à la vitesse `sp` (km/h) ; sinon l'écart de programme. */
+/**
+ * Secondes restantes jusqu'au temps de programme `to`, depuis `t`, sur un parcours : chaque étape à sa vitesse prévue, décalée de
+ * l'écart entre la vitesse du moment `sp` et celle prévue pour l'étape en cours (marcher 1 km/h plus vite fait finir plus tôt ;
+ * l'échauffement, plus lent, n'allonge pas toute la suite) ; les étapes à l'arrêt ne comptent pas. Sinon l'écart de programme.
+ */
 export function leftSec(p, t, to, sp) {
-  return byDist(p) && live(sp) ? Math.max(0, kmAtTime(p, to) - kmAtTime(p, t)) / sp * 3600 : to - t;
+  if (!byDist(p) || !live(sp)) return to - t;
+  let a = 0, now = null, sec = 0;
+  for (const s of p.steps) { if (now === null && t < a + s.d) now = s; a += s.d; }
+  const dev = now ? sp - now.s : 0;
+  a = 0;
+  for (const s of p.steps) {
+    const part = Math.min(to, a + s.d) - Math.max(t, a);
+    if (part > 0 && s.s > 0) sec += s.s * part / Math.max(.5, s.s + dev);
+    a += s.d;
+  }
+  return sec;
 }
 export const remainSec = (p, t, sp) => leftSec(p, t, total(p), sp);

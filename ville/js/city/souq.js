@@ -13,7 +13,8 @@ import { MAX_LOCAL_MATERIALS } from "./material-library.js";
 import { LOCAL_MATERIALS_NAME, buildLocalMaterials } from "./material-mesh.js";
 import { generateLamps } from "./lamp-rule.js";
 import { alignedTrees } from "./tree-instances.js";
-import { buildFurniture, buildTrees } from "./props.js";
+import { MAX_TREES, buildFurniture, buildTrees } from "./props.js";
+import { buildForest, forestSpots, thinned } from "./forest.js";
 import { buildContactShadows } from "./contact-shadows.js";
 import { buildStreetLights } from "./street-lights.js";
 import { buildOutlinesGeometry } from "./outlines.js";
@@ -67,7 +68,9 @@ export function createSouqScene(doc, souq, options = {}) {
     const osm = new Group();
     osm.name = "osm";
     const trees = buildTrees(souq.props, souq.route, options.trees, options.maxTrees, remember(options.memo, "trees", () => alignedTrees(souq.roads, souq.buildings, souq.props, souq.route)), vegetation);
-    osm.add(ground, greenery, roads, buildings, trees, furniture);
+    // la forêt que traverse le parcours (forest.js) : trois arbres de forêt, très légers, pour un arbre de rue du profil
+    const forest = buildForest(thinned(remember(options.memo, "forest", () => forestSpots(souq.areas, souq.route)), 3 * (options.maxTrees ?? MAX_TREES)));
+    osm.add(ground, greenery, roads, buildings, trees, forest, furniture);
     // repères et eau (gen-09, gen-10) : dans tous les profils, c'est ce qui fait reconnaître un lieu
     const style = styleOf(souq.origin);
     osm.add(buildLandmarks(souq, style.reperes), buildWater(souq, style.eau));
