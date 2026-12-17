@@ -96,4 +96,5 @@ export const EN_VIEWS2 = {
     '3D city: relief is here: the ground, streets, buildings, trees and cars follow the hills, the street stays level across, and rock shows on steep slopes.',
   'Ville en 3D : en Provence, les maisons ont leur toit de tuiles et une hauteur plus juste ; partout, les abris et garages sont bas, les vignes vertes, et aucun arbre ne pousse plus sur un chemin.':
     '3D city: in Provence, houses have their tiled roofs and a truer height; everywhere, sheds and garages are low, vineyards are green, and no tree grows on a path any more.',
+  'Ville en 3D : les motos ont maintenant leur pilote casqué, en trois couleurs.': '3D city: motorbikes now have their helmeted rider, in three colours.',
 };
