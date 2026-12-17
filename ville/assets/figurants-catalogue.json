@@ -8,6 +8,11 @@
     "taxi": { "modeles": ["taxi-jaune"], "lieu": "chaussee", "vitesseKmh": 18, "gabarit": { "longueurM": 4.7, "largeurM": 1.8, "hauteurM": 1.55 } },
     "4x4": { "modeles": ["4x4"], "lieu": "chaussee", "vitesseKmh": 18, "gabarit": { "longueurM": 4.9, "largeurM": 1.95, "hauteurM": 1.8 } },
     "utilitaire": { "modeles": ["fourgon"], "lieu": "chaussee", "vitesseKmh": 15, "gabarit": { "longueurM": 5.2, "largeurM": 2, "hauteurM": 2.2 } },
+    "police": { "modeles": ["police-europe"], "lieu": "chaussee", "vitesseKmh": 20, "gabarit": { "longueurM": 4.7, "largeurM": 1.85, "hauteurM": 1.65 } },
+    "police-us": { "modeles": ["police-us"], "lieu": "chaussee", "vitesseKmh": 20, "gabarit": { "longueurM": 4.7, "largeurM": 1.85, "hauteurM": 1.65 } },
+    "ambulance": { "modeles": ["ambulance"], "lieu": "chaussee", "vitesseKmh": 20, "gabarit": { "longueurM": 5.6, "largeurM": 2.08, "hauteurM": 2.45 } },
+    "pompiers": { "modeles": ["camion-pompiers"], "lieu": "chaussee", "vitesseKmh": 16, "gabarit": { "longueurM": 7.6, "largeurM": 2.43, "hauteurM": 3.1 } },
+    "poubelle": { "modeles": ["benne-ordures"], "lieu": "chaussee", "vitesseKmh": 10, "gabarit": { "longueurM": 7.6, "largeurM": 2.43, "hauteurM": 3 } },
     "rickshaw": { "modeles": ["rickshaw"], "lieu": "chaussee", "vitesseKmh": 17, "gabarit": { "longueurM": 2.7, "largeurM": 1.3, "hauteurM": 1.75 } },
     "deux-roues": { "modeles": ["moto-rouge", "moto-bleue", "moto-noire"], "lieu": "chaussee", "vitesseKmh": 20, "gabarit": { "longueurM": 2, "largeurM": 0.8, "hauteurM": 1.6 } },
     "pieton": {
