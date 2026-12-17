@@ -169,5 +169,11 @@ export function figurantsTable(file) {
         table[name] = recipeFor(file, d.region ?? "ailleurs", name).figurants.value;
     return table;
 }
-/** Ce que portent les façades d'une région, ou de son quartier (building-style.js). */
-export const buildingRecipeOf = (region, district) => recipeFor(RECIPE, region, district).batiments.value;
+/** Ce que portent les façades d'une région, ou de son quartier (building-style.js) : lue une fois par lieu, le plan de façade la demande à chaque essai de variante. */
+const buildingRecipes = new Map();
+export function buildingRecipeOf(region, district) {
+    const key = `${region}/${district ?? ""}`;
+    if (!buildingRecipes.has(key))
+        buildingRecipes.set(key, recipeFor(RECIPE, region, district).batiments.value);
+    return buildingRecipes.get(key);
+}

@@ -10,7 +10,8 @@ import { Mp } from './mapview.js';
 import { DB } from './mediadb.js';
 import { leftSec, remainSec } from './route-pace.js';
 import { run, stepEnd } from './runstate.js';
-import { ctx, load, save } from './store.js';
+import { ctx, load, save, set } from './store.js';
+import { gauge, hrTop } from './gauge.js';
 import { metric, shown } from './hudopts.js';
 import { flash } from './flash.js';
 import { M } from './music.js';
@@ -129,8 +130,9 @@ export const Vd = {
     if (st?.say && st.say !== this.said) flash(hud, SAY_MS, 'said');   // le coach, en bulle quelques secondes (il est aussi dit)
     this.said = st?.say;
     hud.innerHTML = (st ? metric('etape', fmt(leftSec(p, t, stepEnd(p, k), sp)), tr('étape {k}/{n}', {k: k + 1, n: p.steps.length})) : '') +
-      metric('restant', fmt(remainSec(p, t, sp)), tr('restant')) + metric('vitesse', n1(spd(sp)), sU()) + metric('pente', n0(inc) + ' %', tr('pente')) +
-      (hb ? metric('coeur', hb.v, '♥ bpm') : '') +
+      metric('restant', fmt(remainSec(p, t, sp)), tr('restant')) + (set.hudGauge ? gauge('vitesse', sp, 0, set.smax, n1(spd(sp)), sU()) + gauge('pente', inc, 0, set.imax, n0(inc) + ' %', tr('pente')) +
+        (hb ? gauge('coeur', hb.v, 50, hrTop(), hb.v, '♥ bpm') : '') :
+        metric('vitesse', n1(spd(sp)), sU()) + metric('pente', n0(inc) + ' %', tr('pente')) + (hb ? metric('coeur', hb.v, '♥ bpm') : '')) +
       metric('distance', dst(km).toLocaleString(L.loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}), dU()) +
       metric('denivele', Math.round(run.climb) + ' m', tr('dénivelé')) + metric('kcal', Math.round(run.kcal), 'kcal') + metric('pas', nf(run.steps || 0), tr('pas')) +
       (st?.say && shown('coach') ? '<div class="say">' + esc(st.say) + '</div>' : '') +

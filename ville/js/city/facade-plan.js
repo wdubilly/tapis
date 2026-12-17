@@ -8,6 +8,14 @@ import { buildingRecipeOf } from "./region-palette.js";
 import { Color } from "three";
 /** Le ciel clair que reflètent les vitres (recette `batiments.reflet`). */
 export const SKY_GLASS = new Color(0xa9d2ee);
+const glassMemo = new Map();
+/** La vitre `glass` mêlée de la part `reflet` du ciel clair, calculée une fois par teinte (le plan est refait à chaque essai de variante). */
+export function reflected(glass, reflet) {
+    const key = glass * 2 + reflet;
+    if (!glassMemo.has(key))
+        glassMemo.set(key, new Color(glass).lerp(SKY_GLASS, reflet).getHex());
+    return glassMemo.get(key);
+}
 /** Cinq choix à trois valeurs (fenêtres, volets, porte, balcons, corniche) : 243 façades différentes dans une famille. */
 export const VARIANT_COUNT = 3 ** 5;
 /** Hauteur d'un étage de repli, et bornes au-delà desquelles le nombre d'étages d'OpenStreetMap est jugé incohérent avec la hauteur. */
@@ -41,7 +49,7 @@ export function planFacade(building, region, variant, district) {
         family,
         palette,
         // Les vitres reflètent le ciel clair, pour la part que la recette en donne (la palette reste celle de la région)
-        glass: new Color(palette.glass).lerp(SKY_GLASS, recipe.reflet).getHex(),
+        glass: reflected(palette.glass, recipe.reflet),
         paletteIndex,
         variant,
         floors,

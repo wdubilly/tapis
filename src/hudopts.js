@@ -16,7 +16,7 @@ export const metric = (id, big, label) => '<div class="' + (shown(id) ? '' : 'of
 export function syncPlayer() { const w = $('vwrap'); w.classList.toggle('showctl', set.vctlShow); w.classList.toggle('audiofull', set.audioFull); }
 const box = (id, label, on) => '<label class="chk"><input type="checkbox" data-opt="' + id + '"' + (on ? ' checked' : '') + '> ' + label + '</label>';
 export function renderOpts() {
-  $('cpmetrics').innerHTML = METRICS.map(([id, n]) => box(id, t(n), shown(id))).join('') + box('vctl', t('Commandes du tapis (vitesse, pente, ▶ ■)'), set.vctlShow) +
+  $('cpmetrics').innerHTML = METRICS.map(([id, n]) => box(id, t(n), shown(id))).join('') + box('jauges', t('Jauges (vitesse, pente, cœur)'), set.hudGauge) + box('vctl', t('Commandes du tapis (vitesse, pente, ▶ ■)'), set.vctlShow) +
     box('audio', t('Barre audio complète en plein écran'), set.audioFull) + box('voix', t('Voix du coach'), set.voice);
 }
 export function bindOpts(refresh) {
@@ -24,6 +24,7 @@ export function bindOpts(refresh) {
   $('cpmetrics').onchange = e => {
     const id = e.target.dataset?.opt; if (!id) return;
     if (id === 'vctl') set.vctlShow = e.target.checked;
+    else if (id === 'jauges') set.hudGauge = e.target.checked;
     else if (id === 'audio') set.audioFull = e.target.checked;
     else if (id === 'voix') { set.voice = e.target.checked; $('von').checked = set.voice; }   // le même réglage que Réglages › Voix
     else set.hudShow = METRICS.map(([m]) => m).filter(m => (m === id ? e.target.checked : shown(m)));

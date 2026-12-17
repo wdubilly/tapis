@@ -9,6 +9,13 @@ import { walkedTo } from './mapview.js';
 
 // le nom de la ville, dans la langue de l'appli (catalogue des villes) ; ville inconnue du catalogue : le nom du parcours
 export const cityName = p => { const c = Object.values(catalog).find(e => e.itinerary === p.city); return c ? (L.lang === 'en' ? c.labelEn : c.label) : p.name; };
+/** Le nom de la ville et de la rue reste NAME_MS à l'écran, puis s'efface (il revient à la rue suivante) : il cachait la ville. */
+export const NAME_MS = 5000;
+let nameTimer = 0;
+export function showName() {
+  $('cname').classList.add('fresh'); clearTimeout(nameTimer);
+  nameTimer = setTimeout(() => $('cname').classList.remove('fresh'), NAME_MS);
+}
 export const Ct = {
   p:null, walk:null, n:0,
   open: () => import('../ville/js/walk.js'),   // remplacé dans les tests
@@ -16,7 +23,7 @@ export const Ct = {
     const c = p?.city ? p : null;
     if (c?.city === this.p?.city) return;
     this.walk?.stop(); Object.assign(this, {p:c, walk:null}); const n = ++this.n;
-    $('citybox').hidden = !c; $('cmap').hidden = true; $('cname').hidden = !c; $('cmapn').textContent = c ? cityName(c) : ''; $('cmaps').textContent = '';   // on sait toujours où l'on marche (ville et rue), même en plein écran
+    $('citybox').hidden = !c; $('cmap').hidden = true; $('cname').hidden = !c; $('cmapn').textContent = c ? cityName(c) : ''; $('cmaps').textContent = ''; if (c) showName();   // on sait où l'on marche (ville et rue), le temps de le lire
     if (!c) return;
     $('citymsg').textContent = t('Chargement de la ville…'); $('citymsg').hidden = false;
     this.open().then(m => m.startWalk($('citybox'), c.city, {quality:set.cityQ, light:set.cityL, rain:set.cityW === 'pluie', view:set.cityV, sex:set.sex})).then(w => {
@@ -41,6 +48,7 @@ export const Ct = {
   // le point de la carte à `d` mètres du départ, et le nom de la rue
   mark(d) {
     const at = this.walk.map.at(d), L = this.walk.map.lengthM; walkedTo(L > 0 ? d % L / L : 0);   // le tracé déjà parcouru (ce tour-ci)
-    $('cmapd').setAttribute('cx', at.x.toFixed(1)); $('cmapd').setAttribute('cy', at.y.toFixed(1)); $('cmaps').textContent = at.street;   // la rue où l'on marche, toujours affichée sous le nom de la ville
+    $('cmapd').setAttribute('cx', at.x.toFixed(1)); $('cmapd').setAttribute('cy', at.y.toFixed(1));
+    if (at.street !== $('cmaps').textContent) { $('cmaps').textContent = at.street; showName(); }   // une nouvelle rue : le nom de la ville et celui de la rue quelques secondes
   },
 };

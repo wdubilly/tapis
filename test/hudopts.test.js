@@ -13,7 +13,7 @@ test('mesures du lecteur : cochées toujours visibles, les autres seulement en p
 });
 test('panneau ⚙ : une case par mesure, plus commandes du tapis et barre audio ; chaque case est enregistrée et le lecteur est rafraîchi', async () => {
   const e = await setup(); set.hudShow = [...DEFAULT_HUD]; set.vctlShow = false; set.audioFull = false; let n = 0; bindOpts(() => n++);
-  assert.equal((e.el('cpmetrics').innerHTML.match(/data-opt=/g) || []).length, METRICS.length + 3); assert.match(e.el('cpmetrics').innerHTML, /data-opt="vitesse" checked/); assert.doesNotMatch(e.el('cpmetrics').innerHTML, /data-opt="kcal" checked/);
+  assert.equal((e.el('cpmetrics').innerHTML.match(/data-opt=/g) || []).length, METRICS.length + 4); assert.match(e.el('cpmetrics').innerHTML, /data-opt="vitesse" checked/); assert.doesNotMatch(e.el('cpmetrics').innerHTML, /data-opt="kcal" checked/);
   const on = (opt, checked) => e.el('cpmetrics').onchange({target: {dataset: {opt}, checked}});
   e.el('cpmetrics').onchange({target: {dataset: {}}}); e.el('cpmetrics').onchange({target: {}}); assert.equal(n, 0);
   on('kcal', true); assert.equal(shown('kcal'), true); assert.deepEqual(set.hudShow.slice(0, 2), ['etape', 'restant']); on('vitesse', false); assert.equal(shown('vitesse'), false);
