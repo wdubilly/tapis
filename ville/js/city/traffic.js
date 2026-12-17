@@ -1,6 +1,7 @@
 // La ville vivante dans la scène (APP-014) : le groupe « figurants », un maillage instancié par modèle (un appel de rendu
 // chacun), mis à jour avant chaque image d'après l'horloge et la position de l'utilisateur. Il est dans la ville : fondu tête
 // baissée, vignette et découpe de la zone tapis s'y appliquent comme au reste (APP-001).
+import { FLAT } from "./terrain.js";
 import { Euler, Group, InstancedMesh, Matrix4, Quaternion, Vector3 } from "three";
 import { KERB_LIFT_M } from "./walkways.js";
 import { shadowDisc, shadowMaterial } from "./contact-shadows.js";
@@ -38,14 +39,14 @@ function shadeFigures(shade, shown, room, base) {
         }
         const { agent, pose, grow } = figure;
         const [sx, sz] = [agent.gabarit.largeurM * SHADOW_SPREAD * grow, agent.gabarit.longueurM * SHADOW_SPREAD * grow];
-        matrix.compose(new Vector3(pose.x, base(agent) + FIGURE_SHADOW_LIFT_M, pose.z), new Quaternion().setFromEuler(new Euler(0, pose.yaw, 0)), new Vector3(sx, 1, sz));
+        matrix.compose(new Vector3(pose.x, base(agent, pose) + FIGURE_SHADOW_LIFT_M, pose.z), new Quaternion().setFromEuler(new Euler(0, pose.yaw, 0)), new Vector3(sx, 1, sz));
         shade.mesh.setMatrixAt(shade.offset + i, matrix);
     }
     shade.mesh.instanceMatrix.needsUpdate = true;
 }
-/** Le pied d'un figurant : le dessus du trottoir en relief pour un piéton des trottoirs, le sol sinon. */
-const footOf = (agent) => (agent.lieu === "trottoir" ? KERB_LIFT_M : 0);
-function instanced(name, model, agents, group, now, crowd, caps, shade) {
+/** Le pied d'un figurant : le dessus du trottoir en relief pour un piéton des trottoirs, le sol sinon ; sur le relief (drape.js). */
+const footOf = (agent, pose, heightAt) => (agent.lieu === "trottoir" ? KERB_LIFT_M : 0) + heightAt(pose.x, pose.z);
+function instanced(name, model, agents, group, now, crowd, caps, shade, heightAt) {
     const onRoad = agents[0].lieu === "chaussee";
     const room = roomOf(agents, caps);
     const walk = onRoad ? undefined : walker(model, room); // un piéton marche, un véhicule roule
@@ -66,13 +67,13 @@ function instanced(name, model, agents, group, now, crowd, caps, shade) {
         shown.forEach(({ agent, pose, grow }, i) => {
             turn.setFromEuler(new Euler(0, pose.yaw, 0));
             // Les piétons des trottoirs marchent sur le dessus du trottoir en relief, pas à sa base.
-            matrix.compose(new Vector3(pose.x, footOf(agent), pose.z), turn, grown.copy(scales.get(agent)).multiplyScalar(grow));
+            matrix.compose(new Vector3(pose.x, footOf(agent, pose, heightAt), pose.z), turn, grown.copy(scales.get(agent)).multiplyScalar(grow));
             mesh.setMatrixAt(i, matrix);
             walk?.step(i, agent.startM + agent.speedMs * t);
         });
         mesh.count = shown.length;
         mesh.instanceMatrix.needsUpdate = true;
-        shadeFigures(shade, shown, room, footOf);
+        shadeFigures(shade, shown, room, (agent, pose) => footOf(agent, pose, heightAt));
     };
     return mesh;
 }
@@ -104,7 +105,7 @@ export function buildTraffic(doc, souq, options) {
         shadows.frustumCulled = false;
         shadows.renderOrder = 1;
         const offsets = rooms.map((_, i) => rooms.slice(0, i).reduce((a, b) => a + b, 0));
-        const meshes = lists.map(([name, list], i) => instanced(name, pack.get(name), list, group, now, crowd, options.caps, { mesh: shadows, offset: offsets[i] }));
+        const meshes = lists.map(([name, list], i) => instanced(name, pack.get(name), list, group, now, crowd, options.caps, { mesh: shadows, offset: offsets[i] }, options.heightAt ?? FLAT));
         group.add(...meshes, shadows);
         const vehicles = agents.filter((a) => a.lieu === "chaussee").length;
         write(`${String(vehicles)} véhicules · ${String(agents.length - vehicles)} piétons`);

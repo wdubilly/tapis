@@ -109,10 +109,10 @@ export function loopOf(extract: { features: Line[] }, points: readonly (readonly
 }
 
 /** Le fichier de boucle : un GeoJSON d'une ligne, avec son attribution (APP-003). */
-export function loopText(name: string, points: readonly (readonly number[])[], back: Retour, extractFile: string, loop: readonly LonLat[], profile?: unknown): string {
+export function loopText(name: string, points: readonly (readonly number[])[], back: Retour, extractFile: string, loop: readonly LonLat[], relief: Readonly<Record<string, unknown>> = {}): string {
   const [first, last] = [points[0] as number[], points[points.length - 1] as number[]];
   const how = back === "aller-retour" ? "retour par le même chemin" : "retour par un chemin qui évite l'aller";
   const description = `${name} : départ en (${String(first[0])}, ${String(first[1])}), arrivée en (${String(last[0])}, ${String(last[1])}), ${how}. Tracé : plus court chemin sur les voies OpenStreetMap de ${extractFile}. Chaque point est un sommet d'une voie de l'extrait.`;
-  const properties = { name, description, attribution: "© contributeurs OpenStreetMap, licence ODbL", ...(profile === undefined ? {} : { profile }) };
+  const properties = { name, description, attribution: "© contributeurs OpenStreetMap, licence ODbL", ...relief };
   return `${JSON.stringify({ type: "Feature", properties, geometry: { type: "LineString", coordinates: loop } })}\n`;
 }

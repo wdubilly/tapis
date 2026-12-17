@@ -18,6 +18,7 @@ export const TOPS = {
     golfe: { cornice: { out: 0.08, depth: 0.25, up: 0.9 } },
     inde: { cornice: { out: 0.1, depth: 0.3, up: 0.8 } },
     balkans: { cornice: { out: 0.25, depth: 0.35, up: 0 }, roof: { rise: 1.6, inset: 3, colour: 0xa4553a } },
+    provence: { cornice: { out: 0.35, depth: 0.35, up: 0 }, roof: { rise: 1.5, inset: 3, colour: 0xb8643f } },
     portugal: { cornice: { out: 0.3, depth: 0.35, up: 0 }, roof: { rise: 1.6, inset: 3, colour: 0xb05a3c } },
     "ocean-indien": { cornice: { out: 0.25, depth: 0.3, up: 0 }, roof: { rise: 2, inset: 2.4, colour: 0x8e3b2e } },
     ailleurs: { cornice: { out: 0.3, depth: 0.4, up: 0 } },

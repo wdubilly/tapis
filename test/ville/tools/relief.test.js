@@ -1,7 +1,8 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { makePng } from "../doubles/glb-double.js";
-import { DEM_ZOOM, MAX_GRADE, bridgeOver, nearRings, sleep, OVERPASS_RETRIES, STEP_M, bridgesOf, elevationsOf, gradesOf, heightIn, onBridge, reliefOf, samplesAlong, worldPixel } from "../../../tools/ville/relief.ts";
+import { DEM_ZOOM, MAX_GRADE, bridgeOver, nearRings, sleep, OVERPASS_RETRIES, STEP_M, bridgesOf, elevationsOf, gradesOf, heightIn, onBridge, samplesAlong, worldPixel } from "../../../tools/ville/relief.ts";
 import { addRelief, bigBuildings, summaryOf } from "../../../tools/ville/relief-run.ts";
+import { reliefOf } from "../../../tools/ville/terrain-grid.ts";
 /** Une tuile Terrarium dont l'altitude monte de 0,1 m par pixel vers l'est, à partir de 100 m. */
 const tile = () => makePng(256, 256, 6, Array.from({ length: 256 }, () => [0, ...Array.from({ length: 256 }, (_, x) => {
     const v = 100 + x * 0.1 + 32768;
@@ -67,12 +68,12 @@ describe("relief des parcours de ville (pente suivie par le tapis)", () => {
         const disk = { read: (p) => files[p], write: (p, t) => { files[p] = t; } };
         const catalog = { x: { file: "data/x.json", bbox: { south: 49.99, west: 9.99, north: 50.01, east: 10.01 }, userAgent: "ua" } };
         const report = await addRelief(fake().fetchFn, disk, catalog, ["x"], now);
-        const written = JSON.parse(files["data/x-boucle.json"]).properties.profile;
-        expect([written.stepM, written.grades.length, report.startsWith("x : 22 points")]).toEqual([STEP_M, 22, true]);
+        const { profile: written, terrain } = JSON.parse(files["data/x-boucle.json"]).properties;
+        expect([written.stepM, written.grades.length, report.startsWith("x : 22 points"), terrain.h.length]).toEqual([STEP_M, 22, true, terrain.cols * terrain.rows]);
         await expect(addRelief(fake().fetchFn, disk, catalog, [], now)).rejects.toThrow("au moins un");
         await expect(addRelief(fake().fetchFn, disk, catalog, ["y"], now)).rejects.toThrow("« y »");
         expect(summaryOf("z", [0, 2, 3, -1])).toBe("z : 4 points, pente de -1 à 3 %, 50 % du parcours à 2 % ou plus");
-        expect((await reliefOf(fake().fetchFn, LOOP, catalog.x.bbox, "ua")).source).toContain("Terrarium");
+        expect((await reliefOf(fake().fetchFn, LOOP, catalog.x.bbox, "ua")).profile.source).toContain("Terrarium");
     });
     it("près d'un grand bâtiment, l'altitude (son toit) est remplacée par la ligne droite entre les points sûrs", () => {
         expect(bridgeOver([10, 40, 40, 16], [false, true, true, false])).toEqual([10, 12, 14, 16]);

@@ -1,5 +1,6 @@
 import { footprintOf, nearBuilding, roadSeed } from "./lamp-rule.js";
 import { widthOf } from "./roads.js";
+import { quietFactor } from "./traffic-quiet.js";
 /** Pas d'échantillonnage du test des bâtiments, longueur minimale d'un tronçon gardé, marge aux murs. */
 export const SAMPLE_M = 2;
 export const MIN_RUN_M = 12;
@@ -108,6 +109,10 @@ export function gridOf(footprints) {
 /** Tous les trajets de la ville, coupés aux bâtiments. */
 export function trafficLanes(roads, buildings, catalogue, region) {
     const grid = gridOf(buildings.map(footprintOf));
-    return roads.flatMap((road) => roadLanes(road, catalogue, region)).flatMap((lane) => clearRuns(lane, grid));
+    return roads.flatMap((road) => {
+        const lanes = roadLanes(road, catalogue, region);
+        const quiet = lanes.some((l) => l.lieu === "chaussee") ? quietFactor(road.highway, resample(road.points), buildings.length > 0 ? grid : undefined) : 1;
+        return lanes.map((l) => (l.lieu === "chaussee" ? { ...l, factor: l.factor * quiet } : l));
+    }).flatMap((lane) => clearRuns(lane, grid));
 }
 export { lengthOf as laneLengthOf };

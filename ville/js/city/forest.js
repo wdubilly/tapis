@@ -5,6 +5,7 @@ import { ConeGeometry, CylinderGeometry, DodecahedronGeometry, Group, InstancedM
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { colored } from "./furniture.js";
 import { seededRandom } from "./facade-seed.js";
+import { widthOf } from "./roads.js";
 /** Plafond des arbres de forêt (le profil le réduit) ; pas le long du parcours, et rangs de part et d'autre (m). */
 export const MAX_FOREST_TREES = 900;
 export const FOREST_STEP_M = 7;
@@ -12,6 +13,9 @@ export const FOREST_ROWS_M = [4, 10, 17];
 /** Écart au hasard, le long du parcours et en travers (m), et place laissée au chemin. */
 const JITTER_M = 2.5;
 export const PATH_CLEAR_M = 2.5;
+/** Hors des autres voies : leur demi-largeur, plus cette marge (m). */
+export const ROAD_CLEAR_M = 1.5;
+const CELL_M = 20;
 const inside = (p, ring) => {
     let c = false;
     for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -26,16 +30,28 @@ const toLine = (p, a, b) => {
     const t = l === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.z) * dz) / l));
     return Math.hypot(p.x - a.x - t * dx, p.z - a.z - t * dz);
 };
+/** Le test « hors de toute voie » : le parcours entier (il repasse parfois au même endroit) et les voies de l'extrait, rangés par cases. */
+export function clearOfWays(route, roads) {
+    const cells = new Map(), key = (i, j) => `${String(i)},${String(j)}`;
+    const add = (a, b, margin) => {
+        const [i0, i1] = [Math.floor((Math.min(a.x, b.x) - margin) / CELL_M), Math.floor((Math.max(a.x, b.x) + margin) / CELL_M)];
+        const [j0, j1] = [Math.floor((Math.min(a.z, b.z) - margin) / CELL_M), Math.floor((Math.max(a.z, b.z) + margin) / CELL_M)];
+        for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) cells.set(key(i, j), [...(cells.get(key(i, j)) ?? []), { a, b, margin }]);
+    };
+    const lines = [{ points: route.points, margin: PATH_CLEAR_M }, ...roads.map((r) => ({ points: r.points, margin: widthOf(r.highway) / 2 + ROAD_CLEAR_M }))];
+    for (const { points, margin } of lines) for (let k = 1; k < points.length; k++) add(points[k - 1], points[k], margin);
+    return (p) => (cells.get(key(Math.floor(p.x / CELL_M), Math.floor(p.z / CELL_M))) ?? []).every((s) => toLine(p, s.a, s.b) >= s.margin);
+}
 /**
  * Les pieds des arbres de forêt : de part et d'autre du parcours, là où il passe dans un bois, chacun dans un bois et hors du
- * chemin ; au-delà du plafond, un sur deux, un sur trois… pour que toute la traversée en garde. Déterministe.
+ * parcours comme des autres voies ; au-delà du plafond, un sur deux, un sur trois… pour que toute la traversée en garde. Déterministe.
  */
-export function forestSpots(areas, route, max = MAX_FOREST_TREES) {
+export function forestSpots(areas, route, max = MAX_FOREST_TREES, roads = []) {
     const woods = areas.filter((a) => a.kind === "wood" && a.ring.length >= 4).map((a) => a.ring);
     if (woods.length === 0 || max <= 0) return [];
     const random = seededRandom(0xf0e57), pts = route.points, spots = [];
     const inWood = (p) => woods.some((r) => inside(p, r));
-    const clear = (p, i) => pts.slice(Math.max(0, i - 6), i + 8).every((q, k, near) => k === 0 || toLine(p, near[k - 1], q) >= PATH_CLEAR_M);
+    const clear = clearOfWays(route, roads);
     for (let i = 1; i < pts.length; i++) {
         const [a, b] = [pts[i - 1], pts[i]], len = Math.hypot(b.x - a.x, b.z - a.z);
         if (len === 0) continue;
@@ -46,7 +62,7 @@ export function forestSpots(areas, route, max = MAX_FOREST_TREES) {
             for (const side of [-1, 1]) for (const row of FOREST_ROWS_M) {
                 const along = (random() * 2 - 1) * JITTER_M, across = row + (random() * 2 - 1) * JITTER_M;
                 const p = { x: on.x + ux * along - uz * across * side, z: on.z + uz * along + ux * across * side };
-                if (inWood(p) && clear(p, i)) spots.push({ at: p, size: 0.75 + random() * 0.6, turn: random() * Math.PI * 2, pine: random() < 0.4 });
+                if (inWood(p) && clear(p)) spots.push({ at: p, size: 0.75 + random() * 0.6, turn: random() * Math.PI * 2, pine: random() < 0.4 });
             }
         }
     }

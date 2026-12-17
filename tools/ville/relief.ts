@@ -24,7 +24,7 @@ const BRIDGE_RISE = 0.1;
 const BRIDGE_MAX_RISE_M = 3;
 /** Un grand bâtiment (plus de 2 000 m² au sol) fausse l'altitude jusqu'à 30 m autour (pixels du modèle hors des États-Unis). */
 export const BIG_AREA_M2 = 2000;
-const BIG_NEAR_M = 30;
+export const BIG_NEAR_M = 30;
 
 export interface Profile { stepM: number; grades: number[]; source: string }
 
@@ -167,11 +167,16 @@ const inside = (p: { x: number; z: number }, ring: readonly { x: number; z: numb
   return isIn;
 };
 
-export function gradesOf(elevations: readonly number[], bridge: readonly boolean[], stepM = STEP_M, doubtful: readonly boolean[] = []): number[] {
-  // Sur un pont, le modèle voit l'eau en dessous ; près d'un grand bâtiment, son toit : là, ligne droite entre les points sûrs.
+/** Les altitudes lissées du tracé : ponts et abords des grands bâtiments en ligne droite, plus bas alentour, puis moyenne. */
+export function smoothedOf(elevations: readonly number[], bridge: readonly boolean[], doubtful: readonly boolean[] = []): number[] {
   const deck = bridgeOver(elevations, bridge.map((b, i) => b || (doubtful[i] ?? false)));
   const floors = deck.map((_, i) => Math.min(...around(deck, i, FLOOR_RADIUS)));
-  const smooth = floors.map((_, i) => mean(around(floors, i, MEAN_RADIUS)));
+  return floors.map((_, i) => mean(around(floors, i, MEAN_RADIUS)));
+}
+
+export function gradesOf(elevations: readonly number[], bridge: readonly boolean[], stepM = STEP_M, doubtful: readonly boolean[] = []): number[] {
+  // Sur un pont, le modèle voit l'eau en dessous ; près d'un grand bâtiment, son toit : là, ligne droite entre les points sûrs.
+  const smooth = smoothedOf(elevations, bridge, doubtful);
   const last = smooth.length - 1;
   // la pente du relief se lit sur ±30 m : le bruit du modèle (quais, berges) ne fait pas de faux raidillons
   const grades = smooth.map((_, i) => {
@@ -188,9 +193,4 @@ export function gradesOf(elevations: readonly number[], bridge: readonly boolean
   return grades.map(round);
 }
 
-/** Le profil d'un tracé : altitudes, ponts et pentes. */
-export async function reliefOf(fetchFn: typeof fetch, loop: readonly LonLat[], bbox: Box, userAgent: string, wait = sleep, big: readonly LonLat[][] = []): Promise<Profile> {
-  const samples = samplesAlong(loop);
-  const [elevations, bridges] = [await elevationsOf(fetchFn, samples, userAgent), await bridgesOf(fetchFn, bbox, userAgent, wait)];
-  return { stepM: STEP_M, grades: gradesOf(elevations, onBridge(samples, bridges), STEP_M, nearRings(samples, big, BIG_NEAR_M)), source: "tuiles de terrain AWS (Terrarium) et ponts © OpenStreetMap" };
-}
+export const PROFILE_SOURCE = "tuiles de terrain AWS (Terrarium) et ponts © OpenStreetMap";

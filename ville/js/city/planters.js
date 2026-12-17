@@ -65,7 +65,7 @@ export function planterSpots(roads, buildings, props, route, density) {
 export function bushSpots(areas, route, density) {
     const per = Math.round(BUSHES_PER_AREA * density);
     const spots = [];
-    for (const area of closest(areas.filter((a) => a.kind !== "wood" && a.kind !== "beach" && a.ring.length >= 4), route, per === 0 ? 0 : MAX_BUSHES, (a) => a.ring[0])) {
+    for (const area of closest(areas.filter((a) => !["wood", "beach", "vineyard"].includes(a.kind) && a.ring.length >= 4), route, per === 0 ? 0 : MAX_BUSHES, (a) => a.ring[0])) {
         const ring = footprintOf({ footprint: area.ring.slice(0, -1) });
         const [x0, z0, x1, z1] = ring.box;
         const random = seededRandom(hash32(Math.imul(Math.round(area.ring[0].x * 10), 73856093) ^ Math.round(area.ring[0].z * 10)));

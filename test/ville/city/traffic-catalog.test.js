@@ -21,7 +21,7 @@ describe("catalogue des figurants", () => {
         expect(Object.values(catalogue.types).map((t) => t.lieu)).toEqual(expect.arrayContaining(["chaussee", "trottoir", "voie-pietonne"]));
         expect(regionSetting(catalogue, "golfe").conduite).toBe("droite");
         expect(regionSetting(catalogue, "inde").conduite).toBe("gauche");
-        expect(regionSetting(catalogue, "provence")).toBe(catalogue.regions[DEFAULT_REGION]);
+        expect(regionSetting(catalogue, "atlantide")).toBe(catalogue.regions[DEFAULT_REGION]);
     });
     it("APP-014: un type s'ajoute en données seulement : un modèle, une ligne de catalogue et un poids de région", () => {
         const data = edited([["types", "rickshaw"], { modeles: ["rickshaw"], lieu: "chaussee", vitesseKmh: 25, gabarit: { longueurM: 2.6, largeurM: 1.3, hauteurM: 1.7 } }], [["regions", "inde", "poids", "rickshaw"], 5]);

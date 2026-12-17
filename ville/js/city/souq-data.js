@@ -93,6 +93,6 @@ export function loadSouq(extract, loop, palette) {
     const route = sidewalkRoute(createPath(loop.geometry.coordinates.map(local)), roads, buildings, drive);
     // Rien du relevé ne reste sur le chemin suivi : un objet qui le gêne est écarté en travers, jamais retiré.
     // La pente du parcours, tous les `stepM` mètres de la boucle (tools/ville/relief.ts) : le tapis la suit pendant la marche.
-    const profile = loop.properties?.profile;
-    return { origin, route, buildings, roads, props: props.map((p) => clearOfRoute(p, route)), areas, hedges, fences, landmarks, water, piers, palette, ...(profile ? { profile } : {}) };
+    const profile = loop.properties?.profile, terrain = loop.properties?.terrain;
+    return { origin, route, buildings, roads, props: props.map((p) => clearOfRoute(p, route)), areas, hedges, fences, landmarks, water, piers, palette, ...(profile ? { profile } : {}), ...(terrain ? { terrain } : {}) };
 }

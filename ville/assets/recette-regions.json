@@ -31,6 +31,7 @@
       "sols": {"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"},
       "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1.2,"trottoir":1.5,"voie-pietonne":3},"poids":{"berline":5,"4x4":2,"utilitaire":1,"taxi":1,"deux-roues":1,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
+    "provence": {"hauteur":{"value":6,"origin":"regle"},"sons":{"value":{"oiseau":4},"origin":"regle"}},
     "ailleurs": {
       "sons": {"value":{"oiseau":4},"origin":"regle"},
       "reperes": { "value": { "eglise": "clocher" }, "origin": "regle" },

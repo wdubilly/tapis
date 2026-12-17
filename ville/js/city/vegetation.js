@@ -11,6 +11,8 @@ const AREA_COLOURS = {
     garden: new Color(0x8cc063),
     wood: new Color(0x3f7f3a),
     beach: new Color(0xe6d3a3),
+    // les vignes : vertes toute l'année (la saison n'est pas suivie)
+    vineyard: new Color(0x86a845),
 };
 /** Au-dessus du sol (y = 0) et sous les voies (0,05) : l'herbe passe sous la route. */
 const AREA_LIFT_M = 0.03;

@@ -141,6 +141,13 @@ describe("scène du souk", () => {
         const under = city.localToWorld(city.position.clone().set(50, 0, -100));
         expect(under.x).toBeCloseTo(0, 1);
         expect(under.z).toBeCloseTo(0, 1);
+        // sur le relief, la ville descend de la hauteur du sol sous les pieds ; un groupe sans relief reste à plat
+        city.userData.heightAt = () => 12;
+        placeOnRoute(city, route, 50);
+        expect(city.position.y).toBe(-12);
+        const bare = new Group();
+        placeOnRoute(bare, route, 50);
+        expect(bare.position.y).toBe(-0);
     });
 });
 describe("ambiance cartoon", () => {

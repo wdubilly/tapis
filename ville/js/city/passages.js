@@ -1,6 +1,7 @@
 // Les passages sous les bâtiments : là où le parcours traverse une emprise (ruelle couverte du souk, porte d'un fort, porche), le
 // shader ouvre le mur sur la largeur du chemin, au lieu de laisser le marcheur entrer dans un mur plein. La règle lit le parcours et
 // les emprises ; la géométrie des bâtiments, leurs façades et leurs matériaux restent les mêmes.
+import { GROUND_DECL } from "./terrain.js";
 import { Vector4 } from "three";
 import { pointAt } from "../route/path.js";
 import { footprintOf, nearBuilding } from "./lamp-rule.js";
@@ -29,8 +30,8 @@ export function routePassages(buildings, route) {
     }
     return pieces.slice(0, MAX_PASSAGES);
 }
-const VERTEX_DECL = "varying vec3 vPassage;\n#include <common>";
-const VERTEX_SET = "#include <begin_vertex>\nvPassage = transformed;";
+const VERTEX_DECL = `${GROUND_DECL}varying vec3 vPassage;\n#include <common>`;
+const VERTEX_SET = "#include <begin_vertex>\nvPassage = vec3(transformed.x, transformed.y - ground, transformed.z);";
 const fragmentDecl = (count) => `uniform vec4 passages[${String(count)}];\nvarying vec3 vPassage;\n#include <common>`;
 const fragmentSet = (count) => `if (vPassage.y < ${PASSAGE_HEIGHT_M.toFixed(1)}) {
   for (int i = 0; i < ${String(count)}; i++) {

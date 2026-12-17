@@ -1,6 +1,6 @@
 // La scène du souk : sol, voies et bâtiments OpenStreetMap, mention d'attribution. L'utilisateur reste sur son tapis, à
 // l'origine : c'est la ville qui glisse et pivote pour amener le point courant du parcours sous ses pieds.
-import { Color, DirectionalLight, DoubleSide, Group, HemisphereLight, Line, LineBasicMaterial, LineSegments, Mesh, PerspectiveCamera, PlaneGeometry, Scene, Vector4, } from "three";
+import { DirectionalLight, DoubleSide, Group, HemisphereLight, Line, LineBasicMaterial, LineSegments, Mesh, PerspectiveCamera, Scene, Vector4, } from "three";
 import { headingAt, pointAt } from "../route/path.js";
 import { createAttributionLabel } from "./attribution.js";
 import { FOOT_LIGHT, buildBuildingsGeometry } from "./buildings.js";
@@ -14,7 +14,7 @@ import { LOCAL_MATERIALS_NAME, buildLocalMaterials } from "./material-mesh.js";
 import { generateLamps } from "./lamp-rule.js";
 import { alignedTrees } from "./tree-instances.js";
 import { MAX_TREES, buildFurniture, buildTrees } from "./props.js";
-import { buildForest, forestSpots, thinned } from "./forest.js";
+import { MAX_FOREST_TREES, buildForest, forestSpots, thinned } from "./forest.js";
 import { buildContactShadows } from "./contact-shadows.js";
 import { buildStreetLights } from "./street-lights.js";
 import { buildOutlinesGeometry } from "./outlines.js";
@@ -28,12 +28,14 @@ import { buildTraffic } from "./traffic.js";
 import { bundledCatalogue } from "./traffic-assets.js";
 import { skin } from "./skin.js";
 import { remember } from "./memo.js";
+import { drape } from "./drape.js";
+import { FLAT, heightAtOf } from "./terrain.js";
+import { buildGround, rockOnSlopes } from "./terrain-ground.js";
 import { MAX_TRAFFIC_MODELS } from "./traffic-pack.js";
 import { DEFAULT_CAPS } from "./traffic-rule.js";
 /** La caméra voit à partir de 30 cm : trois fois plus de précision de profondeur qu'à 10 cm (fenêtres et visages ne clignotent
  *  plus au loin), sans traverser un mur dans un angle étroit. Les passants s'effacent bien avant (traffic-motion.js). */
 export const NEAR_M = 0.3;
-const GROUND_SIZE_M = 3000;
 /** Budget de maillages de la ville en OpenStreetMap, sans le pack d'arbres : sol, verdure, voies, bâtiments, arbres, jardinières et buissons, mobilier, lanternes et halos, contours, repères, eau et rivage, matériaux locaux, figurants et leurs ombres, ombres de contact. */
 export const MAX_CITY_MESHES = 16 + MAX_LOCAL_MATERIALS + MAX_TRAFFIC_MODELS;
 /** Le trait des contours : un bleu nuit presque noir, lisible sur toutes les teintes de bâtiments. */
@@ -44,9 +46,10 @@ export function createSouqScene(doc, souq, options = {}) {
     const vegetation = vegetationOf(souq.origin);
     const city = new Group();
     city.name = "ville";
-    const ground = new Mesh(new PlaneGeometry(GROUND_SIZE_M, GROUND_SIZE_M), toonMaterial({ color: new Color(souq.palette.ground) }));
-    ground.name = "sol";
-    ground.rotation.x = -Math.PI / 2;
+    // le relief (gen-16) : sol maillé sur la grille (terrain-ground.js), puis toute la ville posée dessus (drape.js)
+    const heightAt = heightAtOf(souq.terrain);
+    const ground = buildGround(souq.terrain, heightAt, souq.palette.ground);
+    city.userData["heightAt"] = heightAt;
     const marks = buildWalkways(souq.roads, souq.route);
     if (options.markings !== false)
         pushMarkings(marks, souq.roads, souq.route);
@@ -69,7 +72,7 @@ export function createSouqScene(doc, souq, options = {}) {
     osm.name = "osm";
     const trees = buildTrees(souq.props, souq.route, options.trees, options.maxTrees, remember(options.memo, "trees", () => alignedTrees(souq.roads, souq.buildings, souq.props, souq.route)), vegetation);
     // la forêt que traverse le parcours (forest.js) : trois arbres de forêt, très légers, pour un arbre de rue du profil
-    const forest = buildForest(thinned(remember(options.memo, "forest", () => forestSpots(souq.areas, souq.route)), 3 * (options.maxTrees ?? MAX_TREES)));
+    const forest = buildForest(thinned(remember(options.memo, "forest", () => forestSpots(souq.areas, souq.route, MAX_FOREST_TREES, souq.roads)), 3 * (options.maxTrees ?? MAX_TREES)));
     osm.add(ground, greenery, roads, buildings, trees, forest, furniture);
     // repères et eau (gen-09, gen-10) : dans tous les profils, c'est ce qui fait reconnaître un lieu
     const style = styleOf(souq.origin);
@@ -98,9 +101,12 @@ export function createSouqScene(doc, souq, options = {}) {
         osm.add(outlines);
     }
     const caps = { vehicles: options.maxVehicles ?? DEFAULT_CAPS.vehicles, pedestrians: options.maxPedestrians ?? DEFAULT_CAPS.pedestrians };
-    const traffic = options.traffic === true ? buildTraffic(doc, souq, { caps, catalogue: bundledCatalogue, loadModels: options.trafficModels ?? skin().loadTraffic }) : undefined;
+    const traffic = options.traffic === true ? buildTraffic(doc, souq, { caps, heightAt, catalogue: bundledCatalogue, loadModels: options.trafficModels ?? skin().loadTraffic }) : undefined;
     if (traffic)
         osm.add(traffic.group);
+    drape(osm, heightAt, [ground, traffic?.group]);
+    if (souq.terrain)
+        rockOnSlopes(greenery, heightAt, souq.terrain.stepM / 2);
     const passages = remember(options.memo, "passages", () => routePassages(souq.buildings, souq.route).map((v) => v.toArray())).map((a) => new Vector4().fromArray(a));
     for (const name of ["batiments", "reperes", LOCAL_MATERIALS_NAME])
         osm.getObjectByName(name)?.traverse((o) => { if (o instanceof Mesh) openPassages(o.material, passages); });
@@ -144,5 +150,6 @@ export function placeOnRoute(city, route, distanceM, turned) {
     // Rotation autour de Y qui envoie la direction de marche sur -Z (devant l'utilisateur).
     const angle = turned ?? Math.atan2(heading.x, -heading.z);
     city.rotation.y = angle;
-    city.position.set(-(at.x * Math.cos(angle) + at.z * Math.sin(angle)), 0, -(-at.x * Math.sin(angle) + at.z * Math.cos(angle)));
+    // sur le relief, la ville descend de la hauteur du sol sous les pieds
+    city.position.set(-(at.x * Math.cos(angle) + at.z * Math.sin(angle)), -(city.userData["heightAt"] ?? FLAT)(at.x, at.z), -(-at.x * Math.sin(angle) + at.z * Math.cos(angle)));
 }
