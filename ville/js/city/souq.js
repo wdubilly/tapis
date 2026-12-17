@@ -53,7 +53,7 @@ export function createSouqScene(doc, souq, options = {}) {
     const marks = buildWalkways(souq.roads, souq.route);
     if (options.markings !== false)
         pushMarkings(marks, souq.roads, souq.route);
-    const roads = new Mesh(buildRoadsGeometry(souq.roads, souq.palette.road, marks, placeOf(souq.origin)), roadMaterial(rich, { side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+    const roads = new Mesh(buildRoadsGeometry(souq.roads, souq.palette.road, marks, placeOf(souq.origin), souq.palette.pieton), roadMaterial(rich, { side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
     roads.name = "voies";
     // Couleurs par sommet : la teinte de chaque bâtiment vient de la géométrie, le matériau reste blanc.
     const buildings = new Mesh(buildBuildingsGeometry(souq.buildings, souq.palette.buildings, souq.route, { detail: options.facades ?? "off", tops: true, ...placeOf(souq.origin) }), buildingMaterial());

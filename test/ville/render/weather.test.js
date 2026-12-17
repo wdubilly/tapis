@@ -79,8 +79,10 @@ describe("lumière et ombres (gen-13)", () => {
         expect(sun.position.z).toBeCloseTo(-sun.position.y);
         expect(() => aimSun(new Scene(), { x: 1, y: 1, z: 0 }, 0)).not.toThrow();
     });
-    it("APP-006: un seul profil a les ombres, et chacun dit sa pluie", () => {
-        expect(PROFILES.filter((p) => p.settings.shadows).map((p) => p.id)).toEqual(["qualite"]);
+    it("APP-006: Équilibré et Qualité ont les ombres, Équilibré sur une carte plus légère ; chacun dit sa pluie", () => {
+        expect(PROFILES.filter((p) => p.settings.shadows).map((p) => p.id)).toEqual(["equilibre", "qualite"]);
+        const px = Object.fromEntries(PROFILES.map((p) => [p.id, p.settings.shadowPx]));
+        expect(px.equilibre).toBeLessThan(px.qualite);
         expect(PROFILES.every((p) => p.settings.rainDrops > 0)).toBe(true);
     });
 });

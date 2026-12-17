@@ -94,8 +94,9 @@ export function surfaceColor(highway, base, surface, wear = 0) {
     const toned = tint ? body.lerp(new Color(tint.color), tint.amount) : body;
     return wear >= 0 ? toned.lerp(new Color(1, 1, 1), wear * WEAR_SPREAD) : toned.multiplyScalar(1 + wear * WEAR_SPREAD);
 }
-/** Les voies, puis les rubans de `marks` (trottoirs, passages piétons, chemin suivi) posés par-dessus ; `surfaceKind` dit le grain de chaque sommet. */
-export function buildRoadsGeometry(roads, base = 0x808080, marks = newRibbons(), place) {
+/** Les voies, puis les rubans de `marks` (trottoirs, passages piétons, chemin suivi) posés par-dessus ; `surfaceKind` dit le grain de chaque sommet.
+ *  `pedestrian` : la teinte des dalles des voies piétonnes donnée par la région (palette `pieton`), sinon celle de la route. */
+export function buildRoadsGeometry(roads, base = 0x808080, marks = newRibbons(), place, pedestrian) {
     const out = newRibbons();
     const kinds = [];
     const sols = place ? recipeFor(RECIPE, place.region, place.district).sols?.value : undefined;
@@ -108,7 +109,8 @@ export function buildRoadsGeometry(roads, base = 0x808080, marks = newRibbons(),
     for (const road of roads) {
         const half = widthOf(road.highway) / 2;
         const surface = surfaceFor(road.highway, road.surface, sols);
-        const body = surfaceColor(road.highway, base, surface, wearOf(road.id));
+        const slabs = pedestrian !== undefined && PEDESTRIAN.has(baseOf(road.highway));
+        const body = slabs ? surfaceColor("tertiary", pedestrian, { kind: "asphalt" }, wearOf(road.id)) : surfaceColor(road.highway, base, surface, wearOf(road.id));
         const border = body.clone().lerp(new Color(1, 1, 1), BORDER_WHITENING);
         const line = body.clone().lerp(new Color(1, 1, 1), LINE_WHITENING);
         for (const [i, b] of road.points.slice(1).entries()) {

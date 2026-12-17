@@ -11,7 +11,7 @@ describe("profils graphiques", () => {
     });
     it("APP-006: chaque profil règle les mêmes réglages de rendu, dans les plafonds des données", () => {
         for (const { settings } of PROFILES) {
-            expect(Object.keys(settings).sort()).toEqual(["facades", "fog", "glow", "markings", "maxFurniture", "maxGeneratedLamps", "maxPedestrians", "maxTrees", "maxVehicles", "outlines", "pixelRatio", "rainDrops", "richCity", "shadows", "wetGround", "xrScale"]);
+            expect(Object.keys(settings).sort()).toEqual(["facades", "fog", "glow", "markings", "maxFurniture", "maxGeneratedLamps", "maxPedestrians", "maxTrees", "maxVehicles", "outlines", "pixelRatio", "rainDrops", "richCity", "shadowPx", "shadows", "wetGround", "xrScale"]);
             expect(settings.maxTrees).toBeLessThanOrEqual(MAX_TREES);
             expect(settings.maxFurniture).toBeLessThanOrEqual(MAX_FURNITURE);
             expect(settings.maxGeneratedLamps).toBeLessThanOrEqual(MAX_GENERATED_LAMPS);

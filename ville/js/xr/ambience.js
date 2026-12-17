@@ -5,6 +5,7 @@ import { STREET_LIGHTS_NAME } from "../city/street-lights.js";
 import { NIGHT } from "../city/toon.js";
 import { daylightNow } from "../render/daylight.js";
 import { SKY_NAME, buildSky, paintSky } from "../render/sky.js";
+import { CLOUDS_NAME, buildClouds, paintClouds } from "../render/clouds.js";
 import { fogFor, fogSummary } from "../render/fog.js";
 import { RAIN_RANGE_M, overcastOf } from "../render/weather.js";
 import { soundGain, startAmbienceSound } from "./ambience-sound.js";
@@ -33,7 +34,8 @@ function applyLights(scene, daylight) {
 }
 /** Applique l'ambiance à la scène et démarre le son choisi ; `stop` coupe le son. */
 export function startAmbience(options) {
-    const daylight = options.overcast ? overcastOf(daylightNow(options.now)) : daylightNow(options.now);
+    const clear = daylightNow(options.now, options.ambiance);
+    const daylight = options.overcast ? overcastOf(clear) : clear;
     const lanterns = applyLights(options.scene, daylight);
     // Au casque, aucun ciel n'est posé : le fond est le passthrough, donc le réel (APP-001). Sur écran, la voûte en dégradé.
     options.scene.background = options.target === "ecran" ? new Color(daylight.horizonColor) : null;
@@ -43,6 +45,15 @@ export function startAmbience(options) {
             paintSky(sky, daylight);
         else
             options.scene.add(buildSky(daylight));
+        // les nuages de l'ambiance de la région, par-dessus la voûte : un seul maillage, recoloré à chaque lumière
+        const clouds = options.scene.getObjectByName(CLOUDS_NAME);
+        if (clouds)
+            paintClouds(clouds, daylight);
+        else {
+            const built = buildClouds(daylight);
+            if (built)
+                options.scene.add(built);
+        }
     }
     let sound = startAmbienceSound(options.window, options.soundPct, options.sounds);
     let volume = options.soundPct;

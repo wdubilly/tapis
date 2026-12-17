@@ -46,7 +46,7 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     const live = createLiveCity(doc, souq, { only: profile, memo, ...(trees.pack && { trees: trees.pack }), materials: await localMaterialsFor(itinerary, textureLoader(doc)) });
     const { scene, camera, city } = live;
     live.label.mesh.visible = false; // la mention © OpenStreetMap est déjà écrite dans le cadre (views/run.html), pas sur le chemin
-    const ambience = startAmbience({ scene, target: "ecran", fog: true, soundPct: sound, sounds: styleOf(souq.origin).sons, overcast: rain, now: () => clockFor(light, new Date()), window: win });
+    const ambience = startAmbience({ scene, target: "ecran", fog: true, soundPct: sound, sounds: styleOf(souq.origin).sons, ambiance: styleOf(souq.origin).ambiance, overcast: rain, now: () => clockFor(light, new Date()), window: win });
     live.apply({ ...DEFAULT_PREFERENCES, profile, traffic: true }, ambience.daylight.night);
     const renderer = new WebGLRenderer({ antialias: true });
     applySkinRendering(renderer);
@@ -54,7 +54,7 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     if (rain)
         applyRain(scene, settings, ambience.daylight.skyColor);
     if (settings.shadows && !rain && !ambience.daylight.night)
-        castShadows(scene, renderer);
+        castShadows(scene, renderer, settings.shadowPx);
     // la nuit, profil Qualité : halo des vitres et des lampes (render/glow.js), modules chargés seulement alors
     const composer = wantsGlow(settings, ambience.daylight.night) ? glowComposer(renderer, scene, camera, await glowPasses()) : null;
     renderer.domElement.className = "citycv";
