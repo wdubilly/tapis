@@ -30,6 +30,9 @@ import { glowComposer, wantsGlow } from "./render/glow.js";
 import { gradeAt, tiltFor } from "./route/profile.js";
 import { DEFAULT_PREFERENCES } from "./ui/preferences.js";
 import { startAmbience } from "./xr/ambience.js";
+import { createSkyLife } from "./render/sky-life.js";
+import { seededRandom } from "./city/facade-seed.js";
+import { FLAT } from "./city/terrain.js";
 import { preloadTrees } from "./xr/trees-load.js";
 
 /**
@@ -47,6 +50,9 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     live.label.mesh.visible = false; // la mention © OpenStreetMap est déjà écrite dans le cadre (views/run.html), pas sur le chemin
     const ambience = startAmbience({ scene, target: "ecran", fog: true, soundPct: sound, sounds: styleOf(souq.origin).sons, ambiance: styleOf(souq.origin).ambiance, overcast: rain, now: () => clockFor(light, new Date()), window: win });
     live.apply({ ...DEFAULT_PREFERENCES, profile, traffic: true }, ambience.daylight.night);
+    // les oiseaux, les pigeons le long du parcours et les avions de la recette de la région (render/sky-life.js)
+    const along = (d) => { const at = pointAt(souq.route, d), next = pointAt(souq.route, d + 1), n = Math.hypot(next.x - at.x, next.z - at.z) || 1; return { at, across: { x: (next.z - at.z) / n, z: -(next.x - at.x) / n } }; };
+    const skyLife = createSkyLife({ scene, city, fauna: styleOf(souq.origin).faune, place: along, ground: city.userData["heightAt"] ?? FLAT, random: seededRandom(7), night: ambience.daylight.night });
     const renderer = new WebGLRenderer({ antialias: true });
     applySkinRendering(renderer);
     renderer.setPixelRatio(appliedPixelRatio(settings, win.devicePixelRatio));
@@ -129,6 +135,7 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
         camera.quaternion.set(q.x, q.y, q.z, q.w);
         placeOnRoute(city, souq.route, distanceM, angle);
         aimSun(scene, ambience.daylight.sun, angle);
+        skyLife.frame(now, distanceM);
         if (composer)
             composer.render();
         else
@@ -148,6 +155,7 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
             renderer.setAnimationLoop(null);
             sizes.disconnect();
             ambience.stop();
+            skyLife.dispose();
             cv.remove();
             renderer.dispose();
             renderer.forceContextLoss(); // la mémoire graphique est rendue tout de suite
