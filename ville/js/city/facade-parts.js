@@ -39,7 +39,7 @@ function opening(d, w, centre, floor) {
         return false;
     panel(d, w, [centre - half - 0.1, centre + half + 0.1], [y0 - 0.1, y1 + 0.1], 0.06, plan.palette.trim);
     const first = d.soup.positions.length / 3;
-    panel(d, w, [centre - half, centre + half], [y0, y1], 0.09, plan.palette.glass);
+    panel(d, w, [centre - half, centre + half], [y0, y1], 0.09, plan.glass);
     // La nuit, une vitre sur trois environ s'allume (toon.js) : toujours la même, tirée de sa place.
     const [x, , z] = at(w, centre, y0, 0);
     const seed = hash32(Math.round(x * 10) * 7919 + Math.round(z * 10) * 104729 + floor);

@@ -5,6 +5,9 @@ import { palettesOf } from "./facade-palettes.js";
 import { buildingSeed, seededRandom } from "./facade-seed.js";
 import { shopOf } from "./shop-rules.js";
 import { buildingRecipeOf } from "./region-palette.js";
+import { Color } from "three";
+/** Le ciel clair que reflètent les vitres (recette `batiments.reflet`). */
+export const SKY_GLASS = new Color(0xa9d2ee);
 /** Cinq choix à trois valeurs (fenêtres, volets, porte, balcons, corniche) : 243 façades différentes dans une famille. */
 export const VARIANT_COUNT = 3 ** 5;
 /** Hauteur d'un étage de repli, et bornes au-delà desquelles le nombre d'étages d'OpenStreetMap est jugé incohérent avec la hauteur. */
@@ -37,6 +40,8 @@ export function planFacade(building, region, variant, district) {
     return {
         family,
         palette,
+        // Les vitres reflètent le ciel clair, pour la part que la recette en donne (la palette reste celle de la région)
+        glass: new Color(palette.glass).lerp(SKY_GLASS, recipe.reflet).getHex(),
         paletteIndex,
         variant,
         floors,

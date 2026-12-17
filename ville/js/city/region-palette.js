@@ -8,6 +8,8 @@ import { DEFAULT_BUILDINGS, readBuildings } from "./building-style.js";
 import { DEFAULT_AMBIANCE, readAmbiance } from "../render/ambiance-style.js";
 const isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 const isColour = (v) => Number.isInteger(v) && v >= 0 && v <= 0xffffff;
+/** Les teintes facultatives d'une palette : dalles piétonnes, arête des bordures, herbe des pelouses. */
+const OPTIONAL_COLOURS = ["pieton", "lisere", "herbe"];
 function readElement(raw, where, readValue) {
     if (!isObject(raw))
         throw new Error(`${where} : élément attendu`);
@@ -21,9 +23,9 @@ function readElement(raw, where, readValue) {
         throw new Error(`${where} : un élément relevé nomme sa source`);
     return source === undefined ? { value, origin: raw.origin } : { value, origin: raw.origin, source };
 }
-/** La palette d'un lieu : sol, route, bâtiments, et, facultatives, la teinte des dalles piétonnes (`pieton`) et de l'arête des bordures (`lisere`). */
-const readPalette = (v) => isObject(v) && isColour(v.ground) && isColour(v.road) && Array.isArray(v.buildings) && v.buildings.length > 0 && v.buildings.every(isColour) && [v.pieton, v.lisere].every((c) => c === undefined || isColour(c))
-    ? { ground: v.ground, road: v.road, buildings: v.buildings, ...(v.pieton === undefined ? {} : { pieton: v.pieton }), ...(v.lisere === undefined ? {} : { lisere: v.lisere }) }
+/** La palette d'un lieu : sol, route, bâtiments, et, facultatives, la teinte des dalles piétonnes (`pieton`) de l'arête des bordures (`lisere`) et de l'herbe (`herbe`). */
+const readPalette = (v) => isObject(v) && isColour(v.ground) && isColour(v.road) && Array.isArray(v.buildings) && v.buildings.length > 0 && v.buildings.every(isColour) && OPTIONAL_COLOURS.every((k) => v[k] === undefined || isColour(v[k]))
+    ? { ground: v.ground, road: v.road, buildings: v.buildings, ...Object.fromEntries(OPTIONAL_COLOURS.filter((k) => v[k] !== undefined).map((k) => [k, v[k]])) }
     : undefined;
 const readSetting = (v) => (isObject(v) && (v.conduite === "droite" || v.conduite === "gauche") ? v : undefined);
 const SURFACES = new Set(["asphalt", "pave", "terre"]);
