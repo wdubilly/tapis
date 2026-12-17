@@ -2,12 +2,12 @@ import { describe, expect, it } from "../../helpers/vitest.js";
 import { FURNITURE_RECIPES, RECIPE_KINDS, SHAPES, partGeometry, readFurnitureRecipes, recipeParts } from "../../../ville/js/city/furniture-recipes.js";
 import { STYLISED_FURNITURE } from "../../../ville/js/city/furniture.js";
 import { readDecor, DEFAULT_DECOR } from "../../../ville/js/city/decor-style.js";
-import { RECIPE, readRecipe, styleOf } from "../../../ville/js/city/region-palette.js";
+import { RECIPE, readRecipe, recipeFor, styleOf } from "../../../ville/js/city/region-palette.js";
 const part = (extra) => ({ forme: "boite", taille: [1, 1, 1], a: [0, 0.5, 0], teinte: "#ff0000", ...extra });
 const ys = (g) => Array.from(g.getAttribute("position").array).filter((_, i) => i % 3 === 1);
 describe("mobilier par recettes", () => {
     it("APP-009: chaque recette livrée s'assemble en une géométrie posée au sol, colorée par sommet, et entre dans le mobilier stylisé", () => {
-        expect(RECIPE_KINDS).toEqual(expect.arrayContaining(["parasol", "transat", "rocher", "poste-secours", "pot-fleuri", "banc-pierre"]));
+        expect(RECIPE_KINDS).toEqual(expect.arrayContaining(["parasol", "transat", "rocher", "poste-secours", "pot-fleuri", "banc-pierre", "borne-incendie", "banc-bois", "jarre"]));
         for (const kind of RECIPE_KINDS) {
             const [g] = recipeParts(kind);
             // Au sol, les rochers un peu enfoncés (ils paraissent posés).
@@ -44,8 +44,11 @@ describe("mobilier par recettes", () => {
         for (const bad of [null, { objets: [], densite: 4 }, { objets: [], densite: -1 }, { objets: "x", densite: 1 }, { objets: [{ nom: "fusee", poids: 1 }], densite: 1 }, { objets: [{ nom: "parasol", poids: 0 }], densite: 1 }, { objets: [null], densite: 1 }])
             expect(readDecor(bad)).toBeUndefined();
         expect(() => readRecipe({ regions: { ailleurs: { ...RECIPE.regions.ailleurs, decor: { value: { objets: [], densite: 9 }, origin: "regle" } } } })).toThrow("decor : valeur invalide");
-        // Port-Louis (océan Indien) a sa plage ; Doha (golfe) n'a pas de décor.
+        // Port-Louis (océan Indien) a sa plage, Doha (golfe) ses jarres, New York ses bornes d'incendie ; sans réglage, aucun décor.
         expect(styleOf([57.5, -20.16]).decor.objets.map((o) => o.nom)).toContain("parasol");
-        expect(styleOf([51.53, 25.29]).decor).toEqual(DEFAULT_DECOR);
+        expect(styleOf([51.53, 25.29]).decor.objets.map((o) => o.nom)).toContain("jarre");
+        expect(styleOf([-73.98, 40.76]).decor.objets.map((o) => o.nom)).toContain("borne-incendie");
+        const bare = readRecipe({ regions: { ailleurs: { palette: RECIPE.regions.ailleurs.palette, facadeSet: RECIPE.regions.ailleurs.facadeSet, figurants: RECIPE.regions.ailleurs.figurants } } });
+        expect(recipeFor(bare, "golfe").decor.value).toEqual(DEFAULT_DECOR);
     });
 });

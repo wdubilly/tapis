@@ -1,6 +1,7 @@
 {
   "regions": {
     "amerique-nord": {
+      "decor": {"value":{"objets":[{"nom":"borne-incendie","poids":2},{"nom":"banc-bois","poids":1}],"densite":0.6},"origin":"regle"},
       "batiments": {"value":{"volets":false,"balcons":false,"escalierSecours":true,"enseignes":true},"origin":"regle"},
       "ambiance": {"value":{"zenith":3965656,"horizon":12770546,"ombre":13813989,"nuages":0.55},"origin":"regle"},"hauteur":{"value":18,"origin":"regle"},"sons":{"value":{"klaxon":3,"oiseau":1},"origin":"regle"},"figurants":{"value":{"conduite":"droite","densites":{"chaussee":1.6,"trottoir":3,"voie-pietonne":4},"poids":{"berline":2,"4x4":2,"taxi":5,"utilitaire":2,"deux-roues":0.5,"pieton":1,"flaneur":1}},"origin":"regle"},"reperes":{"value":{"eglise":"clocher"},"origin":"regle"},"palette":{"value":{"ground":10131603,"road":3816254,"buildings":[9194040,7293755,12891290,9344411,6124422,11039578]},"origin":"regle"},"facadeSet":{"value":"amerique-nord","origin":"regle"},"sols":{"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"}},
     "ocean-indien": {
@@ -30,6 +31,7 @@
       "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1,"trottoir":1.5,"voie-pietonne":3},"poids":{"berline":4,"utilitaire":1,"taxi":1,"deux-roues":2,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
     "balkans": {
+      "decor": {"value":{"objets":[{"nom":"banc-bois","poids":2},{"nom":"pot-fleuri","poids":1}],"densite":0.5},"origin":"regle"},
       "ambiance": {"value":{"zenith":4031704,"horizon":12770802,"ombre":13879525,"nuages":0.55},"origin":"regle"},
       "hauteur": {"value":14,"origin":"regle"},
       "sons": {"value":{"cloche":0.4,"klaxon":2,"oiseau":5},"origin":"regle"},
@@ -44,6 +46,7 @@
       "decor": {"value":{"objets":[{"nom":"pot-fleuri","poids":2},{"nom":"banc-pierre","poids":1}],"densite":0.6},"origin":"regle"},
       "ambiance": {"value":{"zenith":3112928,"horizon":12115190,"ombre":13944551,"nuages":0.3},"origin":"regle"},"hauteur":{"value":6,"origin":"regle"},"sons":{"value":{"oiseau":4},"origin":"regle"}},
     "ailleurs": {
+      "decor": {"value":{"objets":[{"nom":"banc-bois","poids":1}],"densite":0.4},"origin":"regle"},
       "ambiance": {"value":{"zenith":4163292,"horizon":12180725,"ombre":13945319,"nuages":0.5},"origin":"regle"},
       "sons": {"value":{"oiseau":4},"origin":"regle"},
       "reperes": { "value": { "eglise": "clocher" }, "origin": "regle" },
@@ -55,6 +58,7 @@
       "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1,"trottoir":1,"voie-pietonne":2},"poids":{"berline":4,"4x4":1,"taxi":1,"utilitaire":1,"deux-roues":1,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
     "golfe": {
+      "decor": {"value":{"objets":[{"nom":"jarre","poids":2},{"nom":"parasol","poids":2},{"nom":"banc-pierre","poids":1}],"densite":0.8},"origin":"regle"},
       "batiments": {"value":{"moucharabieh":0.4},"origin":"regle"},
       "ambiance": {"value":{"zenith":5214166,"horizon":14870246,"ombre":14273762,"nuages":0.15},"origin":"regle"},
       "sons": {"value":{"klaxon":2,"oiseau":3},"origin":"regle"},
@@ -66,6 +70,8 @@
       "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1.2,"trottoir":1.5,"voie-pietonne":2.5},"poids":{"berline":4,"4x4":4,"taxi":2,"utilitaire":1,"deux-roues":1,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
     "inde": {
+      "batiments": {"value":{"moucharabieh":0.25},"origin":"regle"},
+      "decor": {"value":{"objets":[{"nom":"jarre","poids":2},{"nom":"pot-fleuri","poids":2}],"densite":0.6},"origin":"regle"},
       "ambiance": {"value":{"zenith":5935823,"horizon":14672862,"ombre":14207714,"nuages":0.35},"origin":"regle"},
       "sons": {"value":{"klaxon":12,"sonnette":3,"oiseau":3},"origin":"regle"},
       "eau": { "value": 7176028, "origin": "regle" },
@@ -84,11 +90,13 @@
       "reperes": { "value": { "eglise": "coupole" }, "origin": "regle" },
       "eau": { "value": 7311224, "origin": "regle" },"facadeSet":{"value":"italie","origin":"regle"},"vegetation":{"value":{"essences":{"feuillu":5,"palmier":1,"cypres":2},"jardinieres":1,"buissons":0.5},"origin":"regle"}},
     "caucase": {
+      "decor": {"value":{"objets":[{"nom":"banc-bois","poids":2},{"nom":"pot-fleuri","poids":1}],"densite":0.5},"origin":"regle"},
       "ambiance": {"value":{"zenith":4162774,"horizon":13033200,"ombre":13879525,"nuages":0.5},"origin":"regle"},
       "sons": {"value":{"klaxon":2,"oiseau":4},"origin":"regle"},
       "hauteur": {"value":12,"origin":"regle"},"facadeSet":{"value":"caucase","origin":"regle"},
       "vegetation": {"value":{"essences":{"feuillu":3,"cypres":1},"jardinieres":1,"buissons":0.5},"origin":"regle"}},
     "france-nord": {
+      "decor": {"value":{"objets":[{"nom":"banc-bois","poids":2},{"nom":"pot-fleuri","poids":1}],"densite":0.5},"origin":"regle"},
       "ambiance": {"value":{"zenith":5016534,"horizon":13624050,"ombre":13880037,"nuages":0.75},"origin":"regle"},
       "hauteur": {"value":18,"origin":"regle"},
       "sons": {"value":{"cloche":0.4,"sonnette":1,"oiseau":6},"origin":"regle"},
