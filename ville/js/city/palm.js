@@ -4,15 +4,16 @@
 import { Color } from "three";
 import { addQuad, newSoup, soupGeometry } from "./soup.js";
 /** Hauteur du stipe (m) et inclinaison de sa tête (m de décalage) des variantes. */
-export const PALM_SHAPES = [{ height: 5.5, lean: 0.5 }, { height: 7, lean: 0.9 }, { height: 8.5, lean: 0.3 }];
+/** Des stipes franchement courbés, comme sur les promenades de bord de mer ; chaque arbre est tourné au hasard (tree-instances.js), la courbe part donc dans tous les sens. */
+export const PALM_SHAPES = [{ height: 5.5, lean: 1.8 }, { height: 7, lean: 2.6 }, { height: 8.5, lean: 1.2 }];
 export const TRUNK_SIDES = 6;
 export const TRUNK_RINGS = 6;
 export const FRONDS = 8;
 export const FROND_SEGMENTS = 4;
-const FROND_LENGTH_M = 2.8;
-const BARK = [new Color(0x7a5a3a), new Color(0x8f6c47)];
-const FROND_TOP = new Color(0x4f8f2e);
-const FROND_UNDER = new Color(0x3b6e24);
+const FROND_LENGTH_M = 3.2;
+const BARK = [new Color(0x9a8064), new Color(0xb39a7a)];
+const FROND_TOP = new Color(0x5fae3c);
+const FROND_UNDER = new Color(0x3f7f2a);
 /** Le centre du stipe à la hauteur relative t (0 au pied, 1 à la tête) : la courbure croît vers le haut. */
 const spine = (shape, t) => [shape.lean * t * t, shape.height * t];
 function addTrunk(soup, shape) {
