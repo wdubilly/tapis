@@ -15,6 +15,8 @@ export interface CityDescription {
   labelEn: string;
   /** La longueur de la boucle (km), écrite par la commande. */
   lengthKm?: number;
+  /** Le dénivelé positif de la boucle (m), écrit avec son relief. */
+  climbM?: number;
   place: string;
   name: string;
   bbox: { south: number; west: number; north: number; east: number };

@@ -147,8 +147,8 @@ describe("commande unique de création d'une ville (hors casque)", () => {
         const disk = memory({ "data/villes.json": CATALOG });
         await main(["souq"], deps(disk, network()));
         const [before, after] = [JSON.parse(CATALOG), JSON.parse(disk.files["data/villes.json"])];
-        expect(Number.isFinite(after.souq.lengthKm)).toBe(true);
-        expect({ ...after, souq: { ...after.souq, lengthKm: before.souq.lengthKm } }).toEqual(before);
+        expect(Number.isFinite(after.souq.lengthKm)).toBe(true); expect(after.souq.climbM).toBeGreaterThanOrEqual(0);   // dénivelé avec le relief
+        expect({ ...after, souq: { ...after.souq, lengthKm: before.souq.lengthKm, climbM: before.souq.climbM } }).toEqual(before);
         expect(Object.keys(disk.files)).toContain("data/souq-waqif-boucle.json");
         const fresh = memory({ "data/villes.json": CATALOG });
         await main(["essai", "--nom", "Essai", "--emprise", "49.99,9.99,50.01,10.01", "--depart", "50,10", "--arrivee", "50,10.002"], deps(fresh, network()));

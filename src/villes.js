@@ -10,10 +10,13 @@ import { total } from './program.js';
 import { ctx, saveProgs } from './store.js';
 import { dU, dst } from './units.js';
 
-// itinéraire, nom dans la langue de l'appli, longueur de la boucle (km) : lus du catalogue, où `npm run city` ajoute une ville
-export const VILLES = () => Object.values(catalog).map(c => [c.itinerary, L.lang === 'en' ? c.labelEn : c.label, c.lengthKm]);
-const card = ([id, n, km]) => '<div class="card pitem"><div class="scene vil"><div class="cap"><b>' + n + '</b><span>' +
-  t('Ville en 3D · boucle de {d} · environ {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(secondsOf(id, km))}) + '</span></div></div>' +
+// itinéraire, nom dans la langue de l'appli, longueur de la boucle (km), dénivelé positif (m, avec le relief) : lus du catalogue,
+// où `npm run city` ajoute une ville et `npm run relief` met le dénivelé à jour
+export const VILLES = () => Object.values(catalog).map(c => [c.itinerary, L.lang === 'en' ? c.labelEn : c.label, c.lengthKm, c.climbM]);
+const climb = m => m === undefined ? '' : ' · ' + t('D+ {m} m', {m});
+/** La carte d'une ville ; sans relief encore calculé (`npm run relief` à relancer), pas de dénivelé. */
+export const card = ([id, n, km, m]) => '<div class="card pitem"><div class="scene vil"><div class="cap"><b>' + n + '</b><span>' +
+  t('Ville en 3D · boucle de {d} · environ {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(secondsOf(id, km))}) + climb(m) + '</span></div></div>' +
   '<div class="row"><button class="pri grow" data-city="' + id + '">' + t('Choisir') + '</button></div></div>';
 // la durée prévue : celle du parcours déjà choisi (réglages compris), sinon celle qu'il aura (au rythme prévu, 4,5 km/h en moyenne)
 const secondsOf = (id, km) => { const p = ctx.progs.find(x => x.city === id); return p ? total(p) : (6 + 5 * cyclesFor(km)) * 60; };

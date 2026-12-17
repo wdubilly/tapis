@@ -15,7 +15,7 @@ import { searchPhotos, type PhotoSearch } from "./photo-search.ts";
 import { pruneText } from "./prune.ts";
 import { loopOf, loopText } from "./route-loop.ts";
 import { reliefOf } from "./terrain-grid.ts";
-import { bigBuildings, summaryOf } from "./relief-run.ts";
+import { bigBuildings, climbOf, summaryOf } from "./relief-run.ts";
 
 export interface Disk extends Files {
   readBytes(path: string): Uint8Array;
@@ -99,7 +99,8 @@ export async function createCity(deps: Deps, city: CityDescription, photosDir?: 
   const relief = await reliefOf(deps.fetchFn, loop, city.bbox, city.userAgent, deps.pause, bigBuildings(staged[city.file] as string)).then((p) => ({ p, note: `relief : ${summaryOf(city.itinerary, p.profile.grades)}` }), (e: unknown) => ({ p: {}, note: `relief indisponible (${causeOf(e)}) — ALERTE : relancer npm run relief -- ${city.itinerary}` }));
   staged[loopFileOf(city)] = loopText(city.name, points, back, city.file, loop, relief.p);
   const lengthKm = Math.round(loop.slice(1).reduce((sum, p, i) => sum + distanceM(loop[i] as LonLat, p), 0) / 10) / 100;
-  if (catalogOf) staged[CATALOG] = catalogOf({ ...city, lengthKm });
+  const climb = "profile" in relief.p ? { climbM: climbOf(relief.p.profile) } : {};
+  if (catalogOf) staged[CATALOG] = catalogOf({ ...city, lengthKm, ...climb });
   const area = areaFor(city);
   const search = nearBuildings(await searchPhotos(deps.fetchFn, loop, city.userAgent, deps.token, deps.pause), JSON.parse(staged[city.file] as string) as Parameters<typeof nearBuildings>[1]);
   staged[area.photos] = `${JSON.stringify(search.photos, null, 1)}\n`;

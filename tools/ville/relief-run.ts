@@ -4,7 +4,10 @@ import type { CityDescription } from "./cities.ts";
 import { loopFileOf } from "./cities.ts";
 import type { Files } from "./materials-run.ts";
 import { BIG_AREA_M2, sleep } from "./relief.ts";
+/** Le catalogue des villes, où s'écrit le dénivelé de chaque boucle. */
+export const CATALOG_FILE = "data/villes.json";
 import { reliefOf } from "./terrain-grid.ts";
+import { catalogText } from "./city-args.ts";
 import { toLocalMetres, type LonLat } from "../../ville/js/route/geo.js";
 
 /** La ligne du rapport d'une ville : longueur du profil, pentes extrêmes et part du parcours qui monte. */
@@ -12,6 +15,10 @@ export function summaryOf(key: string, grades: readonly number[]): string {
   const climbs = grades.filter((g) => g >= 2).length;
   return `${key} : ${String(grades.length)} points, pente de ${String(Math.min(...grades))} à ${String(Math.max(...grades))} %, ${String(Math.round((climbs / grades.length) * 100))} % du parcours à 2 % ou plus`;
 }
+
+/** Le dénivelé positif du parcours (m), d'après son profil : la somme des montées, pas après pas ; affiché sur la carte de la ville. */
+export const climbOf = (profile: { stepM: number; grades: readonly number[] }): number =>
+  Math.round((profile.grades.reduce((sum, g) => sum + Math.max(0, g), 0) * profile.stepM) / 100);
 
 /** Les contours des grands bâtiments de l'extrait (plus de BIG_AREA_M2 au sol) : le modèle d'altitude y voit leur toit. */
 export function bigBuildings(extract: string): LonLat[][] {
@@ -26,6 +33,7 @@ export function bigBuildings(extract: string): LonLat[][] {
 export async function addRelief(fetchFn: typeof fetch, files: Files, catalog: Readonly<Record<string, CityDescription>>, keys: readonly string[], wait = sleep): Promise<string> {
   if (keys.length === 0) throw new Error("relief : donner au moins un identifiant de ville");
   const lines: string[] = [];
+  const climbs: Record<string, CityDescription> = { ...catalog };
   for (const key of keys) {
     const city = catalog[key];
     if (!city) throw new Error(`relief : « ${key} » n'est pas dans data/villes.json`);
@@ -35,6 +43,8 @@ export async function addRelief(fetchFn: typeof fetch, files: Files, catalog: Re
     Object.assign(loop.properties, { profile, terrain });
     files.write(path, `${JSON.stringify(loop)}\n`);
     lines.push(summaryOf(key, profile.grades));
+    climbs[key] = { ...city, climbM: climbOf(profile) };
   }
+  files.write(CATALOG_FILE, catalogText(climbs));   // le dénivelé des cartes, à jour avec le relief
   return lines.join("\n");
 }
