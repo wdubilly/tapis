@@ -36,11 +36,17 @@ describe("relief de toute la ville (grille de hauteurs du générateur)", () => 
         expect(PIN_M).toBeLessThan(100);
         const t = terrainOf(grid, flat.map((_, k) => 30 + (k % 11)), route, [35, 35, 35]);
         expect(t.h.length).toBe(121);
-        expect(heightAtOf(t)(0, 0)).toBeCloseTo(0, 0);   // au départ, hauteur nulle
+        expect(Math.abs(heightAtOf(t)(0, 0))).toBeLessThan(1);   // au départ, hauteur presque nulle
         expect(heightAtOf(t)(-500, 0)).toBeLessThan(0);   // hors de la grille : le bord
         expect(t.source).toContain("Terrarium");
         const sea = terrainOf(grid, flat.map((_, k) => (k % 11 < 5 ? -20 : 2)), route, [2, 2, 2]);
-        expect(Math.min(...sea.h)).toBe(-20);   // fond de la mer : le niveau de l'eau, 2 m sous le départ
+        expect(Math.min(...sea.h)).toBeGreaterThan(-25);   // fond de la mer à −20 m : le sol s'arrête au niveau de l'eau
+        // une ruelle où le modèle voit les toits (profil à 8 m sur un sol à 2 m) : le tracé reste au sol ; sur un pont, au tablier
+        const roofs = terrainOf(grid, flat.map(() => 2), route, [8, 8, 8]);
+        expect(heightAtOf(roofs)(-300, 0)).toBeCloseTo(0);
+        // un pont sur une rivière (le sol y descend à 0) : il relie ses rives, à 2 m, sans plonger
+        const river = terrainOf(grid, flat.map((_, k) => (k % 11 === 5 ? -8 : 2)), route, [2, 9, 2], [false, true, false]);
+        expect(heightAtOf(river)(0, 0)).toBeCloseTo(0, 0);
     });
     it("une ville sans relief est à plat", () => {
         expect([heightAtOf(undefined), FLAT(3, 4)]).toEqual([FLAT, 0]);

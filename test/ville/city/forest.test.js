@@ -16,7 +16,7 @@ describe("forêt le long du parcours (gen-15)", () => {
         expect(forestSpots([wood], route)).toEqual(spots);
     });
     it("aucun arbre sur une autre voie du bois (sa demi-largeur et une marge), ni sur le parcours qui repasse", () => {
-        const track = { highway: "track", points: [{ x: 150, z: -60 }, { x: 150, z: -60 }, { x: 150, z: 60 }] };   // un sommet répété
+        const track = { highway: "track", points: [{ x: 150, z: -60 }, { x: 150, z: 5 }, { x: 150, z: 5 }, { x: 150, z: 60 }] };   // un sommet répété
         const spots = forestSpots([wood], route, 900, [track]);
         expect(spots.length).toBeGreaterThan(40);
         expect(spots.every((s) => Math.abs(s.at.x - 150) >= 1 + ROAD_CLEAR_M)).toBe(true);

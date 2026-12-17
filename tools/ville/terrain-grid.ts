@@ -3,14 +3,15 @@
 // moyenne, n'en gardent que le sol. Près du tracé, la grille est recalée sur les altitudes du profil (ponts compris) : on marche
 // sur le sol qu'on voit. Hauteurs en décimètres au-dessus du départ, dans le repère de la ville (x à l'est, z au sud).
 import { toLocalMetres, type LonLat } from "../../ville/js/route/geo.js";
+import { heightSampler } from "../../ville/js/city/terrain.js";
 import type { Box } from "./osm-rings.ts";
-import { BIG_NEAR_M, PROFILE_SOURCE, STEP_M, bridgesOf, elevationsOf, gradesOf, nearRings, onBridge, samplesAlong, sleep, smoothedOf, type Profile } from "./relief.ts";
+import { BIG_NEAR_M, PROFILE_SOURCE, STEP_M, bridgeOver, bridgesOf, elevationsOf, gradesOf, nearRings, onBridge, samplesAlong, sleep, smoothedOf, type Profile } from "./relief.ts";
 
 /** Un nœud tous les 20 m, 160 au plus par côté (les grandes emprises ont des mailles plus larges). */
 export const GRID_STEP_M = 20;
 export const MAX_NODES = 160;
-/** Rayons du plus bas alentour et de la moyenne (m) : un bâtiment ou un bosquet de 60 m disparaît. */
-const FLOOR_M = 30;
+/** Rayons du plus bas alentour et de la moyenne (m) : un bâtiment ou un bosquet de 40 m disparaît. */
+const FLOOR_M = 20;
 const MEAN_M = 40;
 /** Recalage sur le tracé : entier jusqu'à 15 m, nul au-delà de 45 m. */
 export const PIN_FULL_M = 15;
@@ -69,11 +70,15 @@ export function pinned(grid: Grid, heights: readonly number[], route: readonly P
 }
 
 /** Le relief de la ville : grille lissée, recalée sur le tracé, au-dessus du départ (altitude du profil au premier point). */
-export function terrainOf(grid: Grid, raw: readonly number[], route: readonly Pt[], along: readonly number[]): Terrain {
+export function terrainOf(grid: Grid, raw: readonly number[], route: readonly Pt[], profile: readonly number[], deck: readonly boolean[] = []): Terrain {
   const floorR = Math.round(FLOOR_M / grid.stepM), meanR = Math.max(1, Math.round(MEAN_M / grid.stepM));
   // sur la mer ou une lagune, les tuiles donnent la profondeur du fond : le sol s'arrête au niveau de l'eau
   const ground = raw.map((h) => Math.max(SEA_LEVEL_M, h));
   const smooth = filtered(filtered(ground, grid.cols, grid.rows, floorR, lowest), grid.cols, grid.rows, meanR, mean);
+  // le long d'une ruelle, le modèle voit encore les toits : hors des ponts, le tracé n'est pas plus haut que le sol alentour
+  const at = heightSampler(grid, smooth);
+  // un pont relie ses deux rives, une fois celles-ci ramenées au sol
+  const along = bridgeOver(profile.map((v, k) => Math.min(v, at((route[k] as Pt).x, (route[k] as Pt).z))), deck);
   const base = along[0] as number;
   const h = pinned(grid, smooth, route, along).map((v) => Math.round((v - base) * 10) + 0);
   return { stepM: grid.stepM, x0: grid.x0, z0: grid.z0, cols: grid.cols, rows: grid.rows, h, source: "tuiles de terrain AWS (Terrarium)" };
@@ -87,5 +92,5 @@ export async function reliefOf(fetchFn: typeof fetch, loop: readonly LonLat[], b
   const elevations = heights.slice(0, samples.length), doubtful = nearRings(samples, big, BIG_NEAR_M);
   const profile = { stepM: STEP_M, grades: gradesOf(elevations, bridge, STEP_M, doubtful), source: PROFILE_SOURCE };
   const route = samples.map((s) => toLocalMetres(origin, s));
-  return { profile, terrain: terrainOf(grid, heights.slice(samples.length), route, smoothedOf(elevations, bridge, doubtful)) };
+  return { profile, terrain: terrainOf(grid, heights.slice(samples.length), route, smoothedOf(elevations, bridge, doubtful), bridge) };
 }
