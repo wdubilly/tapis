@@ -9,6 +9,7 @@ import { openPassages, routePassages } from "./passages.js";
 import { buildLandmarks } from "./landmarks.js";
 import { buildWater } from "./water.js";
 import { buildPlanters } from "./planters.js";
+import { buildDecor } from "./decor-rule.js";
 import { MAX_LOCAL_MATERIALS } from "./material-library.js";
 import { LOCAL_MATERIALS_NAME, buildLocalMaterials } from "./material-mesh.js";
 import { generateLamps } from "./lamp-rule.js";
@@ -79,7 +80,7 @@ export function createSouqScene(doc, souq, options = {}) {
     osm.add(buildLandmarks(souq, style.reperes), buildWater(souq, style.eau));
     // jardinières et buissons (gen-07) : avec la ville riche seulement, comme la verdure
     if (rich)
-        osm.add(buildPlanters(souq, vegetation));
+        osm.add(buildPlanters(souq, vegetation), buildDecor(souq, style.decor));
     if (options.liveLamps) {
         const masts = buildFurniture(souq.props.filter((p) => p.kind === "lamp"), souq.route, options.maxFurniture, lamps, options.maxGeneratedLamps);
         masts.name = "lampadaires";

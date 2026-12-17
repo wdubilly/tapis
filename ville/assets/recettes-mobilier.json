@@ -1,0 +1,40 @@
+{
+  "parasol": {"parties": [
+    {"forme": "cylindre", "taille": [0.2, 0.24, 0.08], "a": [0, 0.04, 0], "teinte": "#7d8794"},
+    {"forme": "cylindre", "taille": [0.03, 0.03, 2.3], "a": [0, 1.15, 0], "teinte": "#f4f1ea"},
+    {"forme": "cone", "taille": [1.3, 0.42], "a": [0, 2.25, 0], "rayures": ["#e8473b", "#f6f1e7"], "segments": 10},
+    {"forme": "boule", "taille": [0.06], "a": [0, 2.48, 0], "teinte": "#f4f1ea"}
+  ]},
+  "transat": {"parties": [
+    {"forme": "boite", "taille": [0.05, 0.3, 0.58], "a": [0.55, 0.15, 0], "teinte": "#f4f1ea"},
+    {"forme": "boite", "taille": [0.05, 0.3, 0.58], "a": [-0.35, 0.15, 0], "teinte": "#f4f1ea"},
+    {"forme": "boite", "taille": [1.05, 0.06, 0.6], "a": [0.1, 0.32, 0], "teinte": "#3fb6c9", "arrondi": 0.025},
+    {"forme": "boite", "taille": [0.65, 0.06, 0.6], "a": [-0.62, 0.55, 0], "teinte": "#3fb6c9", "arrondi": 0.025, "incline": [0, 0, -45]}
+  ]},
+  "rocher": {"parties": [
+    {"forme": "boule", "taille": [0.7], "a": [0, 0.25, 0], "echelle": [1.2, 0.7, 1], "teinte": "#9a9488", "facettes": true},
+    {"forme": "boule", "taille": [0.45], "a": [0.75, 0.15, 0.3], "echelle": [1, 0.75, 1.1], "teinte": "#b0aa9c", "facettes": true},
+    {"forme": "boule", "taille": [0.3], "a": [-0.6, 0.1, -0.35], "teinte": "#8a8478", "facettes": true}
+  ]},
+  "poste-secours": {"parties": [
+    {"forme": "cylindre", "taille": [0.07, 0.07, 1.7], "a": [0.65, 0.85, 0.65], "teinte": "#f4f1ea"},
+    {"forme": "cylindre", "taille": [0.07, 0.07, 1.7], "a": [-0.65, 0.85, 0.65], "teinte": "#f4f1ea"},
+    {"forme": "cylindre", "taille": [0.07, 0.07, 1.7], "a": [0.65, 0.85, -0.65], "teinte": "#f4f1ea"},
+    {"forme": "cylindre", "taille": [0.07, 0.07, 1.7], "a": [-0.65, 0.85, -0.65], "teinte": "#f4f1ea"},
+    {"forme": "boite", "taille": [1.7, 0.1, 1.7], "a": [0, 1.7, 0], "teinte": "#f4f1ea"},
+    {"forme": "boite", "taille": [1.2, 1.0, 1.2], "a": [0, 2.25, 0], "teinte": "#f2c230", "arrondi": 0.05},
+    {"forme": "cone", "taille": [1.15, 0.55], "a": [0, 3.02, 0], "teinte": "#e8473b", "segments": 4, "incline": [0, 45, 0]}
+  ]},
+  "pot-fleuri": {"parties": [
+    {"forme": "cylindre", "taille": [0.34, 0.26, 0.55], "a": [0, 0.275, 0], "teinte": "#c8714a"},
+    {"forme": "boule", "taille": [0.36], "a": [0, 0.66, 0], "echelle": [1, 0.7, 1], "teinte": "#4f8a3a"},
+    {"forme": "boule", "taille": [0.09], "a": [0.18, 0.84, 0.1], "teinte": "#e8508f"},
+    {"forme": "boule", "taille": [0.09], "a": [-0.15, 0.82, -0.12], "teinte": "#f6f1e7"},
+    {"forme": "boule", "taille": [0.09], "a": [0, 0.88, 0.2], "teinte": "#f2c230"}
+  ]},
+  "banc-pierre": {"parties": [
+    {"forme": "boite", "taille": [0.2, 0.4, 0.45], "a": [0.7, 0.2, 0], "teinte": "#d9d0bf"},
+    {"forme": "boite", "taille": [0.2, 0.4, 0.45], "a": [-0.7, 0.2, 0], "teinte": "#d9d0bf"},
+    {"forme": "boite", "taille": [1.8, 0.12, 0.5], "a": [0, 0.46, 0], "teinte": "#ebe4d6", "arrondi": 0.04}
+  ]}
+}

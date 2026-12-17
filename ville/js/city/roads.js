@@ -61,7 +61,9 @@ export function ribbonsGeometry(ribbons) {
     return geometry;
 }
 /** Les classes de voie réservées aux piétons : leur revêtement de repli est celui de « pieton », les autres celui de « chaussee ». */
-const PEDESTRIAN = new Set(["pedestrian", "living_street", "footway", "path", "steps", "track"]);
+/** Les voies des piétons : dallées à la teinte `pieton` de la région, et laissées au décor (decor-rule.js). */
+export const PEDESTRIAN_WAYS = new Set(["pedestrian", "living_street", "footway", "path", "steps", "track"]);
+const PEDESTRIAN = PEDESTRIAN_WAYS;
 const DEFAULT_SOLS = { chaussee: "asphalt", pieton: "pave" };
 /** Le revêtement d'une voie : la balise relevée si elle existe, sinon la valeur de repli de la recette (quartier, région, « ailleurs »). */
 export function surfaceFor(highway, tagged, sols = DEFAULT_SOLS) {

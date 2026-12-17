@@ -3,6 +3,7 @@
     "amerique-nord": {
       "ambiance": {"value":{"zenith":3965656,"horizon":12770546,"ombre":13813989,"nuages":0.55},"origin":"regle"},"hauteur":{"value":18,"origin":"regle"},"sons":{"value":{"klaxon":3,"oiseau":1},"origin":"regle"},"figurants":{"value":{"conduite":"droite","densites":{"chaussee":1.6,"trottoir":3,"voie-pietonne":4},"poids":{"berline":2,"4x4":2,"taxi":5,"utilitaire":2,"deux-roues":0.5,"pieton":1,"flaneur":1}},"origin":"regle"},"reperes":{"value":{"eglise":"clocher"},"origin":"regle"},"palette":{"value":{"ground":10131603,"road":3816254,"buildings":[9194040,7293755,12891290,9344411,6124422,11039578]},"origin":"regle"},"facadeSet":{"value":"amerique-nord","origin":"regle"},"sols":{"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"}},
     "ocean-indien": {
+      "decor": {"value":{"objets":[{"nom":"parasol","poids":3},{"nom":"transat","poids":3},{"nom":"rocher","poids":2},{"nom":"poste-secours","poids":0.6}],"densite":1.8},"origin":"regle"},
       "ambiance": {"value":{"zenith":2980064,"horizon":11196662,"ombre":13747688,"nuages":0.7},"origin":"regle"},
       "hauteur": {"value":10,"origin":"regle"},
       "sons": {"value":{"klaxon":2,"oiseau":6},"origin":"regle"},
@@ -14,6 +15,7 @@
       "figurants": {"value":{"conduite":"gauche","densites":{"chaussee":1.4,"trottoir":2,"voie-pietonne":3},"poids":{"berline":4,"4x4":1,"taxi":1,"utilitaire":2,"deux-roues":3,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
     "portugal": {
+      "decor": {"value":{"objets":[{"nom":"pot-fleuri","poids":2},{"nom":"banc-pierre","poids":1}],"densite":0.6},"origin":"regle"},
       "ambiance": {"value":{"zenith":3506398,"horizon":12377333,"ombre":13879015,"nuages":0.45},"origin":"regle"},
       "hauteur": {"value":14,"origin":"regle"},
       "sons": {"value":{"cloche":0.5,"klaxon":1,"oiseau":5},"origin":"regle"},
@@ -36,6 +38,7 @@
       "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1.2,"trottoir":1.5,"voie-pietonne":3},"poids":{"berline":5,"4x4":2,"utilitaire":1,"taxi":1,"deux-roues":1,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
     "provence": {
+      "decor": {"value":{"objets":[{"nom":"pot-fleuri","poids":2},{"nom":"banc-pierre","poids":1}],"densite":0.6},"origin":"regle"},
       "ambiance": {"value":{"zenith":3112928,"horizon":12115190,"ombre":13944551,"nuages":0.3},"origin":"regle"},"hauteur":{"value":6,"origin":"regle"},"sons":{"value":{"oiseau":4},"origin":"regle"}},
     "ailleurs": {
       "ambiance": {"value":{"zenith":4163292,"horizon":12180725,"ombre":13945319,"nuages":0.5},"origin":"regle"},
@@ -69,6 +72,7 @@
       "figurants": {"value":{"conduite":"gauche","densites":{"chaussee":2,"trottoir":2,"voie-pietonne":3},"poids":{"berline":2,"taxi":1,"utilitaire":1,"rickshaw":4,"deux-roues":6,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
     "italie": {
+      "decor": {"value":{"objets":[{"nom":"pot-fleuri","poids":2},{"nom":"banc-pierre","poids":1}],"densite":0.6},"origin":"regle"},
       "ambiance": {"value":{"zenith":3834072,"horizon":12902644,"ombre":13945061,"nuages":0.4},"origin":"regle"},
       "hauteur": {"value":15,"origin":"regle"},
       "sons": {"value":{"cloche":0.5,"klaxon":1,"oiseau":5},"origin":"regle"},

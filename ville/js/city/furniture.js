@@ -5,6 +5,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { skin } from "./skin.js";
 import { MODEL_KINDS, modelParts } from "./furniture-models.js";
+import { RECIPE_KINDS, recipeParts } from "./furniture-recipes.js";
 /** Hauteurs réelles, en mètres : un mât de lampadaire, un panneau de rue. */
 export const LAMP_HEIGHT_M = 4.5;
 /** Banc et poubelle (pack loafbrr), lampadaire et panneau (Kenney) : furniture-models.js. */
@@ -39,8 +40,12 @@ export function trimmedHedge() {
     box.setAttribute("color", new Float32BufferAttribute(colors, 3));
     return [box];
 }
-/** Le mobilier de l'habillage stylisé (`skin.js`) : un autre habillage fournit ses propres modèles, aux mêmes dimensions. */
-export const STYLISED_FURNITURE = { ...Object.fromEntries(MODEL_KINDS.map((kind) => [kind, () => modelParts(kind)])), hedge: trimmedHedge };
+/** Le mobilier de l'habillage stylisé (`skin.js`), celui des recettes (furniture-recipes.js) compris : un autre habillage fournit ses propres modèles, aux mêmes dimensions. */
+export const STYLISED_FURNITURE = {
+    ...Object.fromEntries(RECIPE_KINDS.map((kind) => [kind, () => recipeParts(kind)])),
+    ...Object.fromEntries(MODEL_KINDS.map((kind) => [kind, () => modelParts(kind)])),
+    hedge: trimmedHedge,
+};
 /** Les pièces d'un mobilier (son modèle propre, un panneau stop par exemple, sinon celui de son type), dessinées par l'habillage en cours, tournées du cap de la rue et posées à sa place. */
 export function furnitureParts(prop, yaw) {
     return skin().furniture(prop.model ?? prop.kind).map((part) => part.rotateY(yaw).translate(prop.at.x, 0, prop.at.z));
