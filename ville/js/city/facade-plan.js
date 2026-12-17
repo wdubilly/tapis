@@ -4,6 +4,7 @@ import { familyFor, paletteIndexOf } from "./facade-family.js";
 import { palettesOf } from "./facade-palettes.js";
 import { buildingSeed, seededRandom } from "./facade-seed.js";
 import { shopOf } from "./shop-rules.js";
+import { buildingRecipeOf } from "./region-palette.js";
 /** Cinq choix à trois valeurs (fenêtres, volets, porte, balcons, corniche) : 243 façades différentes dans une famille. */
 export const VARIANT_COUNT = 3 ** 5;
 /** Hauteur d'un étage de repli, et bornes au-delà desquelles le nombre d'étages d'OpenStreetMap est jugé incohérent avec la hauteur. */
@@ -29,9 +30,9 @@ export function planFacade(building, region, variant, district) {
     const paletteIndex = paletteIndexOf(building);
     const palette = palettesOf(region, district)[family][paletteIndex];
     const shop = shopOf(building, region, floors);
-    // Amérique du Nord : ni volets ni balcons, mais des escaliers de secours sur la brique (facade-parts.js)
-    const american = region === "amerique-nord";
-    const hasShutters = !american && (family === "provencale" || family === "village" || (family === "ancien" && shutterDigit !== 2));
+    // Ce que portent les façades de la région (recette `batiments`, building-style.js) : volets, balcons, escaliers de secours, enseignes, varangue
+    const recipe = buildingRecipeOf(region, district);
+    const hasShutters = recipe.volets && (family === "provencale" || family === "village" || (family === "ancien" && shutterDigit !== 2));
     const cornice = family === "provencale" ? Math.max(corniceDigit, 1) : family === "recent" ? (corniceDigit === 2 ? 1 : 0) : corniceDigit;
     return {
         family,
@@ -44,9 +45,11 @@ export function planFacade(building, region, variant, district) {
         windowStyle,
         shutters: hasShutters ? palette.shutters[shutterDigit] : undefined,
         door: palette.doors[doorDigit],
-        balcony: american || family === "village" ? 0 : balconyDigit,
-        fireEscape: american && family !== "recent" && floors >= 3,
-        signs: american,
+        balcony: !recipe.balcons || family === "village" ? 0 : balconyDigit,
+        fireEscape: recipe.escalierSecours && family !== "recent" && floors >= 3,
+        signs: recipe.enseignes,
+        // La varangue : une maison basse sans commerce sur deux environ (part de la recette), toujours la même, tirée de sa graine.
+        veranda: floors <= 3 && family !== "recent" && !shop.shop && seededRandom(buildingSeed(building) ^ 0x7a6e)() < recipe.varangue,
         cornice,
         shop: shop.shop,
         shopOrigin: shop.origin,

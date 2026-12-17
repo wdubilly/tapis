@@ -1,8 +1,10 @@
 {
   "regions": {
     "amerique-nord": {
+      "batiments": {"value":{"volets":false,"balcons":false,"escalierSecours":true,"enseignes":true},"origin":"regle"},
       "ambiance": {"value":{"zenith":3965656,"horizon":12770546,"ombre":13813989,"nuages":0.55},"origin":"regle"},"hauteur":{"value":18,"origin":"regle"},"sons":{"value":{"klaxon":3,"oiseau":1},"origin":"regle"},"figurants":{"value":{"conduite":"droite","densites":{"chaussee":1.6,"trottoir":3,"voie-pietonne":4},"poids":{"berline":2,"4x4":2,"taxi":5,"utilitaire":2,"deux-roues":0.5,"pieton":1,"flaneur":1}},"origin":"regle"},"reperes":{"value":{"eglise":"clocher"},"origin":"regle"},"palette":{"value":{"ground":10131603,"road":3816254,"buildings":[9194040,7293755,12891290,9344411,6124422,11039578]},"origin":"regle"},"facadeSet":{"value":"amerique-nord","origin":"regle"},"sols":{"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"}},
     "ocean-indien": {
+      "batiments": {"value":{"varangue":0.6},"origin":"regle"},
       "decor": {"value":{"objets":[{"nom":"parasol","poids":3},{"nom":"transat","poids":3},{"nom":"rocher","poids":2},{"nom":"poste-secours","poids":0.6}],"densite":1.8},"origin":"regle"},
       "ambiance": {"value":{"zenith":2980064,"horizon":11196662,"ombre":13747688,"nuages":0.7},"origin":"regle"},
       "hauteur": {"value":10,"origin":"regle"},

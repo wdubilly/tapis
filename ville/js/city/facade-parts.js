@@ -2,6 +2,7 @@
 // cheminée. Chaque élément se paie sur le plafond de triangles du bâtiment ; un élément qui ne tient plus n'est pas dessiné.
 import { Color } from "three";
 import { addAwning } from "./shop-awning.js";
+import { addVeranda } from "./facade-veranda.js";
 import { addQuad, addTriangle } from "./soup.js";
 import { hash32 } from "./facade-seed.js";
 import { LIT_SHARE } from "./toon.js";
@@ -130,6 +131,8 @@ export function addWall(d, w, withDoor) {
     for (const { centre, floor } of lit)
         if (floor === 0)
             addAwning(d, w, centre);
+    if (withDoor && d.plan.veranda)
+        addVeranda(d, w);
     if (d.plan.fireEscape && bays >= 2)
         fireEscape(d, w, centres[0] - d.plan.bayM * 0.4, centres[1] + d.plan.bayM * 0.4);
     if (d.plan.floors >= 2 && d.plan.balcony > 0)

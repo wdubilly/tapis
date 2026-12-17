@@ -4,6 +4,7 @@ import { DEFAULT_VEGETATION, readVegetation } from "./vegetation-region.js";
 import { readSounds } from "../xr/ambience-voices.js";
 import { DEFAULT_HEIGHT, DEFAULT_REPERES, DEFAULT_WATER, readHeight, readReperes, readWater } from "./region-style.js";
 import { DEFAULT_DECOR, readDecor } from "./decor-style.js";
+import { DEFAULT_BUILDINGS, readBuildings } from "./building-style.js";
 import { DEFAULT_AMBIANCE, readAmbiance } from "../render/ambiance-style.js";
 const isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 const isColour = (v) => Number.isInteger(v) && v >= 0 && v <= 0xffffff;
@@ -62,6 +63,8 @@ function readEntry(raw, where) {
         entry.ambiance = readElement(raw.ambiance, `${where}.ambiance`, readAmbiance);
     if (raw.decor !== undefined)
         entry.decor = readElement(raw.decor, `${where}.decor`, readDecor);
+    if (raw.batiments !== undefined)
+        entry.batiments = readElement(raw.batiments, `${where}.batiments`, readBuildings);
     return entry;
 }
 /** Lit et valide une recette : refuse un champ mal formé, une origine inconnue ou une région « ailleurs » incomplète. */
@@ -91,7 +94,7 @@ export function recipeFor(file, region, district) {
     const pick = (key) => (hood?.[key] ?? own?.[key] ?? file.regions.ailleurs[key]);
     const sols = hood?.sols ?? own?.sols ?? file.regions.ailleurs.sols;
     const orElse = (key, value) => pick(key) ?? { value, origin: "regle" };
-    return { palette: pick("palette"), facadeSet: pick("facadeSet"), figurants: pick("figurants"), ...(sols ? { sols } : {}), vegetation: orElse("vegetation", DEFAULT_VEGETATION), reperes: orElse("reperes", DEFAULT_REPERES), eau: orElse("eau", DEFAULT_WATER), sons: orElse("sons", {}), hauteur: orElse("hauteur", DEFAULT_HEIGHT), ambiance: orElse("ambiance", DEFAULT_AMBIANCE), decor: orElse("decor", DEFAULT_DECOR) };
+    return { palette: pick("palette"), facadeSet: pick("facadeSet"), figurants: pick("figurants"), ...(sols ? { sols } : {}), vegetation: orElse("vegetation", DEFAULT_VEGETATION), reperes: orElse("reperes", DEFAULT_REPERES), eau: orElse("eau", DEFAULT_WATER), sons: orElse("sons", {}), hauteur: orElse("hauteur", DEFAULT_HEIGHT), ambiance: orElse("ambiance", DEFAULT_AMBIANCE), decor: orElse("decor", DEFAULT_DECOR), batiments: orElse("batiments", DEFAULT_BUILDINGS) };
 }
 /** Le quartier dont l'emprise contient l'origine (le premier du fichier), s'il y en a un : aucun nom de quartier n'est dans le code. */
 export function districtAt(file, origin) {
@@ -162,3 +165,5 @@ export function figurantsTable(file) {
         table[name] = recipeFor(file, d.region ?? "ailleurs", name).figurants.value;
     return table;
 }
+/** Ce que portent les façades d'une région, ou de son quartier (building-style.js). */
+export const buildingRecipeOf = (region, district) => recipeFor(RECIPE, region, district).batiments.value;
