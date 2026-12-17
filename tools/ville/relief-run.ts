@@ -1,9 +1,10 @@
 // npm run relief -- <ville> [<ville>…] : ajoute à une ville déjà créée son relief, la pente que le tapis suit pendant la marche
-// (champ `properties.profile` de son tracé `data/<ville>-boucle.json`), sans refaire son extrait OpenStreetMap.
+// et le relief de toute la ville (champs `properties.profile` et `properties.terrain` de son tracé `data/<ville>-boucle.json`), sans refaire son extrait OpenStreetMap.
 import type { CityDescription } from "./cities.ts";
 import { loopFileOf } from "./cities.ts";
 import type { Files } from "./materials-run.ts";
-import { BIG_AREA_M2, reliefOf, sleep } from "./relief.ts";
+import { BIG_AREA_M2, sleep } from "./relief.ts";
+import { reliefOf } from "./terrain-grid.ts";
 import { toLocalMetres, type LonLat } from "../../ville/js/route/geo.js";
 
 /** La ligne du rapport d'une ville : longueur du profil, pentes extrêmes et part du parcours qui monte. */
@@ -30,8 +31,8 @@ export async function addRelief(fetchFn: typeof fetch, files: Files, catalog: Re
     if (!city) throw new Error(`relief : « ${key} » n'est pas dans data/villes.json`);
     const path = loopFileOf(city);
     const loop = JSON.parse(files.read(path)) as { properties: Record<string, unknown>; geometry: { coordinates: [number, number][] } };
-    const profile = await reliefOf(fetchFn, loop.geometry.coordinates, city.bbox, city.userAgent, wait, bigBuildings(files.read(city.file)));
-    loop.properties["profile"] = profile;
+    const { profile, terrain } = await reliefOf(fetchFn, loop.geometry.coordinates, city.bbox, city.userAgent, wait, bigBuildings(files.read(city.file)));
+    Object.assign(loop.properties, { profile, terrain });
     files.write(path, `${JSON.stringify(loop)}\n`);
     lines.push(summaryOf(key, profile.grades));
   }

@@ -92,4 +92,8 @@ export const EN_VIEWS2 = {
   'C\'est parti.': 'Here we go.', 'Je marche': 'I walk', 'Seul(e), à hauteur d\'yeux': 'Alone, at eye level', 'Avec un personnage (selon mon profil)': 'With a character (from my profile)', 'Avec drwil': 'With drwil', 'Avec Ley': 'With Ley', 'Avec mon chien': 'With my dog',
   'Calories de l\'effort seul : le tapis ou une montre en affichent souvent plus, parfois le double, car ils comptent aussi le repos ou un poids par défaut.':
     'Calories from the effort only: the treadmill or a watch often show more, sometimes twice as much, because they also count resting calories or a default weight.',
+  'Ville en 3D : le relief est là : le sol, les rues, les bâtiments, les arbres et les voitures suivent les collines, la rue reste à plat en travers, et la roche affleure sur les flancs raides.':
+    '3D city: relief is here: the ground, streets, buildings, trees and cars follow the hills, the street stays level across, and rock shows on steep slopes.',
+  'Ville en 3D : en Provence, les maisons ont leur toit de tuiles et une hauteur plus juste ; partout, les abris et garages sont bas, les vignes vertes, et aucun arbre ne pousse plus sur un chemin.':
+    '3D city: in Provence, houses have their tiled roofs and a truer height; everywhere, sheds and garages are low, vineyards are green, and no tree grows on a path any more.',
 };

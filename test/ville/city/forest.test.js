@@ -1,6 +1,6 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { createPath } from "../../../ville/js/route/path.js";
-import { FOREST_ROWS_M, PATH_CLEAR_M, buildForest, forestSpots, oakModel, pineModel, thinned } from "../../../ville/js/city/forest.js";
+import { FOREST_ROWS_M, PATH_CLEAR_M, ROAD_CLEAR_M, buildForest, forestSpots, oakModel, pineModel, thinned } from "../../../ville/js/city/forest.js";
 
 const square = (x0, z0, x1, z1) => [{ x: x0, z: z0 }, { x: x1, z: z0 }, { x: x1, z: z1 }, { x: x0, z: z1 }, { x: x0, z: z0 }];
 const route = createPath([{ x: 0, z: 0 }, { x: 0, z: 0 }, { x: 300, z: 0 }], false);
@@ -14,6 +14,14 @@ describe("forêt le long du parcours (gen-15)", () => {
         expect(spots.some((s) => s.at.z > 0) && spots.some((s) => s.at.z < 0)).toBe(true);
         expect(spots.some((s) => s.pine) && spots.some((s) => !s.pine)).toBe(true);
         expect(forestSpots([wood], route)).toEqual(spots);
+    });
+    it("aucun arbre sur une autre voie du bois (sa demi-largeur et une marge), ni sur le parcours qui repasse", () => {
+        const track = { highway: "track", points: [{ x: 150, z: -60 }, { x: 150, z: -60 }, { x: 150, z: 60 }] };   // un sommet répété
+        const spots = forestSpots([wood], route, 900, [track]);
+        expect(spots.length).toBeGreaterThan(40);
+        expect(spots.every((s) => Math.abs(s.at.x - 150) >= 1 + ROAD_CLEAR_M)).toBe(true);
+        const back = createPath([{ x: 0, z: 0 }, { x: 300, z: 0 }, { x: 300, z: 10 }, { x: 0, z: 10 }], false);
+        expect(forestSpots([wood], back).every((s) => Math.abs(s.at.z - 10) >= PATH_CLEAR_M && Math.abs(s.at.z) >= PATH_CLEAR_M)).toBe(true);
     });
     it("rien sans bois ni plafond ; au-delà du plafond, un sur deux… sur toute la traversée", () => {
         expect(forestSpots([], route)).toEqual([]);

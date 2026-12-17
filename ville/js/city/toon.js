@@ -1,5 +1,6 @@
 // Le rendu cartoon (APP-003) : un matériau toon à paliers de couleur et un motif de fenêtres dessiné par le shader,
 // sans texture photo, sans modèle 3D et sans maillage en plus.
+import { GROUND_DECL } from "./terrain.js";
 import { DataTexture, MeshToonMaterial, NearestFilter, RedFormat } from "three";
 import { skin } from "./skin.js";
 /** Les paliers de lumière, du plus sombre au plus clair : l'ombre d'un mur ne glisse pas, elle passe d'un palier à l'autre. */
@@ -24,8 +25,8 @@ export const WINDOW_CELL_M = 3;
 /** Part de teinte gardée dans une fenêtre : plus sombre que le mur, la couleur d'OpenStreetMap reste lisible. */
 export const WINDOW_SHADE = 0.55;
 /** Le shader de sommets passe la position et la normale locales : le motif suit le bâtiment, pas l'écran. */
-const VERTEX_DECL = "attribute float noWindows;\nvarying float vNoWindows;\nvarying vec3 vLocalPos;\nvarying vec3 vLocalNormal;\n#include <common>";
-const VERTEX_SET = "#include <begin_vertex>\nvLocalPos = transformed;\nvLocalNormal = objectNormal;\nvNoWindows = noWindows;";
+const VERTEX_DECL = GROUND_DECL + "attribute float noWindows;\nvarying float vNoWindows;\nvarying vec3 vLocalPos;\nvarying vec3 vLocalNormal;\n#include <common>";
+const VERTEX_SET = "#include <begin_vertex>\nvLocalPos = vec3(transformed.x, transformed.y - ground, transformed.z);\nvLocalNormal = objectNormal;\nvNoWindows = noWindows;";
 const FRAGMENT_DECL = "uniform float uNight;\nvarying float vNoWindows;\nvarying vec3 vLocalPos;\nvarying vec3 vLocalNormal;\n#include <common>";
 /** Part des fenêtres allumées la nuit, et leur lumière : un jaune chaud, qui ne dépend pas de l'éclairage de la scène. */
 export const LIT_SHARE = 0.35;

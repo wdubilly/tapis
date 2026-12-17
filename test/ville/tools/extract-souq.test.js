@@ -140,9 +140,9 @@ describe("APP-003: familles de balises du rendu riche", () => {
     it("APP-003: range les surfaces vertes par famille", () => {
         const kinds = [
             { leisure: "park" }, { landuse: "village_green" }, { leisure: "garden" }, { landuse: "orchard" }, { landuse: "forest" },
-            { natural: "scrub" }, { landuse: "meadow" }, { natural: "grassland" }, { landuse: "retail" },
+            { natural: "scrub" }, { landuse: "meadow" }, { natural: "grassland" }, { landuse: "vineyard" }, { landuse: "retail" },
         ].map(areaKind);
-        expect(kinds).toEqual(["park", "park", "garden", "garden", "wood", "wood", "grass", "grass", undefined]);
+        expect(kinds).toEqual(["park", "park", "garden", "garden", "wood", "wood", "grass", "grass", "vineyard", undefined]);
     });
     it("APP-003 APP-014: lit trottoirs, passages piétons, sens unique et nombre de voies, et refuse le reste", () => {
         expect(["both", "yes", "left", "right", "no", undefined].map((sidewalk) => sidewalkSides(sidewalk ? { sidewalk } : {}))).toEqual(["both", "both", "left", "right", undefined, undefined]);

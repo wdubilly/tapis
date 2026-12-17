@@ -1,3 +1,4 @@
+import { GROUND_DECL } from "./terrain.js";
 import { toonMaterial } from "./toon.js";
 /** Le code de chaque revêtement dans l'attribut `surfaceKind` ; -1 : bordures et marquages, sans grain. */
 export const SURFACE_ID = { asphalt: 0, pave: 1, terre: 2 };
@@ -19,8 +20,8 @@ const slabs = `if (vSurfaceKind < -0.5 && vHeight > ${SLAB_FROM_M.toFixed(2)} &&
   float slabJoint = max(step(s.x, 0.05), step(s.y, 0.05));
   diffuseColor.rgb *= 1.0 - 0.22 * slabJoint * slabNear;
 }`;
-const VERTEX_DECL = "attribute float surfaceKind;\nvarying float vSurfaceKind;\nvarying vec2 vGround;\nvarying float vHeight;\n#include <common>";
-const VERTEX_SET = "#include <begin_vertex>\nvSurfaceKind = surfaceKind;\nvGround = transformed.xz;\nvHeight = transformed.y;";
+const VERTEX_DECL = GROUND_DECL + "attribute float surfaceKind;\nvarying float vSurfaceKind;\nvarying vec2 vGround;\nvarying float vHeight;\n#include <common>";
+const VERTEX_SET = "#include <begin_vertex>\nvSurfaceKind = surfaceKind;\nvGround = transformed.xz;\nvHeight = transformed.y - ground;";
 const FRAGMENT_DECL = "varying float vSurfaceKind;\nvarying vec2 vGround;\nvarying float vHeight;\n#include <common>";
 /** Le détail s'efface avec la distance (fwidth) : pas de moiré, et le profil « performance » le coupe tout à fait. */
 const grain = (detail) => `#include <color_fragment>

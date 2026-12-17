@@ -1,5 +1,5 @@
 // Un objet OpenStreetMap (point, voie ou relation) devient une entité de l'extrait : bâtiment, voie, surface, mobilier ou repère.
-import { distanceM } from "../../ville/js/route/geo.js";
+import { distanceM, toLocalMetres, type LonLat } from "../../ville/js/route/geo.js";
 import { areaKind, buildingKind, buildingLevels, buildingLook, footwayKind, lanesOf, onewayOf, propKind, roofShape, signType, sidewalkSides, surfaceOf, usageOf, type AreaKind, type Sidewalk, type Surface, type Usage } from "./osm-tags.ts";
 import { landmarkHeightM, landmarkName, landmarkOf, worshipOf, type Landmark, type WorshipSpot } from "./osm-landmarks.ts";
 import type { Pt } from "./osm-rings.ts";
@@ -115,6 +115,14 @@ const roofOf = (tags: Record<string, string>): { roofShape?: "gabled" } => {
   return shape ? { roofShape: shape } : {};
 };
 
+/** Un abri, un garage, une remise (moins de 30 m² au sol) : 3 m de haut s'il n'en dit rien, pas une maison. */
+export const SHED_AREA_M2 = 30;
+export const SHED_M = 3;
+const areaM2 = (line: readonly number[][]): number => {
+  const pts = line.map((p) => toLocalMetres(line[0] as LonLat, p as LonLat));
+  return Math.abs(pts.slice(1).reduce((sum, b, i) => sum + (pts[i] as { x: number }).x * b.z - b.x * (pts[i] as { z: number }).z, 0)) / 2;
+};
+
 /** L'entité d'un objet ; `houseM` : la hauteur d'une maison de la région, quand rien ne la dit. */
 export function feature(way: OverpassWay, houseM = DEFAULT_HEIGHT_M): ExtractFeature | undefined {
   const tags = way.tags ?? {};
@@ -139,7 +147,7 @@ export function feature(way: OverpassWay, houseM = DEFAULT_HEIGHT_M): ExtractFea
     return {
       type: "Feature",
       id: way.id,
-      properties: buildingProperties(tags, houseM),
+      properties: buildingProperties(tags, areaM2(line) < SHED_AREA_M2 ? Math.min(houseM, SHED_M) : houseM),
       geometry: { type: "Polygon", coordinates: [line] },
     };
   }
