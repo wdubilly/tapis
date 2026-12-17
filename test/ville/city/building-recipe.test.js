@@ -11,14 +11,14 @@ const drawing = (plan, left = 10000) => ({ soup: newSoup(), plan, left, light: (
 const plan = { floors: 2, floorM: 3, palette: { accent: 0x2f8f5a, trim: 0xffffff } };
 describe("recette des bâtiments", () => {
     it("APP-008: volets et balcons par défaut ; la recette complète ce qu'elle ne dit pas, refuse une clé inconnue ou mal formée", () => {
-        expect(DEFAULT_BUILDINGS).toEqual({ volets: true, balcons: true, escalierSecours: false, enseignes: false, varangue: 0 });
+        expect(DEFAULT_BUILDINGS).toEqual({ volets: true, balcons: true, escalierSecours: false, enseignes: false, varangue: 0, azulejos: 0, moucharabieh: 0 });
         expect(readBuildings({ varangue: 0.5 })).toEqual({ ...DEFAULT_BUILDINGS, varangue: 0.5 });
         for (const bad of [null, [], { varangue: 2 }, { volets: "oui" }, { tourelle: true }])
             expect(readBuildings(bad)).toBeUndefined();
         expect(() => readRecipe({ regions: { ailleurs: { ...RECIPE.regions.ailleurs, batiments: { value: { tourelle: true }, origin: "regle" } } } })).toThrow("batiments : valeur invalide");
     });
     it("APP-008: New York garde ses escaliers de secours et ses enseignes, sans volets ni balcons ; l'océan Indien a ses varangues", () => {
-        expect(buildingRecipeOf("amerique-nord")).toEqual({ volets: false, balcons: false, escalierSecours: true, enseignes: true, varangue: 0 });
+        expect(buildingRecipeOf("amerique-nord")).toEqual({ ...DEFAULT_BUILDINGS, volets: false, balcons: false, escalierSecours: true, enseignes: true });
         expect(buildingRecipeOf("ailleurs")).toEqual(DEFAULT_BUILDINGS);
         expect(buildingRecipeOf("ocean-indien").varangue).toBeGreaterThan(0);
         const plans = Array.from({ length: 60 }, (_, i) => planFacade(house(i + 1), "ocean-indien", 0));

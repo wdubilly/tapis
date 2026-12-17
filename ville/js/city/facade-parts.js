@@ -3,6 +3,7 @@
 import { Color } from "three";
 import { addAwning } from "./shop-awning.js";
 import { addVeranda } from "./facade-veranda.js";
+import { addAzulejos, addMashrabiya } from "./facade-ornaments.js";
 import { addQuad, addTriangle } from "./soup.js";
 import { hash32 } from "./facade-seed.js";
 import { LIT_SHARE } from "./toon.js";
@@ -133,6 +134,10 @@ export function addWall(d, w, withDoor) {
             addAwning(d, w, centre);
     if (withDoor && d.plan.veranda)
         addVeranda(d, w);
+    if (d.plan.azulejos)
+        addAzulejos(d, w, centres);
+    if (withDoor && d.plan.mashrabiya)
+        addMashrabiya(d, w, centres[Math.floor(centres.length / 2)]);
     if (d.plan.fireEscape && bays >= 2)
         fireEscape(d, w, centres[0] - d.plan.bayM * 0.4, centres[1] + d.plan.bayM * 0.4);
     if (d.plan.floors >= 2 && d.plan.balcony > 0)

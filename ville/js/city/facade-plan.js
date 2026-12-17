@@ -50,6 +50,8 @@ export function planFacade(building, region, variant, district) {
         signs: recipe.enseignes,
         // La varangue : une maison basse sans commerce sur deux environ (part de la recette), toujours la même, tirée de sa graine.
         veranda: floors <= 3 && family !== "recent" && !shop.shop && seededRandom(buildingSeed(building) ^ 0x7a6e)() < recipe.varangue,
+        azulejos: family !== "recent" && seededRandom(buildingSeed(building) ^ 0x42a1)() < recipe.azulejos,
+        mashrabiya: floors >= 2 && seededRandom(buildingSeed(building) ^ 0x6d72)() < recipe.moucharabieh,
         cornice,
         shop: shop.shop,
         shopOrigin: shop.origin,

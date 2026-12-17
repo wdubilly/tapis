@@ -11,7 +11,8 @@ import { styleOf } from "./city/region-palette.js";
 import { placeOnRoute } from "./city/souq.js";
 import { cityMap } from "./city/minimap.js";
 import { applySkinRendering, skin } from "./city/skin.js";
-import { besideYaw, createGlance } from "./pc/glance.js";
+import { besideYaw, createGlance, wallInView } from "./pc/glance.js";
+import { footprintOf, nearBuilding } from "./city/lamp-rule.js";
 import { pointAt } from "./route/path.js";
 import { createGlide } from "./pc/glide.js";
 import { EYE_HEIGHT_M, NO_LOOK, lookOrientation, turn } from "./pc/look.js";
@@ -102,6 +103,7 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     const glance = createGlance();
     const centre = (ring) => ({ x: ring.reduce((a, p) => a + p.x, 0) / ring.length, z: ring.reduce((a, p) => a + p.z, 0) / ring.length });
     const spots = [...(souq.landmarks ?? []).map((l) => l.at), ...souq.buildings.filter((b) => b.landmark !== undefined).map((b) => centre(b.footprint))];
+    const walls = souq.buildings.map(footprintOf), inBuilding = (p) => nearBuilding(p, walls, 0);
     const gestures = createGestures();   // il te regarde, te fait signe, t'invite à repartir quand tu t'arrêtes (pc/gesture.js)
     show();
     renderer.setAnimationLoop(() => {
@@ -117,7 +119,8 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
         speed = smoothSpeed(speed, distanceM - lastD, dt);
         lastT = now;
         lastD = distanceM;
-        const aside = glance.at(dt, speed, besideYaw(spots, pointAt(souq.route, distanceM), angle)), seen = look === NO_LOOK && !drag ? { ...look, yawRad: aside } : look;
+        const here = pointAt(souq.route, distanceM);
+        const aside = glance.at(dt, speed, besideYaw(spots, here, angle), (yaw) => wallInView(inBuilding, here, angle, yaw)), seen = look === NO_LOOK && !drag ? { ...look, yawRad: aside } : look;
         const rig = behind ? followRig(seen.yawRad, rigOf(kind)) : { x: 0, y: EYE_HEIGHT_M, z: 0, pitchRad: 0 };
         if (behind) {
             phase = advance(phase, speed, dt);

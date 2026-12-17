@@ -31,7 +31,8 @@ export function besideYaw(spots, at, angle) {
     }
     return best && { key: best.key, yaw: best.yaw };
 }
-/** `at(dt, speed, beside)` : l'angle à ajouter au cap (radians, positif à gauche), après `dt` s à `speed` m/s ; `beside` : besideYaw. */
+/** `at(dt, speed, beside, blocked)` : l'angle à ajouter au cap (radians, positif à gauche), après `dt` s à `speed` m/s ; `beside` : besideYaw ;
+ * `blocked(yaw)` : vrai si un mur est tout près dans cette direction (wallInView) : le coup d'œil est alors abandonné. */
 export function createGlance(seed = 1) {
     let rnd = seed, wait = 0, age = -1, side = 1, aim = GLANCE_RAD, hold = GLANCE_HOLD_S;
     const seen = new Set();
@@ -39,17 +40,21 @@ export function createGlance(seed = 1) {
     const pause = () => GLANCE_EVERY_S[0] + next() * (GLANCE_EVERY_S[1] - GLANCE_EVERY_S[0]);
     wait = pause();
     return {
-        at(dt, speed, beside = null) {
+        at(dt, speed, beside = null, blocked = () => false) {
             if (age < 0) {
                 if (speed < WALKING_MS) return 0;
                 if (beside && !seen.has(beside.key)) {
                     seen.add(beside.key);
-                    [aim, hold, age] = [Math.max(-MAX_LANDMARK_RAD, Math.min(MAX_LANDMARK_RAD, beside.yaw)), LANDMARK_HOLD_S, 0];
+                    const towards = Math.max(-MAX_LANDMARK_RAD, Math.min(MAX_LANDMARK_RAD, beside.yaw));
+                    // Un repère caché par le mur d'une ruelle : on ne se tourne pas vers le mur.
+                    if (blocked(towards)) return 0;
+                    [aim, hold, age] = [towards, LANDMARK_HOLD_S, 0];
                 } else {
                     wait -= dt;
                     if (wait > 0) return 0;
-                    [aim, hold, age] = [side * GLANCE_RAD, GLANCE_HOLD_S, 0];
                     side = -side;
+                    if (blocked(-side * GLANCE_RAD)) { wait = pause(); return 0; }
+                    [aim, hold, age] = [-side * GLANCE_RAD, GLANCE_HOLD_S, 0];
                 }
             }
             age += dt;
@@ -59,4 +64,19 @@ export function createGlance(seed = 1) {
             return aim * smooth(k);
         },
     };
+}
+/** Jusqu'où (m) un mur dans la direction du regard rend le coup d'œil inutile, et le pas des points essayés le long du regard. */
+export const GLANCE_CLEAR_M = 4;
+const PROBE_STEP_M = 0.8;
+/**
+ * Vrai si, du point `at` de la ville tournée de `angle`, le regard tourné de `yaw` (positif à gauche, comme besideYaw) rencontre
+ * un bâtiment à moins de GLANCE_CLEAR_M : `inside(p)` dit si un point de la ville est dans un bâtiment.
+ */
+export function wallInView(inside, at, angle, yaw) {
+    const [x, z] = [-Math.sin(yaw), -Math.cos(yaw)];
+    const [dx, dz] = [x * Math.cos(angle) - z * Math.sin(angle), x * Math.sin(angle) + z * Math.cos(angle)];
+    for (let d = PROBE_STEP_M; d <= GLANCE_CLEAR_M; d += PROBE_STEP_M)
+        if (inside({ x: at.x + dx * d, z: at.z + dz * d }))
+            return true;
+    return false;
 }

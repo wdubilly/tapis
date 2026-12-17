@@ -17,6 +17,7 @@
       "figurants": {"value":{"conduite":"gauche","densites":{"chaussee":1.4,"trottoir":2,"voie-pietonne":3},"poids":{"berline":4,"4x4":1,"taxi":1,"utilitaire":2,"deux-roues":3,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
     "portugal": {
+      "batiments": {"value":{"azulejos":0.45},"origin":"regle"},
       "decor": {"value":{"objets":[{"nom":"pot-fleuri","poids":2},{"nom":"banc-pierre","poids":1}],"densite":0.6},"origin":"regle"},
       "ambiance": {"value":{"zenith":3506398,"horizon":12377333,"ombre":13879015,"nuages":0.45},"origin":"regle"},
       "hauteur": {"value":14,"origin":"regle"},
@@ -54,6 +55,7 @@
       "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1,"trottoir":1,"voie-pietonne":2},"poids":{"berline":4,"4x4":1,"taxi":1,"utilitaire":1,"deux-roues":1,"pieton":1,"flaneur":1}},"origin":"regle"}
     },
     "golfe": {
+      "batiments": {"value":{"moucharabieh":0.4},"origin":"regle"},
       "ambiance": {"value":{"zenith":5214166,"horizon":14870246,"ombre":14273762,"nuages":0.15},"origin":"regle"},
       "sons": {"value":{"klaxon":2,"oiseau":3},"origin":"regle"},
       "eau": { "value": 4170669, "origin": "regle" },

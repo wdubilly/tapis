@@ -1,5 +1,5 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
-import { GLANCE_EVERY_S, GLANCE_HOLD_S, GLANCE_RAD, GLANCE_TURN_S, LANDMARK_HOLD_S, MAX_LANDMARK_RAD, besideYaw, createGlance } from "../../../ville/js/pc/glance.js";
+import { GLANCE_EVERY_S, GLANCE_HOLD_S, GLANCE_RAD, GLANCE_TURN_S, LANDMARK_HOLD_S, MAX_LANDMARK_RAD, besideYaw, createGlance, GLANCE_CLEAR_M, wallInView } from "../../../ville/js/pc/glance.js";
 
 const run = (g, seconds, speed = 1.2, dt = 0.1) => { const out = []; for (let t = 0; t < seconds; t += dt) out.push(g.at(dt, speed)); return out; };
 describe("coup d'œil sur le côté (gen-15)", () => {
@@ -41,5 +41,37 @@ describe("coup d'œil vers un repère qu'on longe (gen-15)", () => {
         expect(angles.filter((a) => a !== 0).length * 0.1).toBeCloseTo(2 * GLANCE_TURN_S + LANDMARK_HOLD_S, 0);
         expect(angles.slice(-10).every((a) => a === 0)).toBe(true);
         expect(g.at(0.1, 1.2, beside)).toBe(0);
+    });
+    it("APP-006: un mur tout près dans la direction du regard se voit, dans la ville tournée comme besideYaw ; au-delà, non", () => {
+        const at = { x: 10, z: 5 };
+        let checked = 0;
+        for (const angle of [0, 0.7, -2]) {
+            for (let k = 0; k < 16; k++) {
+                const spot = { x: at.x + 3 * Math.cos(k / 2.5), z: at.z + 3 * Math.sin(k / 2.5) };
+                const beside = besideYaw([spot], at, angle);
+                if (beside === null)
+                    continue;
+                const wall = (p) => Math.hypot(p.x - spot.x, p.z - spot.z) < 0.5;
+                expect(wallInView(wall, at, angle, beside.yaw)).toBe(true);
+                expect(wallInView(wall, at, angle, beside.yaw + Math.PI)).toBe(false);
+                checked++;
+            }
+        }
+        expect(checked).toBeGreaterThan(6);
+        const far = (p) => Math.hypot(p.x, p.z) > GLANCE_CLEAR_M + 1;
+        expect(wallInView(far, { x: 0, z: 0 }, 0, 0.5)).toBe(false);
+    });
+    it("APP-006: le coup d'œil vers un mur est abandonné : vers un repère caché, ou au hasard vers une ruelle étroite", () => {
+        const g = createGlance();
+        expect(g.at(0.1, 1.2, { key: 7, yaw: 0.9 }, () => true)).toBe(0);
+        // Le repère compte comme vu : pas de coup d'œil vers lui ensuite.
+        expect(g.at(0.1, 1.2, { key: 7, yaw: 0.9 }, () => false)).toBe(0);
+        const lane = createGlance(), open = createGlance();
+        let [walled, free] = [0, 0];
+        for (let t = 0; t < 2 * GLANCE_EVERY_S[1]; t += 0.1) {
+            walled = Math.max(walled, Math.abs(lane.at(0.1, 1.2, null, () => true)));
+            free = Math.max(free, Math.abs(open.at(0.1, 1.2, null, () => false)));
+        }
+        expect([walled, free > 0.5]).toEqual([0, true]);
     });
 });

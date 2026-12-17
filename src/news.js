@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.51', ['Ville en 3D : façades d\'azulejos bleus et blancs au Portugal, moucharabiehs de bois dans le Golfe ; le regard ne se tourne plus vers le mur d\'une ruelle étroite.']],
   ['2.1.50', ['Ville en 3D : plein jour plus lumineux, ciel bleu profond et nuages, ombres douces dès l\'image équilibrée, trottoirs aux couleurs de la région, bordures au coin arrondi, palmiers courbés, varangues créoles à lambrequins sur les maisons de l\'océan Indien, et décor le long du parcours (parasols, transats, rochers et postes de secours à Port-Louis, pots fleuris et bancs de pierre au Portugal, en Italie et en Provence).']],
   ['2.1.49', ['Ville en 3D : les motos ont maintenant leur pilote casqué, en trois couleurs.']],
   ['2.1.48', ['Ville en 3D : le relief est là : le sol, les rues, les bâtiments, les arbres et les voitures suivent les collines, la rue reste à plat en travers, et la roche affleure sur les flancs raides.', 'Ville en 3D : en Provence, les maisons ont leur toit de tuiles et une hauteur plus juste ; partout, les abris et garages sont bas, les vignes vertes, et aucun arbre ne pousse plus sur un chemin.']],
