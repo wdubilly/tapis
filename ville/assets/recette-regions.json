@@ -8,7 +8,7 @@
       "sons": {"value":{"klaxon":2,"oiseau":6},"origin":"regle"},
       "eau": { "value": 3115663, "origin": "regle" },
       "vegetation": {"value":{"essences":{"palmier":3,"feuillu":3},"jardinieres":1.5,"buissons":1.5},"origin":"regle"},
-      "palette": {"value":{"ground":14207156,"road":6053219,"buildings":[15722194,15124350,11129543,14920592,11454685,15855076],"pieton":15784143},"origin":"regle"},
+      "palette": {"value":{"ground":14207156,"road":6053219,"buildings":[15985366,15913098,15907232,13624244,16043476,9425862],"pieton":15784143,"lisere":15909424},"origin":"regle"},
       "facadeSet": {"value":"ocean-indien","origin":"regle"},
       "sols": {"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"},
       "figurants": {"value":{"conduite":"gauche","densites":{"chaussee":1.4,"trottoir":2,"voie-pietonne":3},"poids":{"berline":4,"4x4":1,"taxi":1,"utilitaire":2,"deux-roues":3,"pieton":1,"flaneur":1}},"origin":"regle"}

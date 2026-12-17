@@ -1,5 +1,6 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { buildRoadsGeometry } from "../../../ville/js/city/roads.js";
+import { buildWalkways, lookOf } from "../../../ville/js/city/walkways.js";
 import { RECIPE, readRecipe } from "../../../ville/js/city/region-palette.js";
 const road = (highway) => ({ id: 7, highway, points: [{ x: 0, z: 0 }, { x: 20, z: 0 }] });
 const firstColour = (geometry) => Array.from(geometry.getAttribute("color").array.slice(0, 3)).map((c) => Math.round(c * 255));
@@ -19,5 +20,18 @@ describe("dalles des voies piétonnes, teinte de la région", () => {
         const ailleurs = (pieton) => ({ regions: { ailleurs: { palette: { value: { ground: 1, road: 2, buildings: [3], pieton }, origin: "regle" }, facadeSet: { value: "base", origin: "regle" }, figurants: { value: { conduite: "droite" }, origin: "regle" } } } });
         expect(() => readRecipe(ailleurs("rose"))).toThrow("palette : valeur invalide");
         expect(readRecipe(ailleurs(5)).regions.ailleurs.palette.value.pieton).toBe(5);
+    });
+    it("APP-009: trottoir et arête des bordures prennent les teintes `pieton` et `lisere` de la région, sinon la pierre claire", () => {
+        const plain = lookOf(), own = lookOf({ pieton: 0xf0d8cf, lisere: 0xf2c230 });
+        expect(own.pavement.getHex()).toBe(0xf0d8cf);
+        expect(own.edge.getHex()).toBe(0xf2c230);
+        expect(plain.pavement.getHex()).not.toBe(own.pavement.getHex());
+        const route = { points: [{ x: 0, z: 0, kerb: true }, { x: 10, z: 0, kerb: true }, { x: 20, z: 0 }] };
+        const sidewalk = { highway: "residential", sidewalk: "both", points: [{ x: 0, z: 5 }, { x: 10, z: 5 }] };
+        const colours = (look) => new Set(Array.from({ length: buildWalkways([sidewalk], route, look).colors.length / 3 }, (_, i) => i).map((i) => buildWalkways([sidewalk], route, look).colors.slice(i * 3, i * 3 + 3).map((c) => c.toFixed(3)).join()));
+        const yellow = [own.edge.r, own.edge.g, own.edge.b].map((c) => c.toFixed(3)).join();
+        expect(colours(own).has(yellow)).toBe(true);
+        expect(colours(undefined).has(yellow)).toBe(false);
+        expect(() => readRecipe({ regions: { ailleurs: { palette: { value: { ground: 1, road: 2, buildings: [3], lisere: "jaune" }, origin: "regle" }, facadeSet: { value: "base", origin: "regle" }, figurants: { value: { conduite: "droite" }, origin: "regle" } } } })).toThrow("palette : valeur invalide");
     });
 });

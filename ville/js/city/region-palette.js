@@ -19,9 +19,9 @@ function readElement(raw, where, readValue) {
         throw new Error(`${where} : un élément relevé nomme sa source`);
     return source === undefined ? { value, origin: raw.origin } : { value, origin: raw.origin, source };
 }
-/** La palette d'un lieu : sol, route, bâtiments, et la teinte des dalles piétonnes (`pieton`, facultative). */
-const readPalette = (v) => isObject(v) && isColour(v.ground) && isColour(v.road) && Array.isArray(v.buildings) && v.buildings.length > 0 && v.buildings.every(isColour) && (v.pieton === undefined || isColour(v.pieton))
-    ? { ground: v.ground, road: v.road, buildings: v.buildings, ...(v.pieton === undefined ? {} : { pieton: v.pieton }) }
+/** La palette d'un lieu : sol, route, bâtiments, et, facultatives, la teinte des dalles piétonnes (`pieton`) et de l'arête des bordures (`lisere`). */
+const readPalette = (v) => isObject(v) && isColour(v.ground) && isColour(v.road) && Array.isArray(v.buildings) && v.buildings.length > 0 && v.buildings.every(isColour) && [v.pieton, v.lisere].every((c) => c === undefined || isColour(c))
+    ? { ground: v.ground, road: v.road, buildings: v.buildings, ...(v.pieton === undefined ? {} : { pieton: v.pieton }), ...(v.lisere === undefined ? {} : { lisere: v.lisere }) }
     : undefined;
 const readSetting = (v) => (isObject(v) && (v.conduite === "droite" || v.conduite === "gauche") ? v : undefined);
 const SURFACES = new Set(["asphalt", "pave", "terre"]);

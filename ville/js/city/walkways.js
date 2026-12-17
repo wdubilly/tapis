@@ -20,6 +20,12 @@ const KERB_FOOT_M = 0.04;
 const KERB_EDGE_M = 0.15;
 const KERB_SIDE = new Color(0x77736b);
 const KERB_EDGE = new Color(0xe2ded4);
+/** Les teintes du trottoir : celles de la région quand sa palette les donne (`pieton`, `lisere`), sinon la pierre claire d'avant. */
+export const lookOf = (palette = {}) => ({
+    pavement: palette.pieton === undefined ? PAVEMENT : new Color(palette.pieton),
+    edge: palette.lisere === undefined ? KERB_EDGE : new Color(palette.lisere),
+});
+const DEFAULT_LOOK = lookOf();
 const STRIPE_LIFT_M = 0.08;
 const segments = (points) => points.slice(1).map((b, i) => [points[i], b]);
 /** Des bandes blanches en travers du passage, une tous les mètres le long de son tracé. */
@@ -47,40 +53,41 @@ export function pushWall(out, a, b, at, low, high, color) {
     }
 }
 /** Un trottoir en relief entre deux distances à l'axe : dessus, arêtes claires et flancs sombres des deux côtés. */
-export function pushSlab(out, a, b, from, to) {
-    pushStrip(out, a, b, from, to, KERB_LIFT_M, PAVEMENT);
+export function pushSlab(out, a, b, from, to, look = DEFAULT_LOOK) {
+    pushStrip(out, a, b, from, to, KERB_LIFT_M, look.pavement);
     for (const [edge, inward] of [[from, 1], [to, -1]]) {
-        pushStrip(out, a, b, Math.min(edge, edge + inward * KERB_EDGE_M), Math.max(edge, edge + inward * KERB_EDGE_M), KERB_LIFT_M + 0.005, KERB_EDGE);
+        pushStrip(out, a, b, Math.min(edge, edge + inward * KERB_EDGE_M), Math.max(edge, edge + inward * KERB_EDGE_M), KERB_LIFT_M + 0.005, look.edge);
         pushWall(out, a, b, edge, KERB_FOOT_M, KERB_LIFT_M, KERB_SIDE);
     }
 }
 /** Les trottoirs d'une voie : un ruban de chaque côté demandé par sa balise `sidewalk`. */
-function roadSidewalks(out, road) {
+function roadSidewalks(out, road, look) {
     const half = widthOf(road.highway) / 2;
     for (const [a, b] of segments(road.points)) {
         if (road.sidewalk !== "right")
-            pushSlab(out, a, b, -half - SIDEWALK_WIDTH_M, -half);
+            pushSlab(out, a, b, -half - SIDEWALK_WIDTH_M, -half, look);
         if (road.sidewalk !== "left")
-            pushSlab(out, a, b, half, half + SIDEWALK_WIDTH_M);
+            pushSlab(out, a, b, half, half + SIDEWALK_WIDTH_M, look);
     }
 }
-export function buildWalkways(roads, route) {
+/** Trottoirs, passages piétons et trottoir du chemin suivi, aux teintes `look` de la région (`lookOf`). */
+export function buildWalkways(roads, route, look = DEFAULT_LOOK) {
     const out = newRibbons();
     const anchor = (road) => road.points[0];
     for (const road of closest(roads.filter((r) => r.footway === "sidewalk"), route, MAX_SIDEWALK_ROADS, anchor)) {
         for (const [a, b] of segments(road.points))
-            pushSlab(out, a, b, -SIDEWALK_WIDTH_M / 2, SIDEWALK_WIDTH_M / 2);
+            pushSlab(out, a, b, -SIDEWALK_WIDTH_M / 2, SIDEWALK_WIDTH_M / 2, look);
     }
     for (const road of closest(roads.filter((r) => r.sidewalk !== undefined), route, MAX_SIDEWALK_ROADS, anchor))
-        roadSidewalks(out, road);
+        roadSidewalks(out, road, look);
     for (const road of closest(roads.filter((r) => r.footway === "crossing"), route, MAX_CROSSINGS, anchor))
         zebra(out, road.points);
     // Sous le chemin suivi : en relief le long d'une chaussée (`kerb`, voir sidewalk-route.js), à plat quand il la traverse.
     for (const [a, b] of segments(route.points)) {
         if (a.kerb === true && b.kerb === true)
-            pushSlab(out, a, b, -SIDEWALK_WIDTH_M / 2, SIDEWALK_WIDTH_M / 2);
+            pushSlab(out, a, b, -SIDEWALK_WIDTH_M / 2, SIDEWALK_WIDTH_M / 2, look);
         else
-            pushStrip(out, a, b, -SIDEWALK_WIDTH_M / 2, SIDEWALK_WIDTH_M / 2, SIDEWALK_LIFT_M, PAVEMENT);
+            pushStrip(out, a, b, -SIDEWALK_WIDTH_M / 2, SIDEWALK_WIDTH_M / 2, SIDEWALK_LIFT_M, look.pavement);
     }
     return out;
 }

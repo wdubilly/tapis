@@ -22,7 +22,7 @@ import { pushMarkings } from "./markings.js";
 import { buildRoadsGeometry } from "./roads.js";
 import { roadMaterial } from "./road-surface.js";
 import { buildVegetation } from "./vegetation.js";
-import { buildWalkways } from "./walkways.js";
+import { buildWalkways, lookOf } from "./walkways.js";
 import { buildingMaterial, toonMaterial } from "./toon.js";
 import { buildTraffic } from "./traffic.js";
 import { bundledCatalogue } from "./traffic-assets.js";
@@ -50,7 +50,7 @@ export function createSouqScene(doc, souq, options = {}) {
     const heightAt = heightAtOf(souq.terrain);
     const ground = buildGround(souq.terrain, heightAt, souq.palette.ground);
     city.userData["heightAt"] = heightAt;
-    const marks = buildWalkways(souq.roads, souq.route);
+    const marks = buildWalkways(souq.roads, souq.route, lookOf(souq.palette));
     if (options.markings !== false)
         pushMarkings(marks, souq.roads, souq.route);
     const roads = new Mesh(buildRoadsGeometry(souq.roads, souq.palette.road, marks, placeOf(souq.origin), souq.palette.pieton), roadMaterial(rich, { side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
