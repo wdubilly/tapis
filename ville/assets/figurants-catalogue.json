@@ -9,7 +9,7 @@
     "4x4": { "modeles": ["4x4"], "lieu": "chaussee", "vitesseKmh": 18, "gabarit": { "longueurM": 4.9, "largeurM": 1.95, "hauteurM": 1.8 } },
     "utilitaire": { "modeles": ["fourgon"], "lieu": "chaussee", "vitesseKmh": 15, "gabarit": { "longueurM": 5.2, "largeurM": 2, "hauteurM": 2.2 } },
     "rickshaw": { "modeles": ["rickshaw"], "lieu": "chaussee", "vitesseKmh": 17, "gabarit": { "longueurM": 2.7, "largeurM": 1.3, "hauteurM": 1.75 } },
-    "deux-roues": { "modeles": ["motorcycle"], "lieu": "chaussee", "vitesseKmh": 20, "gabarit": { "longueurM": 2, "largeurM": 0.8, "hauteurM": 1.2 } },
+    "deux-roues": { "modeles": ["moto-rouge", "moto-bleue", "moto-noire"], "lieu": "chaussee", "vitesseKmh": 20, "gabarit": { "longueurM": 2, "largeurM": 0.8, "hauteurM": 1.6 } },
     "pieton": {
       "modeles": ["character-female-a", "character-female-b", "character-female-d", "character-male-a", "character-male-c", "character-male-e"],
       "lieu": "trottoir",
