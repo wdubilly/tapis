@@ -1,4 +1,5 @@
 import { regionOf } from "./facade-family.js";
+import { recipeMaterials } from "./material-recipe.js";
 import data from "../../assets/recette-regions.json" with { type: "json" };
 import { DEFAULT_VEGETATION, readVegetation } from "./vegetation-region.js";
 import { readSounds } from "../xr/ambience-voices.js";
@@ -176,4 +177,11 @@ export function buildingRecipeOf(region, district) {
     if (!buildingRecipes.has(key))
         buildingRecipes.set(key, recipeFor(RECIPE, region, district).batiments.value);
     return buildingRecipes.get(key);
+}
+/** La recette des bâtiments du lieu d'origine `origin` (sa région, ou son quartier). */
+export const buildingsAt = (origin) => buildingRecipeOf(regionOf(origin), districtAt(RECIPE, origin));
+/** Les matières calculées des murs du lieu, teintes des couleurs de murs `tints` (material-recipe.js) ; sans recette `matieres` : undefined, les photos. */
+export function wallMaterialsAt(origin, tints) {
+    const matieres = buildingsAt(origin).matieres;
+    return matieres === null ? undefined : recipeMaterials(matieres, tints, `${regionOf(origin)}`);
 }

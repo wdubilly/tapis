@@ -11,7 +11,7 @@ const drawing = (plan, left = 10000) => ({ soup: newSoup(), plan, left, light: (
 const plan = { floors: 2, floorM: 3, palette: { accent: 0x2f8f5a, trim: 0xffffff } };
 describe("recette des bâtiments", () => {
     it("APP-008: volets et balcons par défaut ; la recette complète ce qu'elle ne dit pas, refuse une clé inconnue ou mal formée", () => {
-        expect(DEFAULT_BUILDINGS).toEqual({ volets: true, balcons: true, escalierSecours: false, enseignes: false, varangue: 0, azulejos: 0, moucharabieh: 0, reflet: 0 });
+        expect(DEFAULT_BUILDINGS).toEqual({ volets: true, balcons: true, escalierSecours: false, enseignes: false, varangue: 0, azulejos: 0, moucharabieh: 0, reflet: 0, matieres: null });
         expect(readBuildings({ varangue: 0.5 })).toEqual({ ...DEFAULT_BUILDINGS, varangue: 0.5 });
         for (const bad of [null, [], { varangue: 2 }, { volets: "oui" }, { tourelle: true }])
             expect(readBuildings(bad)).toBeUndefined();
