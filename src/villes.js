@@ -31,12 +31,16 @@ const rythme = n => Array.from({length: n}, (_, k) => [mkStep([3, 4.2, 0, k ? 'O
 const stepsFor = n => [mkStep([3, 3.5, 0, 'Échauffement, on démarre en douceur.']), ...rythme(n), {...mkStep([3, 3.5, 0, 'Retour au calme.']), flat:true}];
 const kmOf = id => VILLES().find(v => v[0] === id)?.[2];
 const shape = steps => steps.map(s => [s.d, s.s, s.i].join()).join(';');
-/** Un parcours de ville resté tel qu'il a été créé (31 min, avant la 2.1.45) reçoit la durée de sa boucle ; vrai s'il a changé. */
+const kmWalked = steps => steps.reduce((a, s) => a + s.s * s.d / 3600, 0);
+/** Un parcours de ville trop court pour faire sa boucle (la carte la montre en entier) : resté tel qu'il a été créé (31 min, avant la
+ *  2.1.45), il reçoit la durée de sa boucle ; modifié, il garde ses étapes et des cycles s'ajoutent avant la dernière. Vrai s'il a changé. */
 export function refit(p) {
-  if (!p.city || kmOf(p.city) === undefined || shape(p.steps) !== shape(stepsFor(MIN_CYCLES))) return false;
-  const n = cyclesFor(kmOf(p.city));
-  if (n === MIN_CYCLES) return false;
-  p.steps = stepsFor(n); return true;
+  const km = p.city ? kmOf(p.city) : undefined;
+  if (km === undefined || kmWalked(p.steps) >= km) return false;
+  if (shape(p.steps) === shape(stepsFor(MIN_CYCLES))) { p.steps = stepsFor(cyclesFor(km)); return true; }
+  const last = p.steps.pop();
+  while (kmWalked([...p.steps, last]) < km) p.steps.push(...rythme(1));
+  p.steps.push(last); return true;
 }
 // une ville déjà choisie garde son parcours (réglages compris) ; sinon celui-ci
 export function villeProg(id) {

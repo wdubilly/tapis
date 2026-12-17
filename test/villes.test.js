@@ -51,7 +51,10 @@ test('une grande boucle : assez de cycles pour la parcourir en entier ; un parco
   const old = {id: 'o', city: 'porto', steps: villeProg('rome').steps.slice(0, 2).concat(Array(8).fill(villeProg('rome').steps[1]))};
   assert.equal(refit({...old, city: undefined}), false); assert.equal(refit({...old, city: 'nulle-part'}), false);
   const legacy = {id: 'l', city: 'porto', steps: villeProg('doha-souq-waqif').steps.map(s => ({...s}))};
-  assert.equal(refit(old), false, 'parcours modifié : gardé'); assert.equal(refit({...legacy, city: 'doha-souq-waqif'}), false, 'petite boucle : 31 min suffisent');
+  assert.equal(refit({...old, city: 'doha-souq-waqif'}), false, 'boucle déjà couverte : gardé'); assert.equal(refit({...legacy, city: 'doha-souq-waqif'}), false, 'petite boucle : 31 min suffisent');
   assert.equal(refit(legacy), true); assert.equal(legacy.steps.length, 26);
+  const kept = old.steps.slice(0, -1), end = old.steps.at(-1);   // modifié et trop court (35 min pour 4,8 km) : ses étapes gardées, des cycles ajoutés avant la dernière
+  assert.equal(refit(old), true); assert.deepEqual(old.steps.slice(0, kept.length), kept); assert.equal(old.steps.at(-1), end);
+  assert.ok(old.steps.reduce((a, s) => a + s.s * s.d / 3600, 0) >= 4.83); assert.equal(refit(old), false);
   done();
 });

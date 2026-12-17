@@ -65,15 +65,15 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 /* le nom de la ville : en haut à gauche du cadre ; en plein écran, au-dessus de la petite carte */
 .cname{position:absolute;z-index:3;top:8px;left:8px;max-width:62%;display:flex;flex-direction:column;color:#fff;background:#0009;padding:4px 12px;border-radius:12px;backdrop-filter:blur(3px);pointer-events:none}.cname[hidden]{display:none}
 .cname b,.cname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cname b{font-size:12px;font-weight:600;opacity:.85}.cname span{font-size:15px;font-weight:700}.cname span:empty{display:none}
-.vwrap.showctl .cname{top:60px}.vwrap.theater .cname{top:164px;left:auto;right:8px;text-align:right}.vwrap.theater .cname span{font-size:18px}.vwrap.theater .cname:not([hidden])+.cmap{top:226px}
-.vwrap.theater .cmap{top:164px;width:clamp(110px,16%,190px)}
+.vwrap.showctl .cname{top:60px}.vwrap.theater .cname{top:124px;left:auto;right:8px;text-align:right}.vwrap.theater .cname span{font-size:18px}.vwrap.theater .cname.fresh:not([hidden])+.cmap{top:186px}
+.vwrap.theater .cmap{top:124px;width:clamp(110px,16%,190px);transition:top .8s}
 .cset{pointer-events:auto;align-self:flex-end;width:34px;height:34px;min-height:0;padding:0;border-radius:99px;border:0;background:#0009;color:#fff;font-size:18px}
 .cpanel{position:fixed;z-index:60;inset:0;overflow:hidden;display:flex;flex-direction:column;padding:0 18px;background:#000f;color:#fff;animation:cpin .22s ease-out}
 @keyframes cpin{from{opacity:0;transform:translateY(6%)}to{opacity:1;transform:none}}
 .cpanel .mshead{flex:none;background:#000;padding:calc(10px + env(safe-area-inset-top)) 0 10px;margin:0;border-bottom:1px solid #fff3}.cpanel #rtest{width:auto;align-self:flex-start;padding:0 16px;margin-top:6px}.cpanel #cpx{width:48px;min-height:48px;font-size:20px}
 .cpbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .cpanel[hidden]{display:none}.cpanel .cpsec{display:block;margin-top:10px;padding-top:8px;border-top:1px solid #fff3}.cpanel #cpcity[hidden]{display:none}
-.vopt{position:absolute;z-index:3;top:56px;right:8px;width:44px;height:44px;border-radius:10px;background:#0008}.vwrap.theater .vopt{top:112px}.vwrap.theater.idle .vopt{opacity:.35}
+.vopt{position:absolute;z-index:3;top:56px;right:8px;width:44px;height:44px;border-radius:10px;background:#0008}.vwrap.theater .vopt{top:72px}.vwrap.theater.idle .vopt{opacity:.35}
 @media (prefers-reduced-motion:reduce){.cpanel{animation:none}}
 .cpanel label{font-size:12px;color:#fffb;margin-top:4px}.cpanel select{font-size:14px;background:#1b2129;color:#fff;border-color:#fff5}.cpanel option{background:#1b2129;color:#fff}.cpanel button{background:#fff2;color:#fff;border:1px solid #fff5;width:40px;min-height:40px;padding:0}.vwrap.theater .cpanel{top:112px}
 .cpanel :focus-visible{outline-color:#fff}

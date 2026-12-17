@@ -6,7 +6,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { FLOCK_SIZE, GULLS_PER_UNIT, PIGEONS_PER_GROUP, birdGeometry, flockAt, gullAt, pigeonAt, pigeonGroup, stepPigeons } from "./birds.js";
 export const SKY_LIFE_NAME = "vie-du-ciel";
 export const PIGEONS_NAME = "pigeons";
-const DARK = 0x2b2f36, GULL = 0xf4f4f0, PIGEON = 0x7f8591;
+const DARK = 0x2b2f36, GULL = 0xf4f4f0, PIGEON = 0x575e6b;
 /** Un avion passe toutes les PLANE_PERIOD_S secondes (divisées par le nombre d'avions de la recette), et traverse en CROSSING_S. */
 export const PLANE_PERIOD_S = 100;
 export const CROSSING_S = 32;

@@ -20,7 +20,7 @@ test('aucun parcours : rien à afficher', async () => {
 });
 test('en séance : étape, cibles, commentaire du coach, bouton Pause', async () => {
   const e = await setup(); on(e, {s: 4, i: 5}); live.speed = 3.8; live.incline = 4.6; ui();
-  assert.equal(e.el('go').textContent, 'Pause'); assert.equal(e.el('stp').textContent, '2/3'); assert.equal(e.el('spd').textContent, '3,8'); assert.equal(e.el('inc').textContent, '4,6');
+  assert.equal(e.el('go').textContent, 'Pause'); assert.equal(e.el('stp').textContent, '2/3'); assert.equal(e.el('spd').textContent, '3,8'); assert.equal(e.el('inc').textContent, '5');   // mesure qui n'a jamais bougé (tapis qui annonce une pente figée) : la consigne comptée
   assert.equal(e.el('spdT').textContent, 'cible 4,0 km/h'); assert.equal(e.el('incT').textContent, 'cible 5 %'); assert.equal(e.el('stepnow').innerHTML, '');
   run.idx = 0; ui(); assert.match(e.el('stepnow').innerHTML, /<q>Allez<\/q>/); const html = e.el('stepnow').innerHTML; e.el('stepnow').innerHTML = 'garde'; ui(); assert.equal(e.el('stepnow').innerHTML, 'garde'); assert.ok(html);
   run.paused = true; ui(); assert.match(e.el('stepnow').innerHTML, /En pause/); assert.equal(e.el('go').textContent, 'Reprendre'); assert.equal(e.el('sm').disabled, true); done();

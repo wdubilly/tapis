@@ -5,6 +5,7 @@ import { esc, fmt, n0, n1, nf } from './format.js';
 import { L, t as tr } from './i18n.js';   // t est déjà le temps écoulé dans hud()
 import { dU, dst, sU, spd } from './units.js';
 import { heart, live } from './live.js';
+import { inclineOf } from './adopt.js';
 import { Ct } from './cityview.js';
 import { Mp } from './mapview.js';
 import { DB } from './mediadb.js';
@@ -125,7 +126,7 @@ export const Vd = {
   hud(p, t, tot, k, km = 0) {
     if (!this.cur && !Mp.p && !Ct.p) return;
     $('vsnd').hidden = !(run.on && this.cur && !this.music() && this.muted()); this.bar();
-    const sp = live.speed ?? (run.on ? run.s : 0), inc = live.incline ?? (run.on ? run.i : 0), hb = heart(), st = run.on ? p.steps[k] : null;
+    const sp = live.speed ?? (run.on ? run.s : 0), inc = run.on ? inclineOf() : live.incline ?? 0, hb = heart(), st = run.on ? p.steps[k] : null;
     const hud = $('hud'); hud.onclick = () => flash(hud, ALL_MS, 'all');   // plein écran : un appui montre toutes les mesures
     if (st?.say && st.say !== this.said) flash(hud, SAY_MS, 'said');   // le coach, en bulle quelques secondes (il est aussi dit)
     this.said = st?.say;
