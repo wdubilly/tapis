@@ -17,7 +17,10 @@ const SIDEWALK_LIFT_M = 0.06;
  * la teinte tient lieu d'ombre) et une arête de pierre plus claire, qui dessinent la marche entre chaussée et trottoir. */
 export const KERB_LIFT_M = 0.15;
 const KERB_FOOT_M = 0.04;
-const KERB_EDGE_M = 0.15;
+/** L'arête de pierre sur le dessus, puis le chanfrein qui arrondit le coin de la bordure (il porte le liseré de la région). */
+export const KERB_EDGE_M = 0.22;
+export const KERB_BEVEL_M = 0.07;
+export const KERB_BEVEL_DROP_M = 0.05;
 const KERB_SIDE = new Color(0x77736b);
 const KERB_EDGE = new Color(0xe2ded4);
 /** Les teintes du trottoir : celles de la région quand sa palette les donne (`pieton`, `lisere`), sinon la pierre claire d'avant. */
@@ -52,12 +55,27 @@ export function pushWall(out, a, b, at, low, high, color) {
         out.colors.push(color.r, color.g, color.b);
     }
 }
-/** Un trottoir en relief entre deux distances à l'axe : dessus, arêtes claires et flancs sombres des deux côtés. */
+/** Une bande en pente le long de a→b : de `high` (à `yHigh`) vers `low` (à `yLow`), distances à l'axe. */
+export function pushBevel(out, a, b, high, low, yHigh, yLow, color) {
+    const length = Math.hypot(b.x - a.x, b.z - a.z);
+    if (length === 0)
+        return;
+    const [nx, nz] = [-(b.z - a.z) / length, (b.x - a.x) / length];
+    const at = (p, d, y) => [p.x + nx * d, y, p.z + nz * d];
+    for (const v of [at(a, high, yHigh), at(b, high, yHigh), at(b, low, yLow), at(a, high, yHigh), at(b, low, yLow), at(a, low, yLow)]) {
+        out.positions.push(...v);
+        out.colors.push(color.r, color.g, color.b);
+    }
+}
+/** Un trottoir en relief entre deux distances à l'axe : dessus, arête de pierre, coin arrondi en chanfrein et flanc sombre des deux côtés. */
 export function pushSlab(out, a, b, from, to, look = DEFAULT_LOOK) {
     pushStrip(out, a, b, from, to, KERB_LIFT_M, look.pavement);
+    const top = KERB_LIFT_M + 0.005, low = KERB_LIFT_M - KERB_BEVEL_DROP_M;
     for (const [edge, inward] of [[from, 1], [to, -1]]) {
-        pushStrip(out, a, b, Math.min(edge, edge + inward * KERB_EDGE_M), Math.max(edge, edge + inward * KERB_EDGE_M), KERB_LIFT_M + 0.005, look.edge);
-        pushWall(out, a, b, edge, KERB_FOOT_M, KERB_LIFT_M, KERB_SIDE);
+        const bevel = edge + inward * KERB_BEVEL_M, stone = bevel + inward * KERB_EDGE_M;
+        pushStrip(out, a, b, Math.min(bevel, stone), Math.max(bevel, stone), top, KERB_EDGE);
+        pushBevel(out, a, b, bevel, edge, top, low, look.edge);
+        pushWall(out, a, b, edge, KERB_FOOT_M, low, KERB_SIDE);
     }
 }
 /** Les trottoirs d'une voie : un ruban de chaque côté demandé par sa balise `sidewalk`. */
