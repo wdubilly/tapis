@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.58', ['Ville en 3D : matières calculées sur les murs de toutes les villes, choisies pour chaque région (brique en terre cuite à Paris, Manhattan et Erevan, pierre en Provence, en Italie et dans les Balkans) ; plus aucune texture de mur à télécharger.']],
   ['2.1.57', ['Ville en 3D : murs en matières calculées sur l\'appareil (enduit, pierre de taille, bois à planches), aux couleurs de la région, à Port-Louis, Porto et Viana do Castelo.']],
   ['2.1.56', ['Ville en 3D : personnages v2. drwil en randonneur (veste vert sapin, sac en toile à bretelles, chaussures de randonnée, barbe courte), Ley avec une coupe afro, le chien avec un collier à médaille et un poitrail crème.']],
   ['2.1.55', ['Lecteur : vitesse, pente et cœur en jauges, comme les compteurs d\'une voiture (décochables dans ⚙). Le nom de la ville et de la rue s\'efface après quelques secondes et revient à chaque nouvelle rue.']],

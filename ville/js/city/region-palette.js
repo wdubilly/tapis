@@ -180,8 +180,5 @@ export function buildingRecipeOf(region, district) {
 }
 /** La recette des bâtiments du lieu d'origine `origin` (sa région, ou son quartier). */
 export const buildingsAt = (origin) => buildingRecipeOf(regionOf(origin), districtAt(RECIPE, origin));
-/** Les matières calculées des murs du lieu, teintes des couleurs de murs `tints` (material-recipe.js) ; sans recette `matieres` : undefined, les photos. */
-export function wallMaterialsAt(origin, tints) {
-    const matieres = buildingsAt(origin).matieres;
-    return matieres === null ? undefined : recipeMaterials(matieres, tints, `${regionOf(origin)}`);
-}
+/** Les matières calculées des murs du lieu, teintes des couleurs de murs `tints` (material-recipe.js). */
+export const wallMaterialsAt = (origin, tints) => recipeMaterials(buildingsAt(origin).matieres, tints, regionOf(origin));

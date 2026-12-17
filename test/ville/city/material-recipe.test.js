@@ -1,4 +1,5 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
+import { readFileSync } from "node:fs";
 import { LinearMipmapLinearFilter, RepeatWrapping, SRGBColorSpace } from "three";
 import { PATTERNS, albedoPixels, noise, normalPixels, patternOf, sample } from "../../../ville/js/city/material-patterns.js";
 import { MATERIAL_FAMILIES, RECIPE_MATERIALS, RECIPE_TEXTURE_PX, readMatieres, recipeLibrary, recipeMaterials } from "../../../ville/js/city/material-recipe.js";
@@ -45,7 +46,7 @@ describe("matières calculées par recette", () => {
             { ...ALL, recent: ["brique"] }])
             expect(readMatieres(bad)).toBe(undefined);
         expect(readBuildings({ matieres: ALL }).matieres).toEqual(ALL); expect(readBuildings({ matieres: { recent: ["enduit"] } })).toBe(undefined);
-        expect(readBuildings({}).matieres).toBe(null);
+        expect(readBuildings({}).matieres.recent).toEqual(["enduit"]);
     });
     it("la bibliothèque : une matière par nom cité, ses images calculées, teinte de la palette, couleur moyenne pour juste teinter", () => {
         const { library, pixels } = recipeLibrary(ALL, [0xece3cc, 0x8c3226]);
@@ -68,11 +69,15 @@ describe("matières calculées par recette", () => {
         expect(colour.colorSpace).toBe(SRGBColorSpace); expect(normal.colorSpace).not.toBe(SRGBColorSpace);
         expect(colour.image.width).toBe(RECIPE_TEXTURE_PX); expect(colour.version).toBeGreaterThan(0);
     });
-    it("par région : Port-Louis et Porto ont leurs matières calculées, Paris garde les photos", () => {
+    it("par région : chaque région a ses matières calculées ; la brique garde ses teintes de terre cuite", () => {
         expect(buildingsAt(PORT_LOUIS).matieres.village).toContain("bois"); expect(buildingsAt(PORTO).matieres.ancien).toContain("pierre");
         const pl = wallMaterialsAt(PORT_LOUIS, [0xece3cc]);
         expect(pl.library.itinerary).toBe("ocean-indien"); expect(pl.library.materials.map((m) => m.id)).toEqual(["enduit", "bois", "pierre"]);
         expect(wallMaterialsAt(PORTO, [0xece3cc]).library.itinerary).toBe("portugal");
-        expect(wallMaterialsAt(PARIS, [0xece3cc])).toBe(undefined);
+        const paris = wallMaterialsAt(PARIS, [0xece3cc]).library, brick = paris.materials.find((m) => m.id === "brique");
+        expect(paris.itinerary).toBe("france-nord"); expect(paris.families.ancien).toContain("brique");
+        expect(brick.tints).toEqual(RECIPE_MATERIALS.brique.tints); expect(paris.materials.find((m) => m.id === "enduit").tints).toEqual([0xece3cc]);
+        const raw = JSON.parse(readFileSync(new URL("../../../ville/assets/recette-regions.json", import.meta.url), "utf8"));
+        for (const r of Object.values(raw.regions)) expect(readMatieres(r.batiments.value.matieres)).toBeDefined();   // écrites pour chaque région
     });
 });

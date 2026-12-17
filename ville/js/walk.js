@@ -5,8 +5,6 @@ import { WebGLRenderer } from "three";
 import { loadCity } from "./city/cities.js";
 import { openMemo } from "./city/memo.js";
 import { createLiveCity } from "./city/live-city.js";
-import { localMaterialsFor } from "./city/material-library.js";
-import { textureLoader } from "./city/material-ktx2.js";
 import { styleOf, wallMaterialsAt } from "./city/region-palette.js";
 import { placeOnRoute } from "./city/souq.js";
 import { cityMap } from "./city/minimap.js";
@@ -44,7 +42,7 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     // les calculs déjà faits pour cette ville sont relus de l'appareil (city/memo.js) : la ville ne se recalcule que si elle a changé
     const memo = await openMemo(itinerary);
     const [souq, trees] = await Promise.all([loadCity(itinerary, memo), preloadTrees(skin().loadTrees)]);
-    const live = createLiveCity(doc, souq, { only: profile, memo, ...(trees.pack && { trees: trees.pack }), materials: wallMaterialsAt(souq.origin, souq.palette.buildings) ?? await localMaterialsFor(itinerary, textureLoader(doc)) });
+    const live = createLiveCity(doc, souq, { only: profile, memo, ...(trees.pack && { trees: trees.pack }), materials: wallMaterialsAt(souq.origin, souq.palette.buildings) });
     const { scene, camera, city } = live;
     live.label.mesh.visible = false; // la mention © OpenStreetMap est déjà écrite dans le cadre (views/run.html), pas sur le chemin
     const ambience = startAmbience({ scene, target: "ecran", fog: true, soundPct: sound, sounds: styleOf(souq.origin).sons, ambiance: styleOf(souq.origin).ambiance, overcast: rain, now: () => clockFor(light, new Date()), window: win });

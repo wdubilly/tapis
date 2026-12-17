@@ -5,10 +5,11 @@ import { DataTexture, LinearFilter, LinearMipmapLinearFilter, RGBAFormat, Repeat
 import { albedoPixels, normalPixels, patternOf } from "./material-patterns.js";
 /** Les familles de façades qu'une recette doit couvrir (facade-family.js). */
 export const MATERIAL_FAMILIES = ["provencale", "village", "ancien", "recent"];
-/** Les matières qu'une recette peut demander : nom affiché, mètres de mur couverts par une texture, creux des joints. */
+/** Les matières qu'une recette peut demander : nom affiché, mètres de mur couverts par une texture, creux des joints, et leurs teintes
+ *  propres (la brique reste de terre cuite) ; sans teintes, celles des murs de la palette. */
 export const RECIPE_MATERIALS = {
     enduit: { label: "Enduit", sizeM: 2.5, strength: 0.3 },   // à peine : le rendu à paliers ferait des taches d'un relief plus marqué
-    brique: { label: "Brique", sizeM: 1.2, strength: 5 },
+    brique: { label: "Brique", sizeM: 1.2, strength: 5, tints: [0xa9573d, 0xb8694a, 0x93503a, 0xc27c5c] },
     pierre: { label: "Pierre de taille", sizeM: 2.4, strength: 4 },
     bois: { label: "Bois", sizeM: 1.6, strength: 3 },
 };
@@ -35,7 +36,7 @@ export function recipeLibrary(matieres, tints, label = "recette") {
     const materials = ids.map((id) => {
         const kind = RECIPE_MATERIALS[id], pattern = patternOf(id, RECIPE_TEXTURE_PX), albedo = albedoPixels(pattern);
         pixels.set(url(id, "couleur"), albedo.pixels).set(url(id, "normale"), normalPixels(pattern, kind.strength));
-        return { id, label: kind.label, asset: "recette", sizeM: kind.sizeM, colour: albedo.mean * 0x010101, tints, albedo: url(id, "couleur"), normal: url(id, "normale") };
+        return { id, label: kind.label, asset: "recette", sizeM: kind.sizeM, colour: albedo.mean * 0x010101, tints: kind.tints ?? tints, albedo: url(id, "couleur"), normal: url(id, "normale") };
     });
     return { library: { itinerary: label, provisional: false, textureSizePx: RECIPE_TEXTURE_PX, materials, families: { ...matieres } }, pixels };
 }
