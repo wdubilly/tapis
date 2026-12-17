@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.56', ['Ville en 3D : personnages v2. drwil en randonneur (veste vert sapin, sac en toile à bretelles, chaussures de randonnée, barbe courte), Ley avec une coupe afro, le chien avec un collier à médaille et un poitrail crème.']],
   ['2.1.55', ['Lecteur : vitesse, pente et cœur en jauges, comme les compteurs d\'une voiture (décochables dans ⚙). Le nom de la ville et de la rue s\'efface après quelques secondes et revient à chaque nouvelle rue.']],
   ['2.1.54', ['Ville en 3D : hauts-fonds d\'eau claire le long du rivage de la mer, à Port-Louis et à Doha.']],
   ['2.1.53', ['Ville en 3D : mer turquoise et route plus claire dans l\'océan Indien (Port-Louis).']],

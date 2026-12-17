@@ -1,6 +1,6 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { Box3 } from "three";
-import { DOG_NAME, TROT_SWING, buildDog, trot } from "../../../ville/js/pc/dog.js";
+import { COLLAR, CREAM, DOG_NAME, FUR, TAG, TROT_SWING, buildDog, trot } from "../../../ville/js/pc/dog.js";
 describe("chien", () => {
     it("trot : pattes en diagonale (avant gauche avec arrière droite), à l'arrêt tout est droit", () => {
         const t = trot(0.25, 1.4);
@@ -27,5 +27,12 @@ describe("chien", () => {
         const d = buildDog(); d.pose(0.25, 0, 0, { kind: "invite", e: 1 }, 0);
         expect(d.parts.body.rotation.x).toBeCloseTo(-0.3);
         d.pose(0.25, 0, 0, { kind: "salut", e: 1 }, 0); expect(d.parts.frontR.rotation.x).toBeCloseTo(1.3); expect(d.parts.body.rotation.x).toBe(0);
+    });
+    it("v2 : pelage roux, poitrail, museau et bout de queue crème, collier à médaille qui suit le corps", () => {
+        const d = buildDog(), seen = new Map();
+        d.root.traverse((m) => { if (m.isMesh) seen.set(m.material.color.getHex(), (seen.get(m.material.color.getHex()) ?? 0) + 1); });
+        expect(seen.get(CREAM)).toBe(3); expect(seen.get(COLLAR)).toBe(1); expect(seen.get(TAG)).toBe(1); expect(seen.get(FUR)).toBeGreaterThan(5);
+        let tip = null; d.parts.tail.traverse((m) => { if (m.isMesh && m.material.color.getHex() === CREAM) tip = m; });
+        expect(tip).not.toBe(null);   // le bout de la queue remue avec elle
     });
 });

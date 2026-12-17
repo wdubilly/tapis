@@ -1,6 +1,6 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { Box3 } from "three";
-import { STYLES, WALKER_NAME, buildWalker } from "../../../ville/js/pc/walker.js";
+import { MOUTH, SOLE, STYLES, WALKER_NAME, buildWalker } from "../../../ville/js/pc/walker.js";
 describe("personnage", () => {
     it("un adulte debout en (0, 0, 0), de taille humaine, qui projette une ombre", () => {
         const w = buildWalker();
@@ -38,13 +38,26 @@ describe("personnage", () => {
         let without = 0; buildWalker().root.traverse((o) => { if (o.material?.map) without++; });
         expect(without).toBe(0);
     });
-    it("Ley : mêmes proportions humaines, autres couleurs, queue de cheval qui suit la tête ; drwil n'en a pas", () => {
+    it("Ley : mêmes proportions humaines, autres couleurs, coupe afro qui suit la tête et dépasse la tête de drwil ; drwil a la barbe", () => {
         const ley = buildWalker(undefined, "ley"), drwil = buildWalker(undefined, "drwil");
-        const box = new Box3().setFromObject(ley.root);
-        expect(box.max.y).toBeGreaterThan(1.6); expect(box.max.y).toBeLessThan(1.9);
-        const count = (w) => { let n = 0; w.parts.head.traverse(() => { n++; }); return n; };
-        expect(count(ley)).toBe(count(drwil) + 1);
+        const box = new Box3().setFromObject(ley.root), top = (w) => new Box3().setFromObject(w.parts.head).max.y;
+        expect(box.max.y).toBeGreaterThan(1.6); expect(box.max.y).toBeLessThan(1.95);   // la coupe afro comprise
+        expect(top(ley)).toBeGreaterThan(top(drwil) + 0.03);
+        expect(new Box3().setFromObject(ley.parts.head).max.z).toBeGreaterThan(new Box3().setFromObject(drwil.parts.head).max.z);   // le volume, vers l'arrière
+        const colours = (o) => { const c = []; o.traverse((m) => { if (m.isMesh) c.push(m.material.color.getHex()); }); return c; };
+        expect(colours(drwil.parts.head)).toContain(STYLES.drwil.beard); expect(STYLES.ley.beard).toBe(null);
+        expect([STYLES.drwil.cut, STYLES.ley.cut]).toEqual(["court", "afro"]);
         expect(STYLES.ley.shirt).not.toBe(STYLES.drwil.shirt); expect(STYLES.ley.shoulder).toBeLessThan(STYLES.drwil.shoulder);
         ley.pose(0.25, 1.4, 0, { kind: "regard", e: 1 }, 0); expect(ley.parts.head.rotation.y).toBeCloseTo(-2);
+    });
+    it("v2 : veste à col et fermeture, sac à rabat et bretelles, chaussures de randonnée à semelle, oreilles, sourcils et bouche", () => {
+        for (const kind of ["drwil", "ley"]) {
+            const st = STYLES[kind], w = buildWalker(undefined, kind), seen = new Map();
+            w.root.traverse((m) => { if (m.isMesh) seen.set(m.material.color.getHex(), (seen.get(m.material.color.getHex()) ?? 0) + 1); });
+            expect(seen.get(st.collar)).toBe(1); expect(seen.get(st.strap)).toBe(6);   // fermeture, rabat, deux bretelles en deux pièces
+            expect(seen.get(SOLE)).toBe(2); expect(seen.get(st.shoes)).toBe(2); expect(seen.get(MOUTH)).toBe(1);
+            expect(seen.get(st.skin)).toBe(7);   // tête, nez, deux oreilles, cou, deux mains
+        }
+        expect(STYLES.drwil.shirt).toBe(0x315c55);   // la veste vert sapin du Docteur Will v2 (CUBE)
     });
 });
