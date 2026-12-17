@@ -77,7 +77,7 @@ export function createSouqScene(doc, souq, options = {}) {
     osm.add(ground, greenery, roads, buildings, trees, forest, furniture);
     // repères et eau (gen-09, gen-10) : dans tous les profils, c'est ce qui fait reconnaître un lieu
     const style = styleOf(souq.origin);
-    osm.add(buildLandmarks(souq, style.reperes), buildWater(souq, style.eau));
+    osm.add(buildLandmarks(souq, style.reperes), buildWater(souq, style.eau, undefined, style.rivage));
     // jardinières et buissons (gen-07) : avec la ville riche seulement, comme la verdure
     if (rich)
         osm.add(buildPlanters(souq, vegetation), buildDecor(souq, style.decor));

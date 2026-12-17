@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.54', ['Ville en 3D : hauts-fonds d\'eau claire le long du rivage de la mer, à Port-Louis et à Doha.']],
   ['2.1.53', ['Ville en 3D : mer turquoise et route plus claire dans l\'océan Indien (Port-Louis).']],
   ['2.1.52', ['Ville en 3D : vitres plus claires qui reflètent le ciel, et pelouses d\'un vert plus tendre, réglées par région.']],
   ['2.1.51', ['Ville en 3D : façades d\'azulejos bleus et blancs au Portugal, moucharabiehs de bois dans le Golfe et en Inde ; décor dans toutes les régions (jarres et parasols à Doha, bornes d\'incendie à New York, bancs de bois ailleurs) ; le regard ne se tourne plus vers le mur d\'une ruelle étroite.']],

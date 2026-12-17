@@ -6,6 +6,7 @@ import { closest } from "./near-route.js";
 import { addQuad, addTriangle, newSoup, soupGeometry } from "./soup.js";
 import { NIGHT, toonMaterial } from "./toon.js";
 import { distanceToLine } from "./tree-instances.js";
+import { addShallows } from "./water-shallows.js";
 export const MAX_BASINS = 60;
 export const MAX_PIERS = 80;
 /** Au-dessus des pelouses (0,03), sous les voies (0,05) : un pont reste au-dessus de l'eau. */
@@ -50,22 +51,26 @@ function addStrip(soup, a, b, half, y, walls) {
         addQuad(soup, corner(a, side, 0), corner(b, side, 0), corner(b, side, y), corner(a, side, y), STONE, [nx * side, 0, nz * side]);
 }
 /** Un côté de l'emprise de l'extrait n'est pas un rivage : le contour y a été coupé tout droit. */
-function isCut(a, b, box) {
+export function isCut(a, b, box) {
     const on = (k, v) => Math.abs(a[k] - v) < 0.5 && Math.abs(b[k] - v) < 0.5;
     return box.some((v, i) => on(i % 2 === 0 ? "x" : "z", v));
 }
 /** Les segments de rivage qui reçoivent une margelle. */
+/** L'emprise des contours de la mer (x0, z0, x1, z1) : ses côtés sont les coupes de l'extrait (isCut). */
+export function seaBox(water) {
+    const sides = water.filter((w) => w.kind === "mer").flatMap((w) => w.rings.flat());
+    const span = (values) => values.reduce(([low, high], v) => [Math.min(low, v), Math.max(high, v)], [Infinity, -Infinity]);
+    const [[x0, x1], [z0, z1]] = [span(sides.map((p) => p.x)), span(sides.map((p) => p.z))];
+    return [x0, z0, x1, z1];
+}
 export function shoreline(water, areas, route) {
     const beaches = areas.filter((a) => a.kind === "beach");
-    const sides = water.filter((w) => w.kind === "mer").flatMap((w) => w.rings.flat());
-    const [xs, zs] = [sides.map((p) => p.x), sides.map((p) => p.z)];
-    const span = (values) => values.reduce(([low, high], v) => [Math.min(low, v), Math.max(high, v)], [Infinity, -Infinity]);
-    const [[x0, x1], [z0, z1]] = [span(xs), span(zs)];
+    const box = seaBox(water);
     return water.flatMap((w) => w.rings).flatMap((ring) => ring.slice(1).flatMap((b, i) => {
         const a = ring[i];
         const mid = { x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 };
         const far = distanceToLine(mid, route.points);
-        if (far > KERB_DISTANCE_M || far < ROUTE_CLEAR_M || isCut(a, b, [x0, z0, x1, z1]))
+        if (far > KERB_DISTANCE_M || far < ROUTE_CLEAR_M || isCut(a, b, box))
             return [];
         return beaches.some((beach) => distanceToLine(mid, beach.ring) < BEACH_GAP_M) ? [] : [[a, b]];
     }));
@@ -94,8 +99,8 @@ export function waterMaterial(time) {
     };
     return material;
 }
-/** Le groupe « eau » : la nappe et ses bords ; vide si l'extrait n'a pas d'eau. */
-export function buildWater(souq, colour, now = () => performance.now() / 1000) {
+/** Le groupe « eau » : la nappe et ses bords, et, si la région donne la teinte `shallow` (recette `rivage`), les hauts-fonds le long de la mer ; vide si l'extrait n'a pas d'eau. */
+export function buildWater(souq, colour, now = () => performance.now() / 1000, shallow = null) {
     const group = new Group();
     group.name = "eau";
     const all = souq.water ?? [];
@@ -106,6 +111,11 @@ export function buildWater(souq, colour, now = () => performance.now() / 1000) {
     const [sheet, stone, tint] = [newSoup(), newSoup(), new Color(colour)];
     for (const w of water)
         addSurface(sheet, w.rings, levelOf(w, souq.route), tint);
+    const seas = water.filter((w) => w.kind === "mer");
+    if (shallow !== null && seas.length > 0) {
+        const box = seaBox(water);
+        addShallows(sheet, seas, souq.route, WATER_LIFT_M, tint, shallow, (a, b) => !isCut(a, b, box));
+    }
     for (const pier of piers) {
         if (pier.closed)
             addSurface(stone, [pier.points], PIER_LIFT_M, STONE_TOP);
