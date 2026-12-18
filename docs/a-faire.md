@@ -11,6 +11,13 @@ Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 2. **Prochaine étape** : écrire en petit, près de « étape n/N », le prochain changement du tapis (vitesse ou pente) avant qu'il arrive.
 3. **Lecteur réduit** : la roue ⚙ (`.vopt`, `css/media.css`) recouvre la distance. Le plein écran est déjà corrigé en 2.1.59.
 
+## Mise à jour de l'appli
+
+14. **Indicateur de mise à jour** : à l'ouverture, une nouvelle version télécharge ses fichiers (`SHELL` de `sw.js`, environ 135) sans rien montrer,
+    puis la page se recharge d'un coup (`src/update.js`, `controllerchange`) : on croit à un blocage. Afficher un bandeau « Mise à jour vers la
+    version x… » dès que le nouveau service worker s'installe (`updatefound` sur l'enregistrement de `src/main.js`), puis « Prête, redémarrage »
+    juste avant le rechargement. Jamais pendant une séance (déjà respecté par `run.on`).
+
 ## Villes en 3D
 
 4. **Durée choisie par l'utilisateur** : par défaut, une boucle, avec sa durée toujours annoncée sur la carte de la ville (`src/villes.js`).
