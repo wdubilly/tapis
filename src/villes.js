@@ -4,9 +4,9 @@ import catalog from '../ville/data/villes.json' with { type: 'json' };
 import { mkStep } from './courses.js';
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
-import { hm, n1 } from './format.js';
+import { hm, n1, nf } from './format.js';
+import { stepLen } from './energy.js';
 import { L, t } from './i18n.js';
-import { total } from './program.js';
 import { ctx, saveProgs } from './store.js';
 import { dU, dst } from './units.js';
 
@@ -16,11 +16,38 @@ export const VILLES = () => Object.values(catalog).map(c => [c.itinerary, L.lang
 const climb = m => m === undefined ? '' : ' · ' + t('D+ {m} m', {m});
 /** La carte d'une ville ; sans relief encore calculé (`npm run relief` à relancer), pas de dénivelé. */
 export const card = ([id, n, km, m]) => '<div class="card pitem"><div class="scene vil"><div class="cap"><b>' + n + '</b><span>' +
-  t('Ville en 3D · boucle de {d} · environ {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(secondsOf(id, km))}) + climb(m) + '</span></div></div>' +
-  '<div class="row"><button class="pri grow" data-city="' + id + '">' + t('Choisir') + '</button></div></div>';
-// la durée prévue : celle du parcours déjà choisi (réglages compris), sinon celle qu'il aura (au rythme prévu, 4,5 km/h en moyenne)
-const secondsOf = (id, km) => { const p = ctx.progs.find(x => x.city === id); return p ? total(p) : (6 + 5 * cyclesFor(km)) * 60; };
-export const renderVilles = () => { $('pvils').innerHTML = VILLES().map(card).join(''); };
+  t('Ville en 3D · boucle de {d} · environ {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km))}) + climb(m) + '</span></div></div>' +
+  '<div class="row"><select class="grow" id="cg-' + id + '" aria-label="' + t('Durée de la promenade') + '">' + goalOpts(id) + '</select>' +
+  '<button class="pri" data-city="' + id + '">' + t('Choisir') + '</button></div><small class="mute" id="cgi-' + id + '">' + goalHint(curGoal(id), km) + '</small></div>';
+// la durée d'une boucle, toujours annoncée : celle du parcours déjà choisi s'il fait une boucle (réglages compris), sinon celle qu'il
+// aura (au rythme prévu, 4,5 km/h en moyenne)
+const loopSec = km => (6 + 5 * cyclesFor(km)) * 60;
+export const renderVilles = () => {
+  $('pvils').innerHTML = VILLES().map(card).join('');
+  for (const [id, , km] of VILLES()) $('cg-' + id).onchange = e => { $('cgi-' + id).textContent = goalHint(e.target.value, km); };
+};
+// la durée choisie sur la carte : '' une boucle (par défaut), 'm20' 20 minutes…, 'p8000' 8 000 pas (👣 : la séance finit au compte)
+export const GOALS = ['', 'm20', 'm30', 'm45', 'm60', 'm90', 'p5000', 'p8000', 'p10000'];
+const curGoal = id => ctx.progs.find(x => x.city === id)?.goal || '';
+export const goalName = g => !g ? t('Une boucle') : g[0] === 'm' ? hm(+g.slice(1) * 60) : '👣 ' + t('{n} pas', {n: nf(+g.slice(1))});
+const goalOpts = id => GOALS.map(g => '<option value="' + g + '"' + (g === curGoal(id) ? ' selected' : '') + '>' + goalName(g) + '</option>').join('');
+/** Sous le choix : la part de la boucle qu'on marchera, ou le nombre de tours. */
+export function goalHint(g, km) {
+  if (!g) return '';
+  const r = kmWalked(goalSteps(g)) / km;
+  return r < 1 ? t('Un morceau de la boucle : environ {d}', {d: n1(dst(km * r)) + ' ' + dU()}) : t('Environ {n} tours de la boucle', {n: n1(r)});
+}
+// à 4,5 km/h en moyenne, le nombre de pas d'une minute (selon la taille, energy.js)
+const perMin = () => 4.5 / 3.6 / stepLen(4.5) * 60;
+/** Les minutes d'une séance de `n` pas (10 % de marge, la séance finit au compte), arrondies à 5. */
+export const minsFor = n => Math.max(20, Math.round(n / perMin() * 1.1 / 5) * 5);
+/** Les étapes d'une durée choisie : échauffement, cycles, un reste tranquille s'il en faut, retour au calme. */
+export function stepsForMin(m) {
+  const n = Math.floor((m - 6) / 5), r = m - 6 - 5 * n, all = stepsFor(n);
+  if (r) all.splice(-1, 0, mkStep([r, 4.2, 0, '']));
+  return all;
+}
+const goalSteps = g => stepsForMin(g[0] === 'm' ? +g.slice(1) : minsFor(+g.slice(1)));
 // échauffement de 3 min, puis des cycles de 5 min (3 min tranquilles à 4,2 km/h, 2 min plus soutenues à 5 km/h : 4,5 km/h en moyenne),
 // retour au calme de 3 min, à plat (`flat` : le tapis ne suit pas la pente de la rue). Assez de cycles pour faire toute la boucle,
 // au moins 5 (31 min) : une petite boucle se refait.
@@ -36,16 +63,24 @@ const kmWalked = steps => steps.reduce((a, s) => a + s.s * s.d / 3600, 0);
  *  2.1.45), il reçoit la durée de sa boucle ; modifié, il garde ses étapes et des cycles s'ajoutent avant la dernière. Vrai s'il a changé. */
 export function refit(p) {
   const km = p.city ? kmOf(p.city) : undefined;
-  if (km === undefined || kmWalked(p.steps) >= km) return false;
+  if (km === undefined || p.goal || kmWalked(p.steps) >= km) return false;   // une durée choisie reste celle-là
   if (shape(p.steps) === shape(stepsFor(MIN_CYCLES))) { p.steps = stepsFor(cyclesFor(km)); return true; }
   const last = p.steps.pop();
   while (kmWalked([...p.steps, last]) < km) p.steps.push(...rythme(1));
   p.steps.push(last); return true;
 }
-// une ville déjà choisie garde son parcours (réglages compris) ; sinon celui-ci
-export function villeProg(id) {
+// une ville déjà choisie garde son parcours (réglages compris), sauf si on change sa durée ; sinon celui-ci
+export function villeProg(id, g = curGoal(id)) {
   let p = ctx.progs.find(x => x.city === id);
-  if (p) return p;
-  p = {id:'v' + Date.now(), theme:'ville', name:VILLES().find(v => v[0] === id)[1], city:id, steps:stepsFor(cyclesFor(kmOf(id)))};
-  ctx.progs.unshift(p); saveProgs(); fillSelect(); return p;
+  if (p && (p.goal || '') === g) return p;
+  if (!p) { p = {id:'v' + Date.now(), theme:'ville', name:VILLES().find(v => v[0] === id)[1], city:id}; ctx.progs.unshift(p); }
+  setGoal(p, g); saveProgs(); fillSelect(); return p;
 }
+/** Une durée pour le parcours de ville `p` : ses étapes, et le compte de pas qui l'arrête s'il y en a un. */
+export function setGoal(p, g) {
+  p.steps = g ? goalSteps(g) : stepsFor(cyclesFor(kmOf(p.city)));
+  if (g) p.goal = g; else delete p.goal;
+  if (g[0] === 'p') p.stopSteps = +g.slice(1); else delete p.stopSteps;
+}
+/** La distance prévue d'un parcours (km), au rythme de ses étapes. */
+export const plannedKm = p => kmWalked(p.steps);

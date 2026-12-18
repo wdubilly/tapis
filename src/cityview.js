@@ -16,8 +16,10 @@ export function showName() {
   $('cname').classList.add('fresh'); clearTimeout(nameTimer);
   nameTimer = setTimeout(() => $('cname').classList.remove('fresh'), NAME_MS);
 }
+// la distance prévue d'un parcours (km), au rythme de ses étapes
+const plannedKm = p => p.steps.reduce((a, s) => a + s.s * s.d / 3600, 0);
 export const Ct = {
-  p:null, walk:null, n:0,
+  p:null, walk:null, n:0, tours:1,
   open: () => import('../ville/js/walk.js'),   // remplacé dans les tests
   load(p) {
     const c = p?.city ? p : null;
@@ -30,7 +32,7 @@ export const Ct = {
       if (n !== this.n) return w.stop();
       this.walk = w; $('citymsg').hidden = true;
       // la carte de la boucle : le tracé une fois, la position et le nom de la rue à chaque pas (sync)
-      $('cmapr').setAttribute('d', w.map.streets); $('cmapp').setAttribute('d', w.map.path); $('cmapw').setAttribute('d', w.map.path); $('cmap').hidden = false; this.mark(0);
+      $('cmapr').setAttribute('d', w.map.streets); $('cmapp').setAttribute('d', w.map.path); $('cmapw').setAttribute('d', w.map.path); $('cmap').hidden = false; this.plan(); this.mark(0);
     }, () => { if (n === this.n) this.fail(); });
   },
   // réglages changés (Réglages › Ville en 3D) : la ville ouverte est refaite, la distance revient à la seconde suivante
@@ -45,8 +47,16 @@ export const Ct = {
     if (!this.walk) return;
     this.walk.walk(km * 1000, kmh); this.mark(km * 1000);
   },
-  // le point de la carte à `d` mètres du départ, et le nom de la rue
+  // la durée choisie et la boucle : plus courte, la carte ne montre que le morceau à marcher ; plus longue, elle compte les tours
+  plan() {
+    const L = this.walk.map.lengthM, r = L > 0 ? plannedKm(this.p) * 1000 / L : 1, path = $('cmapp'), len = path.getTotalLength();
+    path.style.strokeDasharray = r < 1 ? (len * r).toFixed(1) + ' ' + (len + 1).toFixed(1) : '';
+    this.tours = Math.ceil(r - 0.05);   // un dépassement de quelques mètres ne fait pas un tour de plus
+  },
+  // le point de la carte à `d` mètres du départ, le tour en cours et le nom de la rue
   mark(d) {
+    const tt = $('cmapt'), L0 = this.walk.map.lengthM; tt.hidden = this.tours < 2;
+    if (!tt.hidden) tt.textContent = t('tour {k}/{n}', {k: Math.min(this.tours, Math.floor(d / L0) + 1), n: this.tours});
     const at = this.walk.map.at(d), L = this.walk.map.lengthM; walkedTo(L > 0 ? d % L / L : 0);   // le tracé déjà parcouru (ce tour-ci)
     $('cmapd').setAttribute('cx', at.x.toFixed(1)); $('cmapd').setAttribute('cy', at.y.toFixed(1));
     if (at.street !== $('cmaps').textContent) { $('cmaps').textContent = at.street; showName(); }   // une nouvelle rue : le nom de la ville et celui de la rue quelques secondes

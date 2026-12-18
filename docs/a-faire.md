@@ -1,16 +1,11 @@
 # À faire
 
-Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.1.61, le 2026-12-18).
+Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.1.62, le 2026-12-18).
 Avant de coder : lire [AGENTS.md](../AGENTS.md) (200 lignes par fichier, couverture 100 %, une branche par sujet, accord avant de fusionner dans `main`).
 Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 
 ## Villes en 3D
 
-4. **Durée choisie par l'utilisateur** : par défaut, une boucle, avec sa durée toujours annoncée sur la carte de la ville (`src/villes.js`).
-   - On peut forcer 20 min, 30 min… Plus court que la boucle : la carte ne montre que le morceau marché. Plus long : plusieurs boucles,
-     la carte indique le nombre de tours.
-   - Ou un **nombre de pas**, affiché avec une icône d'empreinte de pas (carte, choix de la durée, lecteur).
-   - Une durée forcée remplace l'allongement automatique `refit` de la 2.1.59 (qui allonge un parcours trop court pour sa boucle).
 5. **Plusieurs types de parcours par ville** : court (~2 km), long (5 à 7 km), plat, avec D+. Une boucle de plus par type, tracée sur les rues
    avec `npm run city` ; chaque boucle a sa carte, ses km et son D+ (`climbM` dans `ville/data/villes.json`).
 6. **Rendu**, toujours par les recettes de région (`ville/assets/recette-regions.json`), jamais par ville : route plus claire, hauts-fonds plus visibles,

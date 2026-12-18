@@ -68,7 +68,7 @@ export function bindEditor() {
   // tuiles « Ville en 3D » et « Parcours illustrés » : leurs parcours prêts à l'emploi ; une ville choisie crée son parcours (une fois)
   $('pvil').onclick = () => openMode('ville');
   $('pill').onclick = () => openMode('illus');
-  $('pvils').onclick = e => { const b = e.target.closest('button[data-city]'); if (!b || run.on) return; const p = villeProg(b.dataset.city);
+  $('pvils').onclick = e => { const b = e.target.closest('button[data-city]'); if (!b || run.on) return; const p = villeProg(b.dataset.city, $('cg-' + b.dataset.city).value);   // la durée choisie sur la carte
     renderList(); showLib(false); leaveSub('prog', () => { $('psel').value = p.id; $('psel').onchange(); showView('run'); }); };
   $('plibback').onclick = () => { showLib(false); leaveSub('prog'); };
   $('tplan').onclick = () => { focusMode(true); $('plan').hidden = false; $('plan').scrollIntoView({block:'nearest'}); };

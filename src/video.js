@@ -134,7 +134,7 @@ export const Vd = {
         (hb ? gauge('coeur', hb.v, 50, hrTop(), hb.v, '♥ bpm') : '') :
         metric('vitesse', n1(spd(sp)), sU()) + metric('pente', n0(inc) + ' %', tr('pente')) + (hb ? metric('coeur', hb.v, '♥ bpm') : '')) +
       metric('distance', dst(km).toLocaleString(L.loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}), dU()) +
-      metric('denivele', Math.round(run.climb) + ' m', tr('dénivelé')) + metric('kcal', Math.round(run.kcal), 'kcal') + metric('pas', nf(run.steps || 0), tr('pas')) +
+      metric('denivele', Math.round(run.climb) + ' m', tr('dénivelé')) + metric('kcal', Math.round(run.kcal), 'kcal') + metric('pas', nf(run.steps || 0), p.stopSteps ? '👣 / ' + nf(p.stopSteps) : tr('pas')) +
       (st?.say && shown('coach') ? '<div class="say">' + esc(st.say) + '</div>' : '') +
       (shown('barre') ? '<div class="bar">' + segs(p, t, false) + '</div>' : '');
   },

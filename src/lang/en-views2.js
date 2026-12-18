@@ -99,4 +99,6 @@ export const EN_VIEWS2 = {
     '3D city: in Provence, houses have their tiled roofs and a truer height; everywhere, sheds and garages are low, vineyards are green, and no tree grows on a path any more.',
   'Ville en 3D : les motos ont maintenant leur pilote casqué, en trois couleurs.': '3D city: motorbikes now have their helmeted rider, in three colours.',
   'Mise à jour de l\'appli…': 'Updating the app…', 'Mise à jour vers la version {v}…': 'Updating to version {v}…', 'Prête, redémarrage…': 'Ready, restarting…',
+  'Durée de la promenade': 'Walk length', 'Une boucle': 'One loop', 'Un morceau de la boucle : environ {d}': 'Part of the loop: about {d}',
+  'Environ {n} tours de la boucle': 'About {n} laps of the loop', 'tour {k}/{n}': 'lap {k}/{n}',
 };

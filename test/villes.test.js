@@ -20,7 +20,7 @@ test('villes en 3D sous « Mes parcours » : une carte par ville du moteur (vill
   for (const [id, n, km, m] of VILLES()) { assert.ok(id && n && km > .5 && m >= 0, id); }
   assert.doesNotMatch(card(['x', 'X', 2, undefined]), /D\+/);   // relief pas encore calculé : pas de dénivelé
   assert.match(h, /Porto, Ribeira et pont Dom-Luís<\/b><span>Ville en 3D · boucle de 4,8 km · environ 1 h 06 · D\+ 121 m</);
-  villeProg('porto').steps.length = 2; renderList(); assert.match(e.el('pvils').innerHTML, /pont Dom-Luís<\/b><span>Ville en 3D · boucle de 4,8 km · environ 6 min · D\+ 121 m</);
+  villeProg('porto').steps.length = 2; renderList(); assert.match(e.el('pvils').innerHTML, /pont Dom-Luís<\/b><span>Ville en 3D · boucle de 4,8 km · environ 1 h 06 · D\+ 121 m</);
   L.lang = 'en'; assert.ok(VILLES().some(v => v[1] === 'Doha, Souq Waqif')); L.lang = 'fr';
   done();
 });

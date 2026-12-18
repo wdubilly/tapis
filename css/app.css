@@ -110,3 +110,5 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .plcal{display:flex;flex-direction:column;gap:6px;margin-top:10px}.plcal .row{flex-wrap:wrap;gap:6px}.plcal .chk{margin:0}
 /* bandeau de mise à jour (src/update.js) : en bas, au-dessus des onglets, pour ne pas croire à un blocage pendant le téléchargement */
 .updbar{white-space:nowrap;top:auto;bottom:calc(84px + env(safe-area-inset-bottom));border-radius:12px;text-align:center}
+/* ville en 3D : la durée de la promenade à côté de « Choisir », la part de boucle ou le nombre de tours dessous (villes.js) */
+.pitem .row select.grow{flex:3 1 0;min-width:0}.pitem .row select.grow+button{flex:2 1 0}.pitem>small:not(:empty){display:block;margin:-4px 12px 10px}
