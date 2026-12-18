@@ -1,13 +1,17 @@
 // Mini captures des villes en 3D (cartes de src/villes.js) : chaque ville ouverte dans un vrai Chrome, en plein jour, à quelques
 // dizaines de mètres du départ ; l'image de la ville seule (sans mesures ni boutons), réduite à 240 × 150 dans img/villes/<ville>.webp,
 // et la liste des villes qui en ont une dans ville/data/captures.json. À relancer après `npm run city` (ou un changement de rendu),
-// le site servi en local (python3 -m http.server 8765) : node tools/captures-villes.mjs [chemin de Chrome]. Outil du PC, hors appli :
+// le site servi en local (python3 -m http.server 8765) : node tools/captures-villes.mjs [--villes porto,rome] [--km 0.3] [--chrome chemin].
+// --km : où prendre la vue, en km depuis le départ (une capture face à un mur se refait plus loin). Outil du PC, hors appli :
 // il demande playwright-core (npm i --no-save playwright-core) ; Chrome fait lui-même la réduction et le WebP.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
-const ids = Object.values(JSON.parse(readFileSync('ville/data/villes.json', 'utf8'))).map(c => c.itinerary), done = [];
-const browser = await chromium.launch({ executablePath: process.argv[2] || '/usr/bin/google-chrome', args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
+const all = Object.values(JSON.parse(readFileSync('ville/data/villes.json', 'utf8'))).map(c => c.itinerary), km = +arg('km', 0.06);
+const ids = arg('villes', all.join(',')).split(',').filter(id => all.includes(id));
+const LIST = 'ville/data/captures.json', done = existsSync(LIST) ? JSON.parse(readFileSync(LIST, 'utf8')) : [];
+const browser = await chromium.launch({ executablePath: arg('chrome', '/usr/bin/google-chrome'), args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 mkdirSync('img/villes', { recursive: true });
 for (const id of ids) {
   const pg = await browser.newPage({ viewport: { width: 800, height: 500 } });
@@ -15,8 +19,8 @@ for (const id of ids) {
   await pg.goto('http://localhost:8765/app.html#parcours/mes-parcours/ville'); await pg.waitForTimeout(2500);
   await pg.evaluate(c => document.querySelector('[data-city="' + c + '"]')?.click(), id); await pg.waitForTimeout(1500);
   await pg.evaluate(() => { location.hash = '#seance'; }); await pg.waitForTimeout(15000);
-  await pg.evaluate(async () => { const { Ct } = await import('/src/cityview.js'); Ct.sync(0.06, 4); });   // quelques pas dans la rue
-  await pg.waitForTimeout(4000);
+  await pg.evaluate(async d => { const { run } = await import('/src/runstate.js'); run.dist = d; }, km);   // la distance de l'écran Séance : quelques pas dans la rue, ou plus loin
+  await pg.waitForTimeout(5000);
   await pg.addStyleTag({ content: '#vwrap>:not(#citybox),#citybox>:not(canvas){visibility:hidden}' });
   const box = await pg.$('#citybox');
   if (!box) { await pg.close(); continue; }
@@ -29,8 +33,9 @@ for (const id of ids) {
     return c.toDataURL('image/webp', 0.72).split(',')[1];
   }, 'data:image/png;base64,' + shot.toString('base64'));
   writeFileSync('img/villes/' + id + '.webp', Buffer.from(webp, 'base64'));
-  done.push(id); console.log(id); await pg.close();
+  if (!done.includes(id)) done.push(id);
+  console.log(id); await pg.close();
 }
 await browser.close();
-writeFileSync('ville/data/captures.json', JSON.stringify(done) + '\n');
-console.log(done.length + ' captures dans img/villes/');
+writeFileSync(LIST, JSON.stringify(all.filter(id => done.includes(id))) + '\n');   // dans l'ordre du catalogue
+console.log(ids.length + ' capture(s) faite(s), ' + done.length + ' en tout dans img/villes/');
