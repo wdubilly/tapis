@@ -1,6 +1,6 @@
 # À faire
 
-Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.1.67, le 2026-12-18).
+Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.1.68, le 2026-12-18).
 Avant de coder : lire [AGENTS.md](../AGENTS.md) (200 lignes par fichier, couverture 100 %, une branche par sujet, accord avant de fusionner dans `main`).
 Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 
@@ -9,7 +9,8 @@ Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 5. **Plusieurs types de parcours par ville** : court (~2 km), long (5 à 7 km), plat, avec D+. Une boucle de plus par type, tracée sur les rues
    avec `npm run city` ; chaque boucle a sa carte, ses km et son D+ (`climbM` dans `ville/data/villes.json`).
 6. **Rendu**, toujours par les recettes de région (`ville/assets/recette-regions.json`), jamais par ville : route plus claire, hauts-fonds plus visibles,
-   toits, pierre rose à Erevan (les gyrophares clignotent depuis la 2.1.63).
+   toits (faits : gyrophares qui clignotent en 2.1.63, pierre rose à Erevan en 2.1.68). La route plus claire de la région par défaut
+   (`ailleurs`) ne change presque rien à l'écran : la surface d'asphalte domine ; à revoir avec le propriétaire, ville par ville.
 7. **Bibliothèques de matières photo** devenues inutiles depuis la 2.1.58 : les supprimer, **seulement avec l'accord du propriétaire**.
 
 ## En attente d'un retour

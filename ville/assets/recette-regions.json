@@ -106,7 +106,8 @@
       "eau": { "value": 7311224, "origin": "regle" },"facadeSet":{"value":"italie","origin":"regle"},"vegetation":{"value":{"essences":{"feuillu":5,"palmier":1,"cypres":2},"jardinieres":1,"buissons":0.5},"origin":"regle"}},
     "caucase": {
       "faune": {"value":{"vols":2,"mouettes":0,"pigeons":2,"avions":1},"origin":"regle"},
-      "batiments": {"value":{"reflet":0.4,"matieres":{"provencale":["enduit"],"village":["pierre","enduit"],"ancien":["pierre","brique"],"recent":["enduit"]}},"origin":"regle"},
+      "batiments": {"value":{"reflet":0.4,"matieres":{"provencale":["enduit"],"village":["pierre","enduit"],"ancien":["pierre"],"recent":["pierre","enduit"]}},"origin":"regle"},
+      "palette": {"value":{"ground":9077624,"road":6973027,"buildings":[14262414,13208186,14856863,12154984,14066828],"herbe":9215842},"origin":"regle"},
       "decor": {"value":{"objets":[{"nom":"banc-bois","poids":2},{"nom":"pot-fleuri","poids":1}],"densite":0.5},"origin":"regle"},
       "ambiance": {"value":{"zenith":4162774,"horizon":13033200,"ombre":13879525,"nuages":0.5},"origin":"regle"},
       "sons": {"value":{"klaxon":2,"oiseau":4},"origin":"regle"},
