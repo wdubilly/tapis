@@ -95,7 +95,7 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .diagl{list-style:none;padding:0;margin:6px 0 10px}.diagl li{margin:4px 0}.diagl li::before{content:none}.diagl b{display:inline-block;width:1.4em}#diagtech{white-space:pre-wrap;word-break:break-word}
 #phome.focus .tiles,#phome.focus .tiles-h,#phome.focus #welcome,#phome.focus #news,#phome.focus .resume{display:none}
 .linkback{background:none;border:0;padding:6px 0;min-height:0;color:var(--acc);font-weight:600}
-.resume{display:block;width:100%;margin:0 0 12px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resume{display:block;width:100%;margin:12px 0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .optsd{margin:0 0 10px}.optsd>summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0}
 .modeact{margin:0 0 12px;flex-wrap:wrap}
 #plib[data-mode=ville] :is(.modeact,#plibx,.savedh,#plist,.gpxsrc),#plib[data-mode=rando] :is(#pvilx,#pvils,#pgenb,#pnew,#plist>.pitem:not([data-k=rando])),#plib[data-mode=illus] :is(#pvilx,#pvils,#plibx,#tgpx,.gpxsrc,#plist>.pitem:not([data-k=illus])){display:none}

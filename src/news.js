@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.67', ['Marcher : « Reprendre » le dernier parcours est maintenant sous les quatre tuiles.']],
   ['2.1.66', ['Appli plus réactive : la ville 3D ne se dessine plus, et l\'écran Séance ne se recalcule plus, quand tu es sur un autre écran ; les menus répondent à chaque appui.', 'Mise à jour : le bandeau s\'affiche aussi quand le téléchargement de la nouvelle version commence avant la fin du démarrage de l\'appli.']],
   ['2.1.65', ['Lecteur : les jauges sont plus petites et toutes alignées sur la même ligne, en bas de l\'écran.']],
   ['2.1.64', ['Musique : Ma playlist. Dans la liste ♪, + ajoute un morceau de n\'importe quelle playlist (ou « Tout ajouter » pour partir d\'une playlist entière) ; dans Ma playlist, ↑ ↓ changent l\'ordre et ✕ retire un morceau. Elle se joue dans ton ordre.']],
