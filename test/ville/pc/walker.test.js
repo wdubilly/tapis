@@ -7,7 +7,7 @@ describe("personnage", () => {
         expect(w.root.name).toBe(WALKER_NAME);
         const box = new Box3().setFromObject(w.root);
         expect(box.min.y).toBeGreaterThan(-0.05); expect(box.min.y).toBeLessThan(0.05);
-        expect(box.max.y).toBeGreaterThan(1.6); expect(box.max.y).toBeLessThan(1.95);   // chapeau compris
+        expect(box.max.y).toBeGreaterThan(1.6); expect(box.max.y).toBeLessThan(1.9);
         let casting = 0; w.root.traverse((o) => { if (o.castShadow) casting++; });
         expect(casting).toBeGreaterThanOrEqual(20);
     });
@@ -43,8 +43,7 @@ describe("personnage", () => {
         const box = new Box3().setFromObject(ley.root), top = (w) => new Box3().setFromObject(w.parts.head).max.y;
         expect(box.max.y).toBeGreaterThan(1.6); expect(box.max.y).toBeLessThan(1.95);   // la coupe afro comprise
         const hairTop = (w, kind) => Math.max(...w.parts.head.children.filter((m) => m.geometry?.type === "SphereGeometry" && m.material.color.getHex() === STYLES[kind].hair).map((m) => new Box3().setFromObject(m).max.y));   // la coiffure seule, sans le chapeau de drwil
-        expect(hairTop(ley, "ley")).toBeGreaterThan(hairTop(drwil, "drwil") + 0.03); expect(top(drwil)).toBeGreaterThan(hairTop(drwil, "drwil") + 0.04);   // le chapeau coiffe drwil
-        expect(new Box3().setFromObject(drwil.root).max.y).toBeLessThan(1.95);
+        expect(hairTop(ley, "ley")).toBeGreaterThan(hairTop(drwil, "drwil") + 0.03);
         const hairBack = (w, kind) => Math.max(...w.parts.head.children.filter((m) => m.geometry?.type === "SphereGeometry" && m.material.color.getHex() === STYLES[kind].hair).map((m) => new Box3().setFromObject(m).max.z));
         expect(hairBack(ley, "ley")).toBeGreaterThan(hairBack(drwil, "drwil"));   // le volume, vers l'arrière
         const colours = (o) => { const c = []; o.traverse((m) => { if (m.isMesh) c.push(m.material.color.getHex()); }); return c; };
@@ -63,7 +62,7 @@ describe("personnage", () => {
         }
         const shades = []; buildWalker(undefined, "drwil").parts.head.traverse((m) => { if (m.isMesh && m.material.color.getHex() === SHADES) shades.push(m); });
         expect(shades).toHaveLength(5);   // deux verres, deux branches, le pont ; Ley n'en porte pas
-        expect(STYLES.ley.glasses).toBe(false); expect(STYLES.ley.hat).toBe(null);
+        expect(STYLES.ley.glasses).toBe(false);
         expect(STYLES.drwil.shirt).toBe(0x2f6fba);   // le pull bleu de toujours, préféré à la veste verte de la v2
     });
 });
