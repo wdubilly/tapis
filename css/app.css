@@ -135,3 +135,4 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 /* « 4 salles, 4 ambiances » : le titre de l'accueil, en grand, les deux mots en couleur */
 .salles-h{font:700 clamp(30px,8vw,44px)/1.05 var(--font-d);margin:10px 0 14px;letter-spacing:-.01em}.salles-h span:first-child{color:var(--ink)}.salles-h span+span{background:linear-gradient(90deg,#c4b5fd,#86efac,#fdba74,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}.salles-h small{margin-top:6px}
 .salle .sdeco{isolation:isolate}.salle .sdeco::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0f14a6,#0b0f1400 55%)}.salle .stag,.salle .sfor{z-index:1}
+:root[data-ui] .salles-h span+span{background-image:linear-gradient(90deg,#6d28d9,#15803d,#c2410c,#1d4ed8)}

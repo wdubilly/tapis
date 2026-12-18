@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
 import { El } from './helpers/dom.js';
 import { applyUi, bindAppearance, showDonate, UIS } from '../src/appearance.js';
-import { set, load } from '../src/store.js';
+import { DEFAULTS, set, load } from '../src/store.js';
 import { L } from '../src/i18n.js';
 
 const boutons = e => { const bs = Object.keys(UIS).map(ui => Object.assign(new El('', 'button'), {dataset: {ui}})); e.el('uipick').all.button = bs; return bs; };
-test('apparence : sombre par défaut, valeur inconnue ramenée à sombre', async () => {
-  const e = await setup(); const bs = boutons(e); delete set.ui; applyUi(); assert.equal(e.doc.documentElement.dataset.ui, 'sombre'); assert.equal(bs[0].attrs['aria-pressed'], true); assert.equal(bs[1].attrs['aria-pressed'], false);
-  set.ui = 'inconnu'; applyUi(); assert.equal(e.doc.documentElement.dataset.ui, 'sombre'); done();
+test('apparence : énergique par défaut, valeur inconnue ramenée à énergique ; un choix « sombre » déjà fait reste', async () => {
+  const e = await setup(); const bs = boutons(e); delete set.ui; applyUi(); assert.equal(e.doc.documentElement.dataset.ui, 'energique'); assert.equal(bs[1].attrs['aria-pressed'], true); assert.equal(bs[0].attrs['aria-pressed'], false);
+  set.ui = 'inconnu'; applyUi(); assert.equal(e.doc.documentElement.dataset.ui, 'energique'); assert.equal(DEFAULTS.ui, 'energique');
+  set.ui = 'sombre'; applyUi(); assert.equal(e.doc.documentElement.dataset.ui, 'sombre'); done();
 });
 test('apparence : choix mémorisé, couleur de la barre du navigateur suivie', async () => {
   const e = await setup(); const bs = boutons(e); const meta = new El('', 'meta'); e.doc.one['meta[name=theme-color]'] = meta; bindAppearance();

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0b0f14">
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="../img/brand/icon.svg"><link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="stylesheet" href="../css/site.css">
-<script>/* même ambiance que l'appli (Réglages > Apparence) */try{const u=JSON.parse(localStorage.getItem('tapis.settings.v1')||'{}').ui;if(u==='energique'||u==='nature'){document.documentElement.dataset.ui=u;document.querySelector('meta[name=theme-color]')?.setAttribute('content',u==='nature'?'#f4efe2':'#fff6ec')}}catch(e){}</script>
+<script>/* même ambiance que l'appli (Réglages > Apparence) */try{const u=JSON.parse(localStorage.getItem('tapis.settings.v1')||'{}').ui||'energique';if(u==='energique'||u==='nature'){document.documentElement.dataset.ui=u;document.querySelector('meta[name=theme-color]')?.setAttribute('content',u==='nature'?'#f4efe2':'#fff6ec')}}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Skip to content</a>

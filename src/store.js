@@ -6,7 +6,7 @@ import { PLANS } from './plans.js';
 export const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
 export const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-export const DEFAULTS = {name:'', ui:'sombre', cd:3, smin:1, smax:12, imax:15, beep:true, voice:true, voiceName:'', rate:1, pitch:1.3, weight:70, load:0, sex:'', age:'', height:'',
+export const DEFAULTS = {name:'', ui:'energique', cd:3, smin:1, smax:12, imax:15, beep:true, voice:true, voiceName:'', rate:1, pitch:1.3, weight:70, load:0, sex:'', age:'', height:'',
   kcalM:'marche', diag:false, zone:'', hrmax:'', zlo:'', zhi:'', goalKm:'', goalDp:'', mtempo:false,
   cityQ:'equilibre', cityL:'reel', cityW:'sec', cityV:'moi', hudShow:['etape','restant','vitesse','pente','coeur','coach','barre'], vctlShow:false, hudGauge:true, myList:[], audioFull:false, vdep:'', shareFeel:false, stepGoal:10000, welcomed:false};   // vdep : vitesse de départ préférée (km/h), vide : celle du parcours   // ville en 3D : image, lumière, temps
 export const set = {};
