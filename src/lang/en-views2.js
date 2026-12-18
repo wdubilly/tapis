@@ -85,7 +85,7 @@ export const EN_VIEWS2 = {
   'Partager anonymement mes ressentis de fin de séance, une fois par semaine, pour améliorer les programmes (seulement pour les parcours, villes et plans de Treadtrek ; rien de ton profil ni de tes propres parcours)': 'Anonymously share how my sessions felt, once a week, to improve the programs (only for Treadtrek\'s routes, cities and plans; nothing from your profile or your own routes)',
   'Reculer de 30 secondes': 'Back 30 seconds', 'Avancer de 30 secondes': 'Forward 30 seconds', 'Vidéo : lecture ou pause': 'Video: play or pause', 'Son de la vidéo ou musique': 'Video sound or music',
   'Options du lecteur': 'Player options', 'Voix du coach': 'Coach voice', 'Mesures et commandes': 'Measures and controls', 'Temps de l\'étape': 'Step time', 'Phrase du coach': 'Coach\'s line', 'Barre des étapes': 'Step bar',
-  'Jauges (vitesse, pente, cœur)': 'Gauges (speed, incline, heart)',
+  'Jauges (temps, vitesse, pente, cœur)': 'Gauges (time, speed, incline, heart)', 'puis {v}': 'then {v}',
   'Commandes du tapis (vitesse, pente, ▶ ■)': 'Treadmill controls (speed, incline, ▶ ■)', 'Barre audio complète en plein écran': 'Full audio bar in full screen',
   'Timbre': 'Pitch', 'Naturel': 'Natural', 'Plus grave (voix d\'homme)': 'Lower (male-sounding voice)', 'Plus aigu (voix de femme)': 'Higher (female-sounding voice)', 'Timbre de la voix': 'Voice pitch', 'Tester la voix': 'Test the voice',
   'Vue': 'View', 'À hauteur d\'yeux': 'Eye level', 'Avec un personnage (vue de derrière)': 'With a character (view from behind)',

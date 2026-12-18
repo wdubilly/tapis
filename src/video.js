@@ -1,7 +1,7 @@
 // Vidéo de parcours : fichier ou YouTube, lue à la vitesse du tapis. Même cadre, mêmes commandes pour la carte du parcours.
 import { segs } from './display.js';
 import { $, PAUSE } from './dom.js';
-import { esc, fmt, n0, n1, nf } from './format.js';
+import { esc, n0, n1, nf } from './format.js';
 import { L, t as tr } from './i18n.js';   // t est déjà le temps écoulé dans hud()
 import { dU, dst, sU, spd } from './units.js';
 import { heart, live } from './live.js';
@@ -9,11 +9,11 @@ import { inclineOf } from './adopt.js';
 import { Ct } from './cityview.js';
 import { Mp } from './mapview.js';
 import { DB } from './mediadb.js';
-import { leftSec, remainSec } from './route-pace.js';
-import { run, stepEnd } from './runstate.js';
+import { run } from './runstate.js';
 import { ctx, load, save, set } from './store.js';
 import { gauge, hrTop } from './gauge.js';
 import { metric, shown } from './hudopts.js';
+import { leftCell, stepCell } from './hudtime.js';
 import { flash } from './flash.js';
 import { M } from './music.js';
 import { vlist } from './vlist.js';
@@ -130,8 +130,7 @@ export const Vd = {
     const hud = $('hud'); hud.onclick = () => flash(hud, ALL_MS, 'all');   // plein écran : un appui montre toutes les mesures
     if (st?.say && st.say !== this.said) flash(hud, SAY_MS, 'said');   // le coach, en bulle quelques secondes (il est aussi dit)
     this.said = st?.say;
-    hud.innerHTML = (st ? metric('etape', fmt(leftSec(p, t, stepEnd(p, k), sp)), tr('étape {k}/{n}', {k: k + 1, n: p.steps.length})) : '') +
-      metric('restant', fmt(remainSec(p, t, sp)), tr('restant')) + (set.hudGauge ? gauge('vitesse', sp, 0, set.smax, n1(spd(sp)), sU()) + gauge('pente', inc, 0, set.imax, n0(inc) + ' %', tr('pente')) +
+    hud.innerHTML = (st ? stepCell(p, t, k, sp) : '') + leftCell(p, t, tot, sp) + (set.hudGauge ? gauge('vitesse', sp, 0, set.smax, n1(spd(sp)), sU()) + gauge('pente', inc, 0, set.imax, n0(inc) + ' %', tr('pente')) +
         (hb ? gauge('coeur', hb.v, 50, hrTop(), hb.v, '♥ bpm') : '') :
         metric('vitesse', n1(spd(sp)), sU()) + metric('pente', n0(inc) + ' %', tr('pente')) + (hb ? metric('coeur', hb.v, '♥ bpm') : '')) +
       metric('distance', dst(km).toLocaleString(L.loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}), dU()) +

@@ -101,3 +101,7 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 .hud .g path{fill:none;stroke-width:9;stroke-linecap:round}.hud .g .gt{stroke:#fff3}.hud .g .gv{stroke:var(--acc)}
 .hud .g b{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%)}.hud .g span{display:block;margin-top:-10px}
 .vwrap.theater .hud .g{width:clamp(84px,16vw,140px)}
+/* 2.1.60 : le prochain changement en petit sous « étape n/N » ; lecteur réduit : les mesures s'arrêtent avant la colonne de ⚙ et de la carte */
+.hud .nx{display:block;font-size:11px;opacity:.9;white-space:nowrap}.hud .g .nx{margin-top:2px}
+.vwrap:not(.theater) .hud{padding-right:64px;gap:10px;row-gap:4px}.vwrap:not(.theater):has(.cmap:not([hidden])) .hud{padding-right:calc(clamp(70px,20%,110px) + 16px)}
+.hud .g{flex:none}.hud .g span{white-space:nowrap}.vwrap:not(.theater) .hud .g{width:auto;min-width:60px}.vwrap:not(.theater) .hud .g svg{width:60px;margin:0 auto}.vwrap:not(.theater) .hud b{font-size:19px}.vwrap.theater:has(.cmap:not([hidden])) .hud{padding-right:calc(clamp(84px,12%,150px) + 16px)}

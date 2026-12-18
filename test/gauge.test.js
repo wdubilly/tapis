@@ -23,13 +23,13 @@ test('jauge : un arc de 240° du bas gauche au bas droit, rempli selon la mesure
   Object.assign(set, {hrmax: '', age: ''}); assert.equal(hrTop(), 190);
   set.age = '40'; assert.equal(hrTop(), 180); set.hrmax = '172'; assert.equal(hrTop(), 172); Object.assign(set, {hrmax: '', age: ''}); done();
 });
-test('lecteur : vitesse, pente et cœur en jauges par défaut, en chiffres si on les décoche (⚙ › Jauges)', async () => {
+test('lecteur : temps, vitesse, pente et cœur en jauges par défaut, en chiffres si on les décoche (⚙ › Jauges)', async () => {
   const e = await setup(); const p = useProg(e); await begin(e); Vd.cur = {id: 'v', type: 'video'}; set.hudShow = [...DEFAULT_HUD];
   assert.equal(set.hudGauge, true);
-  Vd.hud(p, 5, 100, 0, 1); let h = e.el('hud').innerHTML; assert.equal((h.match(/class="g"/g) || []).length, 2); assert.match(h, /<span>km\/h<\/span><\/div>/);
+  Vd.hud(p, 5, 100, 0, 1); let h = e.el('hud').innerHTML; assert.equal((h.match(/class="g"/g) || []).length, 4); assert.match(h, /<span>km\/h<\/span><\/div>/);
   set.hudGauge = false; Vd.hud(p, 5, 100, 0, 1); h = e.el('hud').innerHTML; assert.doesNotMatch(h, /class="g/); assert.match(h, /<div class=""><b>[^<]*<\/b><span>km\/h/);
   Object.assign(live, {hrS: 120, hrSAt: Date.now()}); Vd.hud(p, 5, 100, 0, 1); assert.match(e.el('hud').innerHTML, /<b>120<\/b><span>♥ bpm/); assert.doesNotMatch(e.el('hud').innerHTML, /class="g/);
-  set.hudGauge = true; Vd.hud(p, 5, 100, 0, 1); assert.equal((e.el('hud').innerHTML.match(/class="g"/g) || []).length, 3); live.hrS = 0;
+  set.hudGauge = true; Vd.hud(p, 5, 100, 0, 1); assert.equal((e.el('hud').innerHTML.match(/class="g"/g) || []).length, 5); live.hrS = 0;
   bindOpts(() => {}); e.el('cpmetrics').onchange({target: {dataset: {opt: 'jauges'}, checked: false}}); assert.equal(set.hudGauge, false);
   set.hudGauge = true; Vd.cur = null; done();
 });

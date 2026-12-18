@@ -1,15 +1,8 @@
 # À faire
 
-Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.1.59, le 2026-12-18).
+Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.1.60, le 2026-12-18).
 Avant de coder : lire [AGENTS.md](../AGENTS.md) (200 lignes par fichier, couverture 100 %, une branche par sujet, accord avant de fusionner dans `main`).
 Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
-
-## Lecteur de séance
-
-1. **Jauges de temps** : le temps de l'étape et le temps restant deviennent des jauges, comme celles de la vitesse et de la pente
-   (`src/display.js`, `views/run.html`, `css/media.css`). La couleur avance avec le temps ; le temps restant est un compte à rebours, sa jauge se vide.
-2. **Prochaine étape** : écrire en petit, près de « étape n/N », le prochain changement du tapis (vitesse ou pente) avant qu'il arrive.
-3. **Lecteur réduit** : la roue ⚙ (`.vopt`, `css/media.css`) recouvre la distance. Le plein écran est déjà corrigé en 2.1.59.
 
 ## Mise à jour de l'appli
 

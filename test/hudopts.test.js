@@ -24,6 +24,6 @@ test('panneau ⚙ : une case par mesure, plus commandes du tapis et barre audio 
 });
 test('lecteur : une mesure décochée passe en « off », la phrase du coach et la barre suivent leur case', async () => {
   const e = await setup(); const p = useProg(e); await begin(e); Vd.cur = {id: 'v', type: 'video'}; set.hudShow = ['restant'];
-  Vd.hud(p, 5, 100, 0, 1); let h = e.el('hud').innerHTML; assert.match(h, /<div class=""><b>[^<]*<\/b><span>restant/); assert.match(h, /<div class="off"><b>[^<]*<\/b><span>km/); assert.doesNotMatch(h, /class="bar"/);
+  Vd.hud(p, 5, 100, 0, 1); let h = e.el('hud').innerHTML; assert.match(h, /<div class="g"><svg[^>]*>.*?<\/svg><b>[^<]*<\/b><span>restant/); assert.match(h, /<div class="off"><b>[^<]*<\/b><span>km/); assert.doesNotMatch(h, /class="bar"/);
   set.hudShow = [...DEFAULT_HUD]; Vd.hud(p, 5, 100, 0, 1); assert.match(e.el('hud').innerHTML, /class="bar"/); Vd.cur = null; done();
 });
