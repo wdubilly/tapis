@@ -54,9 +54,10 @@ test('lecteur : un compte de pas s\'affiche avec l\'empreinte, la petite carte m
   assert.equal(e.el('cmapp').style.strokeDasharray, '50.0 101.0'); assert.equal(e.el('cmapt').hidden, true);
   walker.map.lengthM = 0; Ct.plan(); assert.equal(e.el('cmapp').style.strokeDasharray, ''); Vd.load(null); done();
 });
-test('vignette d\'une ville : la forme de sa boucle sur sa propre teinte ; sans vignette, la teinte seule', async () => {
-  await init(); renderList(); const h = e => e;
-  assert.match(thumb('porto'), /^<svg class="vthumb" viewBox="0 0 64 64" aria-hidden="true" style="background:hsl\(\d+ 45% 20%\)"><path d="M[\d.]+ [\d.]+L[^"]+" stroke="hsl\(\d+ 85% 72%\)"\/><\/svg>$/);
-  assert.doesNotMatch(thumb('nulle-part'), /<path/); assert.notEqual(thumb('porto').match(/hsl\(\d+/)[0], thumb('rome').match(/hsl\(\d+/)[0]);
+test('vignette d\'une ville : sa mini capture en 3D et sa boucle en petit ; sans capture, la boucle ; sans rien, la teinte seule', async () => {
+  await init();
+  assert.match(thumb('porto'), /^<span class="vthumb shot" style="background-color:hsl\(\d+ 45% 20%\)"><img src="img\/villes\/porto.webp" alt="" loading="lazy" width="240" height="150"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M[^"]+" stroke="hsl\(\d+ 85% 72%\)"\/><\/svg><\/span>$/);
+  assert.doesNotMatch(thumb('porto', undefined, false), /<img|shot/); assert.match(thumb('porto', undefined, false), /<path/);
+  assert.doesNotMatch(thumb('nulle-part'), /<path|<img/); assert.notEqual(thumb('porto').match(/hsl\(\d+/)[0], thumb('rome').match(/hsl\(\d+/)[0]);
   done();
 });

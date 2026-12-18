@@ -37,7 +37,7 @@ app = app.replace(LINK, () => first ? (first = false, '<link rel="stylesheet" hr
 writeFileSync(OUT + '/app.html', app);
 
 // service worker : la liste des fichiers à garder hors ligne suit le regroupement
-const gone = new Set([...sheets.map(s => './' + s), './ville/data/villes.json', './ville/data/vignettes.json']);   // feuilles et catalogue des villes sont dans les paquets
+const gone = new Set([...sheets.map(s => './' + s), './ville/data/villes.json', './ville/data/vignettes.json', './ville/data/captures.json']);   // feuilles et catalogue des villes sont dans les paquets
 const sw = readFileSync('sw.js', 'utf8').replace(/^ {2}'(\.\/[^']+)',\n/gm, (l, f) =>
   (f.startsWith('./src/') && f !== './src/entry.js') || gone.has(f) ? '' : l).replace("  './src/entry.js',\n", "  './src/entry.js',\n  './css/bundle.css',\n");
 writeFileSync(OUT + '/sw.js', sw);
