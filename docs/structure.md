@@ -115,6 +115,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `musicpanel` | liste de lecture de la séance (touche ♪) : playlist puis morceau |
 | `bpm` | détection du tempo |
 | `video` | vidéo fichier ou YouTube |
+| `myplaylist` | Ma playlist : ajouter, ranger, retirer des morceaux (`set.myList`), l'ordre suivi en pleine lecture |
 | `hudtime` | temps de l'étape et temps restant du lecteur en jauges, prochain changement du tapis sous « étape n/N » |
 | `mediadb` | fichiers médias dans IndexedDB |
 | `mediaview` | listes de médias et boutons d'ajout des morceaux des playlists de Treadtrek |

@@ -14,9 +14,12 @@ import { flash } from './flash.js';
 // morceaux du mode choisi : playlist de Treadtrek lue depuis le site (rien à télécharger d'avance), « mine » depuis le téléphone
 const lib = k => PL[k].tracks.map(([f, name, d, bpm]) => ({id:'lib:' + f, name, d, bpm, url:'music/' + f})), mine = () => ctx.media.filter(m => m.type === 'audio');
 // « mix » (aléatoire) : toutes les playlists et mes musiques (sans les morceaux de Treadtrek déjà dans les playlists)
-export const tracks = mode => PL[mode] ? lib(mode) : mode === 'mix' ? [...Object.keys(PL).flatMap(lib), ...mine().filter(m => !m.lib)] : mine();
-export const songs = mode => !!PL[mode] || mode === 'mine' || mode === 'mix';
-const plName = mode => PL[mode]?.name || (mode === 'mix' ? t('Aléatoire') : t('Mes musiques'));
+// « my » (Ma playlist) : les morceaux choisis par l'utilisateur, dans son ordre (set.myList, myplaylist.js) ; ceux qui n'existent plus sont sautés
+const all = () => [...Object.keys(PL).flatMap(lib), ...mine()];
+const my = () => { const a = all(); return set.myList.map(id => a.find(m => m.id === id)).filter(Boolean); };
+export const tracks = mode => PL[mode] ? lib(mode) : mode === 'mix' ? [...Object.keys(PL).flatMap(lib), ...mine().filter(m => !m.lib)] : mode === 'my' ? my() : mine();
+export const songs = mode => !!PL[mode] || mode === 'mine' || mode === 'mix' || mode === 'my';
+const plName = mode => PL[mode]?.name || (mode === 'mix' ? t('Aléatoire') : mode === 'my' ? t('Ma playlist') : t('Mes musiques'));
 // cadence de pas actuelle (pas/min), ou prévue si la séance n'est pas lancée
 export const cadence = () => { const sp = run.on && !run.paused ? (live.speed > .5 ? live.speed : run.s) : (run.s || paced(curProg())?.steps[0]?.s || 4.5);
   return sp / 3.6 / stepLen(sp) * 60; };
@@ -63,7 +66,7 @@ export const M = {
   // morceaux : vitesse normale ; tempo ajusté à la cadence (×0,8 à ×1,25, hauteur conservée) seulement si on l'a choisi (Médias)
   async playMine(fresh) {
     const ts = tracks(this.mode); if (!ts.length) return;
-    if (fresh || !this.list.length) { this.list = ts.map(m => m.id).sort(() => Math.random() - .5); this.idx = 0;
+    if (fresh || !this.list.length) { this.list = ts.map(m => m.id); if (this.mode !== 'my') this.list.sort(() => Math.random() - .5); this.idx = 0;   // Ma playlist : dans son ordre
       if (this.list.includes(this.want)) this.list = [this.want, ...this.list.filter(x => x !== this.want)]; this.want = null; }
     const m = ts.find(x => x.id === this.list[this.idx % this.list.length]);
     let src = m?.url;

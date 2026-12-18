@@ -1,6 +1,6 @@
 # À faire
 
-Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.1.63, le 2026-12-18).
+Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.1.64, le 2026-12-18).
 Avant de coder : lire [AGENTS.md](../AGENTS.md) (200 lignes par fichier, couverture 100 %, une branche par sujet, accord avant de fusionner dans `main`).
 Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 
@@ -11,10 +11,6 @@ Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 6. **Rendu**, toujours par les recettes de région (`ville/assets/recette-regions.json`), jamais par ville : route plus claire, hauts-fonds plus visibles,
    toits, pierre rose à Erevan (les gyrophares clignotent depuis la 2.1.63).
 7. **Bibliothèques de matières photo** devenues inutiles depuis la 2.1.58 : les supprimer, **seulement avec l'accord du propriétaire**.
-
-## Musique
-
-8. **Gérer sa playlist** : choisir, ordonner, retirer des morceaux, en partant des playlists existantes (voir `src/` et `music/`).
 
 ## En attente d'un retour
 

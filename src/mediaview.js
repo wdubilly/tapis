@@ -5,7 +5,7 @@ import { t } from './i18n.js';
 import { M } from './music.js';
 import { PL } from './playlists.js';
 import { curProg } from './runstate.js';
-import { ctx } from './store.js';
+import { ctx, set } from './store.js';
 import { Vd } from './video.js';
 import { inSpd, sU } from './units.js';
 import { renderVmore } from './vlist.js';
@@ -32,7 +32,7 @@ export function renderMedia() {
 export function fillMediaSelects() {
   const n = ctx.media.filter(m => m.type === 'audio').length;
   if (M.mode === 'mine' && !n) M.mode = 'off';
-  $('msel').innerHTML = '<option value="off">' + t('Aucune') + '</option>' + Object.entries(PL).map(([k, p]) => '<option value="' + k + '">' + p.name + '</option>').join('') + '<option value="mix">' + t('Aléatoire') + '</option><option value="beat">' + t('Rythme intégré (suit tes pas)') + '</option><option value="mine"' + (n ? '' : ' disabled') + '>' + t('Mes musiques ({n})', {n}) + '</option>';
+  $('msel').innerHTML = '<option value="off">' + t('Aucune') + '</option>' + Object.entries(PL).map(([k, p]) => '<option value="' + k + '">' + p.name + '</option>').join('') + '<option value="my">' + t('Ma playlist ({n})', {n: set.myList.length}) + '</option><option value="mix">' + t('Aléatoire') + '</option><option value="beat">' + t('Rythme intégré (suit tes pas)') + '</option><option value="mine"' + (n ? '' : ' disabled') + '>' + t('Mes musiques ({n})', {n}) + '</option>';
   $('msel').value = M.mode;
   const p = curProg(), vs = ctx.media.filter(m => m.type !== 'audio');
   $('vsel').innerHTML = '<option value="">' + t('Relief illustré') + '</option>' + vs.map(m => '<option value="' + esc(m.id) + '">' + esc(m.name) + '</option>').join('');
