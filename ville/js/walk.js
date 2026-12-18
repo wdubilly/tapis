@@ -24,6 +24,7 @@ import { buildWalker } from "./pc/walker.js";
 import { clockFor } from "./render/daylight.js";
 import { FALLBACK_PROFILE, appliedPixelRatio, isProfileId, settingsOf } from "./render/profiles.js";
 import { createAdaptive } from "./render/adaptive.js";
+import { onScreen } from "./render/onscreen.js";
 import { aimSun, castShadows } from "./render/shadows.js";
 import { applyRain } from "./render/weather.js";
 import { glowComposer, wantsGlow } from "./render/glow.js";
@@ -111,6 +112,8 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     const gestures = createGestures();   // il te regarde, te fait signe, t'invite à repartir quand tu t'arrêtes (pc/gesture.js)
     show();
     renderer.setAnimationLoop(() => {
+        if (!onScreen(cv))
+            return; // autre écran de l'appli : rien à dessiner, le téléphone garde ses forces pour les menus
         // téléphone à la peine : moins de pixels, pour garder une marche fluide
         const ratio = adaptive.frame(seconds());
         if (ratio !== null) {

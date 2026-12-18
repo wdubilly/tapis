@@ -20,5 +20,7 @@ export function reloadOnUpdate() {
 }
 /** L'enregistrement du service worker : une nouvelle version qui s'installe est annoncée (sans écraser son numéro, s'il est déjà là). */
 export function watchUpdate(reg) {
-  reg?.addEventListener('updatefound', () => { if (navigator.serviceWorker.controller && $('updbar').hidden) say(t('Mise à jour de l\'appli…')); });
+  const found = () => { if (navigator.serviceWorker.controller && $('updbar').hidden) say(t('Mise à jour de l\'appli…')); };
+  reg?.addEventListener('updatefound', found);
+  if (reg?.installing) found();   // déjà en route avant la fin du démarrage : son signal est passé, le bandeau s'affiche quand même
 }

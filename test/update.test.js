@@ -23,5 +23,6 @@ test('mise à jour : un bandeau dès que la nouvelle version s\'installe, puis s
   s.on.message({data: {}}); s.on.message({}); assert.equal(b.textContent, 'Mise à jour vers la version 2.1.61…');   // autre message : ignoré
   b.hidden = true; run.on = true; r.on.updatefound(); assert.equal(b.hidden, true); run.on = false;   // en séance : rien à l'écran
   s = sw(null); b.hidden = true; reloadOnUpdate(); watchUpdate(r); r.on.updatefound(); s.on.message({data: {maj: '2.1.61'}}); assert.equal(b.hidden, true);   // première installation : rien
+  s = sw({}); b.hidden = true; watchUpdate({...reg(), installing: {}}); assert.equal(b.hidden, false);   // téléchargement déjà commencé au démarrage : le bandeau aussi
   watchUpdate(undefined); delete navigator.serviceWorker; done();
 });

@@ -12,7 +12,8 @@ import { save } from './store.js';
 import { V } from './voice.js';
 
 export function bindRun() {
-  setInterval(() => { if (!run.on) ui(); }, 500);
+  // hors séance, l'écran Séance se tient à jour, seulement quand on le regarde : sur les autres écrans, la page reste libre pour les appuis
+  setInterval(() => { if (!run.on && !$('v-run').hidden) ui(); }, 500);
   // chaque commande existe deux fois : dans la page et en surimpression de la vidéo
   const both = (ids, f) => ids.forEach(id => { $(id).onclick = f; });
   both(['go', 'vgo'], () => { V.prime(); M.prime(); run.on ? pauseRun() : startRun(); });
