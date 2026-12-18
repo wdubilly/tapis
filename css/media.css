@@ -109,3 +109,6 @@ label.btn.pri{background:var(--ink);color:var(--bg)}
 /* Ma playlist (musicpanel.js) : les boutons d'un morceau à droite de son titre, « Tout ajouter » en tête */
 .mprow{display:flex;align-items:center;border-bottom:1px solid var(--line)}.mprow [data-pt]{flex:1;min-width:0;border-bottom:0}
 .mptracks .mpa{width:44px;min-height:44px;flex:none;padding:0;justify-content:center;border:0;background:none;font-size:18px;color:var(--acc)}.mptracks .mpall{min-height:40px;justify-content:center;color:var(--acc);font-weight:600}
+/* 2.1.65 : jauges plus petites, toutes posées sur la même ligne en bas ; le prochain changement dans une place gardée pour toutes */
+.vwrap.theater .hud .g{width:clamp(64px,9vw,92px)}.vwrap.theater .hud .g b{font-size:clamp(16px,2.4vw,24px)}.vwrap:not(.theater) .hud .g svg{width:52px}.vwrap:not(.theater) .hud .g b{font-size:16px}
+.hud:has(.nx) .g{padding-bottom:14px}.hud .g .nx{position:absolute;left:50%;bottom:0;transform:translateX(-50%);margin:0}.vwrap.theater .hud{align-items:flex-end;padding-bottom:calc(6px + env(safe-area-inset-bottom))}

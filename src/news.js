@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.65', ['Lecteur : les jauges sont plus petites et toutes alignées sur la même ligne, en bas de l\'écran.']],
   ['2.1.64', ['Musique : Ma playlist. Dans la liste ♪, + ajoute un morceau de n\'importe quelle playlist (ou « Tout ajouter » pour partir d\'une playlist entière) ; dans Ma playlist, ↑ ↓ changent l\'ordre et ✕ retire un morceau. Elle se joue dans ton ordre.']],
   ['2.1.63', ['Ville en 3D : les gyrophares de la police, des ambulances et des pompiers clignotent, à gauche puis à droite, et le feu orange du camion poubelle aussi.']],
   ['2.1.62', ['Villes en 3D : choisis la durée de la promenade sur la carte de la ville : une boucle (par défaut), 20 min à 1 h 30, ou un nombre de pas 👣 (la séance finit au compte) ; la petite carte ne montre que le morceau à marcher, ou compte les tours.']],
