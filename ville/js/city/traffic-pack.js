@@ -4,8 +4,8 @@
 import { BufferGeometry, Float32BufferAttribute } from "three";
 /** Plafond de triangles d'un modèle : 30 véhicules et 60 piétons au plus (profil « qualité ») restent sous 200 000 triangles. */
 export const MAX_MODEL_TRIANGLES = 3000;
-/** Plafond de modèles : un appel de rendu chacun, compté dans le budget de maillages de la ville (APP-006). */
-export const MAX_TRAFFIC_MODELS = 16;
+/** Plafond de modèles : un appel de rendu chacun, compté dans le budget de maillages de la ville (APP-006) ; un modèle sans figurant proche dessine zéro instance. */
+export const MAX_TRAFFIC_MODELS = 20;   // dont les véhicules de service, rares : le plus souvent aucun à l'écran
 const isRecord = (v) => typeof v === "object" && v !== null;
 function numbers(raw, multiple, label) {
     if (!Array.isArray(raw) || raw.length === 0 || raw.length % multiple !== 0 || !raw.every((v) => typeof v === "number" && Number.isFinite(v))) {

@@ -7,6 +7,7 @@ import { DEFAULT_HEIGHT, DEFAULT_REPERES, DEFAULT_WATER, readHeight, readReperes
 import { DEFAULT_DECOR, readDecor } from "./decor-style.js";
 import { DEFAULT_BUILDINGS, readBuildings } from "./building-style.js";
 import { DEFAULT_AMBIANCE, readAmbiance } from "../render/ambiance-style.js";
+import { DEFAULT_FAUNA, readFauna } from "../render/birds.js";
 const isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 const isColour = (v) => Number.isInteger(v) && v >= 0 && v <= 0xffffff;
 /** Les teintes facultatives d'une palette : dalles piétonnes, arête des bordures, herbe des pelouses. */
@@ -70,6 +71,8 @@ function readEntry(raw, where) {
         entry.rivage = readElement(raw.rivage, `${where}.rivage`, readWater);
     if (raw.batiments !== undefined)
         entry.batiments = readElement(raw.batiments, `${where}.batiments`, readBuildings);
+    if (raw.faune !== undefined)
+        entry.faune = readElement(raw.faune, `${where}.faune`, readFauna);
     return entry;
 }
 /** Lit et valide une recette : refuse un champ mal formé, une origine inconnue ou une région « ailleurs » incomplète. */
@@ -99,7 +102,7 @@ export function recipeFor(file, region, district) {
     const pick = (key) => (hood?.[key] ?? own?.[key] ?? file.regions.ailleurs[key]);
     const sols = hood?.sols ?? own?.sols ?? file.regions.ailleurs.sols;
     const orElse = (key, value) => pick(key) ?? { value, origin: "regle" };
-    return { palette: pick("palette"), facadeSet: pick("facadeSet"), figurants: pick("figurants"), ...(sols ? { sols } : {}), vegetation: orElse("vegetation", DEFAULT_VEGETATION), reperes: orElse("reperes", DEFAULT_REPERES), eau: orElse("eau", DEFAULT_WATER), sons: orElse("sons", {}), hauteur: orElse("hauteur", DEFAULT_HEIGHT), ambiance: orElse("ambiance", DEFAULT_AMBIANCE), decor: orElse("decor", DEFAULT_DECOR), batiments: orElse("batiments", DEFAULT_BUILDINGS), rivage: orElse("rivage", null) };
+    return { palette: pick("palette"), facadeSet: pick("facadeSet"), figurants: pick("figurants"), ...(sols ? { sols } : {}), vegetation: orElse("vegetation", DEFAULT_VEGETATION), reperes: orElse("reperes", DEFAULT_REPERES), eau: orElse("eau", DEFAULT_WATER), sons: orElse("sons", {}), hauteur: orElse("hauteur", DEFAULT_HEIGHT), ambiance: orElse("ambiance", DEFAULT_AMBIANCE), decor: orElse("decor", DEFAULT_DECOR), batiments: orElse("batiments", DEFAULT_BUILDINGS), rivage: orElse("rivage", null), faune: orElse("faune", DEFAULT_FAUNA) };
 }
 /** Le quartier dont l'emprise contient l'origine (le premier du fichier), s'il y en a un : aucun nom de quartier n'est dans le code. */
 export function districtAt(file, origin) {
@@ -149,10 +152,10 @@ export const RECIPE = loadRecipe(data);
 export const paletteOf = (origin) => recipeFor(RECIPE, regionOf(origin), districtAt(RECIPE, origin)).palette.value;
 /** La végétation du lieu (essences, jardinières, buissons, gen-07) : quartier, région, « ailleurs », sinon le repli du moteur. */
 export const vegetationOf = (origin) => recipeFor(RECIPE, regionOf(origin), districtAt(RECIPE, origin)).vegetation.value;
-/** La forme des repères, la teinte de l'eau, les sons, la hauteur des maisons, l'ambiance, le décor et les hauts-fonds (`rivage`, null sans) du lieu (gen-09 à gen-12), au même repli. */
+/** La forme des repères, la teinte de l'eau, les sons, la hauteur des maisons, l'ambiance, le décor, les hauts-fonds (`rivage`, null sans) et la faune du lieu (gen-09 à gen-12), au même repli. */
 export function styleOf(origin) {
-    const { reperes, eau, sons, hauteur, ambiance, decor, rivage } = recipeFor(RECIPE, regionOf(origin), districtAt(RECIPE, origin));
-    return { reperes: reperes.value, eau: eau.value, sons: sons.value, hauteur: hauteur.value, ambiance: ambiance.value, decor: decor.value, rivage: rivage.value };
+    const { reperes, eau, sons, hauteur, ambiance, decor, rivage, faune } = recipeFor(RECIPE, regionOf(origin), districtAt(RECIPE, origin));
+    return { reperes: reperes.value, eau: eau.value, sons: sons.value, hauteur: hauteur.value, ambiance: ambiance.value, decor: decor.value, rivage: rivage.value, faune: faune.value };
 }
 /** La région d'un lieu et, s'il tombe dans l'emprise d'un quartier de la recette, ce quartier : façades et matériaux en lisent la surcharge. */
 export function placeOf(origin) {

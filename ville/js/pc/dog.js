@@ -8,7 +8,7 @@ import { solid } from "./walker.js";
 export const DOG_NAME = "chien";
 export const FUR = 0xb9773f, EARS = 0x7a4c26, NOSE = 0x1b1b1b;
 /** Le crème du poitrail, du museau et du bout de la queue ; le collier et sa médaille. */
-export const CREAM = 0xe8d3b0, COLLAR = 0x315c55, TAG = 0xd9b44a;
+export const CREAM = 0xe8d3b0, COLLAR = 0x2f6fba, TAG = 0xd9b44a;
 /** Amplitude de la foulée du chien (radians) et vitesse de la queue (rad/s), plus vive pendant un geste. */
 export const TROT_SWING = 0.7, WAG_RATE = 10;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));

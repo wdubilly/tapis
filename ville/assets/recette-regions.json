@@ -2,10 +2,12 @@
   "regions": {
     "amerique-nord": {
       "decor": {"value":{"objets":[{"nom":"borne-incendie","poids":2},{"nom":"banc-bois","poids":1}],"densite":0.6},"origin":"regle"},
+      "faune": {"value":{"vols":1,"mouettes":0,"pigeons":3,"avions":2},"origin":"regle"},
       "batiments": {"value":{"volets":false,"balcons":false,"escalierSecours":true,"enseignes":true,"reflet":0.35,"matieres":{"provencale":["enduit"],"village":["bois","enduit"],"ancien":["brique","enduit"],"recent":["enduit","brique"]}},"origin":"regle"},
-      "ambiance": {"value":{"zenith":3965656,"horizon":12770546,"ombre":13813989,"nuages":0.55},"origin":"regle"},"hauteur":{"value":18,"origin":"regle"},"sons":{"value":{"klaxon":3,"oiseau":1},"origin":"regle"},"figurants":{"value":{"conduite":"droite","densites":{"chaussee":1.6,"trottoir":3,"voie-pietonne":4},"poids":{"berline":2,"4x4":2,"taxi":5,"utilitaire":2,"deux-roues":0.5,"pieton":1,"flaneur":1}},"origin":"regle"},"reperes":{"value":{"eglise":"clocher"},"origin":"regle"},"palette":{"value":{"ground":10131603,"road":3816254,"buildings":[9194040,7293755,12891290,9344411,6124422,11039578]},"origin":"regle"},"facadeSet":{"value":"amerique-nord","origin":"regle"},"sols":{"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"}},
+      "ambiance": {"value":{"zenith":3965656,"horizon":12770546,"ombre":13813989,"nuages":0.55},"origin":"regle"},"hauteur":{"value":18,"origin":"regle"},"sons":{"value":{"klaxon":3,"oiseau":1},"origin":"regle"},"figurants":{"value":{"conduite":"droite","densites":{"chaussee":1.6,"trottoir":3,"voie-pietonne":4},"poids":{"berline":2,"4x4":2,"taxi":5,"utilitaire":2,"deux-roues":0.5,"pieton":1,"flaneur":1,"police-us":0.25,"ambulance":0.15,"pompiers":0.1,"poubelle":0.15}},"origin":"regle"},"reperes":{"value":{"eglise":"clocher"},"origin":"regle"},"palette":{"value":{"ground":10131603,"road":3816254,"buildings":[9194040,7293755,12891290,9344411,6124422,11039578]},"origin":"regle"},"facadeSet":{"value":"amerique-nord","origin":"regle"},"sols":{"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"}},
     "ocean-indien": {
       "rivage": {"value":10480864,"origin":"regle"},
+      "faune": {"value":{"vols":2,"mouettes":2,"pigeons":1,"avions":1},"origin":"regle"},
       "batiments": {"value":{"varangue":0.6,"reflet":0.5,"matieres":{"provencale":["enduit"],"village":["enduit","bois"],"ancien":["enduit","pierre"],"recent":["enduit"]}},"origin":"regle"},
       "decor": {"value":{"objets":[{"nom":"parasol","poids":3},{"nom":"transat","poids":3},{"nom":"rocher","poids":2},{"nom":"poste-secours","poids":0.6}],"densite":1.8},"origin":"regle"},
       "ambiance": {"value":{"zenith":2980064,"horizon":11196662,"ombre":13747688,"nuages":0.7},"origin":"regle"},
@@ -16,9 +18,10 @@
       "palette": {"value":{"ground":14207156,"road":8092802,"buildings":[15985366,15913098,15907232,13624244,16043476,9425862],"herbe":9426026,"pieton":15784143,"lisere":15909424},"origin":"regle"},
       "facadeSet": {"value":"ocean-indien","origin":"regle"},
       "sols": {"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"},
-      "figurants": {"value":{"conduite":"gauche","densites":{"chaussee":1.4,"trottoir":2,"voie-pietonne":3},"poids":{"berline":4,"4x4":1,"taxi":1,"utilitaire":2,"deux-roues":3,"pieton":1,"flaneur":1}},"origin":"regle"}
+      "figurants": {"value":{"conduite":"gauche","densites":{"chaussee":1.4,"trottoir":2,"voie-pietonne":3},"poids":{"berline":4,"4x4":1,"taxi":1,"utilitaire":2,"deux-roues":3,"pieton":1,"flaneur":1,"police":0.25,"ambulance":0.15,"pompiers":0.1,"poubelle":0.15}},"origin":"regle"}
     },
     "portugal": {
+      "faune": {"value":{"vols":1,"mouettes":3,"pigeons":2,"avions":1},"origin":"regle"},
       "batiments": {"value":{"azulejos":0.45,"reflet":0.45,"matieres":{"provencale":["enduit"],"village":["enduit","pierre"],"ancien":["enduit","pierre"],"recent":["enduit"]}},"origin":"regle"},
       "decor": {"value":{"objets":[{"nom":"pot-fleuri","poids":2},{"nom":"banc-pierre","poids":1}],"densite":0.6},"origin":"regle"},
       "ambiance": {"value":{"zenith":3506398,"horizon":12377333,"ombre":13879015,"nuages":0.45},"origin":"regle"},
@@ -29,9 +32,10 @@
       "palette": {"value":{"ground":9407104,"road":5591629,"buildings":[15328472,5208232,14267482,7248508,13201230,15921128],"herbe":10276718,"pieton":15327956},"origin":"regle"},
       "facadeSet": {"value":"portugal","origin":"regle"},
       "sols": {"value":{"chaussee":"pave","pieton":"pave"},"origin":"regle"},
-      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1,"trottoir":1.5,"voie-pietonne":3},"poids":{"berline":4,"utilitaire":1,"taxi":1,"deux-roues":2,"pieton":1,"flaneur":1}},"origin":"regle"}
+      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1,"trottoir":1.5,"voie-pietonne":3},"poids":{"berline":4,"utilitaire":1,"taxi":1,"deux-roues":2,"pieton":1,"flaneur":1,"police":0.25,"ambulance":0.15,"pompiers":0.1,"poubelle":0.15}},"origin":"regle"}
     },
     "balkans": {
+      "faune": {"value":{"vols":2,"mouettes":0,"pigeons":2,"avions":1},"origin":"regle"},
       "batiments": {"value":{"reflet":0.4,"matieres":{"provencale":["enduit"],"village":["enduit","pierre"],"ancien":["pierre","enduit"],"recent":["enduit"]}},"origin":"regle"},
       "decor": {"value":{"objets":[{"nom":"banc-bois","poids":2},{"nom":"pot-fleuri","poids":1}],"densite":0.5},"origin":"regle"},
       "ambiance": {"value":{"zenith":4031704,"horizon":12770802,"ombre":13879525,"nuages":0.55},"origin":"regle"},
@@ -42,13 +46,15 @@
       "palette": {"value":{"ground":9078390,"road":5131594,"buildings":[14537663,13350026,12170152,14206112,11117722,15129803]},"origin":"regle"},
       "facadeSet": {"value":"balkans","origin":"regle"},
       "sols": {"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"},
-      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1.2,"trottoir":1.5,"voie-pietonne":3},"poids":{"berline":5,"4x4":2,"utilitaire":1,"taxi":1,"deux-roues":1,"pieton":1,"flaneur":1}},"origin":"regle"}
+      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1.2,"trottoir":1.5,"voie-pietonne":3},"poids":{"berline":5,"4x4":2,"utilitaire":1,"taxi":1,"deux-roues":1,"pieton":1,"flaneur":1,"police":0.25,"ambulance":0.15,"pompiers":0.1,"poubelle":0.15}},"origin":"regle"}
     },
     "provence": {
+      "faune": {"value":{"vols":2,"mouettes":0,"pigeons":1,"avions":1},"origin":"regle"},
       "batiments": {"value":{"reflet":0.45,"matieres":{"provencale":["enduit","pierre"],"village":["pierre","enduit"],"ancien":["pierre"],"recent":["enduit"]}},"origin":"regle"},
       "decor": {"value":{"objets":[{"nom":"pot-fleuri","poids":2},{"nom":"banc-pierre","poids":1}],"densite":0.6},"origin":"regle"},
       "ambiance": {"value":{"zenith":3112928,"horizon":12115190,"ombre":13944551,"nuages":0.3},"origin":"regle"},"hauteur":{"value":6,"origin":"regle"},"sons":{"value":{"oiseau":4},"origin":"regle"}},
     "ailleurs": {
+      "faune": {"value":{"vols":2,"mouettes":0,"pigeons":1,"avions":1},"origin":"regle"},
       "batiments": {"value":{"reflet":0.4,"matieres":{"provencale":["enduit"],"village":["enduit","bois"],"ancien":["enduit","pierre"],"recent":["enduit"]}},"origin":"regle"},
       "decor": {"value":{"objets":[{"nom":"banc-bois","poids":1}],"densite":0.4},"origin":"regle"},
       "ambiance": {"value":{"zenith":4163292,"horizon":12180725,"ombre":13945319,"nuages":0.5},"origin":"regle"},
@@ -59,11 +65,12 @@
       "palette": {"value":{"ground":9079428,"road":4737096,"buildings":[13617340,12432548,14538440,11116690],"herbe":9226342},"origin":"regle"},
       "facadeSet": {"value":"base","origin":"regle"},
       "sols": {"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"},
-      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1,"trottoir":1,"voie-pietonne":2},"poids":{"berline":4,"4x4":1,"taxi":1,"utilitaire":1,"deux-roues":1,"pieton":1,"flaneur":1}},"origin":"regle"}
+      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1,"trottoir":1,"voie-pietonne":2},"poids":{"berline":4,"4x4":1,"taxi":1,"utilitaire":1,"deux-roues":1,"pieton":1,"flaneur":1,"police":0.25,"ambulance":0.15,"pompiers":0.1,"poubelle":0.15}},"origin":"regle"}
     },
     "golfe": {
       "rivage": {"value":10478546,"origin":"regle"},
       "decor": {"value":{"objets":[{"nom":"jarre","poids":2},{"nom":"parasol","poids":2},{"nom":"banc-pierre","poids":1}],"densite":0.8},"origin":"regle"},
+      "faune": {"value":{"vols":1,"mouettes":1,"pigeons":2,"avions":2},"origin":"regle"},
       "batiments": {"value":{"moucharabieh":0.4,"reflet":0.45,"matieres":{"provencale":["enduit"],"village":["enduit"],"ancien":["enduit","pierre"],"recent":["enduit"]}},"origin":"regle"},
       "ambiance": {"value":{"zenith":5214166,"horizon":14870246,"ombre":14273762,"nuages":0.15},"origin":"regle"},
       "sons": {"value":{"klaxon":2,"oiseau":3},"origin":"regle"},
@@ -72,9 +79,10 @@
       "palette": {"value":{"ground":11047275,"road":6181958,"buildings":[14929829,13808780,13212267,15720640]},"origin":"regle"},
       "facadeSet": {"value":"golfe","origin":"regle"},
       "sols": {"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"},
-      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1.2,"trottoir":1.5,"voie-pietonne":2.5},"poids":{"berline":4,"4x4":4,"taxi":2,"utilitaire":1,"deux-roues":1,"pieton":1,"flaneur":1}},"origin":"regle"}
+      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1.2,"trottoir":1.5,"voie-pietonne":2.5},"poids":{"berline":4,"4x4":4,"taxi":2,"utilitaire":1,"deux-roues":1,"pieton":1,"flaneur":1,"police":0.25,"ambulance":0.15,"pompiers":0.1,"poubelle":0.15}},"origin":"regle"}
     },
     "inde": {
+      "faune": {"value":{"vols":3,"mouettes":0,"pigeons":3,"avions":1},"origin":"regle"},
       "batiments": {"value":{"moucharabieh":0.25,"reflet":0.4,"matieres":{"provencale":["enduit"],"village":["enduit","brique"],"ancien":["pierre","enduit"],"recent":["enduit"]}},"origin":"regle"},
       "decor": {"value":{"objets":[{"nom":"jarre","poids":2},{"nom":"pot-fleuri","poids":2}],"densite":0.6},"origin":"regle"},
       "ambiance": {"value":{"zenith":5935823,"horizon":14672862,"ombre":14207714,"nuages":0.35},"origin":"regle"},
@@ -84,18 +92,20 @@
       "palette": {"value":{"ground":10127992,"road":5196357,"buildings":[11883580,13138010,14262906,10503730]},"origin":"regle"},
       "facadeSet": {"value":"inde","origin":"regle"},
       "sols": {"value":{"chaussee":"asphalt","pieton":"pave"},"origin":"regle"},
-      "figurants": {"value":{"conduite":"gauche","densites":{"chaussee":2,"trottoir":2,"voie-pietonne":3},"poids":{"berline":2,"taxi":1,"utilitaire":1,"rickshaw":4,"deux-roues":6,"pieton":1,"flaneur":1}},"origin":"regle"}
+      "figurants": {"value":{"conduite":"gauche","densites":{"chaussee":2,"trottoir":2,"voie-pietonne":3},"poids":{"berline":2,"taxi":1,"utilitaire":1,"rickshaw":4,"deux-roues":6,"pieton":1,"flaneur":1,"police":0.25,"ambulance":0.15,"pompiers":0.1,"poubelle":0.15}},"origin":"regle"}
     },
     "italie": {
+      "faune": {"value":{"vols":1,"mouettes":1,"pigeons":3,"avions":1},"origin":"regle"},
       "batiments": {"value":{"reflet":0.45,"matieres":{"provencale":["enduit"],"village":["enduit","pierre"],"ancien":["pierre","enduit","brique"],"recent":["enduit"]}},"origin":"regle"},
       "decor": {"value":{"objets":[{"nom":"pot-fleuri","poids":2},{"nom":"banc-pierre","poids":1}],"densite":0.6},"origin":"regle"},
       "ambiance": {"value":{"zenith":3834072,"horizon":12902644,"ombre":13945061,"nuages":0.4},"origin":"regle"},
       "hauteur": {"value":15,"origin":"regle"},
       "sons": {"value":{"cloche":0.5,"klaxon":1,"oiseau":5},"origin":"regle"},
-      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1,"trottoir":1.5,"voie-pietonne":4},"poids":{"berline":4,"utilitaire":1,"taxi":1,"deux-roues":4,"pieton":1,"flaneur":1}},"origin":"regle"},
+      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1,"trottoir":1.5,"voie-pietonne":4},"poids":{"berline":4,"utilitaire":1,"taxi":1,"deux-roues":4,"pieton":1,"flaneur":1,"police":0.25,"ambulance":0.15,"pompiers":0.1,"poubelle":0.15}},"origin":"regle"},
       "reperes": { "value": { "eglise": "coupole" }, "origin": "regle" },
       "eau": { "value": 7311224, "origin": "regle" },"facadeSet":{"value":"italie","origin":"regle"},"vegetation":{"value":{"essences":{"feuillu":5,"palmier":1,"cypres":2},"jardinieres":1,"buissons":0.5},"origin":"regle"}},
     "caucase": {
+      "faune": {"value":{"vols":2,"mouettes":0,"pigeons":2,"avions":1},"origin":"regle"},
       "batiments": {"value":{"reflet":0.4,"matieres":{"provencale":["enduit"],"village":["pierre","enduit"],"ancien":["pierre","brique"],"recent":["enduit"]}},"origin":"regle"},
       "decor": {"value":{"objets":[{"nom":"banc-bois","poids":2},{"nom":"pot-fleuri","poids":1}],"densite":0.5},"origin":"regle"},
       "ambiance": {"value":{"zenith":4162774,"horizon":13033200,"ombre":13879525,"nuages":0.5},"origin":"regle"},
@@ -103,12 +113,13 @@
       "hauteur": {"value":12,"origin":"regle"},"facadeSet":{"value":"caucase","origin":"regle"},
       "vegetation": {"value":{"essences":{"feuillu":3,"cypres":1},"jardinieres":1,"buissons":0.5},"origin":"regle"}},
     "france-nord": {
+      "faune": {"value":{"vols":1,"mouettes":0,"pigeons":3,"avions":2},"origin":"regle"},
       "batiments": {"value":{"reflet":0.35,"matieres":{"provencale":["enduit"],"village":["brique","enduit"],"ancien":["brique","pierre"],"recent":["enduit","brique"]}},"origin":"regle"},
       "decor": {"value":{"objets":[{"nom":"banc-bois","poids":2},{"nom":"pot-fleuri","poids":1}],"densite":0.5},"origin":"regle"},
       "ambiance": {"value":{"zenith":5016534,"horizon":13624050,"ombre":13880037,"nuages":0.75},"origin":"regle"},
       "hauteur": {"value":18,"origin":"regle"},
       "sons": {"value":{"cloche":0.4,"sonnette":1,"oiseau":6},"origin":"regle"},
-      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1.2,"trottoir":2,"voie-pietonne":3},"poids":{"berline":5,"4x4":1,"utilitaire":2,"taxi":1,"deux-roues":2,"pieton":1,"flaneur":1}},"origin":"regle"},"facadeSet":{"value":"france-nord","origin":"regle"}}
+      "figurants": {"value":{"conduite":"droite","densites":{"chaussee":1.2,"trottoir":2,"voie-pietonne":3},"poids":{"berline":5,"4x4":1,"utilitaire":2,"taxi":1,"deux-roues":2,"pieton":1,"flaneur":1,"police":0.25,"ambulance":0.15,"pompiers":0.1,"poubelle":0.15}},"origin":"regle"},"facadeSet":{"value":"france-nord","origin":"regle"}}
   },
   "districts": {
     "souq-waqif": {

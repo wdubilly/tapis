@@ -1,5 +1,6 @@
 // Affichage de l'onglet Séance.
 import { $, PAUSE } from './dom.js';
+import { inclineOf } from './adopt.js';
 import { kcalMode } from './energy.js';
 import { esc, fmt, n0, n1, nf } from './format.js';
 import { FTMS } from './ftms.js';
@@ -34,7 +35,7 @@ export function ui() {
   $('stp').textContent = (k >= 0 ? k + 1 : '–') + '/' + p.steps.length;
   gaugeUi(p, t, k);
   $('spd').textContent = n1(spd(live.speed ?? (run.on && !run.paused ? run.s : 0))); $('spdU').textContent = sU();
-  $('inc').textContent = n0(live.incline ?? (run.on ? run.i : 0));
+  $('inc').textContent = n0(run.on ? inclineOf() : live.incline ?? 0);   // en séance, la pente comptée (un tapis qui annonce 0 % figé montre la consigne)
   $('spdT').textContent = run.on ? tr('cible {v}', {v: n1(spd(run.s)) + ' ' + sU()}) : tr('cible –');
   $('incT').textContent = run.on ? tr('cible {v}', {v: n0(run.i) + ' %'}) : tr('cible –');
   if (!$('v-run').hidden) { scene($('scn'), p, run.on || run.acc ? t : null); caption($('scap'), p); }

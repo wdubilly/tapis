@@ -7,7 +7,7 @@ import { renderList } from '../src/editor.js';
 import { L } from '../src/i18n.js';
 import { run } from '../src/runstate.js';
 import { ctx } from '../src/store.js';
-import { MIN_CYCLES, VILLES, cyclesFor, refit, villeProg } from '../src/villes.js';
+import { MIN_CYCLES, VILLES, card, cyclesFor, refit, villeProg } from '../src/villes.js';
 
 let psel = 0;
 const init = async () => { const e = await setup(); bindEditor(); ctx.progs = [mkProg()]; psel = 0; e.el('psel').onchange = () => { psel++; }; return e; };
@@ -16,10 +16,11 @@ const btn = city => ({target: {closest: s => s === 'button[data-city]' && city ?
 test('villes en 3D sous « Mes parcours » : une carte par ville du moteur (ville/data/villes.json), avec la longueur de sa boucle', async () => {
   const e = await init(); renderList(); const h = e.el('pvils').innerHTML;
   assert.equal(h.match(/class="card pitem"/g).length, VILLES().length);
-  assert.match(h, /<b>Doha, souk Waqif<\/b><span>Ville en 3D · boucle de \d,\d km · environ \d+ min<\/span>/); assert.match(h, /data-city="rome">Choisir/);
-  for (const [id, n, km] of VILLES()) { assert.ok(id && n && km > .5, id); }
-  assert.match(h, /Porto, Ribeira et pont Dom-Luís<\/b><span>Ville en 3D · boucle de 4,8 km · environ 1 h 06</);
-  villeProg('porto').steps.length = 2; renderList(); assert.match(e.el('pvils').innerHTML, /pont Dom-Luís<\/b><span>Ville en 3D · boucle de 4,8 km · environ 6 min</);
+  assert.match(h, /<b>Doha, souk Waqif<\/b><span>Ville en 3D · boucle de \d,\d km · environ \d+ min · D\+ 8 m<\/span>/); assert.match(h, /data-city="rome">Choisir/);
+  for (const [id, n, km, m] of VILLES()) { assert.ok(id && n && km > .5 && m >= 0, id); }
+  assert.doesNotMatch(card(['x', 'X', 2, undefined]), /D\+/);   // relief pas encore calculé : pas de dénivelé
+  assert.match(h, /Porto, Ribeira et pont Dom-Luís<\/b><span>Ville en 3D · boucle de 4,8 km · environ 1 h 06 · D\+ 121 m</);
+  villeProg('porto').steps.length = 2; renderList(); assert.match(e.el('pvils').innerHTML, /pont Dom-Luís<\/b><span>Ville en 3D · boucle de 4,8 km · environ 6 min · D\+ 121 m</);
   L.lang = 'en'; assert.ok(VILLES().some(v => v[1] === 'Doha, Souq Waqif')); L.lang = 'fr';
   done();
 });
@@ -50,7 +51,10 @@ test('une grande boucle : assez de cycles pour la parcourir en entier ; un parco
   const old = {id: 'o', city: 'porto', steps: villeProg('rome').steps.slice(0, 2).concat(Array(8).fill(villeProg('rome').steps[1]))};
   assert.equal(refit({...old, city: undefined}), false); assert.equal(refit({...old, city: 'nulle-part'}), false);
   const legacy = {id: 'l', city: 'porto', steps: villeProg('doha-souq-waqif').steps.map(s => ({...s}))};
-  assert.equal(refit(old), false, 'parcours modifié : gardé'); assert.equal(refit({...legacy, city: 'doha-souq-waqif'}), false, 'petite boucle : 31 min suffisent');
+  assert.equal(refit({...old, city: 'doha-souq-waqif'}), false, 'boucle déjà couverte : gardé'); assert.equal(refit({...legacy, city: 'doha-souq-waqif'}), false, 'petite boucle : 31 min suffisent');
   assert.equal(refit(legacy), true); assert.equal(legacy.steps.length, 26);
+  const kept = old.steps.slice(0, -1), end = old.steps.at(-1);   // modifié et trop court (35 min pour 4,8 km) : ses étapes gardées, des cycles ajoutés avant la dernière
+  assert.equal(refit(old), true); assert.deepEqual(old.steps.slice(0, kept.length), kept); assert.equal(old.steps.at(-1), end);
+  assert.ok(old.steps.reduce((a, s) => a + s.s * s.d / 3600, 0) >= 4.83); assert.equal(refit(old), false);
   done();
 });

@@ -60,7 +60,7 @@ test('sync YouTube : cadence, relance, pause', async () => {
   Vd.yt = player(); live.speed = 4; Vd.sync(); assert.equal(Vd.yt.rate, 1); run.paused = true; Vd.sync(); assert.ok(Vd.yt.calls.includes('pause')); Vd.yt = player({state: 2}); Vd.sync(); assert.deepEqual(Vd.yt.calls, []); assert.ok(e); done();
 });
 test('hud : étape, restant, vitesse, pente, cœur, pas et commentaire', async () => {
-  const e = await setup(); init(); const p = useProg(e); await begin(e); Vd.hud(p, 5, 100, 0); assert.equal(e.el('hud').innerHTML, ''); Vd.cur = media[0]; live.speed = 4; live.incline = 3; run.steps = 1200; live.hrS = 120; live.hrSAt = Date.now();
+  const e = await setup(); init(); const p = useProg(e); await begin(e); Vd.hud(p, 5, 100, 0); assert.equal(e.el('hud').innerHTML, ''); Vd.cur = media[0]; live.speed = 4; live.incline = 0; run.i = 3; run.steps = 1200; live.hrS = 120; live.hrSAt = Date.now();
   Vd.hud(p, 5, 100, 0); const h = e.el('hud').innerHTML; assert.match(h, /étape 1\/3/); assert.match(h, /<b>4,0<\/b><span>km\/h/); assert.match(h, /3 %/); assert.match(h, /♥ bpm/); assert.match(h, /1 200/); assert.match(h, /class="bar"/);
   p.steps[0].say = 'Allez <b>'; Vd.hud(p, 5, 100, 0); assert.match(e.el('hud').innerHTML, /Allez &lt;b&gt;/);
   assert.ok(e.el('hud').classList.contains('said')); e.el('hud').onclick(); assert.ok(e.el('hud').classList.contains('all'));   // plein écran épuré : coach en bulle, toutes les mesures après un appui done();

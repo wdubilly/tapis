@@ -7,7 +7,7 @@ import { swing } from "./gait.js";
 import { armGesture, headYaw } from "./gesture.js";
 export const WALKER_NAME = "personnage";
 /** Couleurs communes : yeux, semelles, bouche. */
-export const EYES = 0x1b1b1b, SOLE = 0x333c38, MOUTH = 0x835247;
+export const EYES = 0x1b1b1b, SOLE = 0x333c38, MOUTH = 0x835247, SHADES = 0x15181c;
 /** Le rayon de la coupe afro (la tête en fait 0,115) : elle monte au-dessus de la tête, le personnage reste sous 1,95 m. */
 export const AFRO_M = 0.15;
 /**
@@ -15,8 +15,8 @@ export const AFRO_M = 0.15;
  * épaules et hanches ; largeur du buste ; coupe de cheveux (« court » ou « afro »).
  */
 export const STYLES = {
-    drwil: { skin: 0xbf8c6c, shirt: 0x315c55, collar: 0x26494a, pants: 0x424b4d, hair: 0x523a30, pack: 0x8c6847, strap: 0x3d4941, shoes: 0x83735c, beard: 0x9e7a63, shoulder: 0.25, hip: 0.1, torso: 1.1, cut: "court" },
-    ley: { skin: 0xd9a585, shirt: 0xb0566a, collar: 0x8c4354, pants: 0x3e4552, hair: 0x2e1f17, pack: 0x5f5478, strap: 0x3d4941, shoes: 0x8a7a66, beard: null, shoulder: 0.22, hip: 0.095, torso: 0.98, cut: "afro" },
+    drwil: { skin: 0xbf8c6c, shirt: 0x2f6fba, collar: 0x24579a, pants: 0x424b4d, hair: 0x523a30, pack: 0x8c6847, strap: 0x3d4941, shoes: 0x83735c, beard: 0x9e7a63, glasses: true, shoulder: 0.25, hip: 0.1, torso: 1.1, cut: "court" },
+    ley: { skin: 0xd9a585, shirt: 0xb0566a, collar: 0x8c4354, pants: 0x3e4552, hair: 0x2e1f17, pack: 0x5f5478, strap: 0x3d4941, shoes: 0x8a7a66, beard: null, glasses: false, shoulder: 0.22, hip: 0.095, torso: 0.98, cut: "afro" },
 };
 const mat = (color) => new MeshStandardMaterial({ color, roughness: 0.85 });
 export const solid = (geometry, color, x = 0, y = 0, z = 0) => {
@@ -79,8 +79,11 @@ export function buildWalker(label, kind = "drwil") {
         solid(new SphereGeometry(0.028, 8, 6).scale(0.6, 1, 1), st.skin, -0.113, 0.12, 0.005), solid(new SphereGeometry(0.028, 8, 6).scale(0.6, 1, 1), st.skin, 0.113, 0.12, 0.005),
         solid(new BoxGeometry(0.045, 0.012, 0.012), st.hair, -0.045, 0.17, -0.105), solid(new BoxGeometry(0.045, 0.012, 0.012), st.hair, 0.045, 0.17, -0.105),
         solid(new BoxGeometry(0.05, 0.01, 0.01), MOUTH, 0, 0.075, -0.11));
-    if (st.beard !== null)   // barbe courte : la moitié basse et avant de la tête, à peine plus large qu'elle
+    if (st.beard !== null)   // barbe courte : la moitié basse et avant de la tête, à peine plus large que le crâne
         head.add(solid(new SphereGeometry(0.119, 16, 8, Math.PI, Math.PI, Math.PI * 0.55, Math.PI * 0.45), st.beard, 0, 0.12));
+    if (st.glasses)   // lunettes de soleil : deux verres sur les yeux, le pont et les branches
+        head.add(...[-1, 1].flatMap((s) => [solid(new BoxGeometry(0.052, 0.032, 0.012), SHADES, s * 0.045, 0.14, -0.113), solid(new BoxGeometry(0.008, 0.008, 0.11), SHADES, s * 0.104, 0.147, -0.06)]),
+            solid(new BoxGeometry(0.03, 0.008, 0.008), SHADES, 0, 0.148, -0.115));
     body.add(torso, collar, zip, ...straps, pack, neck, head, arms[0].top, arms[1].top);
     root.add(body, legs[0].top, legs[1].top);
     const parts = { legL: legs[0].top, legR: legs[1].top, armL: arms[0].top, armR: arms[1].top, kneeL: legs[0].low, kneeR: legs[1].low, elbowL: arms[0].low, elbowR: arms[1].low, head, body };
