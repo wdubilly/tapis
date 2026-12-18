@@ -7,6 +7,7 @@ Chaque document tient en moins de 200 lignes. Lire du plus général au plus pr�
 | 1 | [README](../README.md) | utilisation de l'appli, compatibilité, commandes |
 | 1 | [AGENTS](../AGENTS.md) | règles et pièges pour les agents et contributeurs |
 | 2 | [Structure du code](structure.md) | rôle de chaque fichier, une ligne par module |
+| 1 | [À faire](a-faire.md) | demandes en attente, ce qui a été refusé, à lire avant de choisir une tâche |
 | 2 | [Tests et couverture](tests.md) | lancer, écrire un test, faux navigateur |
 | 3 | [Protocoles, stockage, formules](protocoles.md) | FTMS, protocole propriétaire, clés `localStorage`, calculs |
 | 3 | [Tapis gérés par QZ](tapis-qz.md) | familles de protocoles des autres marques (Domyos, WalkingPad, FitShow, iFit…), priorités des prochains pilotes |
