@@ -108,3 +108,5 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 #bset{position:relative}#bset.fresh::after{content:'';position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}.vhist details{border-top:1px solid var(--line);padding:8px 0}.vhist summary{cursor:pointer;font-weight:700}.vhist ul{margin:6px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
 #rowapropos.fresh small,#rowtreadtrek.fresh small{color:var(--acc);font-weight:700}#rowapropos.fresh b::after,#rowtreadtrek.fresh b::after{content:'';display:inline-block;width:9px;height:9px;margin-left:8px;border-radius:50%;background:var(--acc);vertical-align:middle}
 .plcal{display:flex;flex-direction:column;gap:6px;margin-top:10px}.plcal .row{flex-wrap:wrap;gap:6px}.plcal .chk{margin:0}
+/* bandeau de mise à jour (src/update.js) : en bas, au-dessus des onglets, pour ne pas croire à un blocage pendant le téléchargement */
+.updbar{white-space:nowrap;top:auto;bottom:calc(84px + env(safe-area-inset-bottom));border-radius:12px;text-align:center}

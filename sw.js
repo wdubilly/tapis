@@ -2,7 +2,7 @@
 // Pages de l'appli : réseau d'abord, toujours revalidé (jamais de mélange ancien/nouveau avec le cache HTTP), cache en secours.
 // Polices Google : cache d'abord. YouTube et le reste : jamais mis en cache.
 // Morceaux de la ville 3D (nom = empreinte du contenu : jamais périmé) : téléchargés une fois, gardés d'une version à l'autre.
-const C = 'tapis-v2.1.60';   // = APP_V de src/config.js (vérifié par un test)
+const C = 'tapis-v2.1.61';   // = APP_V de src/config.js (vérifié par un test)
 const SHELL = [
   './',
   './index.html',
@@ -141,7 +141,8 @@ const SHELL = [
   './src/who.js',
   './src/zone.js',
 ];
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
+// à l'installation, le numéro de la nouvelle version aux pages ouvertes : leur bandeau de mise à jour l'affiche (src/update.js)
+self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); self.clients.matchAll({includeUncontrolled: true}).then(cs => cs.forEach(c => c.postMessage({maj: C.slice(7)}))); });
 // gardés d'une version à l'autre (sobriété) : musiques de Treadtrek, et carte des randonnées (relief, photos satellite, bibliothèque)
 const MUS = 'tapis-musique', MAP = 'tapis-carte', VIL = 'tapis-ville', VILMAX = 120, MAPMAX = 600, MAPHOSTS = ['s3.amazonaws.com', 'server.arcgisonline.com', 'unpkg.com'];
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![C, MUS, MAP, VIL].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

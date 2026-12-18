@@ -1,15 +1,8 @@
 # À faire
 
-Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.1.60, le 2026-12-18).
+Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.1.61, le 2026-12-18).
 Avant de coder : lire [AGENTS.md](../AGENTS.md) (200 lignes par fichier, couverture 100 %, une branche par sujet, accord avant de fusionner dans `main`).
 Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
-
-## Mise à jour de l'appli
-
-14. **Indicateur de mise à jour** : à l'ouverture, une nouvelle version télécharge ses fichiers (`SHELL` de `sw.js`, environ 135) sans rien montrer,
-    puis la page se recharge d'un coup (`src/update.js`, `controllerchange`) : on croit à un blocage. Afficher un bandeau « Mise à jour vers la
-    version x… » dès que le nouveau service worker s'installe (`updatefound` sur l'enregistrement de `src/main.js`), puis « Prête, redémarrage »
-    juste avant le rechargement. Jamais pendant une séance (déjà respecté par `run.on`).
 
 ## Villes en 3D
 

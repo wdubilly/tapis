@@ -26,7 +26,7 @@ import { renderToday } from './plan.js';
 import { bindShare } from './share.js';
 import { bindSnapshot, recover } from './snapshot.js';
 import { subOf, viewOf } from './router.js';
-import { reloadOnUpdate } from './update.js';
+import { reloadOnUpdate, watchUpdate } from './update.js';
 import { ctx, initStore, saveProgs } from './store.js';
 import { modernize } from './gpx.js';
 import { refit } from './villes.js';
@@ -44,7 +44,7 @@ export async function boot() {
   checkBluetooth(); adaptPlatform(); setConn('', t('Connecter le tapis'));
   fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday(); parkViews(); showView(viewOf(location.hash), true, subOf(location.hash));   // l'onglet de l'adresse (actualisation), sinon Parcours
   navigator.storage?.persist?.();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(e => log('Mode hors ligne indisponible :', e.message)); reloadOnUpdate(); }
+  if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').then(watchUpdate).catch(e => log('Mode hors ligne indisponible :', e.message)); reloadOnUpdate(); }
   recover();
 }
 // démarre l'appli ; en cas d'échec de chargement, affiche l'erreur

@@ -6,7 +6,7 @@ import { readdirSync, existsSync, readFileSync } from 'node:fs';
 // service worker : exécuté dans un faux contexte de worker, une seule fois par processus
 const handlers = {}, store = new Map(), log = { skip: 0, claim: 0, added: null, deleted: [], fetched: [] };
 const cache = { addAll: async l => { log.added = l; }, put: async (r, v) => { store.set(r.url, v); } };
-globalThis.self = { addEventListener: (t, f) => { handlers[t] = f; }, skipWaiting: () => { log.skip++; }, clients: { claim: () => { log.claim++; } } };
+globalThis.self = { addEventListener: (t, f) => { handlers[t] = f; }, skipWaiting: () => { log.skip++; }, clients: { claim: () => { log.claim++; }, matchAll: async o => { log.matchOpt = o; return [{ postMessage: m => { log.posted = m; } }]; } } };
 globalThis.location = { origin: 'https://wdubilly.github.io' };
 // rangements gardés d'une version à l'autre (musiques, carte) : un faux par nom
 const named = {}, mk = () => { const m = new Map(); return { m, match: async u => m.get(u)?.clone(), put: async (u, v) => { m.set(u, v); }, keys: async () => [...m.keys()], delete: async k => m.delete(k) }; };
@@ -19,6 +19,7 @@ const fire = (type, ev) => { const e = { ...ev, waitUntil: p => { e.p = p; }, re
 
 test('installation : tous les fichiers de l\'appli sont mis en cache, activation immédiate', async () => {
   await fire('install', {}).p; assert.equal(log.skip, 1); assert.ok(log.added.includes('./src/main.js'));
+  await Promise.resolve(); assert.deepEqual(log.matchOpt, { includeUncontrolled: true }); assert.deepEqual(log.posted, { maj: APP_V });   // le numéro aux pages ouvertes (bandeau de mise à jour)
 });
 test('la liste du cache contient tous les fichiers du dépôt qui servent à l\'appli, et rien d\'inexistant', () => {
   for (const f of log.added.filter(x => x !== './')) assert.ok(existsSync(f), f + ' absent');

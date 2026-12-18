@@ -69,7 +69,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `countdown` | compte à rebours 3, 2, 1 avant le départ (réglable, annulable) |
 | `transition` | compte à rebours 3, 2, 1 et annonce de la prochaine étape avant un changement |
 | `share` | bouton « Partager l'appli » (feuille de partage ou copie du lien) |
-| `update` | recharge la page quand une nouvelle version prend la main (pas en séance) |
+| `update` | bandeau pendant le téléchargement d'une nouvelle version (son numéro envoyé par `sw.js`), puis « Prête, redémarrage » et rechargement quand elle prend la main (jamais en séance) |
 | `appearance` | choix de l'ambiance (sombre, énergique, nature), mémorisé dans les réglages |
 | `platform` | iPhone / Android : messages adaptés (Bluetooth, volume de la vidéo) |
 | `orient` | paysage au démarrage d'une séance, bouton portrait/paysage |
@@ -115,6 +115,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `musicpanel` | liste de lecture de la séance (touche ♪) : playlist puis morceau |
 | `bpm` | détection du tempo |
 | `video` | vidéo fichier ou YouTube |
+| `hudtime` | temps de l'étape et temps restant du lecteur en jauges, prochain changement du tapis sous « étape n/N » |
 | `mediadb` | fichiers médias dans IndexedDB |
 | `mediaview` | listes de médias et boutons d'ajout des morceaux des playlists de Treadtrek |
 | `bind-media` | boutons de l'onglet Médias |
