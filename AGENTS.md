@@ -36,6 +36,7 @@ Bibliothèques chargées depuis un CDN (MapLibre dans `src/mapview.js`) : versio
 | Protocole Bluetooth, clés de stockage, formules | [docs/protocoles.md](docs/protocoles.md) |
 | Écrire ou lancer des tests, faux navigateur | [docs/tests.md](docs/tests.md) |
 | Fonctionnalités vues par l'utilisateur | [README.md](README.md) |
+| Ce qui reste à faire (demandes en attente) | [docs/a-faire.md](docs/a-faire.md) |
 | Tous les documents | [docs/index.md](docs/index.md) |
 
 ## Pièges connus
