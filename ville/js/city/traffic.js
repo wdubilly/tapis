@@ -12,6 +12,7 @@ import { createCrowd, poolCaps } from "./crowd.js";
 import { readTrafficPack } from "./traffic-pack.js";
 import { planTraffic } from "./traffic-rule.js";
 import { codeModels } from "./traffic-shapes.js";
+import { blinker } from "./beacons.js";
 import { walker } from "./walk-cycle.js";
 /** Écart maximal entre l'échelle verticale (la hauteur du gabarit fait foi) et les horizontales : un modèle n'est jamais trop déformé. */
 export const MAX_STRETCH = 1.6;
@@ -59,10 +60,12 @@ function instanced(name, model, agents, group, now, crowd, caps, shade, heightAt
     const turn = new Quaternion();
     const user = new Vector3();
     const grown = new Vector3();
+    const blink = blinker(model.geometry); // gyrophares
     mesh.onBeforeRender = (_renderer, _scene, camera) => {
         camera.getWorldPosition(user);
         group.worldToLocal(user);
         const t = now();
+        blink(t);
         const shown = crowd.at(t, { x: user.x, z: user.z }).get(name) ?? [];
         shown.forEach(({ agent, pose, grow }, i) => {
             turn.setFromEuler(new Euler(0, pose.yaw, 0));

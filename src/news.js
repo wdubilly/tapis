@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.63', ['Ville en 3D : les gyrophares de la police, des ambulances et des pompiers clignotent, à gauche puis à droite, et le feu orange du camion poubelle aussi.']],
   ['2.1.62', ['Villes en 3D : choisis la durée de la promenade sur la carte de la ville : une boucle (par défaut), 20 min à 1 h 30, ou un nombre de pas 👣 (la séance finit au compte) ; la petite carte ne montre que le morceau à marcher, ou compte les tours.']],
   ['2.1.61', ['Mise à jour de l\'appli : un bandeau « Mise à jour vers la version… » s\'affiche pendant le téléchargement de la nouvelle version, puis « Prête, redémarrage » juste avant que la page se recharge ; jamais pendant une séance.']],
   ['2.1.60', ['Lecteur : le temps de l\'étape et le temps restant passent en jauges, comme la vitesse et la pente ; celle de l\'étape se remplit, celle du temps restant se vide.', 'Lecteur : sous « étape n/N », le prochain changement du tapis (vitesse, pente) est écrit en petit avant qu\'il arrive.', 'Lecteur réduit : la roue ⚙ et la petite carte ne cachent plus la distance ni les autres mesures.']],

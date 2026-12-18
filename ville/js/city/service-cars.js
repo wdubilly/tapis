@@ -7,6 +7,9 @@ import { car } from "./cars.js";
 const box = (w, h, d, hex, x, y, z) => colored(new BoxGeometry(w, h, d), hex, x, y, z);
 export const BLUE_LIGHT = 0x2f6bff;
 export const RED_LIGHT = 0xe8342a;
+export const AMBER_LIGHT = 0xf29a1f;
+/** Les couleurs des gyrophares : beacons.js les reconnaît pour les faire clignoter. */
+export const BEACON_COLORS = [BLUE_LIGHT, RED_LIGHT, AMBER_LIGHT];
 const WHITE = 0xf1f1ec;
 const LADDER = 0xc9ccd0;
 const SEDAN = { length: 4.7, width: 1.82, hood: 0.74, belt: 0.86, deck: 0.84, roof: 1.38, front: 0.95, frontTop: 0.2, rearTop: -0.85, rear: -1.4, wheelR: 0.34 };
@@ -41,7 +44,7 @@ export const fireTruck = () => [
 /** La benne à ordures : cabine et caisse vertes, trémie arrière plus sombre, feu orange sur la cabine. */
 export const garbageTruck = () => [
     ...car({ ...TRUCK, paint: 0x3f7f4a }), band(TRUCK, WHITE, TRUCK.belt + 0.3, 0.35),
-    box(TRUCK.width - 0.1, 1.6, 1.2, 0x2a3b2f, 0, 1.5, -TRUCK.length / 2 + 0.5), box(0.5, 0.13, 0.26, 0xf29a1f, 0, TRUCK.roof + 0.07, TRUCK.frontTop - 0.25),
+    box(TRUCK.width - 0.1, 1.6, 1.2, 0x2a3b2f, 0, 1.5, -TRUCK.length / 2 + 0.5), box(0.5, 0.13, 0.26, AMBER_LIGHT, 0, TRUCK.roof + 0.07, TRUCK.frontTop - 0.25),
 ];
 /** Les modèles par nom (catalogue des figurants) : police d'Europe (blanche, bandeau bleu) et des États-Unis (noire, bandeau blanc). */
 export const SERVICE_CARS = {
