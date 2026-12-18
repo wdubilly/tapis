@@ -9,20 +9,19 @@ import { $ } from './dom.js';
 import { hm, n1, nf } from './format.js';
 import { stepLen } from './energy.js';
 import { L, t } from './i18n.js';
-import { ctx, saveProgs } from './store.js';
+import { ctx, saveProgs, saveSet, set } from './store.js';
 import { dU, dst } from './units.js';
 
 // itinéraire, nom dans la langue de l'appli, longueur de la boucle (km), dénivelé positif (m, avec le relief) : lus du catalogue,
 // où `npm run city` ajoute une ville et `npm run relief` met le dénivelé à jour
 export const VILLES = () => Object.values(catalog).map(c => [c.itinerary, L.lang === 'en' ? c.labelEn : c.label, c.lengthKm, c.climbM]);
-// la vignette d'une ville : une mini capture de la ville en 3D (img/villes, `node tools/captures-villes.mjs`), avec la forme de sa
-// boucle en petit dans un coin (ville/data/vignettes.json, `npm run vignettes`), sur une teinte propre à la ville. Une ville sans
-// capture encore : la boucle seule ; sans boucle non plus : la teinte.
+// la vignette d'une ville : sa mini capture en 3D, sa case dans la planche img/villes.webp (une seule image pour toutes, dans l'ordre de
+// ville/data/captures.json, `node tools/captures-villes.mjs`), avec la forme de sa boucle en petit dans un coin (ville/data/vignettes.json,
+// `npm run vignettes`), sur une teinte propre à la ville. Une ville sans capture encore : la boucle seule ; sans boucle non plus : la teinte.
 const HUES = [262, 150, 28, 210, 340, 190, 45, 120];
-export function thumb(id, d = shapes[id], shot = shots.includes(id)) {
+export function thumb(id, d = shapes[id], at = shots.indexOf(id)) {
   const hue = HUES[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % HUES.length];
-  return '<span class="vthumb' + (shot ? ' shot' : '') + '" style="background-color:hsl(' + hue + ' 45% 20%)">' +
-    (shot ? '<img src="img/villes/' + id + '.webp" alt="" loading="lazy" width="240" height="150">' : '') +
+  return '<span class="vthumb' + (at >= 0 ? ' shot" style="background-position:0 ' + (-65 * at) + 'px;' : '" style="') + 'background-color:hsl(' + hue + ' 45% 20%)">' +
     (d ? '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + d + '" stroke="hsl(' + hue + ' 85% 72%)"/></svg>' : '') + '</span>';
 }
 const climb = m => m === undefined ? '' : ' · ' + t('D+ {m} m', {m});
@@ -30,20 +29,24 @@ const climb = m => m === undefined ? '' : ' · ' + t('D+ {m} m', {m});
 // une ligne basse : la vignette, le nom et la boucle, puis la durée et « Choisir » (plus de villes à l'écran, moins à faire défiler)
 export const card = ([id, n, km, m]) => '<div class="card pitem vrow">' + thumb(id) + '<div class="vinfo"><div class="cap"><b>' + n + '</b><span>' +
   t('Boucle de {d} · {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km))}) + climb(m) + '</span></div>' +
-  '<div class="row"><select class="grow" id="cg-' + id + '" aria-label="' + t('Durée de la promenade') + '">' + goalOpts(id) + '</select>' +
-  '<button class="pri" data-city="' + id + '">' + t('Choisir') + '</button></div><small class="mute" id="cgi-' + id + '">' + goalHint(curGoal(id), km) + '</small></div></div>';
+  '<button class="pri" data-city="' + id + '">' + t('Choisir') + '</button><small class="mute" id="cgi-' + id + '">' + goalHint(cityGoal(id), km) + '</small></div></div>';
 // la durée d'une boucle, toujours annoncée : celle du parcours déjà choisi s'il fait une boucle (réglages compris), sinon celle qu'il
 // aura (au rythme prévu, 4,5 km/h en moyenne)
 const loopSec = km => (6 + 5 * cyclesFor(km)) * 60;
+// dessinées seulement quand la liste des villes est ouverte : fermée, la page garde ses quelque 230 éléments de moins (EcoIndex)
 export const renderVilles = () => {
-  $('pvils').innerHTML = VILLES().map(card).join('');
-  for (const [id, , km] of VILLES()) $('cg-' + id).onchange = e => { $('cgi-' + id).textContent = goalHint(e.target.value, km); };
+  const open = !$('plib').hidden && $('plib').dataset.mode === 'ville';
+  $('pvils').innerHTML = open ? '<div class="vgoal"><label for="cgoal">' + t('Durée de la promenade') + '</label><select id="cgoal">' + goalOpts() + '</select></div>' + VILLES().map(card).join('') : '';
+  if (!open) return;
+  $('cgoal').onchange = e => { set.cityGoal = e.target.value; saveSet(); for (const [id, , km] of VILLES()) $('cgi-' + id).textContent = goalHint(set.cityGoal, km); };
 };
+/** La durée qu'aura la ville `id` si on la choisit : celle choisie en tête de liste, sinon la sienne. */
+const cityGoal = id => set.cityGoal ?? curGoal(id);
 // la durée choisie sur la carte : '' une boucle (par défaut), 'm20' 20 minutes…, 'p8000' 8 000 pas (👣 : la séance finit au compte)
 export const GOALS = ['', 'm20', 'm30', 'm45', 'm60', 'm90', 'p5000', 'p8000', 'p10000'];
 const curGoal = id => ctx.progs.find(x => x.city === id)?.goal || '';
 export const goalName = g => !g ? t('Une boucle') : g[0] === 'm' ? hm(+g.slice(1) * 60) : '👣 ' + t('{n} pas', {n: nf(+g.slice(1))});
-const goalOpts = id => GOALS.map(g => '<option value="' + g + '"' + (g === curGoal(id) ? ' selected' : '') + '>' + goalName(g) + '</option>').join('');
+const goalOpts = () => GOALS.map(g => '<option value="' + g + '"' + (g === (set.cityGoal ?? '') ? ' selected' : '') + '>' + goalName(g) + '</option>').join('');
 /** Sous le choix : la part de la boucle qu'on marchera, ou le nombre de tours. */
 export function goalHint(g, km) {
   if (!g) return '';

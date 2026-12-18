@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.70', ['Appli plus légère (EcoIndex) : la liste des villes n\'est dessinée qu\'une fois ouverte, ses 16 captures tiennent dans une seule image, et une seule durée de promenade en tête de liste remplace celle de chaque ville.']],
   ['2.1.69', ['Villes en 3D : une ligne basse par ville, avec une mini capture de la ville en 3D et la forme de sa boucle en petit : trois fois plus de villes à l\'écran, moins à faire défiler.']],
   ['2.1.68', ['Ville en 3D : Erevan retrouve sa pierre rose (tuf) sur les façades, et une route un peu plus claire.']],
   ['2.1.67', ['Marcher : « Reprendre » le dernier parcours est maintenant sous les quatre tuiles.']],

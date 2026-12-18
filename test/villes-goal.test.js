@@ -14,12 +14,14 @@ const init = async () => { const e = await setup(); bindEditor(); ctx.progs = [m
 const mins = p => p.steps.reduce((a, s) => a + s.d, 0) / 60;
 
 test('durée choisie : une boucle par défaut, sinon des minutes ou un nombre de pas, au choix sur la carte de la ville', async () => {
-  const e = await init(); renderList(); const h = e.el('pvils').innerHTML;
-  assert.match(h, /<select class="grow" id="cg-porto" aria-label="Durée de la promenade"><option value="" selected>Une boucle<\/option><option value="m20">20 min<\/option>/);
+  const e = await init(); e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville'; renderList(); const h = e.el('pvils').innerHTML;
+  assert.match(h, /^<div class="vgoal"><label for="cgoal">Durée de la promenade<\/label><select id="cgoal"><option value="" selected>Une boucle<\/option><option value="m20">20 min<\/option>/);
+  assert.equal((h.match(/<select/g) || []).length, 1);   // une seule durée pour toute la liste
   assert.match(h, /<option value="p8000">👣 8\s000 pas<\/option>/); assert.equal(GOALS[0], '');
   assert.equal(goalName('m90'), '1 h 30'); assert.equal(goalHint('', 4.8), '');
   assert.match(goalHint('m20', 4.8), /^Un morceau de la boucle : environ 1,\d km$/); assert.match(goalHint('m90', 1.5), /^Environ 4,\d tours de la boucle$/);
-  e.el('cg-porto').onchange({target: {value: 'm20'}}); assert.match(e.el('cgi-porto').textContent, /^Un morceau/); done();
+  e.el('cgoal').onchange({target: {value: 'm20'}}); assert.equal(set.cityGoal, 'm20'); assert.match(e.el('cgi-porto').textContent, /^Un morceau/); assert.match(e.el('cgi-rome').textContent, /^Un morceau/);
+  renderList(); assert.match(e.el('pvils').innerHTML, /<option value="m20" selected>/); delete set.cityGoal; done();
 });
 test('durée en minutes : échauffement, cycles, un reste tranquille, retour au calme, à la minute près', async () => {
   await init();
@@ -40,7 +42,7 @@ test('changer la durée refait le parcours ; la même durée garde ses réglages
   assert.equal(refit(p), false); assert.equal(mins(p), 20);   // 20 min sur une boucle de 4,8 km : pas d'allongement
   villeProg('porto', 'p5000'); assert.equal(p.stopSteps, 5000); villeProg('porto', ''); assert.equal(p.goal, undefined); assert.equal(p.stopSteps, undefined); assert.ok(plannedKm(p) >= 4.83);
   setGoal(p, 'm45'); assert.equal(mins(p), 45);
-  e.el('cg-porto').value = 'm30'; e.el('pvils').onclick({target: {closest: () => ({dataset: {city: 'porto'}})}}); await flush(); assert.equal(mins(p), 30); assert.equal(p.goal, 'm30');
+  set.cityGoal = 'm30'; e.el('pvils').onclick({target: {closest: () => ({dataset: {city: 'porto'}})}}); await flush(); assert.equal(mins(p), 30); assert.equal(p.goal, 'm30'); delete set.cityGoal;
   run.on = false; done();
 });
 test('lecteur : un compte de pas s\'affiche avec l\'empreinte, la petite carte montre le morceau marché ou compte les tours', async () => {
@@ -56,8 +58,9 @@ test('lecteur : un compte de pas s\'affiche avec l\'empreinte, la petite carte m
 });
 test('vignette d\'une ville : sa mini capture en 3D et sa boucle en petit ; sans capture, la boucle ; sans rien, la teinte seule', async () => {
   await init();
-  assert.match(thumb('porto'), /^<span class="vthumb shot" style="background-color:hsl\(\d+ 45% 20%\)"><img src="img\/villes\/porto.webp" alt="" loading="lazy" width="240" height="150"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M[^"]+" stroke="hsl\(\d+ 85% 72%\)"\/><\/svg><\/span>$/);
-  assert.doesNotMatch(thumb('porto', undefined, false), /<img|shot/); assert.match(thumb('porto', undefined, false), /<path/);
-  assert.doesNotMatch(thumb('nulle-part'), /<path|<img/); assert.notEqual(thumb('porto').match(/hsl\(\d+/)[0], thumb('rome').match(/hsl\(\d+/)[0]);
+  assert.match(thumb('porto'), /^<span class="vthumb shot" style="background-position:0 -\d+px;background-color:hsl\(\d+ 45% 20%\)"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M[^"]+" stroke="hsl\(\d+ 85% 72%\)"\/><\/svg><\/span>$/);
+  assert.match(thumb('doha-souq-waqif'), /background-position:0 0px;/);   // la première case de la planche
+  assert.doesNotMatch(thumb('porto', undefined, -1), /shot|background-position/); assert.match(thumb('porto', undefined, -1), /<path/);
+  assert.doesNotMatch(thumb('nulle-part'), /<path|shot/); assert.notEqual(thumb('porto').match(/hsl\(\d+/)[0], thumb('rome').match(/hsl\(\d+/)[0]);
   done();
 });

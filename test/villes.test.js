@@ -14,7 +14,8 @@ const init = async () => { const e = await setup(); bindEditor(); ctx.progs = [m
 const btn = city => ({target: {closest: s => s === 'button[data-city]' && city ? {dataset: {city}} : null}});
 
 test('villes en 3D sous « Mes parcours » : une carte par ville du moteur (ville/data/villes.json), avec la longueur de sa boucle', async () => {
-  const e = await init(); renderList(); const h = e.el('pvils').innerHTML;
+  const e = await init(); renderList(); assert.equal(e.el('pvils').innerHTML, '');   // liste des villes fermée : rien de dessiné
+  e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville'; renderList(); const h = e.el('pvils').innerHTML;
   assert.equal(h.match(/class="card pitem vrow"/g).length, VILLES().length);
   assert.match(h, /<b>Doha, souk Waqif<\/b><span>Boucle de \d,\d km · \d+ min · D\+ 8 m<\/span>/); assert.match(h, /data-city="rome">Choisir/);
   for (const [id, n, km, m] of VILLES()) { assert.ok(id && n && km > .5 && m >= 0, id); }

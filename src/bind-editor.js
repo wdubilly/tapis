@@ -17,7 +17,7 @@ import { PLANS } from './plans.js';
 import { forgetPlace } from './resume.js';
 import { clampI, clampS } from './program.js';
 import { run } from './runstate.js';
-import { ctx, savePlan, saveProgs } from './store.js';
+import { ctx, savePlan, saveProgs, set } from './store.js';
 import { THEMES } from './themes.js';
 import { toKmh } from './units.js';
 import { villeProg } from './villes.js';
@@ -68,7 +68,7 @@ export function bindEditor() {
   // tuiles « Ville en 3D » et « Parcours illustrés » : leurs parcours prêts à l'emploi ; une ville choisie crée son parcours (une fois)
   $('pvil').onclick = () => openMode('ville');
   $('pill').onclick = () => openMode('illus');
-  $('pvils').onclick = e => { const b = e.target.closest('button[data-city]'); if (!b || run.on) return; const p = villeProg(b.dataset.city, $('cg-' + b.dataset.city).value);   // la durée choisie sur la carte
+  $('pvils').onclick = e => { const b = e.target.closest('button[data-city]'); if (!b || run.on) return; const p = villeProg(b.dataset.city, set.cityGoal);   // la durée choisie en tête de liste (sinon celle de la ville)
     renderList(); showLib(false); leaveSub('prog', () => { $('psel').value = p.id; $('psel').onchange(); showView('run'); }); };
   $('plibback').onclick = () => { showLib(false); leaveSub('prog'); };
   $('tplan').onclick = () => { focusMode(true); $('plan').hidden = false; $('plan').scrollIntoView({block:'nearest'}); };

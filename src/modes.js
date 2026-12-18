@@ -3,6 +3,7 @@
 import { $ } from './dom.js';
 import { showView } from './nav.js';
 import { LIB, showLib } from './editor.js';
+import { renderVilles } from './villes.js';
 import { t } from './i18n.js';
 import { toUrl } from './router.js';
 import { ctx, load } from './store.js';
@@ -13,7 +14,7 @@ export const MODES = {ville: 'Ville en 3D', rando: 'Randonnées sur carte', illu
 export function openMode(m, url = true) {
   const mode = MODES[m] ? m : 'illus';
   if (url) toUrl('prog', false, LIB + '/' + mode);
-  showLib(true); $('plib').dataset.mode = mode; $('plibh').textContent = t(MODES[mode]); scrollTo(0, 0);
+  showLib(true); $('plib').dataset.mode = mode; $('plibh').textContent = t(MODES[mode]); renderVilles(); scrollTo(0, 0);
 }
 
 /** Le mode choisi prend l'écran : tuiles, accueil et nouveautés s'effacent, « ← Changer de mode » apparaît. */

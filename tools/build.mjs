@@ -30,7 +30,7 @@ cpSync('ville/basis', OUT + '/ville/basis', {recursive: true});
 let app = readFileSync('app.html', 'utf8');
 const LINK = /<link rel="stylesheet" href="(css\/[^"]+)">\n/g, sheets = [...app.matchAll(LINK)].map(m => m[1]);
 await build({stdin: {contents: sheets.map(s => `@import "./${s.slice(4)}";`).join('\n'), resolveDir: 'css', loader: 'css'},
-  bundle: true, minify: true, outfile: OUT + '/css/bundle.css', external: ['*.woff2'], logLevel: 'warning'});
+  bundle: true, minify: true, outfile: OUT + '/css/bundle.css', external: ['*.woff2', '*.webp'], logLevel: 'warning'});
 let first = true;
 app = app.replace(/<script type="importmap">[^<]*<\/script>\n/, '');
 app = app.replace(LINK, () => first ? (first = false, '<link rel="stylesheet" href="css/bundle.css">\n') : '');
