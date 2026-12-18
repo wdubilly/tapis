@@ -104,7 +104,7 @@ export const EN_VIEWS2 = {
   'Ma playlist': 'My playlist', 'Monter': 'Move up', 'Descendre': 'Move down', 'Retirer de Ma playlist': 'Remove from My playlist', 'Ajouter à Ma playlist': 'Add to My playlist',
   'Tout ajouter à Ma playlist': 'Add all to My playlist', 'Ma playlist est vide : ajoute des morceaux avec + depuis les autres playlists.': 'My playlist is empty: add tracks with + from the other playlists.', 'Ma playlist ({n})': 'My playlist ({n})',
   'Boucle de {d} · {t}': '{d} loop · {t}',
-  'Salle 1 · Jeu vidéo': 'Room 1 · Video game', 'Salle 2 · Nature': 'Room 2 · Nature', 'Salle 3 · Fitness': 'Room 3 · Fitness', 'Salle 4 · Training': 'Room 4 · Training',
+  'Salle 1 · Ambiance jeu vidéo': 'Room 1 · Video game mood', 'Salle 2 · Ambiance nature': 'Room 2 · Nature mood', 'Salle 3 · Ambiance fitness': 'Room 3 · Fitness mood', 'Salle 4 · Ambiance training': 'Room 4 · Training mood',
   'Randonnées': 'Hikes', 'Séances illustrées': 'Illustrated workouts', 'Plan sur plusieurs jours': 'Multi-day plan', 'Pour toi': 'For you', 'Entrer': 'Enter',
   'Porto, Doha, New York… Ton tapis devient la manette : chaque pas fait avancer la ville.': 'Porto, Doha, New York… Your treadmill becomes the controller: every step moves the city forward.',
   'De vrais sentiers sur la carte : la pente du tapis suit chaque montée et chaque descente.': 'Real trails on the map: the treadmill incline follows every climb and every descent.',

@@ -46,7 +46,7 @@ export const EN_VIEWS = {
   // Parcours
   'Lancer un parcours': 'Start a route', '← Retour': '← Back',
   'Tu peux changer la vitesse et la pente quand tu veux, avec les boutons de l\'appli ou ceux du tapis : je garde ton choix jusqu\'à la fin.': 'You can change the speed and incline whenever you like, with the app buttons or the treadmill\'s own: I\'ll keep your choice until the end.',
-  'Choisis ta salle': 'Pick your room', '4 salles, 4 walking moods': '4 rooms, 4 walking moods', 'Randonnée sur carte': 'Hike on a map',
+  '4 salles,': '4 rooms,', '4 ambiances': '4 moods', 'Choisis la tienne, comme en discothèque.': 'Pick yours, like at a club.', 'Randonnée sur carte': 'Hike on a map',
   'Importe une vraie randonnée (GPX) : tu marches sur une carte en relief, la pente du tapis suit le terrain.': 'Import a real hike (GPX): you walk on a 3D map, and the treadmill incline follows the terrain.',
   'Randonnées sur carte à essayer': 'Map hikes to try', 'Mes parcours enregistrés': 'My saved routes',
   'Importer un GPX': 'Import a GPX', 'Essayer un parcours d\'exemple (7)': 'Try a sample route (7)',

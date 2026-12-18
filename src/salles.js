@@ -1,5 +1,5 @@
-// L'onglet Marcher en quatre salles, quatre « walking moods » : comme en discothèque, chacun choisit la sienne. Chaque salle a sa
-// couleur, son décor animé (salles-art.js), son ton et son défi ; en tête, le niveau (une minute marchée = 1 XP) et la série de jours.
+// L'onglet Marcher en quatre salles, quatre ambiances : comme en discothèque, chacun choisit la sienne. Chaque salle a sa
+// couleur, sa vraie capture d'écran (img/salles.webp, une image pour les quatre), son ton et son défi ; en tête, le niveau (une minute marchée = 1 XP) et la série de jours.
 // « Pour toi » : la salle la plus marchée ces derniers temps, une idée seulement, toutes restent ouvertes. Les quatre boutons gardent
 // leur identifiant (pvil, pmap, pill, tplan) et leur action.
 import { $ } from './dom.js';
@@ -7,16 +7,15 @@ import { nf } from './format.js';
 import { weekStart } from './history.js';
 import { t } from './i18n.js';
 import { planNext } from './plan.js';
-import { ART } from './salles-art.js';
 import { libHooks } from './libhooks.js';
 import { ctx } from './store.js';
 import { VILLES } from './villes.js';
 
 export const SALLES = [
-  {id: 'ville', btn: 'pvil', tag: 'Salle 1 · Jeu vidéo', title: 'Ville en 3D', line: 'Porto, Doha, New York… Ton tapis devient la manette : chaque pas fait avancer la ville.'},
-  {id: 'nature', btn: 'pmap', tag: 'Salle 2 · Nature', title: 'Randonnées', line: 'De vrais sentiers sur la carte : la pente du tapis suit chaque montée et chaque descente.'},
-  {id: 'fitness', btn: 'pill', tag: 'Salle 3 · Fitness', title: 'Séances illustrées', line: 'Forêt, col, côte : des séances rythmées, en images. On accélère, on grimpe, on transpire.'},
-  {id: 'training', btn: 'tplan', tag: 'Salle 4 · Training', title: 'Plan sur plusieurs jours', line: 'Un objectif, un programme : chaque jour sa séance, cochée quand elle est faite.'},
+  {id: 'ville', btn: 'pvil', tag: 'Salle 1 · Ambiance jeu vidéo', title: 'Ville en 3D', line: 'Porto, Doha, New York… Ton tapis devient la manette : chaque pas fait avancer la ville.'},
+  {id: 'nature', btn: 'pmap', tag: 'Salle 2 · Ambiance nature', title: 'Randonnées', line: 'De vrais sentiers sur la carte : la pente du tapis suit chaque montée et chaque descente.'},
+  {id: 'fitness', btn: 'pill', tag: 'Salle 3 · Ambiance fitness', title: 'Séances illustrées', line: 'Forêt, col, côte : des séances rythmées, en images. On accélère, on grimpe, on transpire.'},
+  {id: 'training', btn: 'tplan', tag: 'Salle 4 · Ambiance training', title: 'Plan sur plusieurs jours', line: 'Un objectif, un programme : chaque jour sa séance, cochée quand elle est faite.'},
 ];
 const CITY_NAMES = () => new Set(VILLES().map(v => v[1]));
 /** La salle d'une séance enregistrée ; les plus anciennes (sans `salle`) d'après leur plan ou leur nom de ville, sinon Fitness. */
@@ -59,7 +58,7 @@ export function renderSalles() {
   for (const x of SALLES) {
     const [q, v] = quest(x.id), meta = x.id === 'ville' ? t('{n} villes', {n: VILLES().length}) + ' · ' + t('Expérimental') : '';
     const b = $(x.btn); b.className = 'salle s-' + x.id + (x.id === pick ? ' pick' : '');
-    b.innerHTML = '<span class="sdeco">' + ART[x.id] + '<span class="stag">' + t(x.tag) + '</span>' + (x.id === pick ? '<span class="sfor">' + icon('star') + t('Pour toi') + '</span>' : '') + '</span>' +
+    b.innerHTML = '<span class="sdeco"><span class="stag">' + t(x.tag) + '</span>' + (x.id === pick ? '<span class="sfor">' + icon('star') + t('Pour toi') + '</span>' : '') + '</span>' +
       '<span class="sbody"><b>' + t(x.title) + '</b>' + (meta ? '<small>' + meta + '</small>' : '') + '<span>' + t(x.line) + '</span>' +
       '<span class="squest">' + icon('medal') + '<span>' + q + '</span><strong>' + v + '</strong></span><span class="sgo">' + t('Entrer') + icon('go') + '</span></span>';
   }
