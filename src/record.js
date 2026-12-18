@@ -15,6 +15,7 @@ export function recordSession(done) {
     km:Math.round(run.dist * 1000) / 1000, climb:Math.round(run.climb), kcal:Math.round(run.kcal),
     avg:walked() > 0 ? Math.round(run.dist / walked() * 36000) / 10 : 0, maxS:Math.max(0, ...sp), maxI:Math.max(0, ...run.samples.map(x => x[2])),
     steps:Math.round(run.steps), hrAvg:run.hrT > 30 ? Math.round(run.hrSum / run.hrT) : 0, hrMax:run.hrT > 30 ? run.hrMax : 0, samples:run.samples};
+  r.salle = p.city ? 'ville' : p.route ? 'nature' : run.planKey ? 'training' : 'fitness'; if (p.city) r.city = p.city;   // sa salle (onglet Marcher, salles.js)
   if (run.zr) r.zone = run.zr.join('-');
   if (run.planKey) r.plan = run.planKey;
   const ref = refOf(p, run.planKey); if (ref) r.ref = ref;   // pour le partage anonyme des ressentis (feelshare.js), s'il est choisi

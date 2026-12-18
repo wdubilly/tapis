@@ -4,6 +4,7 @@ import { $ } from './dom.js';
 import { showView } from './nav.js';
 import { LIB, showLib } from './editor.js';
 import { renderVilles } from './villes.js';
+import { renderSalles } from './salles.js';
 import { t } from './i18n.js';
 import { toUrl } from './router.js';
 import { ctx, load } from './store.js';
@@ -25,6 +26,7 @@ export function focusMode(on) {
 export function renderResume() {
   const p = ctx.progs.find(x => x.id === load('tapis.last', ''));
   $('presume').hidden = !p; $('presumen').textContent = p ? p.name : '';
+  renderSalles();
 }
 export function bindModes() {
   $('pmodes').onclick = () => showView('prog');

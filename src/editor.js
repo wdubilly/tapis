@@ -7,6 +7,7 @@ import { leaveSub, toUrl } from './router.js';
 import { info } from './program.js';
 import { mapScene, renderSamples } from './samples.js';
 import { renderVilles } from './villes.js';
+import { libHooks } from './libhooks.js';
 import { profD, stepsEl, traceD } from './shape.js';
 import { caption, scene } from './scene.js';
 import { ctx, set } from './store.js';
@@ -14,7 +15,7 @@ import { inSpd, sU } from './units.js';
 
 // écran Parcours : l'accueil (tuiles) ou la liste « Mes parcours » (#parcours/mes-parcours)
 export const LIB = 'mes-parcours';
-export const showLib = on => { $('phome').hidden = on; $('plib').hidden = !on; };
+export const showLib = on => { $('phome').hidden = on; $('plib').hidden = !on; for (const f of libHooks) f(on); };
 export function renderList() {
   // chaque parcours enregistré est rangé dans son mode : ville, randonnée sur carte ou parcours illustré
   $('plist').innerHTML = ctx.progs.map(p => '<div class="card pitem" data-k="' + (p.city ? 'ville' : p.route ? 'rando' : 'illus') + '">' + (p.route ? mapScene(esc(p.name), esc(info(p)), [traceD(p.route), profD(stepsEl(p))])

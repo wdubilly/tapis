@@ -104,4 +104,13 @@ export const EN_VIEWS2 = {
   'Ma playlist': 'My playlist', 'Monter': 'Move up', 'Descendre': 'Move down', 'Retirer de Ma playlist': 'Remove from My playlist', 'Ajouter à Ma playlist': 'Add to My playlist',
   'Tout ajouter à Ma playlist': 'Add all to My playlist', 'Ma playlist est vide : ajoute des morceaux avec + depuis les autres playlists.': 'My playlist is empty: add tracks with + from the other playlists.', 'Ma playlist ({n})': 'My playlist ({n})',
   'Boucle de {d} · {t}': '{d} loop · {t}',
+  'Salle 1 · Jeu vidéo': 'Room 1 · Video game', 'Salle 2 · Nature': 'Room 2 · Nature', 'Salle 3 · Fitness': 'Room 3 · Fitness', 'Salle 4 · Training': 'Room 4 · Training',
+  'Randonnées': 'Hikes', 'Séances illustrées': 'Illustrated workouts', 'Plan sur plusieurs jours': 'Multi-day plan', 'Pour toi': 'For you', 'Entrer': 'Enter',
+  'Porto, Doha, New York… Ton tapis devient la manette : chaque pas fait avancer la ville.': 'Porto, Doha, New York… Your treadmill becomes the controller: every step moves the city forward.',
+  'De vrais sentiers sur la carte : la pente du tapis suit chaque montée et chaque descente.': 'Real trails on the map: the treadmill incline follows every climb and every descent.',
+  'Forêt, col, côte : des séances rythmées, en images. On accélère, on grimpe, on transpire.': 'Forest, pass, coast: lively workouts, in pictures. Speed up, climb, sweat.',
+  'Un objectif, un programme : chaque jour sa séance, cochée quand elle est faite.': 'One goal, one programme: a session each day, ticked off when done.',
+  'Villes bouclées': 'Cities completed', 'Dénivelé ce mois-ci': 'Climb this month', 'Défi : 3 séances cette semaine': 'Challenge: 3 sessions this week',
+  'Semaine {w} du plan': 'Plan week {w}', 'Pas encore de plan : choisis-en un': 'No plan yet: pick one', 'Niveau {n}': 'Level {n}', '{x} XP avant le niveau {n}': '{x} XP to level {n}',
+  '{n} j d\'affilée': '{n} days in a row', '{n} villes': '{n} cities',
 };

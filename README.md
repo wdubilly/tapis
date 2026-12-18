@@ -86,7 +86,7 @@ Si l'appli se ferme en pleine séance, elle te propose de la reprendre à la ré
 
 Chaque onglet a sa propre adresse (`…/app#historique`, `#seance`, `#parcours`, `#medias`, `#tapis`, `#reglages`) : les boutons Précédent / Suivant du navigateur changent d'onglet, et actualiser la page garde l'onglet en cours. L'éditeur ouvert a aussi son adresse (`#parcours/modifier/…`) : Précédent le referme, et une actualisation le rouvre avec les changements pas encore enregistrés.
 
-L'appli s'ouvre sur l'onglet **Parcours**, avec un accueil et des tuiles de choix : **Randonnée sur carte** (mise en avant), **Générer une séance**, **Créer mon parcours**, **Plan d'entraînement**. Les parcours importés d'un GPX portent le badge « Carte ». Onglet **Parcours** :
+L'appli s'ouvre sur l'onglet **Marcher** : 4 salles, 4 walking moods, comme en discothèque, chacune avec sa couleur, son décor animé et son défi : **Jeu vidéo** (ville en 3D), **Nature** (randonnées sur carte), **Fitness** (séances illustrées), **Training** (plan sur plusieurs jours). En tête, le niveau (une minute marchée = 1 XP) et la série de jours ; « Pour toi » signale la salle la plus fréquentée, sans rien imposer. Les parcours importés d'un GPX portent le badge « Carte ». Onglet **Parcours** :
 
 - **Parcours commentés** fournis : Sentier forestier, Montée au col, Balade sur la côte, Escaliers de la ville.
 - **Modifier** → **Enregistrer comme copie** : garde tes changements dans un nouveau parcours, l'original reste intact.

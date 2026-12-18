@@ -35,3 +35,10 @@ test('plan : la séance est cochée si elle est terminée ou faite à 80 %', asy
   finish(e, {planKey: '0-0', acc: 150}); recordSession(false); assert.deepEqual(ctx.plan.done, ['0-0']);
   finish(e, {planKey: '0-1', acc: 10}); recordSession(true); assert.deepEqual(ctx.plan.done, ['0-0', '0-1']); done();
 });
+test('chaque séance garde sa salle (onglet Marcher) : ville et sa ville, nature, training, fitness', async () => {
+  const e = await setup(); initVoice();
+  finish(e); run.prog.city = 'porto'; recordSession(true); assert.equal(ctx.hist[0].salle, 'ville'); assert.equal(ctx.hist[0].city, 'porto');
+  finish(e); run.prog.route = [[45, 6]]; recordSession(true); assert.equal(ctx.hist[0].salle, 'nature'); assert.equal(ctx.hist[0].city, undefined);
+  finish(e, {planKey: '0-1'}); recordSession(true); assert.equal(ctx.hist[0].salle, 'training');
+  finish(e); recordSession(true); assert.equal(ctx.hist[0].salle, 'fitness'); done();
+});
