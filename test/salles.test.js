@@ -42,7 +42,7 @@ test('l\'onglet Marcher : quatre salles, leur décor, leur défi ; niveau et sé
   const e = await setup(); ctx.hist = []; renderSalles();
   assert.match(e.el('pgame').innerHTML, /Niveau 1<\/b><span>60 XP avant le niveau 2/); assert.doesNotMatch(e.el('pgame').innerHTML, /affilée/);
   for (const s of SALLES) { const h = e.el(s.btn).innerHTML; assert.equal(e.el(s.btn).className, 'salle s-' + s.id); assert.match(h, /^<span class="sdeco"><span class="stag">/); assert.match(h, /class="squest"/); assert.match(h, /Entrer/); assert.doesNotMatch(h, /Pour toi/); }
-  assert.match(e.el('pvil').innerHTML, /Salle 1 · Ambiance jeu vidéo.*<small>\d+ villes · Expérimental<\/small>/); assert.doesNotMatch(e.el('pmap').innerHTML, /<small>/);
+  assert.match(e.el('pvil').innerHTML, /Salle 1 · Gaming mood.*<small>\d+ villes · Expérimental<\/small>/); assert.doesNotMatch(e.el('pmap').innerHTML, /<small>/);
   ctx.hist = [rec({at: Date.now(), salle: 'nature', dur: 4000})]; renderSalles();
   assert.match(e.el('pgame').innerHTML, /1 j d'affilée/); assert.equal(e.el('pmap').className, 'salle s-nature pick'); assert.match(e.el('pmap').innerHTML, /Pour toi/);
   assert.match(e.el('pgame').innerHTML, /<em style="width:\d+%">/); ctx.hist = []; done();

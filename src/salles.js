@@ -1,4 +1,4 @@
-// L'onglet Marcher en quatre salles, quatre ambiances : comme en discothèque, chacun choisit la sienne. Chaque salle a sa
+// L'onglet Marcher en quatre salles, quatre moods : comme en discothèque, chacun choisit la sienne. Chaque salle a sa
 // couleur, sa vraie capture d'écran (img/salles.webp, une image pour les quatre), son ton et son défi ; en tête, le niveau (une minute marchée = 1 XP) et la série de jours.
 // « Pour toi » : la salle la plus marchée ces derniers temps, une idée seulement, toutes restent ouvertes. Les quatre boutons gardent
 // leur identifiant (pvil, pmap, pill, tplan) et leur action.
@@ -12,10 +12,10 @@ import { ctx } from './store.js';
 import { VILLES } from './villes.js';
 
 export const SALLES = [
-  {id: 'ville', btn: 'pvil', tag: 'Salle 1 · Ambiance jeu vidéo', title: 'Ville en 3D', line: 'Porto, Doha, New York… Ton tapis devient la manette : chaque pas fait avancer la ville.'},
-  {id: 'nature', btn: 'pmap', tag: 'Salle 2 · Ambiance nature', title: 'Randonnées', line: 'De vrais sentiers sur la carte : la pente du tapis suit chaque montée et chaque descente.'},
-  {id: 'fitness', btn: 'pill', tag: 'Salle 3 · Ambiance fitness', title: 'Séances illustrées', line: 'Forêt, col, côte : des séances rythmées, en images. On accélère, on grimpe, on transpire.'},
-  {id: 'training', btn: 'tplan', tag: 'Salle 4 · Ambiance training', title: 'Plan sur plusieurs jours', line: 'Un objectif, un programme : chaque jour sa séance, cochée quand elle est faite.'},
+  {id: 'ville', btn: 'pvil', tag: 'Salle 1 · Gaming mood', title: 'Ville en 3D', line: 'Porto, Doha, New York… Ton tapis devient la manette : chaque pas fait avancer la ville.'},
+  {id: 'nature', btn: 'pmap', tag: 'Salle 2 · Natural mood', title: 'Randonnées', line: 'De vrais sentiers sur la carte : la pente du tapis suit chaque montée et chaque descente.'},
+  {id: 'fitness', btn: 'pill', tag: 'Salle 3 · Fitness mood', title: 'Séances illustrées', line: 'Forêt, col, côte : des séances rythmées, en images. On accélère, on grimpe, on transpire.'},
+  {id: 'training', btn: 'tplan', tag: 'Salle 4 · Training mood', title: 'Plan sur plusieurs jours', line: 'Un objectif, un programme : chaque jour sa séance, cochée quand elle est faite.'},
 ];
 const CITY_NAMES = () => new Set(VILLES().map(v => v[1]));
 /** La salle d'une séance enregistrée ; les plus anciennes (sans `salle`) d'après leur plan ou leur nom de ville, sinon Fitness. */
