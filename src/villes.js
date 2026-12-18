@@ -1,6 +1,7 @@
 // Promenades en ville 3D (moteur repris de drwil_walk, dossier ville/) : les villes proposées sous « Mes parcours », et le parcours
 // créé au choix : plat, la ville défile de la distance marchée sur le tapis (la boucle recommence tant que la séance dure).
 import catalog from '../ville/data/villes.json' with { type: 'json' };
+import shapes from '../ville/data/vignettes.json' with { type: 'json' };
 import { mkStep } from './courses.js';
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
@@ -13,12 +14,20 @@ import { dU, dst } from './units.js';
 // itinéraire, nom dans la langue de l'appli, longueur de la boucle (km), dénivelé positif (m, avec le relief) : lus du catalogue,
 // où `npm run city` ajoute une ville et `npm run relief` met le dénivelé à jour
 export const VILLES = () => Object.values(catalog).map(c => [c.itinerary, L.lang === 'en' ? c.labelEn : c.label, c.lengthKm, c.climbM]);
+// la vignette d'une ville : la forme de sa boucle (ville/data/vignettes.json, `npm run vignettes`), sur une teinte propre à la ville ;
+// aucune image à charger. Une ville sans vignette encore : la teinte seule.
+const HUES = [262, 150, 28, 210, 340, 190, 45, 120];
+export function thumb(id, d = shapes[id]) {
+  const hue = HUES[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % HUES.length];
+  return '<svg class="vthumb" viewBox="0 0 64 64" aria-hidden="true" style="background:hsl(' + hue + ' 45% 20%)">' + (d ? '<path d="' + d + '" stroke="hsl(' + hue + ' 85% 72%)"/>' : '') + '</svg>';
+}
 const climb = m => m === undefined ? '' : ' · ' + t('D+ {m} m', {m});
 /** La carte d'une ville ; sans relief encore calculé (`npm run relief` à relancer), pas de dénivelé. */
-export const card = ([id, n, km, m]) => '<div class="card pitem"><div class="scene vil"><div class="cap"><b>' + n + '</b><span>' +
-  t('Ville en 3D · boucle de {d} · environ {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km))}) + climb(m) + '</span></div></div>' +
+// une ligne basse : la vignette, le nom et la boucle, puis la durée et « Choisir » (plus de villes à l'écran, moins à faire défiler)
+export const card = ([id, n, km, m]) => '<div class="card pitem vrow">' + thumb(id) + '<div class="vinfo"><div class="cap"><b>' + n + '</b><span>' +
+  t('Boucle de {d} · {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km))}) + climb(m) + '</span></div>' +
   '<div class="row"><select class="grow" id="cg-' + id + '" aria-label="' + t('Durée de la promenade') + '">' + goalOpts(id) + '</select>' +
-  '<button class="pri" data-city="' + id + '">' + t('Choisir') + '</button></div><small class="mute" id="cgi-' + id + '">' + goalHint(curGoal(id), km) + '</small></div>';
+  '<button class="pri" data-city="' + id + '">' + t('Choisir') + '</button></div><small class="mute" id="cgi-' + id + '">' + goalHint(curGoal(id), km) + '</small></div></div>';
 // la durée d'une boucle, toujours annoncée : celle du parcours déjà choisi s'il fait une boucle (réglages compris), sinon celle qu'il
 // aura (au rythme prévu, 4,5 km/h en moyenne)
 const loopSec = km => (6 + 5 * cyclesFor(km)) * 60;

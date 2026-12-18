@@ -8,7 +8,7 @@ import { Ct } from '../src/cityview.js';
 import { Vd } from '../src/video.js';
 import { run } from '../src/runstate.js';
 import { ctx, set } from '../src/store.js';
-import { GOALS, goalHint, goalName, minsFor, plannedKm, refit, setGoal, stepsForMin, villeProg } from '../src/villes.js';
+import { GOALS, thumb, goalHint, goalName, minsFor, plannedKm, refit, setGoal, stepsForMin, villeProg } from '../src/villes.js';
 
 const init = async () => { const e = await setup(); bindEditor(); ctx.progs = [mkProg()]; e.el('psel').onchange = () => {}; return e; };
 const mins = p => p.steps.reduce((a, s) => a + s.d, 0) / 60;
@@ -53,4 +53,10 @@ test('lecteur : un compte de pas s\'affiche avec l\'empreinte, la petite carte m
   Vd.load({...long, city: 'paris', steps: [{d: 600, s: 3, i: 0}]}); await flush(); await flush();   // 500 m sur 1 km : la moitié du tracé
   assert.equal(e.el('cmapp').style.strokeDasharray, '50.0 101.0'); assert.equal(e.el('cmapt').hidden, true);
   walker.map.lengthM = 0; Ct.plan(); assert.equal(e.el('cmapp').style.strokeDasharray, ''); Vd.load(null); done();
+});
+test('vignette d\'une ville : la forme de sa boucle sur sa propre teinte ; sans vignette, la teinte seule', async () => {
+  await init(); renderList(); const h = e => e;
+  assert.match(thumb('porto'), /^<svg class="vthumb" viewBox="0 0 64 64" aria-hidden="true" style="background:hsl\(\d+ 45% 20%\)"><path d="M[\d.]+ [\d.]+L[^"]+" stroke="hsl\(\d+ 85% 72%\)"\/><\/svg>$/);
+  assert.doesNotMatch(thumb('nulle-part'), /<path/); assert.notEqual(thumb('porto').match(/hsl\(\d+/)[0], thumb('rome').match(/hsl\(\d+/)[0]);
+  done();
 });

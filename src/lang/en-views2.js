@@ -103,4 +103,5 @@ export const EN_VIEWS2 = {
   'Environ {n} tours de la boucle': 'About {n} laps of the loop', 'tour {k}/{n}': 'lap {k}/{n}',
   'Ma playlist': 'My playlist', 'Monter': 'Move up', 'Descendre': 'Move down', 'Retirer de Ma playlist': 'Remove from My playlist', 'Ajouter à Ma playlist': 'Add to My playlist',
   'Tout ajouter à Ma playlist': 'Add all to My playlist', 'Ma playlist est vide : ajoute des morceaux avec + depuis les autres playlists.': 'My playlist is empty: add tracks with + from the other playlists.', 'Ma playlist ({n})': 'My playlist ({n})',
+  'Boucle de {d} · {t}': '{d} loop · {t}',
 };

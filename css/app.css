@@ -112,3 +112,7 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .updbar{white-space:nowrap;top:auto;bottom:calc(84px + env(safe-area-inset-bottom));border-radius:12px;text-align:center}
 /* ville en 3D : la durée de la promenade à côté de « Choisir », la part de boucle ou le nombre de tours dessous (villes.js) */
 .pitem .row select.grow{flex:3 1 0;min-width:0}.pitem .row select.grow+button{flex:2 1 0}.pitem>small:not(:empty){display:block;margin:-4px 12px 10px}
+/* villes en 3D : une ligne basse par ville, sa vignette (la forme de sa boucle) à gauche */
+.vrow{display:flex;gap:12px;align-items:flex-start;padding:10px 12px}.vrow .vthumb{flex:none;width:64px;height:64px;border-radius:12px}.vthumb path{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.vrow .vinfo{flex:1;min-width:0}.vrow .cap b{display:block;font-size:16px;line-height:1.25}.vrow .cap span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.vrow .row{padding:8px 0 0;gap:8px}.vrow .row select,.vrow .row button{min-height:40px}.vrow small:not(:empty){display:block;margin-top:4px}

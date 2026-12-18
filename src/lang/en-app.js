@@ -195,6 +195,6 @@ export const EN_APP = {
   'Bonjour ! Prêt pour la montée au col ? {etape}.': 'Hello! Ready for the climb to the pass? {etape}.',
   'écran {v} introuvable': 'screen {v} not found', 'relief introuvable. Vérifie la connexion internet et réessaie': 'terrain not found. Check your internet connection and try again',
   'Image légère': 'Light picture', 'Image équilibrée': 'Balanced picture', 'Belle image': 'Beautiful picture', 'pluie': 'rain',
-  'Chargement de la ville…': 'Loading the city…', 'Ville en 3D · boucle de {d} · environ {t}': '3D city · {d} loop · about {t}',
+  'Chargement de la ville…': 'Loading the city…',
   'carte indisponible': 'map unavailable', 'ce tracé n\'a pas d\'altitudes': 'this track has no elevation data', 'Prêt. Appuie sur Démarrer.': 'Ready. Press Start.',
 };
