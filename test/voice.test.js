@@ -35,3 +35,10 @@ test('prime réveille la synthèse en silence', async () => {
   const e = await setup(); initVoice(); V.prime(); assert.equal(e.speech.spoken[0].volume, 0);
   set.voice = false; V.prime(); V.ok = false; set.voice = true; V.prime(); assert.equal(e.speech.spoken.length, 1); done();
 });
+test('une remarque (montée, cœur) se tait si le coach parle déjà : la voix ne prend pas de retard', async () => {
+  const e = await setup(); const { V, initVoice } = await import('../src/voice.js'); const { set } = await import('../src/store.js'); initVoice(); set.voice = true;
+  e.speech.speaking = true; V.say('Cœur à 120.', false, true); assert.equal(e.speech.spoken.length, 0);
+  V.say('Étape 2.'); assert.equal(e.speech.spoken.length, 1);   // une annonce d'étape passe toujours
+  e.speech.speaking = false; e.speech.pending = true; V.say('Ça monte.', false, true); assert.equal(e.speech.spoken.length, 1);
+  e.speech.pending = false; V.say('Ça monte.', false, true); assert.equal(e.speech.spoken.length, 2); done();
+});

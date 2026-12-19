@@ -66,3 +66,10 @@ test('changement annoncé 10 s avant (valeurs réglées à la main comprises), c
   assert.deepEqual(l.filter(x => /^[123]$/.test(x)), ['3', '2', '1']); assert.equal(l.at(-1), 'C\'est parti. Plus fort.');
   assert.ok(!l.some(x => /^Étape 2/.test(x))); assert.deepEqual([run.s, run.i], [4.5, 3]); tick(3000); done();
 });
+test('ville 3D avec relief : la voix annonce la vitesse de l\'étape, la pente suit la rue', async () => {
+  await setup(); const { Ct } = await import('../src/cityview.js'), { street } = await import('../src/tick.js'), keep = Ct.walk, prog = run.prog;
+  run.prog = {city: 'porto'}; Ct.walk = {hasRelief: true}; assert.equal(street(), true);
+  Ct.walk = {hasRelief: false}; assert.equal(street(), false); Ct.walk = null; assert.equal(street(), false);
+  run.prog = {}; Ct.walk = {hasRelief: true}; assert.equal(street(), false); run.prog = null; assert.equal(street(), false);
+  Ct.walk = keep; run.prog = prog; done();
+});

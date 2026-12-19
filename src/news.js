@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.2.4', ['Ville en 3D, voix et tapis mieux accordés : la pente de la rue part seule, sans renvoyer la vitesse, donc un réglage fait sur le tapis est enfin gardé ; la voix annonce la vitesse de l\'étape (la pente suit la rue), et ses remarques (montée, cœur) se taisent quand elle parle déjà, pour ne plus prendre de retard.']],
   ['2.2.3', ['Ville 3D : six nouvelles régions prêtes pour de futures villes (Royaume-Uni, Espagne, Japon, Pays-Bas, Maghreb, Floride) : leurs teintes, leurs matières, leur ciel et leur végétation.']],
   ['2.2.2', ['Profil : marche ou course. « Je marche », « Je cours », ou « Se mettre à la course » (les moments soutenus se courent, les autres se marchent). Séances, parcours et villes passent à ton allure ; la course a ses propres calories et une foulée plus longue.']],
   ['2.2.1', ['Marcher : « ← Changer de mood » remplace « ← Changer de mode », pour revenir aux 4 salles.']],

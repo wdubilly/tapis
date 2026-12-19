@@ -25,14 +25,14 @@ export const inclineOf = () => ctx.dev?.noIncline ? live.incline ?? 0 : live.inc
 export function adoptTreadmill(now = Date.now()) {
   if (!ctx.dev || !run.on || run.paused) return;
   const ds = live.speed == null ? 0 : steady('s', live.speed, now), di = live.incline == null ? 0 : steady('i', live.incline, now);
-  if (now - (run.cmdAt || 0) < SETTLE_MS) return;
-  if (ds >= STEADY_MS && live.speed > MIN_DS && Math.abs(live.speed - run.s) >= MIN_DS) {
+  // vitesse et pente attendent chacune leur propre consigne : en ville, la pente de la rue change souvent, sans bloquer la reprise de la vitesse
+  if (now - (run.cmdAt || 0) >= SETTLE_MS && ds >= STEADY_MS && live.speed > MIN_DS && Math.abs(live.speed - run.s) >= MIN_DS) {
     const to = clampS(live.speed); log('Vitesse réglée sur le tapis, reprise :', live.speed);
     run.su = Math.round((run.su + to - run.s) * 100) / 100; run.s = to;   // gardée comme la vitesse ajoutée à la main
   }
   // la pente n'est reprise que si la mesure a bougé depuis la dernière consigne : certains tapis annoncent une pente figée (0 %)
   // qui ne suit pas leur moteur, et la reprendre ramenait le tapis à plat sans qu'on puisse plus rien y faire
-  if (di >= STEADY_MS && seen.iMoved > (run.cmdAt || 0) && Math.abs(live.incline - run.i) >= MIN_DI) {
+  if (now - (run.cmdIAt || 0) >= SETTLE_MS && di >= STEADY_MS && seen.iMoved > (run.cmdIAt || 0) && Math.abs(live.incline - run.i) >= MIN_DI) {
     const to = clampI(live.incline); log('Pente réglée sur le tapis, reprise :', live.incline);
     run.tu = Math.round((run.tu + to - run.i) * 100) / 100; run.i = to;   // gardée comme la pente ajoutée à la main : la rue et l'étape s'y ajoutent
   }

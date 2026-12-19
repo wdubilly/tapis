@@ -19,18 +19,21 @@ import { who } from './who.js';
 import { transition } from './transition.js';
 import { tgtOf, zoneCtl } from './zone.js';
 import { terrainCtl } from './street-grade.js';
+import { Ct } from './cityview.js';
 import { stepCoach } from './steps.js';
 
+// ville 3D avec relief : la pente suit la rue, la voix ne l'annonce pas avec l'étape
+export const street = () => !!run.prog?.city && !!Ct.walk?.hasRelief;
 export function coach(p, k, t) {
   const tot = total(p), left = stepEnd(p, k) - t, nx = p.steps[k + 1];
   const once = (key, txt) => { if (!run.said.has(key)) { run.said.add(key); V.say(txt); } };
   // la suite annoncée 10 s avant, avec les valeurs qui seront appliquées (zone cardio et réglage à la main compris), puis comptée 3, 2, 1 (transition.js)
   if (nx && left <= 10 && p.steps[k].d >= 30) { const [ns, ni] = tgtOf(p, k + 1);
-    once('pre' + k, tr('Prochaine étape dans 10 secondes : {etape}, pendant {duree}.', {etape: phrase(clampS(ns + run.su), clampI(ni + run.tu)), duree: minutes(nx.d)})); }
+    once('pre' + k, tr('Prochaine étape dans 10 secondes : {etape}, pendant {duree}.', {etape: phrase(clampS(ns + run.su), clampI(ni + run.tu), street()), duree: minutes(nx.d)})); }
   if (tot >= 900 && t >= tot / 2 && left > 12) once('mid', tr('Mi-parcours{who}. Tu fais du bon travail, continue comme ça.', {who: who()}));
   if (tot >= 300 && remainSec(p, t, live.speed ?? run.s) <= 60 && left > 12) once('last', tr('Plus qu\'une minute{who} !', {who: who()}));
   const hr = heart();   // fréquence annoncée toutes les 5 minutes, hors des moments où le coach parle déjà
-  if (hr && t >= run.nextHrSay && left > 15 && t - (stepEnd(p, k) - p.steps[k].d) > 15) { run.nextHrSay = t + 300; V.say(tr('Cœur à {v}.', {v: hr.v})); }
+  if (hr && t >= run.nextHrSay && left > 15 && t - (stepEnd(p, k) - p.steps[k].d) > 15) { run.nextHrSay = t + 300; V.say(tr('Cœur à {v}.', {v: hr.v}), false, true); }
 }
 export function tick() {
   if (!run.on) return;
@@ -47,7 +50,7 @@ export function tick() {
     run.idx = k; const st = p.steps[k], [ts, ti] = tgtOf(p, k); applyTarget(ts + run.su, ti + run.tu);   // le réglage fait à la main est gardé, comme la voix l'annonce
     // étape déjà annoncée et comptée : on confirme seulement, sans tout redire ; sinon (début, étape courte) l'annonce complète
     const told = k > 0 && run.said.has('pre' + (k - 1));
-    V.say(told ? tr('C\'est parti.') + (st.say ? ' ' + st.say : '') : (st.say ? st.say + ' ' : k ? tr('Étape {k}.', {k: k + 1}) + ' ' : '') + tr('{etape}, pendant {duree}.', {etape: phrase(run.s, run.i), duree: minutes(st.d)}), k > 0);
+    V.say(told ? tr('C\'est parti.') + (st.say ? ' ' + st.say : '') : (st.say ? st.say + ' ' : k ? tr('Étape {k}.', {k: k + 1}) + ' ' : '') + tr('{etape}, pendant {duree}.', {etape: phrase(run.s, run.i, street()), duree: minutes(st.d)}), k > 0);
     if (k > 0) { beep(2); setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3000); }
   }
   if (!run.paused) { coach(p, k, t); if (run.zr) zoneCtl(p, k, t); terrainCtl(tgtOf(p, k), p.steps[k].flat === true); stepCoach(); if (Date.now() - run.snapAt > 5000) snap(); }

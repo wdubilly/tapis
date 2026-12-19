@@ -16,6 +16,7 @@ test('sn lit les décimales à voix haute', () => { assert.equal(F.sn(4.5), '4 v
 test('phrase décrit la vitesse et la pente', () => {
   assert.equal(F.phrase(4.5, 8), '4 virgule 5 kilomètres heure, pente 8 pour cent');
   assert.equal(F.phrase(4, 0), '4 kilomètres heure, sur le plat');
+  assert.equal(F.phrase(4, 6, true), '4 kilomètres heure, la pente suit la rue');   // ville 3D : la rue donne la pente
 });
 test('minutes : durée parlée', () => {
   assert.equal(F.minutes(90), '1 minute 30 secondes'); assert.equal(F.minutes(120), '2 minutes'); assert.equal(F.minutes(45), '45 secondes');

@@ -10,8 +10,10 @@ export const V = {
   // voix choisie, sinon une voix de la langue et du pays de l'appli, sinon de la langue
   pick() { const vs = this.voices(), loc = L.loc.replace('_', '-').toLowerCase(), norm = v => v.lang.replace('_', '-').toLowerCase();
     return vs.find(v => v.name === set.voiceName) || vs.find(v => norm(v) === loc) || vs.find(v => norm(v).startsWith(L.lang)); },
-  say(txt, now) {
-    if (!set.voice || !this.ok || !txt) return;
+  // now : coupe ce qui se dit (un changement d'étape) ; info : une remarque (montée, cœur) qui se tait si le coach parle déjà, pour que la
+  // voix ne prenne pas de retard sur le tapis
+  say(txt, now, info) {
+    if (!set.voice || !this.ok || !txt || info && (speechSynthesis.speaking || speechSynthesis.pending)) return;
     if (now) speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(txt); u.lang = L.loc; u.rate = set.rate; u.pitch = set.pitch;   // plus grave ou plus aigu : le navigateur ne dit pas si une voix est d'homme ou de femme
     const v = this.pick(); if (v) u.voice = v;

@@ -8,7 +8,7 @@ import { run } from '../src/runstate.js';
 import { ctx, set } from '../src/store.js';
 
 let base = 1e9;   // le temps ne revient jamais en arrière : la mémoire de adopt.js sert d'un test à l'autre
-const go = async (o = {}) => { const e = await setup(); base += 1e6; Object.assign(run, {on: true, paused: false, s: 4, i: 3, tu: 0, su: 0, cmdAt: base - 60000}); ctx.dev = {name: 'FTMS', async setSpeed() {}, async setIncline() {}}; Object.assign(live, {speed: 4, incline: 3}, o); set.smin = 1; set.smax = 12; set.imax = 15; return e; };
+const go = async (o = {}) => { const e = await setup(); base += 1e6; Object.assign(run, {on: true, paused: false, s: 4, i: 3, tu: 0, su: 0, cmdAt: base - 60000, cmdIAt: base - 60000}); ctx.dev = {name: 'FTMS', async setSpeed() {}, async setIncline() {}}; Object.assign(live, {speed: 4, incline: 3}, o); set.smin = 1; set.smax = 12; set.imax = 15; return e; };
 const at = ms => adoptTreadmill(base + ms);
 
 test('réglage fait sur le tapis : repris seulement quand la mesure ne bouge plus (pas pendant une montée en vitesse)', async () => {
@@ -36,15 +36,21 @@ test('la reprise reste dans les limites des réglages', async () => {
   await go({speed: 30}); at(0); live.incline = 40; at(10); at(1e5); assert.equal(run.s, 12); assert.equal(run.i, 15); assert.equal(run.tu, 12); done();
 });
 test('pente figée annoncée par le tapis (0 % pendant que son moteur monte) : jamais reprise, la consigne de l\'appli reste', async () => {
-  await go({incline: 0}); at(0); run.cmdAt = base + 10; at(1e5); assert.equal(run.i, 3); assert.equal(run.tu, 0);
-  run.i = 5; run.cmdAt = base + 1.5e5; at(2e5); at(3e5); assert.equal(run.i, 5); assert.equal(run.tu, 0);
+  await go({incline: 0}); at(0); run.cmdAt = run.cmdIAt = base + 10; at(1e5); assert.equal(run.i, 3); assert.equal(run.tu, 0);
+  run.i = 5; run.cmdAt = run.cmdIAt = base + 1.5e5; at(2e5); at(3e5); assert.equal(run.i, 5); assert.equal(run.tu, 0);
   live.incline = 2; at(4e5); at(5e5); assert.equal(run.i, 2, 'la mesure bouge : quelqu\'un a réglé le tapis'); done();
 });
 test('séance sans aucune consigne envoyée encore : la mesure stable du tapis est reprise', async () => {
-  await go({speed: 6.6}); delete run.cmdAt; at(0); at(1e5); assert.equal(run.s, 6.6); done();
+  await go({speed: 6.6}); delete run.cmdAt; delete run.cmdIAt; at(0); at(1e5); assert.equal(run.s, 6.6); done();
 });
 test('pente des calories : la mesure du tapis si elle a bougé, sinon la consigne ; sans pente motorisée, la mesure ou le plat', async () => {
   await go({incline: null}); assert.equal(inclineOf(), 3);
   live.incline = 4; at(0); live.incline = 6; at(10); assert.equal(inclineOf(), 6);
   ctx.dev.noIncline = true; assert.equal(inclineOf(), 6); live.incline = null; assert.equal(inclineOf(), 0); done();
+});
+test('ville en 3D : la pente de la rue change sans arrêt, la vitesse réglée sur le tapis est quand même reprise', async () => {
+  await go(); at(0); live.speed = 6; run.cmdIAt = base + 1000; at(1000); at(1000 + STEADY_MS);   // une consigne de pente vient de partir
+  assert.equal(run.s, 6); assert.equal(run.su, 2);
+  live.incline = 7; at(1100 + STEADY_MS); at(1200 + STEADY_MS); assert.equal(run.i, 3);   // la pente, elle, attend que le tapis ait rejoint sa consigne
+  done();
 });
