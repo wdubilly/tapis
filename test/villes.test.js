@@ -18,11 +18,12 @@ test('villes en 3D sous « Mes parcours » : une carte par ville du moteur (vill
   ctx.hist = VILLES().map(([city]) => ({at: 1, city, dur: 60}));   // toutes déjà marchées : toutes ouvertes
   e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville'; renderList(); const h = e.el('pvils').innerHTML;
   assert.equal(h.match(/class="card pitem vrow"/g).length, VILLES().length); assert.doesNotMatch(h, /vlock/);
-  assert.match(h, /<b>Doha, souk Waqif<\/b><span>Boucle de \d,\d km · \d+ min · D\+ 8 m<\/span>/); assert.match(h, /data-city="rome">Choisir/);
+  assert.match(h, /<b>Doha, souk Waqif<\/b><span>Boucle de \d,\d km · \d+ min · D\+ 8 m<\/span><i class="vter t-plat">Plat · fractionné<\/i>/);
+  assert.match(h, /Paris, la Cité et le Louvre<\/b><span>[^<]+<\/span><i class="vter t-vallon">Vallonné</); assert.match(h, /pont Dom-Luís<\/b><span>[^<]+<\/span><i class="vter t-montee">Montée</); assert.match(h, /data-city="rome">Choisir/);
   for (const [id, n, km, m] of VILLES()) { assert.ok(id && n && km > .5 && m >= 0, id); }
   assert.doesNotMatch(card(['x', 'X', 2, undefined]), /D\+/);   // relief pas encore calculé : pas de dénivelé
-  assert.match(h, /Porto, Ribeira et pont Dom-Luís<\/b><span>Boucle de 4,8 km · 1 h 06 · D\+ 121 m</);
-  villeProg('porto').steps.length = 2; renderList(); assert.match(e.el('pvils').innerHTML, /pont Dom-Luís<\/b><span>Boucle de 4,8 km · 1 h 06 · D\+ 121 m</);
+  assert.match(h, /Porto, Ribeira et pont Dom-Luís<\/b><span>Boucle de 4,8 km · 1 h 11 · D\+ 121 m</);   // en montée : 13 cycles réguliers
+  villeProg('porto').steps.length = 2; renderList(); assert.match(e.el('pvils').innerHTML, /pont Dom-Luís<\/b><span>Boucle de 4,8 km · 1 h 11 · D\+ 121 m</);
   L.lang = 'en'; assert.ok(VILLES().some(v => v[1] === 'Doha, Souq Waqif')); L.lang = 'fr';
   ctx.hist = []; done();
 });
@@ -31,10 +32,10 @@ test('choisir une ville : son parcours plat (créé une seule fois, supprimable)
   run.on = true; e.el('pvils').onclick(btn('doha-souq-waqif')); assert.equal(ctx.progs.length, 1); run.on = false;
   e.el('plib').hidden = false; e.el('pvils').onclick(btn('doha-souq-waqif')); await flush();
   const p = ctx.progs[0]; assert.equal(p.city, 'doha-souq-waqif'); assert.equal(p.name, 'Doha, souk Waqif'); assert.equal(p.theme, 'ville');
-  assert.deepEqual(p.steps.map(s => [s.d, s.s, s.i]), [[180, 3.5, 0], ...Array(5).fill([[180, 4.2, 0], [120, 5, 0]]).flat(), [180, 3.5, 0]]);
+  assert.deepEqual(p.steps.map(s => [s.d, s.s, s.i]), [[180, 3.5, 0], ...Array(5).fill([[180, 4, 0], [120, 5.4, 0]]).flat(), [180, 3.5, 0]]);   // ville plate : un vrai fractionné
   assert.deepEqual(p.steps.map(s => s.flat === true), [...Array(11).fill(false), true]);
-  assert.equal(p.steps.reduce((a, s) => a + s.d, 0), 1860); assert.equal(p.steps.slice(1, -1).reduce((a, s) => a + s.d * s.s, 0) / 1500, 4.52);
-  assert.deepEqual([p.steps[1].say, p.steps[2].say, p.steps[3].say], ['', 'On accélère un peu.', 'On ralentit un peu, respire.']);
+  assert.equal(p.steps.reduce((a, s) => a + s.d, 0), 1860); assert.equal(p.steps.slice(1, -1).reduce((a, s) => a + s.d * s.s, 0) / 1500, 4.56);
+  assert.deepEqual([p.steps[1].say, p.steps[2].say, p.steps[3].say], ['', 'Fractionné : on accélère !', 'Récupère, allure tranquille.']);
   assert.equal(e.el('plib').hidden, true); assert.equal(e.el('psel').value, p.id); assert.equal(psel, 1); assert.equal(e.el('v-run').hidden, false);
   assert.match(e.el('psel').innerHTML, /Doha, souk Waqif/); assert.match(e.storage.getItem('tapis.programs.v1'), /"city":"doha-souq-waqif"/);
   assert.match(e.el('plist').innerHTML, new RegExp('data-d="' + p.id + '">Supprimer'));
@@ -48,15 +49,27 @@ test('tuile « Ville en 3D » : ses villes prêtes à l\'emploi, avec leur adres
 });
 test('une grande boucle : assez de cycles pour la parcourir en entier ; un parcours de ville d\'avant (31 min) prend la durée de sa boucle', async () => {
   await init(); assert.equal(cyclesFor(1.5), MIN_CYCLES); assert.equal(cyclesFor(4.83), 12);
-  const p = villeProg('porto'); assert.equal(p.steps.length, 2 + 2 * 12); assert.equal(p.steps.at(-1).flat, true);
+  const p = villeProg('porto'); assert.equal(p.steps.length, 2 + 13); assert.equal(p.steps.at(-1).flat, true);   // en montée : 13 cycles de 5 min réguliers
+  assert.ok(p.steps.slice(1, -1).every(s => s.s === 4.4 && s.d === 300));
   assert.ok(p.steps.reduce((a, s) => a + s.s * s.d / 3600, 0) >= 4.83);
   const old = {id: 'o', city: 'porto', steps: villeProg('rome').steps.slice(0, 2).concat(Array(8).fill(villeProg('rome').steps[1]))};
   assert.equal(refit({...old, city: undefined}), false); assert.equal(refit({...old, city: 'nulle-part'}), false);
   const legacy = {id: 'l', city: 'porto', steps: villeProg('doha-souq-waqif').steps.map(s => ({...s}))};
   assert.equal(refit({...old, city: 'doha-souq-waqif'}), false, 'boucle déjà couverte : gardé'); assert.equal(refit({...legacy, city: 'doha-souq-waqif'}), false, 'petite boucle : 31 min suffisent');
-  assert.equal(refit(legacy), true); assert.equal(legacy.steps.length, 26);
+  assert.equal(refit(legacy), true); assert.ok(legacy.steps.reduce((a, s) => a + s.s * s.d / 3600, 0) >= 4.83);
   const kept = old.steps.slice(0, -1), end = old.steps.at(-1);   // modifié et trop court (35 min pour 4,8 km) : ses étapes gardées, des cycles ajoutés avant la dernière
   assert.equal(refit(old), true); assert.deepEqual(old.steps.slice(0, kept.length), kept); assert.equal(old.steps.at(-1), end);
   assert.ok(old.steps.reduce((a, s) => a + s.s * s.d / 3600, 0) >= 4.83); assert.equal(refit(old), false);
   done();
+});
+test('le terrain d\'une ville : plate sous 8 m de D+ par km, en montée dès 15, vallonnée entre les deux ; sans relief, vallonnée', async () => {
+  await init(); const { terrainOf, TERRAINS } = await import('../src/villes.js');
+  assert.equal(terrainOf(4, 31), 'plat'); assert.equal(terrainOf(4, 32), 'vallon'); assert.equal(terrainOf(4, 59), 'vallon'); assert.equal(terrainOf(4, 60), 'montee'); assert.equal(terrainOf(4, undefined), 'vallon');
+  assert.deepEqual(Object.keys(TERRAINS), ['plat', 'vallon', 'montee']);
+  const p = villeProg('paris'); assert.deepEqual(p.steps.slice(1, 3).map(s => s.s), [4.2, 5]);   // vallonnée : comme avant
+  const { setGoal } = await import('../src/villes.js'); setGoal(p, 'm30'); assert.equal(p.steps.reduce((a, s) => a + s.d, 0), 1800); done();
+});
+test('un parcours de ville en montée resté à sa forme de départ (31 min) reçoit la durée de sa boucle', async () => {
+  await init(); const st = (d, s) => ({d, s, i: 0}), legacy = {id: 'm', city: 'porto', steps: [st(180, 3.5), ...Array(5).fill(st(300, 4.4)), {...st(180, 3.5), flat: true}]};
+  assert.equal(refit(legacy), true); assert.equal(legacy.steps.length, 2 + 13); done();
 });

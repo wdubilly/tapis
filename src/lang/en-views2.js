@@ -127,4 +127,6 @@ export const EN_VIEWS2 = {
   'Les séances, parcours et villes sont à des allures de marche (3 à 6 km/h).': 'Sessions, routes and cities are at walking paces (3 to 6 km/h).',
   'Ton tapis va jusqu\'à {v} : les allures de course seront limitées à cette vitesse.': 'Your treadmill goes up to {v}: running paces will be limited to that speed.',
   'la pente suit la rue': 'the incline follows the street',
+  'Plat · fractionné': 'Flat · intervals', 'Vallonné': 'Rolling', 'Montée': 'Climb', 'Récupère, allure tranquille.': 'Recover, easy pace.',
+  'Fractionné : on accélère !': 'Interval: speed up!', 'Allure régulière : laisse la pente travailler.': 'Steady pace: let the slope do the work.',
 };

@@ -31,11 +31,11 @@ const climb = m => m === undefined ? '' : ' · ' + t('D+ {m} m', {m});
 /** La carte d'une ville ; sans relief encore calculé (`npm run relief` à relancer), pas de dénivelé. */
 // une ligne basse : la vignette, le nom et la boucle, puis la durée et « Choisir » (plus de villes à l'écran, moins à faire défiler)
 export const card = ([id, n, km, m]) => '<div class="card pitem vrow">' + thumb(id) + '<div class="vinfo"><div class="cap"><b>' + n + '</b><span>' +
-  t('Boucle de {d} · {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km))}) + climb(m) + '</span></div>' +
-  '<button class="pri" data-city="' + id + '">' + t('Choisir') + '</button><small class="mute" id="cgi-' + id + '">' + goalHint(cityGoal(id), km) + '</small></div></div>';
+  t('Boucle de {d} · {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km, terrainOf(km, m)))}) + climb(m) + '</span><i class="vter t-' + terrainOf(km, m) + '">' + t(TERRAINS[terrainOf(km, m)]) + '</i></div>' +
+  '<button class="pri" data-city="' + id + '">' + t('Choisir') + '</button><small class="mute" id="cgi-' + id + '">' + goalHint(cityGoal(id), km, terrainOf(km, m)) + '</small></div></div>';
 // la durée d'une boucle, toujours annoncée : celle du parcours déjà choisi s'il fait une boucle (réglages compris), sinon celle qu'il
 // aura (au rythme prévu, 4,5 km/h en moyenne)
-const loopSec = km => (6 + 5 * cyclesFor(km)) * 60;
+const loopSec = (km, tr) => (6 + 5 * cyclesFor(km, tr)) * 60;
 // dessinées seulement quand la liste des villes est ouverte : fermée, la page garde ses quelque 230 éléments de moins (EcoIndex)
 // les villes se gagnent (unlock.js) : les ouvertes, de la plus courte à la plus longue, puis la prochaine à gagner, cadenas fermé
 export const renderVilles = () => {
@@ -45,7 +45,7 @@ export const renderVilles = () => {
     open.map(card).join('') + (shut.length ? '<h3 class="vwin">' + t('À gagner ({n})', {n: shut.length}) + '</h3>' + (set.cityPass ? '' : '<p class="vpass">' + t('Tu as un passe : ouvre toi-même la ville de ton choix, une seule fois. Les autres se gagnent.') + '</p>') +
       lockCard(shut[0]) + shut.slice(1).map(miniLock).join('') : '') : '';
   if (!show) return;
-  $('cgoal').onchange = e => { set.cityGoal = e.target.value; saveSet(); for (const [id, , km] of open) $('cgi-' + id).textContent = goalHint(set.cityGoal, km); };
+  $('cgoal').onchange = e => { set.cityGoal = e.target.value; saveSet(); for (const [id, , km, m] of open) $('cgi-' + id).textContent = goalHint(set.cityGoal, km, terrainOf(km, m)); };
 };
 // une ville fermée : sa capture en gris sous un cadenas (css), et le bouton du passe tant qu'il n'a pas servi
 const passBtn = (id, n) => set.cityPass ? '' : '<button data-pass="' + id + '" aria-label="' + t('Ouvrir {v} avec mon passe', {v: n}) + '">' + t('Ouvrir avec mon passe') + '</button>';
@@ -71,32 +71,44 @@ const curGoal = id => ctx.progs.find(x => x.city === id)?.goal || '';
 export const goalName = g => !g ? t('Une boucle') : g[0] === 'm' ? hm(+g.slice(1) * 60) : '👣 ' + t('{n} pas', {n: nf(+g.slice(1))});
 const goalOpts = () => GOALS.map(g => '<option value="' + g + '"' + (g === (set.cityGoal ?? '') ? ' selected' : '') + '>' + goalName(g) + '</option>').join('');
 /** Sous le choix : la part de la boucle qu'on marchera, ou le nombre de tours. */
-export function goalHint(g, km) {
+export function goalHint(g, km, tr) {
   if (!g) return '';
-  const r = kmWalked(goalSteps(g)) / km;
+  const r = kmWalked(goalSteps(g, tr)) / km;
   return r < 1 ? t('Un morceau de la boucle : environ {d}', {d: n1(dst(km * r)) + ' ' + dU()}) : t('Environ {n} tours de la boucle', {n: n1(r)});
 }
 // à la vitesse moyenne d'un cycle (4,5 km/h en marchant), le nombre de pas d'une minute (selon la taille, energy.js)
-const perMin = () => { const v = cycleKm() * 12; return v / 3.6 / stepLen(v) * 60; };
+const perMin = tr => { const v = cycleKm(tr) * 12; return v / 3.6 / stepLen(v) * 60; };
 /** Les minutes d'une séance de `n` pas (10 % de marge, la séance finit au compte), arrondies à 5. */
-export const minsFor = n => Math.max(20, Math.round(n / perMin() * 1.1 / 5) * 5);
+export const minsFor = (n, tr) => Math.max(20, Math.round(n / perMin(tr) * 1.1 / 5) * 5);
 /** Les étapes d'une durée choisie : échauffement, cycles, un reste tranquille s'il en faut, retour au calme. */
-export function stepsForMin(m) {
-  const n = Math.floor((m - 6) / 5), r = m - 6 - 5 * n, all = stepsFor(n);
+export function stepsForMin(m, tr) {
+  const n = Math.floor((m - 6) / 5), r = m - 6 - 5 * n, all = stepsFor(n, tr);
   if (r) all.splice(-1, 0, mkStep([r, 4.2, 0, '']));
   return paced(all);
 }
-const goalSteps = g => stepsForMin(g[0] === 'm' ? +g.slice(1) : minsFor(+g.slice(1)));
+const goalSteps = (g, tr) => stepsForMin(g[0] === 'm' ? +g.slice(1) : minsFor(+g.slice(1), tr), tr);
 // échauffement de 3 min, puis des cycles de 5 min (3 min tranquilles à 4,2 km/h, 2 min plus soutenues à 5 km/h : 4,5 km/h en moyenne),
 // retour au calme de 3 min, à plat (`flat` : le tapis ne suit pas la pente de la rue). Assez de cycles pour faire toute la boucle,
 // au moins 5 (31 min) : une petite boucle se refait.
 export const MIN_CYCLES = 5;
 // à l'allure du profil (gait.js) : plus de distance par cycle en courant, donc moins de cycles pour la même boucle
 const kmOfSteps = st => paced(st).reduce((a, s) => a + s.s * s.d / 3600, 0);
-const cycleKm = () => kmOfSteps(stepsFor(1)) - kmOfSteps(stepsFor(0));
-export const cyclesFor = km => Math.max(MIN_CYCLES, Math.ceil(Math.round((km - kmOfSteps(stepsFor(0))) / cycleKm() * 100) / 100));
-const rythme = n => Array.from({length: n}, (_, k) => [mkStep([3, 4.2, 0, k ? 'On ralentit un peu, respire.' : '']), mkStep([2, 5, 0, 'On accélère un peu.'])]).flat();
-const stepsFor = n => paced([mkStep([3, 3.5, 0, 'Échauffement, on démarre en douceur.']), ...rythme(n), {...mkStep([3, 3.5, 0, 'Retour au calme.']), flat:true}]);
+const cycleKm = tr => kmOfSteps(stepsFor(1, tr)) - kmOfSteps(stepsFor(0, tr));
+export const cyclesFor = (km, tr) => Math.max(MIN_CYCLES, Math.ceil(Math.round((km - kmOfSteps(stepsFor(0, tr))) / cycleKm(tr) * 100) / 100));
+// le terrain d'une ville, d'après son dénivelé par kilomètre : plate (moins de 8 m/km, faite pour le fractionné), vallonnée, ou en montée
+// (15 m/km et plus : une allure régulière, la pente fait le travail). Sans relief calculé : vallonnée.
+export const TERRAINS = {plat: 'Plat · fractionné', vallon: 'Vallonné', montee: 'Montée'};
+export const terrainOf = (km, m) => m === undefined ? 'vallon' : m / km < 8 ? 'plat' : m / km < 15 ? 'vallon' : 'montee';
+const terrById = id => { const v = VILLES().find(x => x[0] === id); return terrainOf(v[2], v[3]); };
+// un cycle de 5 min par terrain : en plat, un vrai fractionné (2 min vives) ; vallonné, 3 min tranquilles et 2 plus soutenues ; en
+// montée, 5 min régulières
+const CYCLES = {
+  plat: k => [mkStep([3, 4, 0, k ? 'Récupère, allure tranquille.' : '']), mkStep([2, 5.4, 0, 'Fractionné : on accélère !'])],
+  vallon: k => [mkStep([3, 4.2, 0, k ? 'On ralentit un peu, respire.' : '']), mkStep([2, 5, 0, 'On accélère un peu.'])],
+  montee: k => [mkStep([5, 4.4, 0, k ? '' : 'Allure régulière : laisse la pente travailler.'])],
+};
+const rythme = (n, tr = 'vallon') => Array.from({length: n}, (_, k) => CYCLES[tr](k)).flat();
+const stepsFor = (n, tr) => paced([mkStep([3, 3.5, 0, 'Échauffement, on démarre en douceur.']), ...rythme(n, tr), {...mkStep([3, 3.5, 0, 'Retour au calme.']), flat:true}]);
 const kmOf = id => VILLES().find(v => v[0] === id)?.[2];
 const shape = steps => steps.map(s => [s.d, s.s, s.i].join()).join(';');
 const kmWalked = steps => steps.reduce((a, s) => a + s.s * s.d / 3600, 0);
@@ -105,9 +117,10 @@ const kmWalked = steps => steps.reduce((a, s) => a + s.s * s.d / 3600, 0);
 export function refit(p) {
   const km = p.city ? kmOf(p.city) : undefined;
   if (km === undefined || p.goal || kmWalked(p.steps) >= km) return false;   // une durée choisie reste celle-là
-  if (shape(p.steps) === shape(stepsFor(MIN_CYCLES))) { p.steps = stepsFor(cyclesFor(km)); return true; }
+  const tr = terrById(p.city);
+  if (shape(p.steps) === shape(stepsFor(MIN_CYCLES, tr))) { p.steps = stepsFor(cyclesFor(km, tr), tr); return true; }
   const last = p.steps.pop();
-  while (kmWalked(paced([...p.steps, last])) < km) p.steps.push(...rythme(1));
+  while (kmWalked(paced([...p.steps, last])) < km) p.steps.push(...rythme(1, tr));
   p.steps.push(last); paced(p.steps); return true;
 }
 // une ville déjà choisie garde son parcours (réglages compris), sauf si on change sa durée ; sinon celui-ci
@@ -119,7 +132,7 @@ export function villeProg(id, g = curGoal(id)) {
 }
 /** Une durée pour le parcours de ville `p` : ses étapes, et le compte de pas qui l'arrête s'il y en a un. */
 export function setGoal(p, g) {
-  p.steps = g ? goalSteps(g) : stepsFor(cyclesFor(kmOf(p.city)));
+  const tr = terrById(p.city); p.steps = g ? goalSteps(g, tr) : stepsFor(cyclesFor(kmOf(p.city), tr), tr);
   if (g) p.goal = g; else delete p.goal;
   if (g[0] === 'p') p.stopSteps = +g.slice(1); else delete p.stopSteps;
 }

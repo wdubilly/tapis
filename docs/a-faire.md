@@ -1,6 +1,6 @@
 # À faire
 
-Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.2.4, le 2026-12-19).
+Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.2.5, le 2026-12-19).
 Avant de coder : lire [AGENTS.md](../AGENTS.md) (200 lignes par fichier, couverture 100 %, une branche par sujet, accord avant de fusionner dans `main`).
 Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 
@@ -24,9 +24,8 @@ Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
     récompense : les villes se gagnent de la plus courte à la plus longue (unlock.js), et la durée se choisit à part (villes.js).
 13. **Recettes de région à créer** (`ville/assets/recette-regions.json`) : Royaume-Uni, Espagne, Japon, Pays-Bas, Maghreb ; et une
     palette pastel pour Miami dans Amérique du Nord. Les autres villes de la liste ont déjà la leur.
-14. **Varier les terrains** : des villes en montée (Lisbonne, San Francisco, Marseille, Lyon, Dubrovnik : le tapis suit la pente) et des
-    villes plates (Amsterdam, Miami, Florence, Bruxelles : faites pour le fractionné). Sur chaque ville, une étiquette « Montée » ou
-    « Plat · fractionné » d'après son dénivelé ; une séance par défaut plus fractionnée en plat, plus régulière en côte.
+14. **Varier les terrains** : étiquettes et séances par terrain faites en 2.2.5 (villes.js, `terrainOf`). Reste : tracer des villes en
+    montée et plates (voir la liste du point 11).
 15. **Profil marche ou course** : fait en 2.2.2 (`src/gait.js`). Reste à faire : des phrases de coach propres à la course (foulée, souffle).
 
 16. **Mon avatar** (intention du 2026-12-19, après le terrain et le coach de course) : dans le Profil, un éditeur du personnage de la

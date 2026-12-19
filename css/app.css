@@ -140,3 +140,6 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .vlock{border-style:dashed}.vlock .vthumb{filter:grayscale(1) brightness(.75)}.vlock .vthumb::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/28px no-repeat}
 .vlock small{display:block;margin-top:6px}.vlock [data-pass]{margin-top:8px;min-height:40px;padding:0 14px;border-radius:12px;border:1px dashed var(--acc);background:none;color:var(--acc);font-weight:600}
 .vwin{grid-column:1/-1;margin:12px 0 0;font:700 18px var(--font-d)}.vpass{grid-column:1/-1;margin:0;padding:10px 12px;border-radius:12px;background:#f28a2e1f;font-size:14px}
+/* le terrain d'une ville (villes.js) : une petite étiquette sous sa boucle */
+.vter{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:99px;font:600 12px Inter,sans-serif;font-style:normal}.t-plat{background:#2563eb1f;color:#1d4ed8}.t-vallon{background:#15803d1f;color:#15803d}.t-montee{background:#c2410c1f;color:#c2410c}
+:root:not([data-ui]) .t-plat{color:#93c5fd}:root:not([data-ui]) .t-vallon{color:#86efac}:root:not([data-ui]) .t-montee{color:#fdba74}
