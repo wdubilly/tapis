@@ -29,6 +29,14 @@ Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
     « Plat · fractionné » d'après son dénivelé ; une séance par défaut plus fractionnée en plat, plus régulière en côte.
 15. **Profil marche ou course** : fait en 2.2.2 (`src/gait.js`). Reste à faire : des phrases de coach propres à la course (foulée, souffle).
 
+16. **Mon avatar** (intention du 2026-12-19, après le terrain et le coach de course) : dans le Profil, un éditeur du personnage de la
+    ville 3D (`ville/js/pc/walker.js`, bâti en formes simples et en couleurs : STYLES) : couleurs de peau, cheveux, veste, pantalon, sac,
+    chaussures (une dizaine de teintes chacune), coupe courte ou afro, barbe, lunettes, carrure, prénom sur le sac, aperçu qui tourne.
+    Pas de modèle à télécharger. Plus tard : des tenues gagnées avec les niveaux. Coûteux, donc à éviter : coiffures, vêtements ou corps
+    dessinés sur mesure.
+17. **Coach de course** : des phrases de coureur (foulée, souffle) quand le profil court, et « tu passes à la course / tu reprends la
+    marche » pour « Se mettre à la course » (aujourd'hui le coach dit encore « marche rapide » en courant).
+
 ## En attente d'un retour
 
 9. **Tapis « Treadmill Linker »** d'une autre personne : il lit les données mais n'obéit pas ; la prise de contrôle FTMS (code 0x00) reste sans réponse.
