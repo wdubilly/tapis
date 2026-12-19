@@ -1,6 +1,6 @@
 # À faire
 
-Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.2.5, le 2026-12-19).
+Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.2.6, le 2026-12-19).
 Avant de coder : lire [AGENTS.md](../AGENTS.md) (200 lignes par fichier, couverture 100 %, une branche par sujet, accord avant de fusionner dans `main`).
 Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 
@@ -26,15 +26,14 @@ Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
     palette pastel pour Miami dans Amérique du Nord. Les autres villes de la liste ont déjà la leur.
 14. **Varier les terrains** : étiquettes et séances par terrain faites en 2.2.5 (villes.js, `terrainOf`). Reste : tracer des villes en
     montée et plates (voir la liste du point 11).
-15. **Profil marche ou course** : fait en 2.2.2 (`src/gait.js`). Reste à faire : des phrases de coach propres à la course (foulée, souffle).
+15. **Profil marche ou course** : fait en 2.2.2 (`src/gait.js`), avec son coach en 2.2.6.
 
 16. **Mon avatar** (intention du 2026-12-19, après le terrain et le coach de course) : dans le Profil, un éditeur du personnage de la
     ville 3D (`ville/js/pc/walker.js`, bâti en formes simples et en couleurs : STYLES) : couleurs de peau, cheveux, veste, pantalon, sac,
     chaussures (une dizaine de teintes chacune), coupe courte ou afro, barbe, lunettes, carrure, prénom sur le sac, aperçu qui tourne.
     Pas de modèle à télécharger. Plus tard : des tenues gagnées avec les niveaux. Coûteux, donc à éviter : coiffures, vêtements ou corps
     dessinés sur mesure.
-17. **Coach de course** : des phrases de coureur (foulée, souffle) quand le profil court, et « tu passes à la course / tu reprends la
-    marche » pour « Se mettre à la course » (aujourd'hui le coach dit encore « marche rapide » en courant).
+17. **Coach de course** : fait en 2.2.6 (`src/runcoach.js`).
 
 ## En attente d'un retour
 

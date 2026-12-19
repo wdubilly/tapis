@@ -129,4 +129,6 @@ export const EN_VIEWS2 = {
   'la pente suit la rue': 'the incline follows the street',
   'Plat · fractionné': 'Flat · intervals', 'Vallonné': 'Rolling', 'Montée': 'Climb', 'Récupère, allure tranquille.': 'Recover, easy pace.',
   'Fractionné : on accélère !': 'Interval: speed up!', 'Allure régulière : laisse la pente travailler.': 'Steady pace: let the slope do the work.',
+  'On passe à la course : petites foulées, souffle régulier.': 'Time to run: short strides, steady breathing.', 'On reprend la marche : récupère, respire.': 'Back to walking: recover, breathe.',
+  'Garde ta foulée, souffle régulier.': 'Keep your stride, steady breathing.', 'On accélère : foulée légère, regard loin devant.': 'Speed up: light stride, eyes ahead.', 'On ralentit : relâche les épaules, respire.': 'Slow down: relax your shoulders, breathe.',
 };

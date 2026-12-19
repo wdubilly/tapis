@@ -21,6 +21,7 @@ import { tgtOf, zoneCtl } from './zone.js';
 import { terrainCtl } from './street-grade.js';
 import { Ct } from './cityview.js';
 import { stepCoach } from './steps.js';
+import { cue } from './runcoach.js';
 
 // ville 3D avec relief : la pente suit la rue, la voix ne l'annonce pas avec l'étape
 export const street = () => !!run.prog?.city && !!Ct.walk?.hasRelief;
@@ -50,7 +51,8 @@ export function tick() {
     run.idx = k; const st = p.steps[k], [ts, ti] = tgtOf(p, k); applyTarget(ts + run.su, ti + run.tu);   // le réglage fait à la main est gardé, comme la voix l'annonce
     // étape déjà annoncée et comptée : on confirme seulement, sans tout redire ; sinon (début, étape courte) l'annonce complète
     const told = k > 0 && run.said.has('pre' + (k - 1));
-    V.say(told ? tr('C\'est parti.') + (st.say ? ' ' + st.say : '') : (st.say ? st.say + ' ' : k ? tr('Étape {k}.', {k: k + 1}) + ' ' : '') + tr('{etape}, pendant {duree}.', {etape: phrase(run.s, run.i, street()), duree: minutes(st.d)}), k > 0);
+    const say = cue(p, k);   // à la course, une phrase de coureur (runcoach.js)
+    V.say(told ? tr('C\'est parti.') + (say ? ' ' + say : '') : (say ? say + ' ' : k ? tr('Étape {k}.', {k: k + 1}) + ' ' : '') + tr('{etape}, pendant {duree}.', {etape: phrase(run.s, run.i, street()), duree: minutes(st.d)}), k > 0);
     if (k > 0) { beep(2); setTimeout(() => run.on && !run.paused && applyTarget(run.s, run.i), 3000); }
   }
   if (!run.paused) { coach(p, k, t); if (run.zr) zoneCtl(p, k, t); terrainCtl(tgtOf(p, k), p.steps[k].flat === true); stepCoach(); if (Date.now() - run.snapAt > 5000) snap(); }
