@@ -25,7 +25,8 @@ test('effacer le journal : affichage et copie enregistrée', async () => {
 });
 test('journal détaillé : case cochée, réglage enregistré', async () => {
   const e = await setup(); set.diag = true; bindDevice(); assert.equal(e.el('ldiag').checked, true); e.el('ldiag').onchange({target: {checked: false}}); assert.equal(set.diag, false); assert.match(e.el('log').textContent, /Journal détaillé désactivé/);
-  e.el('ldiag').onchange({target: {checked: true}}); assert.match(e.el('log').textContent, /activé/); done();
+  e.el('ldiag').onchange({target: {checked: true}}); assert.match(e.el('log').textContent, /activé/);
+  e.el('ldebug').onchange({target: {checked: true}}); assert.equal(set.debug, true); e.el('ldebug').onchange({target: {checked: false}}); assert.equal(set.debug, false); done();
 });
 test('copie du journal : réussite puis échec, libellé rétabli', async () => {
   const e = await setup(); bindDevice(); await e.el('bcopy').onclick(); assert.equal(e.el('bcopy').textContent, 'Copié'); assert.match(navigator.clipboard.text, /^Treadtrek/); tick(1600); assert.equal(e.el('bcopy').textContent, 'Copier');

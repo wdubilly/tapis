@@ -50,7 +50,7 @@ export async function startRun() {
   V.say(t(off ? 'On reprend là où tu t\'étais arrêté. C\'est parti !' : 'C\'est parti !'));
   const zr = zoneRange(set.zone);
   Object.assign(run, {load:set.load,on:true, paused:false, acc:off, off, real:0, d0:kmAtTime(p, off), t0:Date.now(), idx:-1, prog:JSON.parse(JSON.stringify(p)), dist:0, climb:0, kcal:0, lastT:Date.now(), said:new Set(), samples:[], startAt:Date.now(), nextSample:off, hrSum:0, hrT:0, hrMax:0, nextHrSay:off + 300, steps:0,
-    zr, zone:zr ? set.zone : '', zs:0, zi:0, tu:0, su:0, tg:0, tAt:0, nextZ:off + (p.steps.length >= 3 && !off ? p.steps[0].d + 60 : 60), nextZSay:0, planKey:p.planKey || null, snapAt:0});
+    zr, zone:zr ? set.zone : '', zs:0, zi:0, tu:0, su:0, moved:false, beltStop:false, retried:false, tg:0, tAt:0, nextZ:off + (p.steps.length >= 3 && !off ? p.steps[0].d + 60 : 60), nextZSay:0, planKey:p.planKey || null, snapAt:0});
   if (zr) V.say(t('Zone cardio : entre {a} et {b} battements. J\'ajuste la pente et la vitesse pour t\'y garder.', {a: zr[0], b: zr[1]}));
   try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
   Vd.begin(); M.start(); Vd.resume(); Orient.start(); Vd.theater(true);
@@ -62,7 +62,7 @@ export async function startRun() {
 export async function pauseRun(silent) {
   if (!run.on) return;
   if (!run.paused) { run.acc = elapsed(); run.paused = true; M.pause(); snap(); if (!silent) { V.say('Pause.', true); if (ctx.dev) await ctx.dev.pause(); } }
-  else { run.paused = false; run.t0 = Date.now(); run.lastT = Date.now(); $('lost').hidden = true; M.resume(); Orient.start(); Vd.theater(true); Vd.sound();
+  else { run.paused = false; run.moved = run.beltStop = false; run.t0 = Date.now(); run.lastT = Date.now(); $('lost').hidden = true; M.resume(); Orient.start(); Vd.theater(true); Vd.sound();
     V.say(t('On repart. {etape}.', {etape: phrase(run.s, run.i)}), true);
     if (ctx.dev) { await ctx.dev.start(); resend(); } }
   ui();

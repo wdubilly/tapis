@@ -22,6 +22,8 @@ import { terrainCtl } from './street-grade.js';
 import { Ct } from './cityview.js';
 import { stepCoach } from './steps.js';
 import { cue } from './runcoach.js';
+import { beltWatch } from './beltwatch.js';
+import { debugShow } from './debug.js';
 
 // ville 3D avec relief : la pente suit la rue, la voix ne l'annonce pas avec l'étape
 export const street = () => !!run.prog?.city && !!Ct.walk?.hasRelief;
@@ -45,7 +47,7 @@ export function tick() {
     if (sp > .3) { run.kcal += kcalPerSec(sp, inc, hr) * dt; run.steps += sp / 3.6 * dt / stepLen(sp); }
     if (hr) { run.hrSum += hr * dt; run.hrT += dt; run.hrMax = Math.max(run.hrMax, hr); }
     const ck = clock(); if (ck >= run.nextSample) { run.samples.push([Math.round(ck - run.off), Math.round(sp * 10) / 10, Math.round(inc * 10) / 10, hr]); run.nextSample = ck + 10; } }
-  adoptTreadmill();
+  adoptTreadmill(); beltWatch(); debugShow();
   if (k === -1 || p.stopSteps && run.steps >= p.stopSteps) { stopRun(true); return; }   // séance au nombre de pas : finie au compte
   if (k !== run.idx) {
     run.idx = k; const st = p.steps[k], [ts, ti] = tgtOf(p, k); applyTarget(ts + run.su, ti + run.tu);   // le réglage fait à la main est gardé, comme la voix l'annonce

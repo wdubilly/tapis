@@ -28,7 +28,8 @@ export const EN_VIEWS = {
   'Connecter ceinture ou montre': 'Connect strap or watch', 'Journal Bluetooth': 'Bluetooth log',
   'Si le tapis n\'obéit pas, active le journal détaillé, connecte-toi, lance une séance d\'une minute, puis envoie-moi le journal.':
     'If the treadmill does not respond, turn on the detailed log, connect, run a one-minute session, then send me the log.',
-  'Journal détaillé (toutes les trames échangées)': 'Detailed log (every frame exchanged)', 'Envoyer le journal': 'Send the log',
+  'Journal détaillé (toutes les trames échangées)': 'Detailed log (every frame exchanged)',
+  'Mode débogage : pendant la séance, ce que demande l\'appli à côté de ce que mesure le tapis, et chaque phrase du coach notée au journal': 'Debug mode: during the session, what the app asks next to what the treadmill measures, and every coach phrase written to the log', 'Envoyer le journal': 'Send the log',
   'Copier': 'Copy', 'Effacer': 'Clear', 'Exporter (CSV)': 'Export (CSV)',
   // Médias
   'Balade en forêt': 'Forest walk', 'Mes musiques': 'My music',

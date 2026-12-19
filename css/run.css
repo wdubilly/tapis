@@ -86,3 +86,4 @@
 }
 .feel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:10px}.feel>span{flex-basis:100%}.feel button{flex:1 1 0;min-width:0;max-width:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;padding:4px 6px;min-height:56px}.feel small{font-size:12px}
 .stepday{padding:10px 14px}.stepday .goal{margin:4px 0 0}
+.dbg{font:12px/1.4 ui-monospace,monospace;background:#0008;color:#fff;padding:6px 8px;border-radius:8px;margin:8px 0 0;white-space:pre-wrap}
