@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.3.1', ['Journal Bluetooth gardé d\'une ouverture à l\'autre : il est enregistré dès que l\'appli passe en arrière-plan ou se ferme, chaque ouverture y est marquée, et les trames répétées du tapis sont comptées au lieu d\'être recopiées, pour qu\'il couvre toute la séance.']],
   ['2.3.0', ['Mon avatar : dans Réglages › Ville en 3D, fais le personnage qui marche devant toi (peau, cheveux et coupe, haut, bas, sac, silhouette, barbe, lunettes, nom sur le sac), avec un aperçu en 3D qui tourne. Il marche ensuite avec toi dans la ville : « Je marche » › « Avec mon avatar ».']],
   ['2.2.10', ['Villes à gagner : en couleur, avec leur terrain (Plat · fractionné, Vallonné, Montée), leur durée et leur dénivelé, pour bien choisir ; un petit cadenas dans le coin. Le terrain ne compte plus que les vraies montées : Venise et ses ponts passent en Plat, Podgorica en Vallonné.']],
   ['2.2.9', ['Pune, FC Road : fini l\'aller-retour en ligne droite. La ville est maintenant une vraie boucle de 3,4 km : FC Road à l\'aller, Jangli Maharaj Road au retour.']],
