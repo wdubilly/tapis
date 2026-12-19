@@ -8,7 +8,7 @@ import { run } from '../src/runstate.js';
 import { ctx, save } from '../src/store.js';
 
 const nav = e => { const bs = ['prog', 'media', 'hist', 'dev'].map(v => Object.assign(new El('', 'button'), {dataset: {v}})); e.doc.all['nav button[data-v]'] = bs; e.el('plsel').value = 'rando'; return bs; };
-test('Marcher : un mode choisi prend l\'écran, « ← Changer de mode » revient au choix', async () => {
+test('Marcher : un mode choisi prend l\'écran, « ← Changer de mood » revient au choix', async () => {
   const e = await setup(); nav(e); bindModes();
   focusMode(true); assert.equal(e.el('phome').classList.contains('focus'), true); assert.equal(e.el('pmodes').hidden, false);
   e.el('pmodes').onclick(); assert.equal(e.el('phome').classList.contains('focus'), false); assert.equal(e.el('pmodes').hidden, true); assert.equal(e.el('v-prog').hidden, false);

@@ -18,7 +18,7 @@ export function openMode(m, url = true) {
   showLib(true); $('plib').dataset.mode = mode; $('plibh').textContent = t(MODES[mode]); renderVilles(); scrollTo(0, 0);
 }
 
-/** Le mode choisi prend l'écran : tuiles, accueil et nouveautés s'effacent, « ← Changer de mode » apparaît. */
+/** Le mode choisi prend l'écran : tuiles, accueil et nouveautés s'effacent, « ← Changer de mood » apparaît. */
 export function focusMode(on) {
   $('phome').classList.toggle('focus', on); $('pmodes').hidden = !on;
 }

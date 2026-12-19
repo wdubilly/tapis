@@ -2,7 +2,7 @@
 // Pages de l'appli : réseau d'abord, toujours revalidé (jamais de mélange ancien/nouveau avec le cache HTTP), cache en secours.
 // Polices Google : cache d'abord. YouTube et le reste : jamais mis en cache.
 // Morceaux de la ville 3D (nom = empreinte du contenu : jamais périmé) : téléchargés une fois, gardés d'une version à l'autre.
-const C = 'tapis-v2.2.0';   // = APP_V de src/config.js (vérifié par un test)
+const C = 'tapis-v2.2.1';   // = APP_V de src/config.js (vérifié par un test)
 const SHELL = [
   './',
   './index.html',
