@@ -5,7 +5,7 @@ import { M } from './music.js';
 import { Vd } from './video.js';
 
 export const V = {
-  ok: false,
+  ok: false, onSay: null,
   voices() { return this.ok ? speechSynthesis.getVoices() : []; },
   // voix choisie, sinon une voix de la langue et du pays de l'appli, sinon de la langue
   pick() { const vs = this.voices(), loc = L.loc.replace('_', '-').toLowerCase(), norm = v => v.lang.replace('_', '-').toLowerCase();
@@ -15,6 +15,7 @@ export const V = {
   say(txt, now, info) {
     if (!set.voice || !this.ok || !txt || info && (speechSynthesis.speaking || speechSynthesis.pending)) return;
     if (now) speechSynthesis.cancel();
+    this.onSay?.(txt);   // le mode débogage (debug.js) le note au journal
     const u = new SpeechSynthesisUtterance(txt); u.lang = L.loc; u.rate = set.rate; u.pitch = set.pitch;   // plus grave ou plus aigu : le navigateur ne dit pas si une voix est d'homme ou de femme
     const v = this.pick(); if (v) u.voice = v;
     const duck = on => { M.duck(on); Vd.duck(on); };   // comme un DJ : musique et vidéo baissent pendant que le coach parle

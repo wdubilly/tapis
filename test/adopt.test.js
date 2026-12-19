@@ -8,7 +8,7 @@ import { run } from '../src/runstate.js';
 import { ctx, set } from '../src/store.js';
 
 let base = 1e9;   // le temps ne revient jamais en arrière : la mémoire de adopt.js sert d'un test à l'autre
-const go = async (o = {}) => { const e = await setup(); base += 1e6; Object.assign(run, {on: true, paused: false, s: 4, i: 3, tu: 0, su: 0, cmdAt: base - 60000, cmdIAt: base - 60000}); ctx.dev = {name: 'FTMS', async setSpeed() {}, async setIncline() {}}; Object.assign(live, {speed: 4, incline: 3}, o); set.smin = 1; set.smax = 12; set.imax = 15; return e; };
+const go = async (o = {}) => { const e = await setup(); base += 1e6; Object.assign(run, {on: true, paused: false, s: 4, i: 3, tu: 0, su: 0, cmdAt: base - 60000, cmdIAt: base - 60000}); ctx.dev = {name: 'FTMS', async start() {}, async setSpeed() {}, async setIncline() {}}; Object.assign(live, {speed: 4, incline: 3}, o); set.smin = 1; set.smax = 12; set.imax = 15; return e; };
 const at = ms => adoptTreadmill(base + ms);
 
 test('réglage fait sur le tapis : repris seulement quand la mesure ne bouge plus (pas pendant une montée en vitesse)', async () => {

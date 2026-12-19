@@ -131,4 +131,8 @@ export const EN_VIEWS2 = {
   'Fractionné : on accélère !': 'Interval: speed up!', 'Allure régulière : laisse la pente travailler.': 'Steady pace: let the slope do the work.',
   'On passe à la course : petites foulées, souffle régulier.': 'Time to run: short strides, steady breathing.', 'On reprend la marche : récupère, respire.': 'Back to walking: recover, breathe.',
   'Garde ta foulée, souffle régulier.': 'Keep your stride, steady breathing.', 'On accélère : foulée légère, regard loin devant.': 'Speed up: light stride, eyes ahead.', 'On ralentit : relâche les épaules, respire.': 'Slow down: relax your shoulders, breathe.',
+  'Le tapis s\'est arrêté : séance en pause. Relance-le avec ses boutons, ou appuie sur Reprendre.': 'The treadmill stopped: session paused. Restart it with its buttons, or press Resume.',
+  'Le tapis s\'est arrêté. Séance en pause.': 'The treadmill stopped. Session paused.',
+  'Appli : {s} km/h · {i} % (à la main {su} km/h, {tu} %)': 'App: {s} km/h · {i} % (by hand {su} km/h, {tu} %)', 'Tapis : {s} km/h · {i} %': 'Treadmill: {s} km/h · {i} %',
+  'Consigne envoyée il y a {a}{p}': 'Command sent {a} ago{p}', 'en pause': 'paused',
 };
