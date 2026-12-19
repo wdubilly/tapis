@@ -33,7 +33,7 @@ Pafers. Tous en validation (`exp`) : rappel du bouton d'arrêt à la connexion, 
 | `tapis.plan.v1` | plan en cours `{id, start, load0, done}` |
 | `tapis.media.v1` | descriptions des musiques et vidéos |
 | `tapis.cur` | séance en cours (reprise après plantage) |
-| `tapis.log.v1` | journal Bluetooth |
+| `tapis.log.v1` | journal Bluetooth, gardé seulement tant que le mode débogage ou le journal détaillé est activé |
 | `tapis.known` | tapis déjà connectés, 5 au plus, le plus récent d'abord `[{id, name, bilan?}]` (bilan du test au premier contact) |
 | `tapis.don` | merci de fin de séance (dons) : `{at}` dernière fois montré, `{never: true}` après « Soutenir » ou « Ne plus afficher » |
 | `tapis.reported` | identifiants des tapis reconnus mais non pilotés dont le rapport de compatibilité est déjà parti |
