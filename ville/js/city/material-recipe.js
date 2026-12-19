@@ -28,21 +28,21 @@ export function readMatieres(v) {
 const url = (id, part) => `recette:${id}:${part}`;
 /**
  * La bibliothèque de la recette `matieres`, teinte des couleurs de murs `tints` de la palette : celle qu'attendent les placages,
- * avec ses images déjà calculées (`pixels`, par adresse).
+ * avec ses images déjà calculées (`pixels`, par adresse) ; `briques`, si la région en donne, remplace les teintes de terre cuite de la brique.
  */
-export function recipeLibrary(matieres, tints, label = "recette") {
+export function recipeLibrary(matieres, tints, label = "recette", briques) {
     const ids = [...new Set(MATERIAL_FAMILIES.flatMap((f) => matieres[f]))];
     const pixels = new Map();
     const materials = ids.map((id) => {
         const kind = RECIPE_MATERIALS[id], pattern = patternOf(id, RECIPE_TEXTURE_PX), albedo = albedoPixels(pattern);
         pixels.set(url(id, "couleur"), albedo.pixels).set(url(id, "normale"), normalPixels(pattern, kind.strength));
-        return { id, label: kind.label, asset: "recette", sizeM: kind.sizeM, colour: albedo.mean * 0x010101, tints: kind.tints ?? tints, albedo: url(id, "couleur"), normal: url(id, "normale") };
+        return { id, label: kind.label, asset: "recette", sizeM: kind.sizeM, colour: albedo.mean * 0x010101, tints: (id === "brique" ? briques : undefined) ?? kind.tints ?? tints, albedo: url(id, "couleur"), normal: url(id, "normale") };
     });
     return { library: { itinerary: label, provisional: false, textureSizePx: RECIPE_TEXTURE_PX, materials, families: { ...matieres } }, pixels };
 }
 /** Les matières d'une recette, comme `localMaterialsFor` les rend : la bibliothèque, et ses textures créées une fois. */
-export function recipeMaterials(matieres, tints, label) {
-    const { library, pixels } = recipeLibrary(matieres, tints, label);
+export function recipeMaterials(matieres, tints, label, briques) {
+    const { library, pixels } = recipeLibrary(matieres, tints, label, briques);
     const cache = new Map();
     return {
         library,

@@ -24,7 +24,8 @@ développement, `app.html` trouve three.js par sa carte d'import (`node_modules/
 ## Règles
 
 - Couverture 100 % sur `ville/js` (sauf `walk.js`) et `tools/ville` ; 200 lignes par fichier, `.ts` compris.
-- Une ville est **une donnée** (`ville/data/villes.json`) : aucun code propre à une ville, un seul moteur, repli par région.
+- Une ville est **une donnée** (`ville/data/villes.json`) : aucun code propre à une ville, un seul moteur, repli par région
+  (liste des régions et rattachement d'une ville : [regions.md](regions.md)).
 - Rien n'est téléchargé pendant la marche hors des fichiers de l'appli ; le réseau (Overpass, Panoramax, Mapillary,
   ambientCG) ne sert qu'aux commandes de fabrication, sur le PC.
 - Licences : extraits OpenStreetMap (ODbL, mention « © OpenStreetMap » dans le cadre) ; modèles 3D CC0 seulement, licence

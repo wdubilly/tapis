@@ -21,6 +21,12 @@ export const TOPS = {
     provence: { cornice: { out: 0.35, depth: 0.35, up: 0 }, roof: { rise: 1.5, inset: 3, colour: 0xb8643f } },
     portugal: { cornice: { out: 0.3, depth: 0.35, up: 0 }, roof: { rise: 1.6, inset: 3, colour: 0xb05a3c } },
     "ocean-indien": { cornice: { out: 0.25, depth: 0.3, up: 0 }, roof: { rise: 2, inset: 2.4, colour: 0x8e3b2e } },
+    "royaume-uni": { cornice: { out: 0.25, depth: 0.35, up: 0.1 }, roof: { rise: 2.2, inset: 2.4, colour: 0x4e5258 } },
+    espagne: { cornice: { out: 0.35, depth: 0.4, up: 0 }, roof: { rise: 1.4, inset: 3.2, colour: 0xb0603e } },
+    japon: { cornice: { out: 0.15, depth: 0.25, up: 0.3 }, roof: { rise: 1.6, inset: 2.6, colour: 0x4b4f55 } },
+    "pays-bas": { cornice: { out: 0.2, depth: 0.3, up: 0.3 }, roof: { rise: 3.2, inset: 1.6, colour: 0x3e3a38 } },
+    maghreb: { cornice: { out: 0.08, depth: 0.25, up: 0.9 } },
+    floride: { cornice: { out: 0.15, depth: 0.3, up: 0.7 } },
     ailleurs: { cornice: { out: 0.3, depth: 0.4, up: 0 } },
 };
 const CORNICE_LIGHT = 1.12;

@@ -77,7 +77,7 @@ describe("matières calculées par recette", () => {
         const paris = wallMaterialsAt(PARIS, [0xece3cc]).library, brick = paris.materials.find((m) => m.id === "brique");
         expect(paris.itinerary).toBe("france-nord"); expect(paris.families.ancien).toContain("brique");
         expect(brick.tints).toEqual(RECIPE_MATERIALS.brique.tints); expect(paris.materials.find((m) => m.id === "enduit").tints).toEqual([0xece3cc]);
-        const raw = JSON.parse(readFileSync(new URL("../../../ville/assets/recette-regions.json", import.meta.url), "utf8"));
-        for (const r of Object.values(raw.regions)) expect(readMatieres(r.batiments.value.matieres)).toBeDefined();   // écrites pour chaque région
+        const raw = (file) => JSON.parse(readFileSync(new URL(`../../../ville/assets/${file}`, import.meta.url), "utf8")).regions;
+        for (const r of Object.values({ ...raw("recette-regions.json"), ...raw("recette-regions-suite.json") })) expect(readMatieres(r.batiments.value.matieres)).toBeDefined();   // écrites pour chaque région
     });
 });
