@@ -47,3 +47,12 @@ test('première visite : « Connecter mon tapis » fait comme la pastille du ban
   const e = await setup(); ctx.hist = []; ctx.dev = null; set.welcomed = false; renderWelcome(); let n = 0; e.el('cbtn').onclick = () => n++;
   await e.el('welcome').onclick({target: {id: 'wconn'}}); assert.equal(n, 1); assert.equal(set.welcomed, false); done();
 });
+test('accueil : invitation à faire son avatar, avec le profil ou seule ; « Plus tard » la retire, un avatar fait aussi', async () => {
+  const e = await setup(); delete set.avatar; delete set.avatarLater; Object.assign(set, {name: '', age: '', sex: '', height: '', welcomed: true}); ctx.hist = [];
+  renderWelcome(new Date(2026, 11, 12, 9)); assert.match(e.el('welcome').innerHTML, /Complète ton profil \(prénom, âge, sexe, taille\) pour des calories justes, et fais ton avatar/);
+  Object.assign(set, {name: 'Wil', age: 50, sex: 'h', height: 171}); renderWelcome(); let h = e.el('welcome').innerHTML;
+  assert.match(h, /Fais ton avatar : il marchera avec toi/); assert.match(h, /id="wprof" class="pri">Faire mon avatar/); assert.match(h, /id="wavl"/);
+  e.el('welcome').onclick({target: {id: 'wavl'}}); assert.equal(set.avatarLater, true); assert.doesNotMatch(e.el('welcome').innerHTML, /avatar|note/);
+  set.age = ''; renderWelcome(); h = e.el('welcome').innerHTML; assert.match(h, /Complète ton profil \(âge\) pour des calories justes\./); assert.doesNotMatch(h, /wavl/);
+  delete set.avatarLater; set.avatar = {hair: 1}; set.age = 50; renderWelcome(); assert.doesNotMatch(e.el('welcome').innerHTML, /note/); delete set.avatar; done();
+});

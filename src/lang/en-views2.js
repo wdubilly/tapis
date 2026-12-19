@@ -137,4 +137,6 @@ export const EN_VIEWS2 = {
   'Le tapis s\'est arrêté. Séance en pause.': 'The treadmill stopped. Session paused.',
   'Appli : {s} km/h · {i} % (à la main {su} km/h, {tu} %)': 'App: {s} km/h · {i} % (by hand {su} km/h, {tu} %)', 'Tapis : {s} km/h · {i} %': 'Treadmill: {s} km/h · {i} %',
   'Consigne envoyée il y a {a}{p}': 'Command sent {a} ago{p}', 'en pause': 'paused',
+  'Complète ton profil ({champs}) pour des calories justes, et fais ton avatar : il marchera avec toi dans les villes en 3D.': 'Complete your profile ({champs}) for accurate calories, and make your avatar: it will walk with you in the 3D cities.',
+  'Fais ton avatar : il marchera avec toi dans les villes en 3D.': 'Make your avatar: it will walk with you in the 3D cities.', 'Faire mon avatar': 'Make my avatar',
 };

@@ -34,7 +34,7 @@ export function showReg(sub) {
   for (const x of GROUPS) $('rg-' + x).hidden = x !== g;
   for (const p of PAGES) { $('rp-' + p).hidden = p !== k; if (!k) $('rs-' + p).textContent = SUM[p](); }
   if (k === 'apropos') renderHistory();
-  avatarPage(k === 'ville');   // l'aperçu de mon avatar ne tourne que sur sa page
+  avatarPage(k === 'profil');   // l'aperçu de mon avatar ne tourne que sur sa page
   // la pastille du menu ☰ mène au thème Treadtrek, puis à la ligne À propos
   const fresh = unseen().length > 0; $('rowapropos').classList.toggle('fresh', fresh); $('rowtreadtrek').classList.toggle('fresh', fresh);
 }

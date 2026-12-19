@@ -16,8 +16,9 @@ test('la silhouette 3D : nuanciers, col plus sombre, barbe de la couleur des che
   await setup();
   const s = styleOf({skin: 0, hair: 3, top: 2, bottom: 1, pack: 1, cut: 'long', build: 'costaud', beard: true, glasses: false});
   assert.equal(s.skin, SKINS[0]); assert.equal(s.shirt, TOPS[2]); assert.ok(s.collar < s.shirt); assert.ok(s.beard < HAIRS[3] && s.beard > 0);
-  assert.equal(s.cut, 'long'); assert.deepEqual([s.shoulder, s.hip, s.torso], BUILDS.costaud); assert.equal(s.glasses, false);
-  const u = styleOf({skin: 99, cut: 'crête', build: 'géant'}); assert.equal(u.skin, SKINS[0]); assert.equal(u.cut, 'court'); assert.equal(u.torso, BUILDS.moyen[2]); assert.equal(u.beard, null); done();
+  assert.equal(s.cut, 'long'); assert.deepEqual([s.shoulder, s.hip, s.torso], BUILDS.h.costaud); assert.equal(s.glasses, false);
+  const u = styleOf({skin: 99, cut: 'crête', build: 'géant'}); assert.equal(u.skin, SKINS[0]); assert.equal(u.cut, 'court'); assert.equal(u.torso, BUILDS.h.moyen[2]); assert.equal(u.beard, null);
+  const f = styleOf({gender: 'f', build: 'moyen'}); assert.deepEqual([f.shoulder, f.hip, f.torso], BUILDS.f.moyen); assert.ok(f.shoulder < u.shoulder && f.hip > u.hip); done();
 });
 test('l\'atelier : chaque retouche est gardée, choisit « Avec mon avatar » et refait l\'aperçu et la ville ouverte', async () => {
   const e = await setup(); delete set.avatar; set.sex = 'h'; set.cityV = 'moi'; bindAvatar();
@@ -25,7 +26,7 @@ test('l\'atelier : chaque retouche est gardée, choisit « Avec mon avatar » et
   const made = [], views = [], was = Ct.walk; AV.prev = {set: (st, nm) => made.push([st.cut, nm]), stop() {}}; Ct.walk = {view: (...a) => views.push(a)};
   e.el('avcard').onclick({target: {closest: () => ({dataset: {av: 'hair', i: '4'}})}}); assert.equal(set.avatar.hair, 4); assert.equal(set.cityV, 'avatar'); assert.equal(e.el('cvv').value, 'avatar');
   e.el('avcard').onclick({target: {closest: () => null}}); e.el('avcard').onclick({target: {}});
-  e.el('avcut').onchange({target: {value: 'chauve'}}); e.el('avbuild').onchange({target: {value: 'fin'}});
+  e.el('avgen').onchange({target: {value: 'h'}}); e.el('avgen').onchange({target: {value: 'f'}}); assert.equal(set.avatar.gender, 'f'); assert.equal(set.avatar.beard, false); e.el('avcut').onchange({target: {value: 'chauve'}}); e.el('avbuild').onchange({target: {value: 'fin'}});
   e.el('avbeard').onchange({target: {checked: false}}); e.el('avglass').onchange({target: {checked: false}}); e.el('avname').oninput({target: {value: 'Wilfried-le-marcheur'}});
   assert.deepEqual(made.at(-1), ['chauve', 'Wilfried-le-']); assert.equal(views.at(-1)[0], 'avatar'); assert.equal(set.avatar.beard, false); assert.equal(set.avatar.build, 'fin');
   assert.match(e.storage.getItem('tapis.settings.v1'), /"avatar":\{/); Ct.walk = was; AV.prev = null; change('name', ''); done();
