@@ -1,6 +1,6 @@
 # À faire
 
-Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.2.8, le 2026-12-19).
+Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.2.9, le 2026-12-19).
 Avant de coder : lire [AGENTS.md](../AGENTS.md) (200 lignes par fichier, couverture 100 %, une branche par sujet, accord avant de fusionner dans `main`).
 Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 
@@ -53,4 +53,4 @@ Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 - Un chapeau pour drwil : refusé en 2.1.59 (il garde ses lunettes de soleil).
 - Le tapis du propriétaire annonce toujours 0 % de pente mais suit les consignes : l'appli affiche la pente comptée, ce n'est pas un défaut à corriger.
 
-18. **Pune** : la boucle est une ligne droite (aller-retour sur une seule rue ?) : à regarder.
+18. **Pune, FC Road** : fait en 2.2.9, vraie boucle (FC Road puis JM Road). Relief relu dans la grille existante, hors ligne : `npm run relief -- fc-road` sur le PC le refera depuis les tuiles de terrain.

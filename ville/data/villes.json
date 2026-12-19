@@ -44,8 +44,8 @@
     "bbox": {"south":18.513,"west":73.838,"north":18.531,"east":73.848},
     "userAgent": "city-extract/0.1",
     "file": "data/pune-fc-road.json",
-    "route": {"points":[[18.529658,73.843611],[18.514942,73.842331]],"return":"aller-retour"},
-    "lengthKm": 3.55, "climbM": 26
+    "route": {"points":[[18.526885,73.842183],[18.514942,73.842331],[18.5205,73.8463]],"return":"boucle"},
+    "lengthKm": 3.37, "climbM": 17
   },
   "rome": {
     "itinerary": "rome",

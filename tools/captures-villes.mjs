@@ -16,7 +16,7 @@ const browser = await chromium.launch({ executablePath: arg('chrome', '/usr/bin/
 for (const id of ids) {
   const pg = await browser.newPage({ viewport: { width: 800, height: 500 } });
   await pg.addInitScript(() => localStorage.setItem('tapis.settings.v1', JSON.stringify({ welcomed: true, lang: 'fr', music: 'off', cityL: 'jour', cityQ: 'qualite', cityV: 'moi', cityW: 'sec', hudShow: [] })));
-  await pg.goto('http://localhost:8765/app.html#parcours/mes-parcours/ville'); await pg.waitForTimeout(2500);
+  await pg.goto('http://localhost:8765/app.html?drw#parcours/mes-parcours/ville'); await pg.waitForTimeout(2500);
   await pg.evaluate(c => document.querySelector('[data-city="' + c + '"]')?.click(), id); await pg.waitForTimeout(1500);
   await pg.evaluate(() => { location.hash = '#seance'; }); await pg.waitForTimeout(15000);
   await pg.evaluate(async d => { const { run } = await import('/src/runstate.js'); run.dist = d; }, km);   // la distance de l'écran Séance : quelques pas, ou plus loin
