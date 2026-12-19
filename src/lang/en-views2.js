@@ -110,7 +110,9 @@ export const EN_VIEWS2 = {
   'De vrais sentiers sur la carte : la pente du tapis suit chaque montée et chaque descente.': 'Real trails on the map: the treadmill incline follows every climb and every descent.',
   'Forêt, col, côte : des séances rythmées, en images. On accélère, on grimpe, on transpire.': 'Forest, pass, coast: lively workouts, in pictures. Speed up, climb, sweat.',
   'Un objectif, un programme : chaque jour sa séance, cochée quand elle est faite.': 'One goal, one programme: a session each day, ticked off when done.',
-  'Villes bouclées': 'Cities completed', 'Dénivelé ce mois-ci': 'Climb this month', 'Défi : 3 séances cette semaine': 'Challenge: 3 sessions this week',
+  'Dénivelé ce mois-ci': 'Climb this month', 'Défi : 3 séances cette semaine': 'Challenge: 3 sessions this week',
   'Semaine {w} du plan': 'Plan week {w}', 'Pas encore de plan : choisis-en un': 'No plan yet: pick one', 'Niveau {n}': 'Level {n}', '{x} XP avant le niveau {n}': '{x} XP to level {n}',
   '{n} j d\'affilée': '{n} days in a row', '{n} villes': '{n} cities',
+  'Villes gagnées': 'Cities won', 'Boucle de {d}': '{d} loop', 'Puis encore {n} villes à gagner.': 'Then {n} more cities to win.', 'Nouvelle ville gagnée : {v} !': 'New city won: {v}!',
+  'À gagner : passe au niveau {n} (encore {x} XP) ou boucle une ville en entier, sur ton tapis.': 'To win: reach level {n} ({x} XP to go) or walk a whole city loop, on your treadmill.',
 };

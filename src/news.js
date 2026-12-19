@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.1.73', ['Gaming mood : les villes se gagnent. Une seule ouverte au départ, la plus courte ; chaque niveau gagné et chaque ville bouclée en entier en ouvrent une de plus, de la plus courte à la plus longue. Seules comptent les séances sur un vrai tapis ; les villes déjà marchées restent ouvertes.']],
   ['2.1.72', ['Apparence : l\'ambiance énergique, claire et colorée, est maintenant celle par défaut. Si tu avais déjà choisi une ambiance (sombre, nature), elle reste ; Réglages › Apparence pour changer.']],
   ['2.1.71', ['Marcher : 4 salles, 4 moods. Choisis ton mood : Gaming (ville en 3D), Natural (randonnées sur carte), Fitness (séances illustrées) ou Training (plan sur plusieurs jours), chacune avec sa couleur et sa capture d\'écran.', 'Côté jeu : ton niveau (une minute marchée = 1 XP), ta série de jours d\'affilée, et un défi par salle. « Pour toi » signale la salle que tu fréquentes le plus : une idée seulement, toutes restent ouvertes.']],
   ['2.1.70', ['Appli plus légère (EcoIndex) : la liste des villes n\'est dessinée qu\'une fois ouverte, ses 16 captures tiennent dans une seule image, et une seule durée de promenade en tête de liste remplace celle de chaque ville.']],

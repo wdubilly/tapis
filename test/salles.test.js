@@ -29,9 +29,9 @@ test('niveau : une minute = 1 XP, 60 × n XP pour passer du niveau n au suivant'
   await setup(); assert.deepEqual(level([]), {n: 1, xp: 0, need: 60});
   assert.deepEqual(level([rec({dur: 3600})]), {n: 2, xp: 0, need: 120}); assert.deepEqual(level([rec({dur: 5 * 3600}), rec({dur: undefined})]), {n: 3, xp: 120, need: 180}); done();
 });
-test('les défis : villes bouclées, dénivelé du mois, séances de la semaine, semaine du plan', async () => {
+test('les défis : villes gagnées (une au départ, plus celles déjà marchées), dénivelé du mois, séances de la semaine, semaine du plan', async () => {
   await setup(); ctx.plan = null; const n = VILLES().length;
-  assert.deepEqual(quest('ville', [rec({salle: 'ville', city: 'porto'}), rec({salle: 'ville', city: 'porto'}), rec({salle: 'ville', city: 'rome', done: false}), rec({salle: 'ville'})], NOW), ['Villes bouclées', '1 / ' + n]);
+  assert.deepEqual(quest('ville', [rec({salle: 'ville', city: 'porto'}), rec({salle: 'ville', city: 'porto'}), rec({salle: 'ville', city: 'rome', done: false}), rec({salle: 'ville'})], NOW), ['Villes gagnées', '3 / ' + n]);
   assert.deepEqual(quest('nature', [rec({salle: 'nature', climb: 120}), rec({salle: 'nature', climb: 80, at: NOW - 30 * D}), rec({salle: 'nature', climb: undefined})], NOW), ['Dénivelé ce mois-ci', '120 m']);
   const wk = weekStart(NOW); assert.deepEqual(quest('fitness', [rec(), rec({at: wk - 1})], NOW), ['Défi : 3 séances cette semaine', '1 / 3']);
   assert.equal(quest('fitness', Array(5).fill(rec()), NOW)[1], '3 / 3');

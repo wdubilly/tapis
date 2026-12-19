@@ -8,6 +8,7 @@ import { fillSelect } from './display.js';
 import { $ } from './dom.js';
 import { hm, n1, nf } from './format.js';
 import { stepLen } from './energy.js';
+import { ORDER, level, unlocked } from './unlock.js';
 import { L, t } from './i18n.js';
 import { ctx, saveProgs, saveSet, set } from './store.js';
 import { dU, dst } from './units.js';
@@ -34,12 +35,23 @@ export const card = ([id, n, km, m]) => '<div class="card pitem vrow">' + thumb(
 // aura (au rythme prévu, 4,5 km/h en moyenne)
 const loopSec = km => (6 + 5 * cyclesFor(km)) * 60;
 // dessinées seulement quand la liste des villes est ouverte : fermée, la page garde ses quelque 230 éléments de moins (EcoIndex)
+// les villes se gagnent (unlock.js) : les ouvertes, de la plus courte à la plus longue, puis la prochaine à gagner, cadenas fermé
 export const renderVilles = () => {
-  const open = !$('plib').hidden && $('plib').dataset.mode === 'ville';
-  $('pvils').innerHTML = open ? '<div class="vgoal"><label for="cgoal">' + t('Durée de la promenade') + '</label><select id="cgoal">' + goalOpts() + '</select></div>' + VILLES().map(card).join('') : '';
-  if (!open) return;
-  $('cgoal').onchange = e => { set.cityGoal = e.target.value; saveSet(); for (const [id, , km] of VILLES()) $('cgi-' + id).textContent = goalHint(set.cityGoal, km); };
+  const show = !$('plib').hidden && $('plib').dataset.mode === 'ville', won = unlocked(), all = ORDER().map(id => VILLES().find(v => v[0] === id));
+  const open = all.filter(v => won.has(v[0])), shut = all.filter(v => !won.has(v[0]));
+  $('pvils').innerHTML = show ? '<div class="vgoal"><label for="cgoal">' + t('Durée de la promenade') + '</label><select id="cgoal">' + goalOpts() + '</select></div>' +
+    open.map(card).join('') + (shut.length ? lockCard(shut[0], shut.length - 1) : '') : '';
+  if (!show) return;
+  $('cgoal').onchange = e => { set.cityGoal = e.target.value; saveSet(); for (const [id, , km] of open) $('cgi-' + id).textContent = goalHint(set.cityGoal, km); };
 };
+const LOCK = '<svg class="vkey" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+/** La prochaine ville à gagner : comment l'ouvrir, et combien d'autres attendent derrière. */
+export function lockCard([id, n, km], rest) {
+  const lv = level();
+  return '<div class="card pitem vrow vlock">' + thumb(id) + LOCK + '<div class="vinfo"><div class="cap"><b>' + n + '</b><span>' + t('Boucle de {d}', {d: n1(dst(km)) + ' ' + dU()}) + '</span></div>' +
+    '<small>' + t('À gagner : passe au niveau {n} (encore {x} XP) ou boucle une ville en entier, sur ton tapis.', {n: lv.n + 1, x: lv.need - lv.xp}) + '</small>' +
+    (rest ? '<small class="mute">' + t('Puis encore {n} villes à gagner.', {n: rest}) + '</small>' : '') + '</div></div>';
+}
 /** La durée qu'aura la ville `id` si on la choisit : celle choisie en tête de liste, sinon la sienne. */
 const cityGoal = id => set.cityGoal ?? curGoal(id);
 // la durée choisie sur la carte : '' une boucle (par défaut), 'm20' 20 minutes…, 'p8000' 8 000 pas (👣 : la séance finit au compte)

@@ -42,3 +42,14 @@ test('chaque séance garde sa salle (onglet Marcher) : ville et sa ville, nature
   finish(e, {planKey: '0-1'}); recordSession(true); assert.equal(ctx.hist[0].salle, 'training');
   finish(e); recordSession(true); assert.equal(ctx.hist[0].salle, 'fitness'); done();
 });
+test('une séance sans vrai tapis (simulateur, ou rien de connecté) est notée : ni XP ni ville gagnée', async () => {
+  const e = await setup(); initVoice(); const { SIM } = await import('../src/sim.js'), keep = ctx.dev;
+  ctx.dev = SIM; finish(e); recordSession(true); assert.equal(ctx.hist[0].sim, true);
+  ctx.dev = null; finish(e); recordSession(true); assert.equal(ctx.hist[0].sim, true);
+  ctx.dev = {name: 'tapis'}; finish(e); recordSession(true); assert.equal(ctx.hist[0].sim, undefined); ctx.dev = keep; done();
+});
+test('une ville gagnée est annoncée à la fin de la séance', async () => {
+  const e = await setup(); initVoice(); const said = [], { V } = await import('../src/voice.js'), say = V.say, keep = ctx.dev; V.say = m => said.push(m);
+  ctx.hist = []; ctx.dev = {name: "tapis"}; finish(e); run.acc = 3700; run.off = 0; recordSession(true);
+  assert.match(said.at(-1), /Nouvelle ville gagnée : Pune, vieille ville !/); V.say = say; ctx.dev = keep; done();
+});

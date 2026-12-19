@@ -10,6 +10,8 @@ import { planNext } from './plan.js';
 import { libHooks } from './libhooks.js';
 import { ctx } from './store.js';
 import { VILLES } from './villes.js';
+import { level, unlocked } from './unlock.js';
+export { level };
 
 export const SALLES = [
   {id: 'ville', btn: 'pvil', tag: 'Salle 1 · Gaming mood', title: 'Ville en 3D', line: 'Porto, Doha, New York… Ton tapis devient la manette : chaque pas fait avancer la ville.'},
@@ -33,16 +35,10 @@ export function streak(hist = ctx.hist, now = Date.now()) {
   let n = 0; while (days.has(d.getTime())) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
-/** Le niveau : une minute marchée = 1 XP ; le niveau n demande 60 × n XP de plus que le précédent (1 h pour passer au 2). */
-export function level(hist = ctx.hist) {
-  let xp = Math.round(hist.reduce((s, r) => s + (r.dur || 0), 0) / 60), n = 1;
-  while (xp >= 60 * n) { xp -= 60 * n; n++; }
-  return {n, xp, need: 60 * n};
-}
 /** Le défi d'une salle et où l'on en est. */
 export function quest(id, hist = ctx.hist, now = Date.now()) {
   const mine = hist.filter(r => salleOf(r) === id);
-  if (id === 'ville') return [t('Villes bouclées'), new Set(mine.filter(r => r.done && r.city).map(r => r.city)).size + ' / ' + VILLES().length];
+  if (id === 'ville') return [t('Villes gagnées'), unlocked(hist).size + ' / ' + VILLES().length];
   if (id === 'nature') { const m = new Date(now); m.setDate(1); m.setHours(0, 0, 0, 0); return [t('Dénivelé ce mois-ci'), nf(mine.filter(r => r.at >= m.getTime()).reduce((s, r) => s + (r.climb || 0), 0)) + ' m']; }
   if (id === 'fitness') return [t('Défi : 3 séances cette semaine'), Math.min(3, mine.filter(r => r.at >= weekStart(now)).length) + ' / 3'];
   const p = ctx.plan && planNext();

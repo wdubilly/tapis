@@ -15,15 +15,16 @@ const btn = city => ({target: {closest: s => s === 'button[data-city]' && city ?
 
 test('villes en 3D sous « Mes parcours » : une carte par ville du moteur (ville/data/villes.json), avec la longueur de sa boucle', async () => {
   const e = await init(); renderList(); assert.equal(e.el('pvils').innerHTML, '');   // liste des villes fermée : rien de dessiné
+  ctx.hist = VILLES().map(([city]) => ({at: 1, city, dur: 60}));   // toutes déjà marchées : toutes ouvertes
   e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville'; renderList(); const h = e.el('pvils').innerHTML;
-  assert.equal(h.match(/class="card pitem vrow"/g).length, VILLES().length);
+  assert.equal(h.match(/class="card pitem vrow"/g).length, VILLES().length); assert.doesNotMatch(h, /vlock/);
   assert.match(h, /<b>Doha, souk Waqif<\/b><span>Boucle de \d,\d km · \d+ min · D\+ 8 m<\/span>/); assert.match(h, /data-city="rome">Choisir/);
   for (const [id, n, km, m] of VILLES()) { assert.ok(id && n && km > .5 && m >= 0, id); }
   assert.doesNotMatch(card(['x', 'X', 2, undefined]), /D\+/);   // relief pas encore calculé : pas de dénivelé
   assert.match(h, /Porto, Ribeira et pont Dom-Luís<\/b><span>Boucle de 4,8 km · 1 h 06 · D\+ 121 m</);
   villeProg('porto').steps.length = 2; renderList(); assert.match(e.el('pvils').innerHTML, /pont Dom-Luís<\/b><span>Boucle de 4,8 km · 1 h 06 · D\+ 121 m</);
   L.lang = 'en'; assert.ok(VILLES().some(v => v[1] === 'Doha, Souq Waqif')); L.lang = 'fr';
-  done();
+  ctx.hist = []; done();
 });
 test('choisir une ville : son parcours plat (créé une seule fois, supprimable) est choisi pour la séance', async () => {
   const e = await init(); assert.equal(e.el('pvils').onclick(btn(null)), undefined);

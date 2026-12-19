@@ -14,14 +14,14 @@ const init = async () => { const e = await setup(); bindEditor(); ctx.progs = [m
 const mins = p => p.steps.reduce((a, s) => a + s.d, 0) / 60;
 
 test('durée choisie : une boucle par défaut, sinon des minutes ou un nombre de pas, au choix sur la carte de la ville', async () => {
-  const e = await init(); e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville'; renderList(); const h = e.el('pvils').innerHTML;
+  const e = await init(); ctx.hist = [{at: 1, city: 'porto'}, {at: 1, city: 'rome'}]; e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville'; renderList(); const h = e.el('pvils').innerHTML;
   assert.match(h, /^<div class="vgoal"><label for="cgoal">Durée de la promenade<\/label><select id="cgoal"><option value="" selected>Une boucle<\/option><option value="m20">20 min<\/option>/);
   assert.equal((h.match(/<select/g) || []).length, 1);   // une seule durée pour toute la liste
   assert.match(h, /<option value="p8000">👣 8\s000 pas<\/option>/); assert.equal(GOALS[0], '');
   assert.equal(goalName('m90'), '1 h 30'); assert.equal(goalHint('', 4.8), '');
   assert.match(goalHint('m20', 4.8), /^Un morceau de la boucle : environ 1,\d km$/); assert.match(goalHint('m90', 1.5), /^Environ 4,\d tours de la boucle$/);
   e.el('cgoal').onchange({target: {value: 'm20'}}); assert.equal(set.cityGoal, 'm20'); assert.match(e.el('cgi-porto').textContent, /^Un morceau/); assert.match(e.el('cgi-rome').textContent, /^Un morceau/);
-  renderList(); assert.match(e.el('pvils').innerHTML, /<option value="m20" selected>/); delete set.cityGoal; done();
+  renderList(); assert.match(e.el('pvils').innerHTML, /<option value="m20" selected>/); delete set.cityGoal; ctx.hist = []; done();
 });
 test('durée en minutes : échauffement, cycles, un reste tranquille, retour au calme, à la minute près', async () => {
   await init();
