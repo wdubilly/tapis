@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.2.3', ['Ville 3D : six nouvelles régions prêtes pour de futures villes (Royaume-Uni, Espagne, Japon, Pays-Bas, Maghreb, Floride) : leurs teintes, leurs matières, leur ciel et leur végétation.']],
   ['2.2.1', ['Marcher : « ← Changer de mood » remplace « ← Changer de mode », pour revenir aux 4 salles.']],
   ['2.2.0', ['Version 2.2 : 4 salles, 4 moods, un niveau, des défis et des villes à gagner.', 'Tapis sans Bluetooth : « Mon tapis n\'a pas de Bluetooth » (accueil, écran Tapis) déroule la séance, et tu règles ton tapis à la main. Tes séances font gagner XP et villes avec une ceinture cardio qui montre l\'effort, ou sur ta parole : « J\'ai bien marché sur mon tapis » dans le bilan.']],
   ['2.1.74', ['Gaming mood : un passe, offert une seule fois, ouvre toi-même la ville de ton choix (« Ouvrir avec mon passe ») ; les autres se gagnent. Toutes les villes à gagner sont maintenant visibles sous cadenas.']],

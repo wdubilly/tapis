@@ -1,6 +1,7 @@
 import { regionOf } from "./facade-family.js";
 import { recipeMaterials } from "./material-recipe.js";
-import data from "../../assets/recette-regions.json" with { type: "json" };
+import base from "../../assets/recette-regions.json" with { type: "json" };
+import suite from "../../assets/recette-regions-suite.json" with { type: "json" };
 import { DEFAULT_VEGETATION, readVegetation } from "./vegetation-region.js";
 import { readSounds } from "../xr/ambience-voices.js";
 import { DEFAULT_HEIGHT, DEFAULT_REPERES, DEFAULT_WATER, readHeight, readReperes, readWater } from "./region-style.js";
@@ -146,8 +147,10 @@ export function loadRecipe(raw) {
     };
     return readRecipe({ regions: clean(raw.regions, "regions"), districts: clean(raw.districts, "districts") });
 }
-/** La recette des régions, lue une fois de `app/assets/recette-regions.json`, avec écart des éléments illisibles (`loadRecipe`). */
-export const RECIPE = loadRecipe(data);
+/** La recette livrée : `recette-regions.json` et sa suite (les régions de plus, un fichier pour rester sous 200 lignes), réunies. */
+export const RECIPE_DATA = { ...base, regions: { ...base.regions, ...suite.regions } };
+/** La recette des régions, lue une fois de `ville/assets/recette-regions*.json`, avec écart des éléments illisibles (`loadRecipe`). */
+export const RECIPE = loadRecipe(RECIPE_DATA);
 /** La palette du sol, des voies et des bâtiments du quartier de l'origine, sinon de sa région, lue de la recette ; « ailleurs » en repli. */
 export const paletteOf = (origin) => recipeFor(RECIPE, regionOf(origin), districtAt(RECIPE, origin)).palette.value;
 /** La végétation du lieu (essences, jardinières, buissons, gen-07) : quartier, région, « ailleurs », sinon le repli du moteur. */
@@ -184,4 +187,4 @@ export function buildingRecipeOf(region, district) {
 /** La recette des bâtiments du lieu d'origine `origin` (sa région, ou son quartier). */
 export const buildingsAt = (origin) => buildingRecipeOf(regionOf(origin), districtAt(RECIPE, origin));
 /** Les matières calculées des murs du lieu, teintes des couleurs de murs `tints` (material-recipe.js). */
-export const wallMaterialsAt = (origin, tints) => recipeMaterials(buildingsAt(origin).matieres, tints, regionOf(origin));
+export const wallMaterialsAt = (origin, tints) => recipeMaterials(buildingsAt(origin).matieres, tints, regionOf(origin), buildingsAt(origin).briques);

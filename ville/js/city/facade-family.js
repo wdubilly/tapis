@@ -8,7 +8,15 @@ export const PALETTES_PER_FAMILY = 3;
 const REGION_WINDOWS = [
     // De la Camargue aux Alpes-Maritimes : seule région où la famille provençale existe.
     { region: "provence", south: 43, north: 44.4, west: 4.2, east: 7.7 },
+    // Les îles Britanniques (Irlande comprise) : brique, pierre de Portland, ardoise ; la côte sud dans une fenêtre à part, sans la Picardie.
+    { region: "royaume-uni", south: 51, north: 60.9, west: -10.7, east: 1.8 },
+    { region: "royaume-uni", south: 49.9, north: 51, west: -6.4, east: 1 },
+    // Les Pays-Bas, au nord de la Belgique (rangée avec la France du Nord) : brique sombre, encadrements blancs, canaux.
+    { region: "pays-bas", south: 51.25, north: 53.6, west: 3.3, east: 7.3 },
     { region: "france-nord", south: 46, north: 51.2, west: -5.2, east: 8.3 },
+    // Le Maghreb (Maroc ; Algérie et Tunisie, avant l'Italie qui déborde sur Tunis) : enduit ocre-rouge, palmiers ; sans l'Andalousie.
+    { region: "maghreb", south: 27, north: 35.95, west: -13.2, east: -1 },
+    { region: "maghreb", south: 30, north: 37.4, west: -1, east: 11.7 },
     { region: "italie", south: 36.5, north: 46.6, west: 6.6, east: 18.6 },
     { region: "caucase", south: 38.8, north: 43.6, west: 40, east: 50.9 },
     { region: "inde", south: 6.5, north: 35.7, west: 68, east: 97.5 },
@@ -19,6 +27,16 @@ const REGION_WINDOWS = [
     { region: "portugal", south: 36.9, north: 42.2, west: -9.6, east: -6.2 },
     // Les îles de l'océan Indien, des Comores et de Madagascar à Rodrigues (Maurice, La Réunion, Seychelles) : cases créoles.
     { region: "ocean-indien", south: -26, north: -4, west: 39, east: 64 },
+    // L'Espagne, après le Portugal : la péninsule sous les Pyrénées, Baléares comprises, et la côte cantabrique jusqu'à la Bidassoa.
+    { region: "espagne", south: 35.9, north: 42.4, west: -9.4, east: 4.4 },
+    { region: "espagne", south: 42.4, north: 43.8, west: -9.4, east: -1.8 },
+    // Le Japon, en quatre fenêtres pour laisser la Corée à part : Kyushu, Honshu et Shikoku, Hokkaido, Okinawa.
+    { region: "japon", south: 30, north: 34.8, west: 128.5, east: 132.2 },
+    { region: "japon", south: 32.5, north: 41.6, west: 132.2, east: 142.2 },
+    { region: "japon", south: 41.3, north: 45.6, west: 139.3, east: 146 },
+    { region: "japon", south: 24, north: 28.5, west: 122.9, east: 131.4 },
+    // La Floride, avant l'Amérique du Nord qui la contient : enduits pastel Art déco de Miami, palmiers.
+    { region: "floride", south: 24.4, north: 31, west: -87.7, east: -79.8 },
     // Des États-Unis et du Canada urbains : brique, pierre brune, verre et acier, taxis.
     { region: "amerique-nord", south: 24, north: 50, west: -125, east: -66 },
 ];
