@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.2.7', ['Gaming mood : chaque ville gagnée se choisit. Au départ, tu choisis ta première ville parmi toutes ; chaque niveau gagné et chaque ville bouclée en entier t\'en font gagner une autre, que tu ouvres toi-même (« Ouvrir »), même la plus longue.']],
   ['2.2.6', ['Coach de course : en courant, ses phrases de marche (« marche rapide », « pas souples ») deviennent des phrases de coureur (foulée, souffle) ; pour « Se mettre à la course », il annonce chaque passage à la course et chaque retour à la marche.']],
   ['2.2.5', ['Villes en 3D : chaque ville affiche son terrain (Plat · fractionné, Vallonné ou Montée, d\'après son dénivelé) et sa séance s\'y adapte : un vrai fractionné en ville plate, une allure régulière en montée pour laisser la pente travailler.']],
   ['2.2.4', ['Ville en 3D, voix et tapis mieux accordés : la pente de la rue part seule, sans renvoyer la vitesse, donc un réglage fait sur le tapis est enfin gardé ; la voix annonce la vitesse de l\'étape (la pente suit la rue), et ses remarques (montée, cœur) se taisent quand elle parle déjà, pour ne plus prendre de retard.']],

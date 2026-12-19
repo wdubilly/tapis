@@ -118,7 +118,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `bpm` | détection du tempo |
 | `video` | vidéo fichier ou YouTube |
 | `salles` | l'onglet Marcher en 4 salles, 4 moods (gaming, natural, fitness, training) : capture (`img/salles.webp`), défi, « Pour toi », niveau et série de jours ; `libhooks` les vide quand « Mes parcours » est ouvert |
-| `unlock` | villes à gagner : une au départ, une de plus par niveau (1 XP par minute sur un vrai tapis) et par ville bouclée, de la plus courte à la plus longue ; plus celle du passe, une seule fois (`set.cityPass`) |
+| `unlock` | villes à gagner : une au départ, une de plus par niveau (1 XP par minute sur un vrai tapis) et par ville bouclée ; chacune se dépense sur la ville de son choix (`set.cityPicks`) ; `?drw` dans l'adresse ouvre toutes les villes pour les essayer |
 | `gait` | marche, course ou « se mettre à la course » (profil) : les vitesses des parcours de marche à l'allure choisie, la vitesse de marche gardée (`s0`) |
 | `runcoach` | à la course, les phrases de marche du coach deviennent des phrases de coureur ; passages marche-course annoncés |
 | `honor` | tapis sans Bluetooth : dans le bilan, « J'ai bien marché sur mon tapis » fait compter la séance (sans ceinture cardio pour le prouver) |

@@ -51,7 +51,7 @@ test('une séance sans vrai tapis (simulateur, ou rien de connecté) est notée 
 test('une ville gagnée est annoncée à la fin de la séance', async () => {
   const e = await setup(); initVoice(); const said = [], { V } = await import('../src/voice.js'), say = V.say, keep = ctx.dev; V.say = m => said.push(m);
   ctx.hist = []; ctx.dev = {name: "tapis"}; finish(e); run.acc = 3700; run.off = 0; recordSession(true);
-  assert.match(said.at(-1), /Nouvelle ville gagnée : Pune, vieille ville !/); V.say = say; ctx.dev = keep; done();
+  assert.match(said.at(-1), /Ville gagnée ! Choisis-la dans Gaming mood./); V.say = say; ctx.dev = keep; done();
 });
 test('tapis sans Bluetooth : compté avec une ceinture cardio qui montre l\'effort, sinon en attente de la parole de l\'utilisateur', async () => {
   const e = await setup(); initVoice(); const { SIM } = await import('../src/sim.js'), keep = ctx.dev; ctx.dev = SIM; SIM.manual = true;

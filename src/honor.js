@@ -4,8 +4,7 @@
 import { $ } from './dom.js';
 import { t } from './i18n.js';
 import { ctx, saveHist } from './store.js';
-import { ORDER, unlocked } from './unlock.js';
-import { VILLES } from './villes.js';
+import { credits, wonSay } from './unlock.js';
 import { V } from './voice.js';
 
 /** Le bouton du bilan, pour la séance `r` d'un tapis sans Bluetooth qui ne compte pas encore. */
@@ -14,9 +13,9 @@ export const honorHtml = r => r?.manual && r.sim ? '<div class="note" id="honor"
 export function bindHonor() {
   const b = $('bhonor'); if (!b) return;
   b.onclick = () => {
-    const r = ctx.hist[0], had = unlocked(); delete r.sim; r.honor = true; saveHist();
-    const won = ORDER().filter(id => !had.has(id) && unlocked().has(id)).map(id => VILLES().find(v => v[0] === id)[1]);
-    $('honor').textContent = t('Merci ! Séance comptée pour ton niveau et tes villes.') + (won.length ? ' ' + t('Nouvelle ville gagnée : {v} !', {v: won.join(', ')}) : '');
-    if (won.length) V.say(t('Nouvelle ville gagnée : {v} !', {v: won.join(', ')}));
+    const r = ctx.hist[0], had = credits(); delete r.sim; r.honor = true; saveHist();
+    const won = credits() - had;
+    $('honor').textContent = t('Merci ! Séance comptée pour ton niveau et tes villes.') + (won ? ' ' + wonSay(won) : '');
+    if (won) V.say(wonSay(won));
   };
 }

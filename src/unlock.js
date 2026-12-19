@@ -1,12 +1,13 @@
-// Les villes à gagner (salle Gaming mood) : une seule ouverte au départ, la boucle la plus courte. Chaque niveau gagné, et chaque ville
-// bouclée en entier, en ouvre une de plus, de la plus courte à la plus longue : les villes ajoutées plus tard prennent leur place d'elles-
-// mêmes. Seules comptent les séances faites sur un vrai tapis (pas le simulateur, r.sim). Une ville déjà marchée reste toujours ouverte.
-// Le passe : une seule fois, l'utilisateur ouvre lui-même la ville de son choix (set.cityPass) ; les autres restent à gagner.
+// Les villes à gagner (salle Gaming mood) : chaque ville gagnée est un passe, que l'utilisateur dépense sur la ville de son choix
+// (set.cityPicks, la liste des villes choisies). Un passe au départ, un de plus par niveau gagné et par ville bouclée en entier. Seules
+// comptent les séances faites sur un vrai tapis (pas le simulateur, r.sim). Une ville déjà marchée reste toujours ouverte.
+// Pour essayer : l'adresse avec `?drw` ouvre toutes les villes, sans rien changer aux passes.
 import catalog from '../ville/data/villes.json' with { type: 'json' };
+import { t } from './i18n.js';
 import { ctx, set } from './store.js';
 
 const real = hist => hist.filter(r => !r.sim);
-/** Les villes, de la boucle la plus courte à la plus longue : l'ordre où on les gagne. */
+/** Les villes, de la boucle la plus courte à la plus longue : l'ordre de la liste. */
 export const ORDER = () => Object.values(catalog).sort((a, b) => a.lengthKm - b.lengthKm).map(c => c.itinerary);
 const KM = Object.fromEntries(Object.values(catalog).map(c => [c.itinerary, c.lengthKm]));
 /** Le niveau : une minute marchée sur un vrai tapis = 1 XP ; le niveau n demande 60 × n XP de plus que le précédent (1 h pour le 2). */
@@ -17,8 +18,22 @@ export function level(hist = ctx.hist) {
 }
 /** Les villes bouclées en entier (à 5 % près), sur un vrai tapis. */
 export const looped = (hist = ctx.hist) => new Set(real(hist).filter(r => r.km >= (KM[r.city] ?? Infinity) * 0.95).map(r => r.city));
-/** Les villes ouvertes : une au départ, une de plus par niveau gagné et par ville bouclée, celle du passe et toutes celles déjà marchées. */
+/** Les villes gagnées depuis le début : une au départ, une par niveau gagné et par ville bouclée. */
+export const credits = (hist = ctx.hist) => level(hist).n + looped(hist).size;
+const picks = () => set.cityPicks || [];
+/** Les passes pas encore dépensés. */
+export const passes = (hist = ctx.hist) => Math.max(0, credits(hist) - picks().length);
+/** `?drw` dans l'adresse : toutes les villes ouvertes, pour les essayer. */
+export const allOpen = () => new URLSearchParams(location.search).has('drw');
+/** Les villes ouvertes : celles choisies avec un passe, et toutes celles déjà marchées. */
 export function unlocked(hist = ctx.hist) {
-  const n = level(hist).n + looped(hist).size, walked = new Set(hist.map(r => r.city).filter(Boolean));
-  return new Set(ORDER().filter((id, i) => i < n || walked.has(id) || id === set.cityPass));
+  const walked = new Set(hist.map(r => r.city).filter(Boolean));
+  return new Set(ORDER().filter(id => allOpen() || walked.has(id) || picks().includes(id)));
 }
+/** Dépense un passe sur la ville `id` ; faux s'il n'en reste pas, ou si elle est déjà ouverte. */
+export function pick(id) {
+  if (!passes() || unlocked().has(id)) return false;
+  set.cityPicks = [...picks(), id]; return true;
+}
+/** L'annonce après une séance qui a fait gagner `n` villes (rien si aucune). */
+export const wonSay = n => !n ? '' : n > 1 ? t('{n} villes gagnées ! Choisis-les dans Gaming mood.', {n}) : t('Ville gagnée ! Choisis-la dans Gaming mood.');
