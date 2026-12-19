@@ -88,6 +88,7 @@ export function parseCityArgs(argv: readonly string[], catalog: Readonly<Record<
 
 /** Le catalogue tel qu'il s'écrit : un champ par ligne (le dénivelé sur celle de la longueur), l'emprise et le tracé sur une seule, pour des diffs lisibles. */
 export function catalogText(catalog: Readonly<Record<string, CityDescription>>): string {
-  const city = (c: CityDescription): string => Object.entries(c).map(([field, value]) => `${field === "climbM" || field === "hillM" ? " " : "\n    "}${JSON.stringify(field)}: ${JSON.stringify(value)}`).join(",").slice(1);
-  return `{\n${Object.entries(catalog).map(([key, c]) => `  ${JSON.stringify(key)}: {\n${city(c)}\n  }`).join(",\n")}\n}\n`;
+  // trois lignes par ville (les noms, puis l'emprise, puis le tracé) : trente villes et plus tiennent sous les 200 lignes par fichier
+  const city = (c: CityDescription): string => Object.entries(c).map(([field, value], i) => `${i === 0 ? "" : field === "bbox" || field === "route" ? ",\n    " : ", "}${JSON.stringify(field)}: ${JSON.stringify(value)}`).join("");
+  return `{\n${Object.entries(catalog).map(([key, c]) => `  ${JSON.stringify(key)}: {${city(c)}}`).join(",\n")}\n}\n`;
 }

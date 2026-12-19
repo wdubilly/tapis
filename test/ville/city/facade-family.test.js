@@ -22,8 +22,9 @@ describe("familles de façades", () => {
         expect(regionOf([55.45, -21.0])).toBe("ocean-indien");      // La Réunion
     });
     it("APP-008: une origine hors de toute région connue retombe sur « ailleurs »", () => {
-        for (const origin of [[126.98, 37.57], [-58.4, -34.6], [4.83, 45.76], [0, 0]])   // Séoul, Buenos Aires, Lyon
+        for (const origin of [[126.98, 37.57], [-58.4, -34.6], [36.82, -1.29], [0, 0]])   // Séoul, Buenos Aires, Nairobi
             expect(regionOf(origin)).toBe("ailleurs");
+        expect(regionOf([4.83, 45.76])).toBe("france-nord");   // Lyon : la fenêtre du centre de la France
         expect(regionOf([-73.98, 40.76])).toBe("amerique-nord");   // New York : brique, pierre brune, verre et acier
     });
     it("APP-008: la famille provençale n'est choisie qu'en Provence, jamais à Pune ni à Doha", () => {

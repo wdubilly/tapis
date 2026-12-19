@@ -56,10 +56,10 @@ describe("lecture des options de la commande de création de ville", () => {
         expect(refused("oslo", "--nom", "E", "--emprise", "1,2,3,4", "--depart", "95,10", "--arrivee", "1,1")).toThrow("le départ hors du globe");
         expect(refused("oslo", ...NEW, "--retour", "circuit")).toThrow("--retour vaut « aller-retour » ou « boucle »");
     });
-    it("écrit le catalogue lisiblement : une ville par bloc, l'emprise et le tracé sur une ligne, relu à l'identique", () => {
+    it("écrit le catalogue lisiblement : trois lignes par ville (noms, emprise, tracé), relu à l'identique", () => {
         const text = catalogText(CITIES);
         expect(JSON.parse(text)).toEqual(CITIES);
-        expect(text).toContain('    "bbox": {"south":25.284,"west":51.529,"north":25.29,"east":51.538},');
+        expect(text).toContain(',\n    "bbox": {"south":25.284,"west":51.529,"north":25.29,"east":51.538}, "userAgent"');
         expect(text).toBe(readFileSync(new URL("../../../ville/data/villes.json", import.meta.url), "utf8"));
     });
 });
