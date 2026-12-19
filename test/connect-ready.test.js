@@ -22,3 +22,10 @@ test('connexions suivantes : un message bref, qui s\'efface seul, au lieu d\'une
   tick(2600); assert.equal(e.el('toast').hidden, true);
   toast('a', 100); toast('b', 100); tick(150); assert.equal(e.el('toast').textContent, 'b'); assert.equal(e.el('toast').hidden, true); done();
 });
+test('le même tapis revenu sous un autre identifiant : reconnu à son nom, ni nouveau test ni nouveau rapport', async () => {
+  const e = await setup(); const d = withBt(e, device('FS-1', propSvc())); d.id = 'neuf';
+  e.storage.setItem('tapis.known', JSON.stringify([{id: 'ancien', name: 'FS-1', bilan: 'compatible'}]));
+  e.nav.bluetooth.requestDevice = async () => d; e.nav.bluetooth.getDevices = async () => [];
+  await connect(); await flush(); assert.equal(e.el('toast').textContent, '« FS-1 » connecté, prêt.');
+  assert.deepEqual(JSON.parse(e.storage.getItem('tapis.known')), [{id: 'neuf', name: 'FS-1', bilan: 'compatible'}]); done();
+});

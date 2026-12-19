@@ -23,8 +23,9 @@ test('tapis d\'une famille connue sans pilote pour ce modèle : demandé au navi
   assert.ok(asked.optionalServices.includes(DOMYOS)); assert.equal(ctx.dev, null);
   assert.match(e.el('proto').innerHTML, /Tapis reconnu : Domyos \(Decathlon\)[^<]*pas encore le piloter/);
   e.el('dlgok').onclick?.(); await p; await flush(); assert.equal(sent, 1); assert.match(e.el('dlgt').textContent, /ne semble pas compatible/); e.el('dlgok').onclick();
-  assert.deepEqual(JSON.parse(e.storage.getItem('tapis.reported')), ['dom']); assert.equal(JSON.parse(e.storage.getItem('tapis.known') || '[]').length, 0);   // jamais proposé comme tapis connu
-  await connect(); await flush(); assert.equal(sent, 1); done();   // second essai : pas de second rapport
+  assert.deepEqual(JSON.parse(e.storage.getItem('tapis.reported')), ['dom', 'nom:UART-INCONNU']); assert.equal(JSON.parse(e.storage.getItem('tapis.known') || '[]').length, 0);   // jamais proposé comme tapis connu
+  await connect(); await flush(); assert.equal(sent, 1);   // second essai : pas de second rapport
+  d.id = 'autre-id'; await connect(); await flush(); assert.equal(sent, 1); done();   // revenu sous un autre identifiant : reconnu à son nom
 });
 test('test de compatibilité d\'un tapis reconnu mais non piloté : « Non compatible », famille nommée dans le bilan et le rapport', async () => {
   await setup(); ctx.dev = null; ctx.btDevice = {name: 'UART-INCONNU'}; ctx.svcIds = [DOMYOS];

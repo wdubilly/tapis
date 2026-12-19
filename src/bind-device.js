@@ -26,6 +26,7 @@ export function bindDevice() {
     download('journal-tapis.txt', logText(), 'text/plain');
   };
   $('bclr').onclick = () => { logEl().textContent = ''; flushLog(); };   // flushLog : la sauvegarde en attente ne le remet pas
+  $('bjournal').onclick = () => showView('dev');   // le journal est sur l'écran du tapis
   $('ldebug').checked = !!set.debug; $('ldebug').onchange = e => { set.debug = e.target.checked; saveSet(); flushLog(); };   // désactivé : la copie gardée est effacée
   $('ldiag').checked = set.diag; $('ldiag').onchange = e => { set.diag = e.target.checked; saveSet(); flushLog(); log('Journal détaillé ' + (set.diag ? 'activé' : 'désactivé')); };
   $('bcopy').onclick = async () => { try { await navigator.clipboard.writeText(logText()); $('bcopy').textContent = t('Copié'); } catch { $('bcopy').textContent = t('Échec'); }

@@ -4,7 +4,7 @@ import { setup, done } from './helpers/setup.js';
 import { SALLES, forYou, level, quest, renderSalles, salleOf, streak } from '../src/salles.js';
 import { weekStart } from '../src/history.js';
 import { VILLES } from '../src/villes.js';
-import { ctx } from '../src/store.js';
+import { ctx, set } from '../src/store.js';
 
 const NOW = new Date(2026, 11, 18, 12).getTime(), D = 864e5;
 const rec = (o = {}) => ({at: NOW, dur: 600, climb: 0, done: true, name: 'X', theme: 'foret', ...o});
@@ -30,7 +30,7 @@ test('niveau : une minute = 1 XP, 60 × n XP pour passer du niveau n au suivant'
   assert.deepEqual(level([rec({dur: 3600})]), {n: 2, xp: 0, need: 120}); assert.deepEqual(level([rec({dur: 5 * 3600}), rec({dur: undefined})]), {n: 3, xp: 120, need: 180}); done();
 });
 test('les défis : villes gagnées (celles choisies et celles déjà marchées), dénivelé du mois, séances de la semaine, semaine du plan', async () => {
-  await setup(); ctx.plan = null; const n = VILLES().length;
+  await setup(); ctx.plan = null; set.cityGift = []; const n = VILLES().length;
   assert.deepEqual(quest('ville', [rec({salle: 'ville', city: 'porto'}), rec({salle: 'ville', city: 'porto'}), rec({salle: 'ville', city: 'rome', done: false}), rec({salle: 'ville'})], NOW), ['Villes gagnées', '2 / ' + n]);
   assert.deepEqual(quest('nature', [rec({salle: 'nature', climb: 120}), rec({salle: 'nature', climb: 80, at: NOW - 30 * D}), rec({salle: 'nature', climb: undefined})], NOW), ['Dénivelé ce mois-ci', '120 m']);
   const wk = weekStart(NOW); assert.deepEqual(quest('fitness', [rec(), rec({at: wk - 1})], NOW), ['Défi : 3 séances cette semaine', '1 / 3']);

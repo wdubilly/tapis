@@ -8,7 +8,8 @@ import { fillSelect } from './display.js';
 import { $ } from './dom.js';
 import { hm, n1, nf } from './format.js';
 import { stepLen } from './energy.js';
-import { ORDER, level, passes, pick, unlocked } from './unlock.js';
+import { GIFT, ORDER, level, passes, pick, unlocked } from './unlock.js';
+import { TERRAINS, terrainOf } from './cityterrain.js';
 import { ask } from './dialog.js';
 import { paced } from './gait.js';
 import { L, t } from './i18n.js';
@@ -54,14 +55,15 @@ export const renderVilles = () => {
   const show = !$('plib').hidden && $('plib').dataset.mode === 'ville', won = unlocked(), all = ORDER().map(id => VILLES().find(v => v[0] === id)), n = passes();
   const open = all.filter(v => won.has(v[0])), shut = all.filter(v => !won.has(v[0]));
   $('pvils').innerHTML = show ? '<div class="vgoal"><label for="cgoal">' + t('Durée de la promenade') + '</label><select id="cgoal">' + goalOpts() + '</select></div>' +
-    open.map(card).join('') + (shut.length ? '<h3 class="vwin">' + t('À gagner ({n})', {n: shut.length}) + '</h3>' + passNote(n, !open.length) + shut.map(v => shutRow(v, n)).join('') : '') : '';
+    open.map(card).join('') + (shut.length ? '<h3 class="vwin">' + t('À gagner ({n})', {n: shut.length}) + '</h3>' + passNote(n, !picks().length) + shut.map(v => shutRow(v, n)).join('') : '') : '';
   if (!show) return;
   $('cgoal').onchange = e => { set.cityGoal = e.target.value; saveSet(); for (const [id, , km, , tr] of open) $('cgi-' + id).textContent = goalHint(set.cityGoal, km, tr); };
 };
 /** Sous « À gagner » : la première ville à choisir, les villes gagnées à choisir, ou comment gagner la prochaine. */
+const picks = () => set.cityPicks || [];
 export function passNote(n, first) {
   const lv = level();
-  return '<p class="vpass">' + (first ? t('Choisis ta première ville : touche « Ouvrir » sur celle que tu veux. Les suivantes se gagnent en marchant.') :
+  return '<p class="vpass">' + (first && n ? t('{g} villes offertes pour commencer, et une de plus en cadeau : touche « Ouvrir » sur celle que tu veux. Les suivantes se gagnent en marchant.', {g: GIFT}) :
     n > 1 ? t('Tu as {n} villes à choisir : ouvre celles que tu veux.', {n}) : n ? t('Tu as une ville à choisir : ouvre celle que tu veux.') :
     t('Prochaine ville à gagner : passe au niveau {n} (encore {x} XP) ou boucle une ville en entier, sur ton tapis.', {n: lv.n + 1, x: lv.need - lv.xp})) + '</p>';
 }
@@ -108,10 +110,7 @@ export const MIN_CYCLES = 5;
 const kmOfSteps = st => paced(st).reduce((a, s) => a + s.s * s.d / 3600, 0);
 const cycleKm = tr => kmOfSteps(stepsFor(1, tr)) - kmOfSteps(stepsFor(0, tr));
 export const cyclesFor = (km, tr) => Math.max(MIN_CYCLES, Math.ceil(Math.round((km - kmOfSteps(stepsFor(0, tr))) / cycleKm(tr) * 100) / 100));
-// le terrain d'une ville, d'après son dénivelé par kilomètre : plate (moins de 8 m/km, faite pour le fractionné), vallonnée, ou en montée
-// (15 m/km et plus : une allure régulière, la pente fait le travail). Sans relief calculé : vallonnée.
-export const TERRAINS = {plat: 'Plat · fractionné', vallon: 'Vallonné', montee: 'Montée'};
-export const terrainOf = (km, m) => m === undefined ? 'vallon' : m / km < 8 ? 'plat' : m / km < 15 ? 'vallon' : 'montee';
+export { TERRAINS, terrainOf } from './cityterrain.js';   // le terrain d'une ville (plat, vallonné, montée)
 const terrById = id => row(id)[4];
 // un cycle de 5 min par terrain : en plat, un vrai fractionné (2 min vives) ; vallonné, 3 min tranquilles et 2 plus soutenues ; en
 // montée, 5 min régulières

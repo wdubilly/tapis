@@ -140,4 +140,5 @@ export const EN_VIEWS2 = {
   'Complète ton profil ({champs}) pour des calories justes, et fais ton avatar : il marchera avec toi dans les villes en 3D.': 'Complete your profile ({champs}) for accurate calories, and make your avatar: it will walk with you in the 3D cities.',
   'Fais ton avatar : il marchera avec toi dans les villes en 3D.': 'Make your avatar: it will walk with you in the 3D cities.', 'Faire mon avatar': 'Make my avatar',
   'Boucle courte': 'Short loop',
+  '{g} villes offertes pour commencer, et une de plus en cadeau : touche « Ouvrir » sur celle que tu veux. Les suivantes se gagnent en marchant.': '{g} cities offered to start, and one more as a gift: tap “Open” on the one you want. The next ones are won by walking.',
 };

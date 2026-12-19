@@ -43,11 +43,13 @@ async function open(dev, ms) {
   // retenu s'il est reconnu, en tête de liste : la prochaine fois, proposé sans nouvelle recherche
   if (!ctx.dev) {   // pas encore piloté : son rapport, une seule fois par tapis, s'il est d'une famille connue
     const done = load('tapis.reported', []);
-    if (familyOf(ctx.svcIds) && !done.includes(dev.id)) { save('tapis.reported', [...done, dev.id]); firstCheck(dev); }
+    if (familyOf(ctx.svcIds) && !done.includes(dev.id) && !(dev.name && done.includes('nom:' + dev.name))) { save('tapis.reported', [...done, dev.id, 'nom:' + dev.name]); firstCheck(dev); }
     return;
   }
-  const first = !knownList().some(k => k.id === dev.id);
-  save('tapis.known', [{id: dev.id, name: dev.name || '', ...knownList().find(k => k.id === dev.id)}, ...knownList().filter(k => k.id !== dev.id)].slice(0, 5));
+  // un même tapis peut revenir sous un autre identifiant (le navigateur en donne un neuf quand l'autorisation n'est pas gardée) :
+  // reconnu aussi à son nom, il n'a pas une nouvelle fois son test et son rapport
+  const same = k => k.id === dev.id || !!dev.name && k.name === dev.name, first = !knownList().some(same);
+  save('tapis.known', [{...knownList().find(same), id: dev.id, name: dev.name || ''}, ...knownList().filter(k => !same(k))].slice(0, 5));
   // premier contact avec ce tapis : son test de compatibilité (lecture seule, le tapis ne bouge pas), retenu avec lui
   if (first) firstCheck(dev);   // premier contact : prêt, bilan, sécurité, pour commencer
   else toast(t('« {n} » connecté, prêt.', {n: dev.name || t('Tapis')}));   // ensuite : un message bref, rien à fermer
