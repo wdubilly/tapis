@@ -40,7 +40,8 @@ test('première visite : « Plus tard » masque le choix pour de bon, « Essayer
   await e.el('welcome').onclick({target: {id: 'wlater'}}); assert.equal(set.welcomed, true); assert.doesNotMatch(e.el('welcome').innerHTML, /Première visite/);
   assert.equal(JSON.parse(e.storage.getItem('tapis.settings.v1')).welcomed, true);
   set.welcomed = false; renderWelcome(); await e.el('welcome').onclick({target: {id: 'wsim'}}); assert.equal(ctx.dev.name, 'Simulateur'); assert.equal(set.welcomed, true);
-  assert.doesNotMatch(e.el('welcome').innerHTML, /Première visite/); done();
+  assert.doesNotMatch(e.el('welcome').innerHTML, /Première visite/);
+  ctx.dev = null; set.welcomed = false; renderWelcome(); assert.match(e.el('welcome').innerHTML, /id="wman">Mon tapis n'a pas de Bluetooth/); await e.el('welcome').onclick({target: {id: 'wman'}}); assert.equal(ctx.dev.manual, true); ctx.dev.manual = false; done();
 });
 test('première visite : « Connecter mon tapis » fait comme la pastille du bandeau', async () => {
   const e = await setup(); ctx.hist = []; ctx.dev = null; set.welcomed = false; renderWelcome(); let n = 0; e.el('cbtn').onclick = () => n++;

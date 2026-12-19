@@ -1,4 +1,5 @@
 // Démarrage, pause et arrêt d'une séance.
+import { bindHonor, honorHtml } from './honor.js';
 import { lostMsg } from './connection.js';
 import { resend } from './control.js';
 import { ask } from './dialog.js';
@@ -83,6 +84,6 @@ export async function stopRun(done) {
   $('stepnow').innerHTML = '<b>' + t(done ? 'Parcours terminé' : 'Séance arrêtée') + '</b> · ' + fmt(dur) + ' · ' + t('{n} pas', {n: nf(run.steps)}) + ' · ' + n1(dst(run.dist)) + ' ' + dU() + ' · ' + t('D+ {m} m', {m: Math.round(run.climb)}) + ' · ' + Math.round(run.kcal) + ' kcal' +
     (run.hrT > 30 ? ' · ♥ ' + t('{v} moy.', {v: Math.round(run.hrSum / run.hrT)}) : '') + (saved ? '<br><span class="mute">' + t('Séance enregistrée dans l\'historique.') + ' ' + t(KCAL_WHY) + '</span>' : '') +
     (kept ? '<br><span class="mute">' + t('Endroit gardé : la prochaine fois, tu pourras reprendre ce parcours ici.') + '</span>' : '') +
-    (saved ? feelHtml() : '') + (done && saved ? thanksHtml(ctx.hist) : '');   // merci discret, après un parcours terminé seulement
-  bindThanks(); if (saved) { bindFeel(); setTimeout(() => !run.on && feelDialog(), FEEL_DELAY_MS); }
+    (saved ? honorHtml(ctx.hist[0]) + feelHtml() : '') + (done && saved ? thanksHtml(ctx.hist) : '');   // merci discret, après un parcours terminé seulement
+  bindThanks(); if (saved) { bindHonor(); bindFeel(); setTimeout(() => !run.on && feelDialog(), FEEL_DELAY_MS); }
 }

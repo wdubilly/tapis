@@ -151,7 +151,9 @@ export async function reconnect() {
     if (run.on) lostMsg(t('Impossible de se reconnecter. Rallume le Bluetooth du tapis puis appuie sur « Connecter le tapis », en haut : la séance reprendra où elle en était.'));
   } finally { ctx.reconnecting = false; ctx.userDisc = false; }
 }
-export async function startSim() { await SIM.init(); ctx.dev = SIM; setConn('sim', t('Simulateur'));
-  $('proto').innerHTML = '<div class="note">' + t('Mode simulateur : aucune commande n\'est envoyée à un vrai tapis.') + '</div>'; }
-export function disconnect() { if (ctx.dev === SIM) { SIM.close(); ctx.dev = null; live.speed = live.incline = null; setConn('', t('Connecter le tapis')); ui(); }
+// manual : un vrai tapis sans Bluetooth, réglé à la main d'après l'appli ; il fait gagner XP et villes avec une ceinture cardio, ou sur
+// la parole de l'utilisateur à la fin de la séance (honor.js)
+export async function startSim(manual = false) { await SIM.init(); ctx.dev = SIM; SIM.manual = manual; setConn('sim', t(manual ? 'Tapis sans Bluetooth' : 'Simulateur'));
+  $('proto').innerHTML = '<div class="note">' + (manual ? t('Tapis sans Bluetooth : règle ton tapis à la main sur la vitesse et la pente affichées. Pour gagner XP et villes, connecte une ceinture cardio, ou confirme à la fin que tu as marché.') : t('Mode simulateur : aucune commande n\'est envoyée à un vrai tapis.')) + '</div>'; }
+export function disconnect() { if (ctx.dev === SIM) { SIM.close(); SIM.manual = false; ctx.dev = null; live.speed = live.incline = null; setConn('', t('Connecter le tapis')); ui(); }
   else { ctx.userDisc = true; if (ctx.btDevice?.gatt?.connected) ctx.btDevice.gatt.disconnect(); else if (!ctx.reconnecting) { ctx.userDisc = false; setConn('', t('Connecter le tapis')); } } }

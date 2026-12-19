@@ -47,6 +47,10 @@ test('simulateur : démarrage puis déconnexion', async () => {
   const e = await setup(); await startSim(); assert.equal(ctx.dev, SIM); assert.equal(e.el('cstat').textContent, 'Simulateur'); assert.match(e.el('proto').innerHTML, /simulateur/);
   disconnect(); assert.equal(ctx.dev, null); assert.equal(e.el('cstat').textContent, 'Connecter le tapis'); done();
 });
+test('tapis sans Bluetooth : le simulateur réglé à la main, annoncé comme tel ; la déconnexion le remet en simulateur', async () => {
+  const e = await setup(); await startSim(true); assert.equal(ctx.dev, SIM); assert.equal(SIM.manual, true); assert.equal(e.el('cstat').textContent, 'Tapis sans Bluetooth');
+  assert.match(e.el('proto').innerHTML, /règle ton tapis à la main/); disconnect(); assert.equal(SIM.manual, false); done();
+});
 test('déconnexion d\'un vrai tapis : demande au tapis, ou simple remise à zéro', async () => {
   const e = await setup(); const d = await online(e); disconnect(); assert.equal(d.gatt.connected, false);
   await wait(1000);

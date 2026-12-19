@@ -19,7 +19,10 @@ export function recordSession(done) {
     avg:walked() > 0 ? Math.round(run.dist / walked() * 36000) / 10 : 0, maxS:Math.max(0, ...sp), maxI:Math.max(0, ...run.samples.map(x => x[2])),
     steps:Math.round(run.steps), hrAvg:run.hrT > 30 ? Math.round(run.hrSum / run.hrT) : 0, hrMax:run.hrT > 30 ? run.hrMax : 0, samples:run.samples};
   r.salle = p.city ? 'ville' : p.route ? 'nature' : run.planKey ? 'training' : 'fitness'; if (p.city) r.city = p.city;   // sa salle (onglet Marcher, salles.js)
-  if (!ctx.dev || ctx.dev === SIM) r.sim = true;   // pas un vrai tapis : ni XP ni ville gagnée (unlock.js)
+  // pas un vrai tapis (simulateur, rien de connecté) : ni XP ni ville gagnée (unlock.js). Un tapis sans Bluetooth compte si une ceinture
+  // cardio montre un vrai effort (au moins la moitié de la séance, 85 bpm de moyenne), sinon sur la parole de l'utilisateur (honor.js)
+  if (ctx.dev === SIM && SIM.manual) r.manual = true;
+  if (!ctx.dev || ctx.dev === SIM && !(r.manual && run.hrT >= walked() / 2 && r.hrAvg >= 85)) r.sim = true;
   if (run.zr) r.zone = run.zr.join('-');
   if (run.planKey) r.plan = run.planKey;
   const ref = refOf(p, run.planKey); if (ref) r.ref = ref;   // pour le partage anonyme des ressentis (feelshare.js), s'il est choisi

@@ -13,7 +13,7 @@ import { adoptLimits } from './limits.js';
 
 export const logText = () => 'Treadtrek · appli ' + APP_V + ' · ' + navigator.userAgent + '\n' + logEl().textContent;
 export function bindDevice() {
-  $('bconn').onclick = connect; $('bsim').onclick = startSim; $('bdisc').onclick = disconnect;
+  $('bconn').onclick = connect; $('bsim').onclick = () => startSim(); $('bmanual').onclick = () => startSim(true); $('bdisc').onclick = disconnect;
   // La pastille d'état du bandeau : déconnecté, un appui lance la connexion ; sinon (connecté, simulateur, reconnexion, ou
   // navigateur sans Bluetooth), il ouvre l'onglet Tapis, qui détaille l'état et propose de se déconnecter ou le simulateur.
   // « Reprendre celles du tapis » (rappel des limites, limits.js) : le bouton est dans la note du protocole, refaite à chaque connexion.

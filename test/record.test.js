@@ -53,3 +53,10 @@ test('une ville gagnée est annoncée à la fin de la séance', async () => {
   ctx.hist = []; ctx.dev = {name: "tapis"}; finish(e); run.acc = 3700; run.off = 0; recordSession(true);
   assert.match(said.at(-1), /Nouvelle ville gagnée : Pune, vieille ville !/); V.say = say; ctx.dev = keep; done();
 });
+test('tapis sans Bluetooth : compté avec une ceinture cardio qui montre l\'effort, sinon en attente de la parole de l\'utilisateur', async () => {
+  const e = await setup(); initVoice(); const { SIM } = await import('../src/sim.js'), keep = ctx.dev; ctx.dev = SIM; SIM.manual = true;
+  finish(e); run.acc = 1200; run.off = 0; run.hrT = 900; run.hrSum = 900 * 110; recordSession(true); assert.equal(ctx.hist[0].manual, true); assert.equal(ctx.hist[0].sim, undefined);
+  finish(e); run.acc = 1200; run.off = 0; run.hrT = 300; run.hrSum = 300 * 110; recordSession(true); assert.equal(ctx.hist[0].sim, true);   // ceinture trop peu portée
+  finish(e); run.acc = 1200; run.off = 0; run.hrT = 900; run.hrSum = 900 * 70; recordSession(true); assert.equal(ctx.hist[0].sim, true);   // effort trop faible
+  SIM.manual = false; finish(e); recordSession(true); assert.equal(ctx.hist[0].manual, undefined); assert.equal(ctx.hist[0].sim, true); ctx.dev = keep; done();
+});

@@ -16,7 +16,7 @@ const cheer = n => !n ? t('Une petite marche pour lancer la semaine ?') : n > 1 
 /** Première visite : personne n'a encore marché ni connecté de tapis, et n'a pas dit « plus tard ». */
 export const firstVisit = () => !set.welcomed && !ctx.dev && !ctx.hist.length;
 const FIRST = () => '<div class="note" id="wfirst"><b>' + t('Première visite ?') + '</b> ' + t('Connecte ton tapis pour marcher, ou essaie tout de suite avec le simulateur : rien à brancher.') +
-  ' <div class="row"><button id="wconn" class="pri">' + t('Connecter mon tapis') + '</button><button id="wsim">' + t('Essayer sans tapis') + '</button><button id="wlater">' + t('Plus tard') + '</button></div></div>';
+  ' <div class="row"><button id="wconn" class="pri">' + t('Connecter mon tapis') + '</button><button id="wsim">' + t('Essayer sans tapis') + '</button><button id="wman">' + t('Mon tapis n\'a pas de Bluetooth') + '</button><button id="wlater">' + t('Plus tard') + '</button></div></div>';
 const seen = () => { set.welcomed = true; saveSet(); renderWelcome(); };
 
 export function renderWelcome(now = new Date()) {
@@ -28,6 +28,7 @@ export function renderWelcome(now = new Date()) {
     if (id === 'wprof') showView('reg', false, 'profil');   // directement la page Profil des réglages
     else if (id === 'wconn') $('cbtn').onclick();   // comme la pastille du bandeau : connexion, ou explication si le navigateur n'a pas de Bluetooth
     else if (id === 'wsim') { await startSim(); seen(); }
+    else if (id === 'wman') { await startSim(true); seen(); }
     else if (id === 'wlater') seen();
   };
 }

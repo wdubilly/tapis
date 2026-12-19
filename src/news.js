@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.2.0', ['Version 2.2 : 4 salles, 4 moods, un niveau, des défis et des villes à gagner.', 'Tapis sans Bluetooth : « Mon tapis n\'a pas de Bluetooth » (accueil, écran Tapis) déroule la séance, et tu règles ton tapis à la main. Tes séances font gagner XP et villes avec une ceinture cardio qui montre l\'effort, ou sur ta parole : « J\'ai bien marché sur mon tapis » dans le bilan.']],
   ['2.1.74', ['Gaming mood : un passe, offert une seule fois, ouvre toi-même la ville de ton choix (« Ouvrir avec mon passe ») ; les autres se gagnent. Toutes les villes à gagner sont maintenant visibles sous cadenas.']],
   ['2.1.73', ['Gaming mood : les villes se gagnent. Une seule ouverte au départ, la plus courte ; chaque niveau gagné et chaque ville bouclée en entier en ouvrent une de plus, de la plus courte à la plus longue. Seules comptent les séances sur un vrai tapis ; les villes déjà marchées restent ouvertes.']],
   ['2.1.72', ['Apparence : l\'ambiance énergique, claire et colorée, est maintenant celle par défaut. Si tu avais déjà choisi une ambiance (sombre, nature), elle reste ; Réglages › Apparence pour changer.']],

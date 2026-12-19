@@ -10,7 +10,8 @@ test('logText : version, navigateur et contenu du journal', async () => {
   const e = await setup(); e.el('log').textContent = 'ligne\n'; assert.equal(logText(), 'Treadtrek · appli ' + APP_V + ' · Chrome\nligne\n'); done();
 });
 test('boutons de connexion branchés sur la connexion, le simulateur et la déconnexion', async () => {
-  const e = await setup(); bindDevice(); assert.equal(typeof e.el('bconn').onclick, 'function'); assert.equal(typeof e.el('bsim').onclick, 'function'); assert.equal(typeof e.el('bdisc').onclick, 'function'); done();
+  const e = await setup(); bindDevice(); assert.equal(typeof e.el('bconn').onclick, 'function'); assert.equal(typeof e.el('bsim').onclick, 'function'); assert.equal(typeof e.el('bdisc').onclick, 'function');
+  const { SIM } = await import('../src/sim.js'); await e.el('bmanual').onclick(); assert.equal(SIM.manual, true); await e.el('bsim').onclick(); assert.equal(SIM.manual, false); done();
 });
 test('partage du journal : fichier partagé, annulation, échec puis téléchargement, partage indisponible', async () => {
   const e = await setup(); bindDevice(); const shared = []; navigator.share = async d => { shared.push(d); };

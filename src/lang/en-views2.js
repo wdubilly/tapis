@@ -118,4 +118,8 @@ export const EN_VIEWS2 = {
   'À gagner ({n})': 'To win ({n})', 'Tu as un passe : ouvre toi-même la ville de ton choix, une seule fois. Les autres se gagnent.': 'You have a pass: open the city of your choice yourself, once. The others are won.',
   'Ouvrir {v} avec mon passe': 'Open {v} with my pass', 'Ouvrir avec mon passe': 'Open with my pass', 'Ouvrir': 'Open',
   'Ouvrir {v} avec ton passe ? Il ne sert qu\'une fois : les autres villes se gagneront en marchant.': 'Open {v} with your pass? It works only once: the other cities will be won by walking.',
+  'Tapis sans Bluetooth': 'Treadmill without Bluetooth', 'Mon tapis n\'a pas de Bluetooth': 'My treadmill has no Bluetooth', 'J\'ai bien marché sur mon tapis': 'I did walk on my treadmill',
+  'Tapis sans Bluetooth : règle ton tapis à la main sur la vitesse et la pente affichées. Pour gagner XP et villes, connecte une ceinture cardio, ou confirme à la fin que tu as marché.': 'Treadmill without Bluetooth: set your treadmill by hand to the speed and incline shown. To earn XP and cities, connect a heart-rate strap, or confirm at the end that you walked.',
+  'Tapis sans Bluetooth : cette séance ne compte pas encore pour ton niveau et tes villes.': 'Treadmill without Bluetooth: this session does not count yet for your level and cities.',
+  'Merci ! Séance comptée pour ton niveau et tes villes.': 'Thanks! Session counted for your level and cities.',
 };
