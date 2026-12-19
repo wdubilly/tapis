@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
 import { ORDER, level, looped, unlocked } from '../src/unlock.js';
-import { lockCard, renderVilles, VILLES } from '../src/villes.js';
-import { ctx } from '../src/store.js';
+import { lockCard, miniLock, renderVilles, usePass, VILLES } from '../src/villes.js';
+import { ctx, set } from '../src/store.js';
 
 const s = o => ({at: 1, dur: 0, km: 0, ...o});
 test('l\'ordre où on gagne les villes : de la boucle la plus courte à la plus longue', async () => {
@@ -25,11 +25,28 @@ test('une ville déjà marchée reste ouverte, même hors de son tour, même sur
   await setup(); const last = ORDER().at(-1), u = unlocked([s({city: last, sim: true})]);
   assert.equal(u.size, 2); assert.ok(u.has(last)); assert.ok(u.has(ORDER()[0])); done();
 });
-test('liste des villes : les ouvertes, puis la prochaine à gagner sous cadenas, et combien attendent derrière', async () => {
-  const e = await setup(); ctx.hist = []; e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville'; renderVilles(); const h = e.el('pvils').innerHTML;
+test('liste des villes : les ouvertes, puis toutes celles à gagner sous cadenas, la prochaine avec son chemin', async () => {
+  const e = await setup(); ctx.hist = []; delete set.cityPass; e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville'; renderVilles(); const h = e.el('pvils').innerHTML;
   assert.equal((h.match(/class="card pitem vrow"/g) || []).length, 1); assert.match(h, /data-city="doha-souq-waqif"/);
-  assert.match(h, /class="card pitem vrow vlock">.*<svg class="vkey".*<b>Pune, vieille ville<\/b>/); assert.doesNotMatch(h, /data-city="pune-vieille-ville"/);
-  assert.match(h, /À gagner : passe au niveau 2 \(encore 60 XP\) ou boucle une ville en entier, sur ton tapis\./); assert.match(h, /Puis encore 14 villes à gagner\./);
-  assert.doesNotMatch(lockCard(VILLES()[0], 0), /Puis encore/);
-  ctx.hist = VILLES().map(([city]) => s({city})); renderVilles(); assert.doesNotMatch(e.el('pvils').innerHTML, /vlock/); ctx.hist = []; done();
+  assert.equal((h.match(/class="card pitem vrow vlock"/g) || []).length, VILLES().length - 1); assert.match(h, /<h3 class="vwin">À gagner \(15\)<\/h3><p class="vpass">Tu as un passe/);
+  assert.match(h, /<b>Pune, vieille ville<\/b>.*Prochaine à gagner : passe au niveau 2 \(encore 60 XP\) ou boucle une ville en entier, sur ton tapis\./); assert.doesNotMatch(h, /data-city="pune-vieille-ville"/);
+  assert.equal((h.match(/data-pass="/g) || []).length, VILLES().length - 1); assert.match(h, /data-pass="porto" aria-label="Ouvrir Porto, Ribeira et pont Dom-Luís avec mon passe">Ouvrir avec mon passe/);
+  assert.equal((h.match(/Prochaine à gagner/g) || []).length, 1); assert.doesNotMatch(miniLock(VILLES()[0]), /<small>/);
+  ctx.hist = VILLES().map(([city]) => s({city})); renderVilles(); assert.doesNotMatch(e.el('pvils').innerHTML, /vlock|vwin/); ctx.hist = []; done();
+});
+test('le passe : une seule fois, la ville choisie s\'ouvre (après confirmation), les autres restent à gagner', async () => {
+  const e = await setup(); ctx.hist = []; delete set.cityPass; e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville';
+  let answer = false; e.el('dlg').showModal = () => { queueMicrotask(() => (answer ? e.el('dlgok') : e.el('dlgno')).onclick()); }; e.el('dlg').close = () => {};
+  await usePass('porto'); assert.equal(set.cityPass, undefined);   // refusé : rien
+  answer = true; await usePass('porto'); assert.equal(set.cityPass, 'porto'); assert.ok(unlocked().has('porto')); assert.equal(unlocked().size, 2);
+  assert.match(e.el('dlgt').textContent, /^Ouvrir Porto, Ribeira et pont Dom-Luís avec ton passe \? Il ne sert qu'une fois/);
+  const h = e.el('pvils').innerHTML; assert.match(h, /data-city="porto"/); assert.doesNotMatch(h, /data-pass|vpass/);   // le passe a servi
+  await usePass('rome'); assert.equal(set.cityPass, 'porto'); await usePass('nulle-part'); assert.equal(set.cityPass, 'porto');
+  e.el('pvils').onclick ??= null; delete set.cityPass; done();
+});
+test('l\'appui sur « Ouvrir avec mon passe » passe par la liste des villes', async () => {
+  const e = await setup(); const { bindEditor } = await import('../src/bind-editor.js'); bindEditor(); ctx.hist = []; delete set.cityPass;
+  e.el('dlg').showModal = () => {}; e.el('dlgt').textContent = '';
+  e.el('pvils').onclick({target: {closest: q => q.includes('data-pass') ? {dataset: {pass: 'rome'}} : null}});
+  assert.match(e.el('dlgt').textContent, /^Ouvrir Rome, centre historique avec ton passe/); done();   // la confirmation est posée
 });

@@ -9,6 +9,7 @@ import { $ } from './dom.js';
 import { hm, n1, nf } from './format.js';
 import { stepLen } from './energy.js';
 import { ORDER, level, unlocked } from './unlock.js';
+import { ask } from './dialog.js';
 import { L, t } from './i18n.js';
 import { ctx, saveProgs, saveSet, set } from './store.js';
 import { dU, dst } from './units.js';
@@ -40,17 +41,26 @@ export const renderVilles = () => {
   const show = !$('plib').hidden && $('plib').dataset.mode === 'ville', won = unlocked(), all = ORDER().map(id => VILLES().find(v => v[0] === id));
   const open = all.filter(v => won.has(v[0])), shut = all.filter(v => !won.has(v[0]));
   $('pvils').innerHTML = show ? '<div class="vgoal"><label for="cgoal">' + t('Durée de la promenade') + '</label><select id="cgoal">' + goalOpts() + '</select></div>' +
-    open.map(card).join('') + (shut.length ? lockCard(shut[0], shut.length - 1) : '') : '';
+    open.map(card).join('') + (shut.length ? '<h3 class="vwin">' + t('À gagner ({n})', {n: shut.length}) + '</h3>' + (set.cityPass ? '' : '<p class="vpass">' + t('Tu as un passe : ouvre toi-même la ville de ton choix, une seule fois. Les autres se gagnent.') + '</p>') +
+      lockCard(shut[0]) + shut.slice(1).map(miniLock).join('') : '') : '';
   if (!show) return;
   $('cgoal').onchange = e => { set.cityGoal = e.target.value; saveSet(); for (const [id, , km] of open) $('cgi-' + id).textContent = goalHint(set.cityGoal, km); };
 };
-const LOCK = '<svg class="vkey" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-/** La prochaine ville à gagner : comment l'ouvrir, et combien d'autres attendent derrière. */
-export function lockCard([id, n, km], rest) {
+// une ville fermée : sa capture en gris sous un cadenas (css), et le bouton du passe tant qu'il n'a pas servi
+const passBtn = (id, n) => set.cityPass ? '' : '<button data-pass="' + id + '" aria-label="' + t('Ouvrir {v} avec mon passe', {v: n}) + '">' + t('Ouvrir avec mon passe') + '</button>';
+const shutRow = ([id, n, km], more) => '<div class="card pitem vrow vlock">' + thumb(id, null) + '<div class="vinfo"><div class="cap"><b>' + n + '</b><span>' + t('Boucle de {d}', {d: n1(dst(km)) + ' ' + dU()}) + '</span></div>' + more + passBtn(id, n) + '</div></div>';
+/** La prochaine ville à gagner, et comment la gagner. */
+export function lockCard(v) {
   const lv = level();
-  return '<div class="card pitem vrow vlock">' + thumb(id) + LOCK + '<div class="vinfo"><div class="cap"><b>' + n + '</b><span>' + t('Boucle de {d}', {d: n1(dst(km)) + ' ' + dU()}) + '</span></div>' +
-    '<small>' + t('À gagner : passe au niveau {n} (encore {x} XP) ou boucle une ville en entier, sur ton tapis.', {n: lv.n + 1, x: lv.need - lv.xp}) + '</small>' +
-    (rest ? '<small class="mute">' + t('Puis encore {n} villes à gagner.', {n: rest}) + '</small>' : '') + '</div></div>';
+  return shutRow(v, '<small>' + t('Prochaine à gagner : passe au niveau {n} (encore {x} XP) ou boucle une ville en entier, sur ton tapis.', {n: lv.n + 1, x: lv.need - lv.xp}) + '</small>');
+}
+/** Les villes fermées suivantes, en lignes courtes. */
+export const miniLock = v => shutRow(v, '');
+/** Le passe : une seule fois, la ville de son choix ouverte tout de suite (après confirmation). */
+export async function usePass(id) {
+  const v = VILLES().find(x => x[0] === id);
+  if (set.cityPass || !v || !await ask(t('Ouvrir {v} avec ton passe ? Il ne sert qu\'une fois : les autres villes se gagneront en marchant.', {v: v[1]}), t('Ouvrir'))) return;
+  set.cityPass = id; saveSet(); renderVilles();
 }
 /** La durée qu'aura la ville `id` si on la choisit : celle choisie en tête de liste, sinon la sienne. */
 const cityGoal = id => set.cityGoal ?? curGoal(id);

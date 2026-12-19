@@ -42,7 +42,7 @@ test('changer la durée refait le parcours ; la même durée garde ses réglages
   assert.equal(refit(p), false); assert.equal(mins(p), 20);   // 20 min sur une boucle de 4,8 km : pas d'allongement
   villeProg('porto', 'p5000'); assert.equal(p.stopSteps, 5000); villeProg('porto', ''); assert.equal(p.goal, undefined); assert.equal(p.stopSteps, undefined); assert.ok(plannedKm(p) >= 4.83);
   setGoal(p, 'm45'); assert.equal(mins(p), 45);
-  set.cityGoal = 'm30'; e.el('pvils').onclick({target: {closest: () => ({dataset: {city: 'porto'}})}}); await flush(); assert.equal(mins(p), 30); assert.equal(p.goal, 'm30'); delete set.cityGoal;
+  set.cityGoal = 'm30'; e.el('pvils').onclick({target: {closest: s => s.includes('data-city') ? {dataset: {city: 'porto'}} : null}}); await flush(); assert.equal(mins(p), 30); assert.equal(p.goal, 'm30'); delete set.cityGoal;
   run.on = false; done();
 });
 test('lecteur : un compte de pas s\'affiche avec l\'empreinte, la petite carte montre le morceau marché ou compte les tours', async () => {

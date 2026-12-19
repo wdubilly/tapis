@@ -113,6 +113,9 @@ export const EN_VIEWS2 = {
   'Dénivelé ce mois-ci': 'Climb this month', 'Défi : 3 séances cette semaine': 'Challenge: 3 sessions this week',
   'Semaine {w} du plan': 'Plan week {w}', 'Pas encore de plan : choisis-en un': 'No plan yet: pick one', 'Niveau {n}': 'Level {n}', '{x} XP avant le niveau {n}': '{x} XP to level {n}',
   '{n} j d\'affilée': '{n} days in a row', '{n} villes': '{n} cities',
-  'Villes gagnées': 'Cities won', 'Boucle de {d}': '{d} loop', 'Puis encore {n} villes à gagner.': 'Then {n} more cities to win.', 'Nouvelle ville gagnée : {v} !': 'New city won: {v}!',
-  'À gagner : passe au niveau {n} (encore {x} XP) ou boucle une ville en entier, sur ton tapis.': 'To win: reach level {n} ({x} XP to go) or walk a whole city loop, on your treadmill.',
+  'Villes gagnées': 'Cities won', 'Boucle de {d}': '{d} loop', 'Nouvelle ville gagnée : {v} !': 'New city won: {v}!',
+  'Prochaine à gagner : passe au niveau {n} (encore {x} XP) ou boucle une ville en entier, sur ton tapis.': 'Next to win: reach level {n} ({x} XP to go) or walk a whole city loop, on your treadmill.',
+  'À gagner ({n})': 'To win ({n})', 'Tu as un passe : ouvre toi-même la ville de ton choix, une seule fois. Les autres se gagnent.': 'You have a pass: open the city of your choice yourself, once. The others are won.',
+  'Ouvrir {v} avec mon passe': 'Open {v} with my pass', 'Ouvrir avec mon passe': 'Open with my pass', 'Ouvrir': 'Open',
+  'Ouvrir {v} avec ton passe ? Il ne sert qu\'une fois : les autres villes se gagneront en marchant.': 'Open {v} with your pass? It works only once: the other cities will be won by walking.',
 };
