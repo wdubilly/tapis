@@ -58,7 +58,7 @@
     "route": {"points":[[41.387,2.17],[41.3807,2.1734],[41.3826,2.177],[41.3836,2.1818],[41.384,2.1762],[41.387,2.17]],"return":"boucle"}, "lengthKm": 2.94, "climbM": 32, "hillM": 32},
   "amsterdam-canaux": {"itinerary": "amsterdam-canaux", "label": "Amsterdam, Dam et canaux", "labelEn": "Amsterdam, Dam and canals", "place": "Gare centrale, place du Dam, Westerkerk, Jordaan, Prinsengracht, Brouwersgracht", "name": "Amsterdam, les canaux",
     "bbox": {"south":52.3726,"west":4.8819,"north":52.3823,"east":4.9012}, "userAgent": "city-extract/0.1", "file": "data/amsterdam-canaux.json",
-    "route": {"points":[[52.378,4.9],[52.3731,4.8926],[52.3745,4.884],[52.379,4.883],[52.382,4.889],[52.378,4.9]],"return":"boucle"}, "lengthKm": 3.74, "climbM": 27},
+    "route": {"points":[[52.378,4.9],[52.3731,4.8926],[52.3745,4.884],[52.379,4.883],[52.382,4.889],[52.378,4.9]],"return":"boucle"}, "lengthKm": 3.74, "climbM": 27, "hillM": 20},
   "marrakech-medina": {"itinerary": "marrakech-medina", "label": "Marrakech, Jemaa el-Fna et souks", "labelEn": "Marrakech, Jemaa el-Fnaa and souks", "place": "Place Jemaa el-Fna, Koutoubia, souks, médersa Ben Youssef", "name": "Marrakech, la médina",
     "bbox": {"south":31.6215,"west":-7.9962,"north":31.6338,"east":-7.9829}, "userAgent": "city-extract/0.1", "file": "data/marrakech-medina.json",
     "route": {"points":[[31.6258,-7.9891],[31.6237,-7.9936],[31.629,-7.989],[31.6316,-7.9862],[31.6285,-7.9855],[31.6258,-7.9891]],"return":"boucle"}, "lengthKm": 3.78, "climbM": 13, "hillM": 13},
