@@ -1,6 +1,7 @@
 // Ville en 3D dans le cadre de la séance (#citybox), à la place de la carte : un parcours de ville (p.city) charge à la demande le
 // moteur 3D (ville/js/walk.js, avec three.js), puis la ville avance de la distance marchée. Échec (WebGL absent, hors ligne) :
 // retour à l'illustration du parcours.
+import { avatarWalk } from './avatar.js';
 import { $ } from './dom.js';
 import catalog from '../ville/data/villes.json' with { type: 'json' };
 import { L, t } from './i18n.js';
@@ -28,7 +29,7 @@ export const Ct = {
     $('citybox').hidden = !c; $('cmap').hidden = true; $('cname').hidden = !c; $('cmapn').textContent = c ? cityName(c) : ''; $('cmaps').textContent = ''; if (c) showName();   // on sait où l'on marche (ville et rue), le temps de le lire
     if (!c) return;
     $('citymsg').textContent = t('Chargement de la ville…'); $('citymsg').hidden = false;
-    this.open().then(m => m.startWalk($('citybox'), c.city, {quality:set.cityQ, light:set.cityL, rain:set.cityW === 'pluie', view:set.cityV, sex:set.sex})).then(w => {
+    this.open().then(m => m.startWalk($('citybox'), c.city, {quality:set.cityQ, light:set.cityL, rain:set.cityW === 'pluie', view:set.cityV, sex:set.sex, avatar:avatarWalk()})).then(w => {
       if (n !== this.n) return w.stop();
       this.walk = w; $('citymsg').hidden = true;
       // la carte de la boucle : le tracé une fois, la position et le nom de la rue à chaque pas (sync)

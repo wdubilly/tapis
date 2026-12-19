@@ -108,10 +108,20 @@
     <div class="row" style="flex-wrap:wrap">
       <div class="grow" style="flex-basis:240px"><label for="cvq">Image</label><select id="cvq"><option value="performance">Légère (téléphone modeste)</option><option value="equilibre">Équilibrée</option><option value="qualite">Belle (ombres, plus de détails)</option></select></div>
       <div class="grow" style="flex-basis:240px"><label for="cvl">Lumière</label><select id="cvl"><option value="reel">Comme chez toi, à l'heure du téléphone</option><option value="jour">Toujours de jour</option><option value="nuit">Toujours de nuit</option></select></div>
-      <div class="grow" style="flex-basis:240px"><label for="cvv">Je marche</label><select id="cvv"><option value="moi">Seul(e), à hauteur d'yeux</option><option value="auto">Avec un personnage (selon mon profil)</option><option value="drwil">Avec drwil</option><option value="ley">Avec Ley</option><option value="chien">Avec mon chien</option></select></div>
+      <div class="grow" style="flex-basis:240px"><label for="cvv">Je marche</label><select id="cvv"><option value="moi">Seul(e), à hauteur d'yeux</option><option value="auto">Avec un personnage (selon mon profil)</option><option value="drwil">Avec drwil</option><option value="ley">Avec Ley</option><option value="chien">Avec mon chien</option><option value="avatar">Avec mon avatar</option></select></div>
       <div class="grow" style="flex-basis:240px"><label for="cvw">Temps</label><select id="cvw"><option value="sec">Sec</option><option value="pluie">Pluie</option></select></div>
     </div>
     <p class="mute" style="margin-bottom:0">Si l'image saccade ou si le téléphone chauffe, choisis l'image légère.</p>
+  </div>
+  <div class="card avcard" id="avcard">
+    <h2>Mon avatar</h2>
+    <p class="mute" style="margin-top:0">Le personnage qui marche devant toi dans la ville. Retouche-le : « Je marche » passe à « Avec mon avatar ».</p>
+    <canvas class="avprev" id="avprev" role="img" aria-label="Aperçu de mon avatar, qui tourne sur lui-même"></canvas>
+    <div class="avsw"><span>Peau</span><div id="av-skin"></div></div><div class="avsw"><span>Cheveux</span><div id="av-hair"></div></div>
+    <div class="avsw"><span>Haut</span><div id="av-top"></div></div><div class="avsw"><span>Bas</span><div id="av-bottom"></div></div><div class="avsw"><span>Sac</span><div id="av-pack"></div></div>
+    <div class="row" style="flex-wrap:wrap"><div class="grow"><label for="avcut">Coupe</label><select id="avcut"></select></div><div class="grow"><label for="avbuild">Silhouette</label><select id="avbuild"></select></div></div>
+    <label class="chk"><input type="checkbox" id="avbeard"> Barbe</label> <label class="chk"><input type="checkbox" id="avglass"> Lunettes de soleil</label>
+    <label for="avname">Nom sur le sac</label><input id="avname" autocomplete="off">
   </div>
   </div>
   <div class="rpage" id="rp-langue" hidden>

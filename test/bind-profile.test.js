@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { avatarWalk } from '../src/avatar.js';
 import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
 import { kcalNote, fillZones, bindProfile } from '../src/bind-profile.js';
@@ -47,7 +48,7 @@ test('sexe du profil : le personnage « auto » de la ville ouverte est redemand
   const e = await setup(); bindProfile(); const calls = []; const was = Ct.walk;
   e.el('lsex').onchange({target: {value: 'f'}}); assert.deepEqual(calls, []);   // aucune ville ouverte : rien à faire
   Ct.walk = {view: (...a) => calls.push(a)}; set.cityV = 'auto'; e.el('lsex').onchange({target: {value: 'h'}});
-  assert.deepEqual(calls, [['auto', 'h']]); Ct.walk = was; set.cityV = 'moi'; done();
+  assert.deepEqual(calls, [['auto', 'h', avatarWalk()]]); Ct.walk = was; set.cityV = 'moi'; done();
 });
 test('marche ou course : l\'allure choisie passe à tous les parcours, avec son explication ; un tapis lent est signalé', async () => {
   const { ctx } = await import('../src/store.js'); const e = await setup(); delete set.gait; set.smax = 12; ctx.progs = [{id: 'a', name: 'A', steps: [{d: 60, s: 4.2}, {d: 60, s: 5}, {d: 60, s: 4.2}]}]; bindProfile();

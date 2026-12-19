@@ -120,6 +120,8 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `salles` | l'onglet Marcher en 4 salles, 4 moods (gaming, natural, fitness, training) : capture (`img/salles.webp`), défi, « Pour toi », niveau et série de jours ; `libhooks` les vide quand « Mes parcours » est ouvert |
 | `unlock` | villes à gagner : une au départ, une de plus par niveau (1 XP par minute sur un vrai tapis) et par ville bouclée ; chacune se dépense sur la ville de son choix (`set.cityPicks`) ; `?drw` dans l'adresse ouvre toutes les villes pour les essayer |
 | `gait` | marche, course ou « se mettre à la course » (profil) : les vitesses des parcours de marche à l'allure choisie, la vitesse de marche gardée (`s0`) |
+| `avatar` | mon avatar : nuanciers, coupe, silhouette ; la silhouette 3D qu'en tire la ville |
+| `bind-avatar` | l'atelier de l'avatar (Réglages › Ville en 3D) et son aperçu qui tourne |
 | `beltwatch` | tapis arrêté par lui-même : séance en pause ; relancé avec ses boutons : elle repart |
 | `debug` | mode débogage : consigne de l'appli et mesure du tapis côte à côte, voix notée au journal |
 | `runcoach` | à la course, les phrases de marche du coach deviennent des phrases de coureur ; passages marche-course annoncés |

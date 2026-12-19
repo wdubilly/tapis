@@ -65,4 +65,12 @@ describe("personnage", () => {
         expect(STYLES.ley.glasses).toBe(false);
         expect(STYLES.drwil.shirt).toBe(0x2f6fba);   // le pull bleu de toujours, préféré à la veste verte de la v2
     });
+    it("mon avatar : sa propre silhouette ; rasé, plus de cheveux ; cheveux longs, une queue de cheval", () => {
+        const count = (w, color) => { let n = 0; w.root.traverse((o) => { if (o.isMesh && o.material.color?.getHex() === color) n++; }); return n; };
+        const mine = { ...STYLES.drwil, hair: 0x123456, shirt: 0x654321, cut: "chauve" };
+        expect(count(buildWalker(undefined, "drwil", mine), 0x654321)).toBeGreaterThan(0);
+        const bald = count(buildWalker(undefined, "drwil", mine), 0x123456), long = count(buildWalker(undefined, "drwil", { ...mine, cut: "long" }), 0x123456);
+        expect(long).toBe(bald + 2);   // la calotte et la queue s'ajoutent aux deux sourcils
+        expect(buildWalker(undefined, "avatar").root.name).toBe(WALKER_NAME);   // pas encore fait : drwil
+    });
 });

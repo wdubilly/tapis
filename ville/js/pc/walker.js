@@ -12,7 +12,8 @@ export const EYES = 0x1b1b1b, SOLE = 0x333c38, MOUTH = 0x835247, SHADES = 0x1518
 export const AFRO_M = 0.15;
 /**
  * Les deux silhouettes : peau ; veste et son col ; pantalon ; cheveux et sourcils ; sac et bretelles ; chaussures ; barbe (ou null) ;
- * épaules et hanches ; largeur du buste ; coupe de cheveux (« court » ou « afro »).
+ * épaules et hanches ; largeur du buste ; coupe de cheveux (« court », « afro », « long » avec sa queue de cheval, ou « chauve »).
+ * Mon avatar (src/avatar.js) en est une de plus, faite dans le Profil.
  */
 export const STYLES = {
     drwil: { skin: 0xbf8c6c, shirt: 0x2f6fba, collar: 0x24579a, pants: 0x424b4d, hair: 0x523a30, pack: 0x8c6847, strap: 0x3d4941, shoes: 0x83735c, beard: 0x9e7a63, glasses: true, shoulder: 0.25, hip: 0.1, torso: 1.1, cut: "court" },
@@ -40,10 +41,10 @@ const plate = (label, w, h) => new Mesh(new PlaneGeometry(w, h), new MeshBasicMa
 /**
  * Le personnage debout en (0, 0, 0), de face vers -z : `root`, et `pose(phase, speedMs, gradePct, gesture, now)` pour l'animer.
  * `label` : la texture du nom (label.js), écrit sur le sac ; sans elle, rien n'est écrit.
- * `kind` : « drwil » ou « ley ».
+ * `kind` : « drwil » ou « ley » ; `style` : une silhouette à soi (mon avatar), à la place de la sienne.
  */
-export function buildWalker(label, kind = "drwil") {
-    const st = STYLES[kind];
+export function buildWalker(label, kind = "drwil", style = STYLES[kind]) {
+    const st = style ?? STYLES.drwil;   // un avatar pas encore fait : drwil
     const root = new Group();
     root.name = WALKER_NAME;
     const body = new Group(), head = new Group();
@@ -75,7 +76,11 @@ export function buildWalker(label, kind = "drwil") {
         : solid(new SphereGeometry(0.12, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.68), st.hair, 0, 0.125);
     if (st.cut !== "afro")
         hair.rotation.x = 0.55;
-    head.add(hair, solid(new SphereGeometry(0.02, 8, 6), EYES, -0.045, 0.14, -0.105), solid(new SphereGeometry(0.02, 8, 6), EYES, 0.045, 0.14, -0.105), solid(new SphereGeometry(0.022, 8, 6), st.skin, 0, 0.115, -0.118),
+    if (st.cut === "long")   // queue de cheval : derrière la tête, elle tombe dans le cou
+        hair.add(solid(new CapsuleGeometry(0.035, 0.14, 4, 8).rotateX(-0.35), st.hair, 0, -0.02, 0.15));
+    if (st.cut !== "chauve")
+        head.add(hair);
+    head.add(solid(new SphereGeometry(0.02, 8, 6), EYES, -0.045, 0.14, -0.105), solid(new SphereGeometry(0.02, 8, 6), EYES, 0.045, 0.14, -0.105), solid(new SphereGeometry(0.022, 8, 6), st.skin, 0, 0.115, -0.118),
         solid(new SphereGeometry(0.028, 8, 6).scale(0.6, 1, 1), st.skin, -0.113, 0.12, 0.005), solid(new SphereGeometry(0.028, 8, 6).scale(0.6, 1, 1), st.skin, 0.113, 0.12, 0.005),
         solid(new BoxGeometry(0.045, 0.012, 0.012), st.hair, -0.045, 0.17, -0.105), solid(new BoxGeometry(0.045, 0.012, 0.012), st.hair, 0.045, 0.17, -0.105),
         solid(new BoxGeometry(0.05, 0.01, 0.01), MOUTH, 0, 0.075, -0.11));

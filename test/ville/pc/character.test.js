@@ -5,7 +5,7 @@ describe("choix du personnage", () => {
         for (const k of KINDS) for (const sex of ["h", "f", ""]) expect(characterFor(k, sex)).toBe(k);
     });
     it("« auto » suit le sexe du profil : drwil pour un homme, Ley pour une femme, un chien sans sexe renseigné", () => {
-        expect(characterFor("auto", "h")).toBe("drwil"); expect(characterFor("auto", "f")).toBe("ley");
+        expect(characterFor("avatar", "")).toBe("avatar"); expect(characterFor("auto", "h")).toBe("drwil"); expect(characterFor("auto", "f")).toBe("ley");
         expect(characterFor("auto", "")).toBe("chien"); expect(characterFor("auto", undefined)).toBe("chien"); expect(characterFor("inconnu", "f")).toBe("ley");
         expect(CHOICES).toEqual(["auto", "drwil", "ley", "chien"]);
     });

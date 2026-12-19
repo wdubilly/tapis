@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { avatarWalk } from '../src/avatar.js';
 import assert from 'node:assert/strict';
 import { setup, done, flush } from './helpers/setup.js';
 import { Ct } from '../src/cityview.js';
@@ -55,7 +56,7 @@ test('moteur 3D introuvable (hors ligne, WebGL absent) : retour à l\'illustrati
 test('réglages de la ville : transmis au moteur ; changés pendant la séance (Réglages ou panneau ⚙ du lecteur), la ville est refaite', async () => {
   const e = await init(); bindCity(); assert.equal(e.el('cvq').value, 'equilibre'); assert.equal(e.el('rcq').value, 'equilibre');
   e.el('cvw').onchange({target: {value: 'pluie'}}); assert.equal(opened.length, 0); assert.equal(e.el('rcw').value, 'pluie');   // aucune ville ouverte : rien à refaire
-  Ct.load(prog()); await flush(); await flush(); assert.deepEqual(opened[0].opts, {quality: 'equilibre', light: 'reel', rain: true, view: 'moi', sex: ''});
+  Ct.load(prog()); await flush(); await flush(); assert.deepEqual(opened[0].opts, {quality: 'equilibre', light: 'reel', rain: true, view: 'moi', sex: '', avatar: avatarWalk()});
   e.el('rcl').onchange({target: {value: 'nuit'}}); await flush(); await flush(); assert.equal(opened[0].stopped, 1); assert.equal(opened[1].opts.light, 'nuit'); assert.equal(e.el('cvl').value, 'nuit');
   assert.match(e.storage.getItem('tapis.settings.v1'), /"cityL":"nuit"/);
   // la vue (à hauteur d'yeux / avec un personnage) change sans recharger la ville, dans Réglages comme dans le panneau

@@ -1,5 +1,6 @@
 // Réglages : un menu de rubriques (2 cartes : réglages, puis partager / présentation / contact / à propos), chacune résumée d'une ligne, et une page par rubrique (#reglages/profil…) ;
 // « ← Réglages » ou le retour arrière du téléphone reviennent au menu.
+import { avatarPage } from './bind-avatar.js';
 import { $ } from './dom.js';
 import { APP_V } from './config.js';
 import { L, t } from './i18n.js';
@@ -33,6 +34,7 @@ export function showReg(sub) {
   for (const x of GROUPS) $('rg-' + x).hidden = x !== g;
   for (const p of PAGES) { $('rp-' + p).hidden = p !== k; if (!k) $('rs-' + p).textContent = SUM[p](); }
   if (k === 'apropos') renderHistory();
+  avatarPage(k === 'ville');   // l'aperçu de mon avatar ne tourne que sur sa page
   // la pastille du menu ☰ mène au thème Treadtrek, puis à la ligne À propos
   const fresh = unseen().length > 0; $('rowapropos').classList.toggle('fresh', fresh); $('rowtreadtrek').classList.toggle('fresh', fresh);
 }

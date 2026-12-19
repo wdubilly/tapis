@@ -1,4 +1,5 @@
 // Profil, calories, limites de sécurité et zones cardio.
+import { avatarWalk } from './avatar.js';
 import { Ct } from './cityview.js';
 import { t } from './i18n.js';
 import { renderWelcome } from './welcome.js';
@@ -47,7 +48,7 @@ export function bindProfile() {
   $('lsex').value = set.sex; $('lage').value = set.age; $('lheight').value = set.height;
   // marche ou course (gait.js) : tous les parcours de marche passent à la nouvelle allure
   $('lgait').value = gait(); gaitNote(); $('lgait').onchange = e => { set.gait = e.target.value; saveSet(); paceAll(); fillSelect(); gaitNote(); };
-  $('lsex').onchange = e => { set.sex = e.target.value; saveSet(); kcalNote(); renderWelcome(); Ct.walk?.view(set.cityV, set.sex); };   // le personnage « auto » suit le sexe du profil
+  $('lsex').onchange = e => { set.sex = e.target.value; saveSet(); kcalNote(); renderWelcome(); Ct.walk?.view(set.cityV, set.sex, avatarWalk()); };   // le personnage « auto » suit le sexe du profil
   $('lage').onchange = e => { const v = Math.round(+e.target.value); set.age = v >= 12 && v <= 100 ? v : ''; e.target.value = set.age; saveSet(); fillZones(); kcalNote(); renderWelcome(); };
   $('zsel').onchange = e => { set.zone = e.target.value; saveSet(); };
   $('lkcal').value = set.kcalM; $('lkcal').onchange = e => { set.kcalM = e.target.value; saveSet(); kcalNote(); };

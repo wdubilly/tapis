@@ -40,7 +40,7 @@ import { preloadTrees } from "./xr/trees-load.js";
  * Ouvre la ville dans `box` ; rend `{ lengthM, walk(distanceM), stop() }`. `sound` : volume des sons du lieu, 0 à 100 ;
  * `light` : « reel » (l'heure du téléphone), « jour » ou « nuit » ; `rain` : pluie ; `view` : « moi » (seul, à hauteur d'yeux) ou un personnage vu de derrière : « auto » (selon `sex` : drwil, Ley, ou un chien sans sexe renseigné), « drwil », « ley » ou « chien » ; `quality` : un profil de `profiles.js`.
  */
-export async function startWalk(box, itinerary, { sound = 0, light = "reel", rain = false, quality = FALLBACK_PROFILE, view = "moi", sex = "" } = {}) {
+export async function startWalk(box, itinerary, { sound = 0, light = "reel", rain = false, quality = FALLBACK_PROFILE, view = "moi", sex = "", avatar = null } = {}) {
     const doc = box.ownerDocument, win = doc.defaultView;
     const profile = isProfileId(quality) ? quality : FALLBACK_PROFILE, settings = settingsOf(profile);
     // les calculs déjà faits pour cette ville sont relus de l'appareil (city/memo.js) : la ville ne se recalcule que si elle a changé
@@ -96,7 +96,8 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
     const made = new Map();
     const walkerOf = (kind) => {
         if (!made.has(kind)) {
-            const w = kind === "chien" ? buildDog() : buildWalker(labelTexture(doc, NAMES[kind]), kind);
+            const name = kind === "avatar" ? avatar?.name : NAMES[kind];   // mon avatar : { style, name } (src/avatar.js), le nom seulement s'il en a un
+            const w = kind === "chien" ? buildDog() : buildWalker(name ? labelTexture(doc, name) : undefined, kind, kind === "avatar" ? avatar?.style : undefined);
             scene.add(w.root);
             made.set(kind, w);
         }
@@ -152,7 +153,11 @@ export async function startWalk(box, itinerary, { sound = 0, light = "reel", rai
         hasRelief: souq.profile !== undefined,
         // d mètres depuis le départ ; kmh : vitesse du tapis (la ville avance à cette allure entre deux paliers de distance)
         // « moi » ou « perso » : change de vue sans recharger la ville
-        view: (v, s = sex) => { behind = v !== "moi"; kind = characterFor(v, s); walker = walkerOf(kind); show(); },
+        // `av` : mon avatar retouché pendant la marche, refait tout de suite
+        view: (v, s = sex, av = avatar) => {
+            if (av !== avatar && made.has("avatar")) { scene.remove(made.get("avatar").root); made.delete("avatar"); }
+            avatar = av; behind = v !== "moi"; kind = characterFor(v, s); walker = walkerOf(kind); show();
+        },
         walk: (d, kmh) => { glide.target(d, seconds(), kmh === undefined ? undefined : kmh / 3.6); },
         stop: () => {
             renderer.setAnimationLoop(null);

@@ -1,6 +1,6 @@
 # À faire
 
-Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.2.10, le 2026-12-19).
+Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.3.0, le 2026-12-19).
 Avant de coder : lire [AGENTS.md](../AGENTS.md) (200 lignes par fichier, couverture 100 %, une branche par sujet, accord avant de fusionner dans `main`).
 Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 
@@ -28,12 +28,7 @@ Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
     montée et plates (voir la liste du point 11).
 15. **Profil marche ou course** : fait en 2.2.2 (`src/gait.js`), avec son coach en 2.2.6.
 
-16. **Mon avatar** (intention du 2026-12-19, après le terrain et le coach de course) : dans le Profil, un éditeur du personnage de la
-    ville 3D (`ville/js/pc/walker.js`, bâti en formes simples et en couleurs : STYLES) : couleurs de peau, cheveux, veste, pantalon, sac,
-    chaussures (une dizaine de teintes chacune), coupe courte ou afro, barbe, lunettes, carrure, prénom sur le sac, aperçu qui tourne.
-    Pas de modèle à télécharger. Plus tard : des tenues gagnées avec les niveaux. Coûteux, donc à éviter : coiffures, vêtements ou corps
-    dessinés sur mesure.
-17. **Coach de course** : fait en 2.2.6 (`src/runcoach.js`).
+16. **Mon avatar** : fait en 2.3.0 (`src/avatar.js`, `src/bind-avatar.js`, aperçu `ville/js/pc/preview.js`).
 
 ## En attente d'un retour
 

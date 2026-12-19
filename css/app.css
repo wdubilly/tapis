@@ -143,3 +143,6 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 /* le terrain d'une ville (villes.js) : une petite étiquette sous sa boucle */
 .vter{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:99px;font:600 12px Inter,sans-serif;font-style:normal}.t-plat{background:#2563eb1f;color:#1d4ed8}.t-vallon{background:#15803d1f;color:#15803d}.t-montee{background:#c2410c1f;color:#c2410c}
 :root:not([data-ui]) .t-plat{color:#93c5fd}:root:not([data-ui]) .t-vallon{color:#86efac}:root:not([data-ui]) .t-montee{color:#fdba74}
+/* mon avatar (bind-avatar.js) : l'aperçu qui tourne, les nuanciers */
+.avprev{display:block;width:100%;max-width:260px;height:240px;margin:6px auto 10px}.avsw{display:flex;align-items:center;gap:10px;margin:8px 0}.avsw>span{width:64px;font-size:14px;color:var(--mute)}
+.swatch{width:34px;height:34px;min-height:0;padding:0;margin:0 6px 0 0;border-radius:50%;border:2px solid var(--line)}.swatch[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
