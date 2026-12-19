@@ -1,7 +1,7 @@
 import { describe, expect, it } from "../../helpers/vitest.js";
 import { makePng } from "../doubles/glb-double.js";
 import { DEM_ZOOM, MAX_GRADE, bridgeOver, nearRings, sleep, OVERPASS_RETRIES, STEP_M, bridgesOf, elevationsOf, gradesOf, heightIn, onBridge, samplesAlong, worldPixel } from "../../../tools/ville/relief.ts";
-import { addRelief, bigBuildings, climbOf, summaryOf } from "../../../tools/ville/relief-run.ts";
+import { addRelief, bigBuildings, climbOf, hillOf, summaryOf } from "../../../tools/ville/relief-run.ts";
 import { reliefOf } from "../../../tools/ville/terrain-grid.ts";
 /** Une tuile Terrarium dont l'altitude monte de 0,1 m par pixel vers l'est, à partir de 100 m. */
 const tile = () => makePng(256, 256, 6, Array.from({ length: 256 }, () => [0, ...Array.from({ length: 256 }, (_, x) => {
@@ -71,6 +71,8 @@ describe("relief des parcours de ville (pente suivie par le tapis)", () => {
         const { profile: written, terrain } = JSON.parse(files["data/x-boucle.json"]).properties;
         expect(JSON.parse(files["data/villes.json"]).x.climbM).toBe(climbOf(written));   // le dénivelé de la carte suit le relief
         expect(climbOf({ stepM: 10, grades: [2, -3, 5, 0] })).toBe(1);
+        expect(hillOf({ stepM: 10, grades: [5, 5, -1, 2, 2, 2, 0, 3, 3, 3, 3] })).toBe(2);   // le pont (2 pas) ne compte pas
+        expect(JSON.parse(files["data/villes.json"]).x.hillM).toBe(hillOf(written));
         expect([written.stepM, written.grades.length, report.startsWith("x : 22 points"), terrain.h.length]).toEqual([STEP_M, 22, true, terrain.cols * terrain.rows]);
         await expect(addRelief(fake().fetchFn, disk, catalog, [], now)).rejects.toThrow("au moins un");
         await expect(addRelief(fake().fetchFn, disk, catalog, ["y"], now)).rejects.toThrow("« y »");

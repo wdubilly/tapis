@@ -9,7 +9,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/souq-waqif.json",
     "route": {"points":[[25.2869,51.5312],[25.2878,51.5336],[25.28949,51.53397],[25.28953,51.53062]],"return":"boucle"},
-    "lengthKm": 1.52, "climbM": 8
+    "lengthKm": 1.52, "climbM": 8, "hillM": 8
   },
   "corniche": {
     "itinerary": "doha-corniche",
@@ -21,7 +21,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/doha-corniche.json",
     "route": {"points":[[25.293429,51.537301],[25.297356,51.521196]],"return":"aller-retour"},
-    "lengthKm": 4.07, "climbM": 28
+    "lengthKm": 4.07, "climbM": 28, "hillM": 28
   },
   "pune": {
     "itinerary": "pune-vieille-ville",
@@ -33,7 +33,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/pune-vieille-ville.json",
     "route": {"points":[[18.51941,73.855338],[18.516359,73.855958]],"return":"boucle"},
-    "lengthKm": 1.67, "climbM": 3
+    "lengthKm": 1.67, "climbM": 3, "hillM": 3
   },
   "fc-road": {
     "itinerary": "pune-fc-road",
@@ -45,7 +45,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/pune-fc-road.json",
     "route": {"points":[[18.526885,73.842183],[18.514942,73.842331],[18.5205,73.8463]],"return":"boucle"},
-    "lengthKm": 3.37, "climbM": 17
+    "lengthKm": 3.37, "climbM": 17, "hillM": 17
   },
   "rome": {
     "itinerary": "rome",
@@ -57,7 +57,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/rome.json",
     "route": {"points":[[41.8956,12.4722],[41.8992,12.4731],[41.8986,12.4769],[41.9009,12.4833]],"return":"boucle"},
-    "lengthKm": 3.11, "climbM": 14
+    "lengthKm": 3.11, "climbM": 14, "hillM": 14
   },
   "paris": {
     "itinerary": "paris",
@@ -69,7 +69,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/paris.json",
     "route": {"points":[[48.8536,2.3484],[48.8573,2.3414],[48.8607,2.3365]],"return":"boucle"},
-    "lengthKm": 3.44, "climbM": 41
+    "lengthKm": 3.44, "climbM": 41, "hillM": 39
   },
   "erevan": {
     "itinerary": "erevan",
@@ -81,7 +81,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/erevan.json",
     "route": {"points":[[40.1777,44.5126],[40.1858,44.5152],[40.1903,44.5155]],"return":"boucle"},
-    "lengthKm": 3.59, "climbM": 27
+    "lengthKm": 3.59, "climbM": 27, "hillM": 27
   },
   "manhattan": {
     "itinerary": "manhattan",
@@ -93,7 +93,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/manhattan.json",
     "route": {"points":[[40.758,-73.9855],[40.7536,-73.984],[40.7531,-73.9808],[40.7587,-73.9787],[40.7644,-73.9737]],"return":"boucle"},
-    "lengthKm": 4.26, "climbM": 8
+    "lengthKm": 4.26, "climbM": 8, "hillM": 8
   },
   "venise": {
     "itinerary": "venise",
@@ -105,7 +105,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/venise.json",
     "route": {"points":[[45.438,12.3357],[45.4362,12.3376],[45.4342,12.3386],[45.4337,12.3412],[45.4343,12.3445]],"return":"boucle"},
-    "lengthKm": 2.27, "climbM": 23
+    "lengthKm": 2.27, "climbM": 23, "hillM": 16
   },
   "port-louis": {
     "itinerary": "port-louis",
@@ -117,7 +117,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/port-louis.json",
     "route": {"points":[[-20.16095,57.49854],[-20.16177,57.50206],[-20.16363,57.50196],[-20.16374,57.51033],[-20.15872,57.50651],[-20.15857,57.50311],[-20.16095,57.49854]],"return":"boucle"},
-    "lengthKm": 4.28, "climbM": 60
+    "lengthKm": 4.28, "climbM": 60, "hillM": 59
   },
   "porto": {
     "itinerary": "porto",
@@ -129,7 +129,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/porto.json",
     "route": {"points":[[41.14069,-8.61301],[41.14565,-8.61463],[41.14548,-8.61052],[41.1428,-8.61121],[41.13917,-8.6093],[41.13762,-8.60869],[41.138,-8.613],[41.14069,-8.61301]],"return":"boucle"},
-    "lengthKm": 4.83, "climbM": 121
+    "lengthKm": 4.83, "climbM": 121, "hillM": 121
   },
   "podgorica": {
     "itinerary": "podgorica",
@@ -141,7 +141,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/podgorica.json",
     "route": {"points":[[42.4356,19.26007],[42.44128,19.26292],[42.44506,19.25871],[42.44542,19.26714],[42.44878,19.27265],[42.4356,19.26007]],"return":"boucle"},
-    "lengthKm": 5.27, "climbM": 81
+    "lengthKm": 5.27, "climbM": 81, "hillM": 78
   },
   "cisterna": {
     "itinerary": "cisterna",
@@ -153,7 +153,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/cisterna.json",
     "route": {"points":[[41.59142,12.82874],[41.59179,12.82954],[41.59167,12.83156],[41.59047,12.83074],[41.58892,12.82993],[41.58659,12.82924],[41.58186,12.83322],[41.58673,12.82792],[41.58987,12.82616],[41.59087,12.82349],[41.59139,12.8271],[41.59142,12.82874]],"return":"boucle"},
-    "lengthKm": 4.24, "climbM": 25
+    "lengthKm": 4.24, "climbM": 25, "hillM": 24
   },
   "porto-san-giorgio": {
     "itinerary": "porto-san-giorgio",
@@ -165,7 +165,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/porto-san-giorgio.json",
     "route": {"points":[[43.18018,13.79279],[43.18063,13.79276],[43.17977,13.79826],[43.174,13.80002],[43.16827,13.80414],[43.16914,13.79968],[43.17634,13.79513],[43.17911,13.7918],[43.17983,13.79226],[43.18018,13.79279]],"return":"boucle"},
-    "lengthKm": 4.96, "climbM": 21
+    "lengthKm": 4.96, "climbM": 21, "hillM": 21
   },
   "viana-do-castelo": {
     "itinerary": "viana-do-castelo",
@@ -177,7 +177,7 @@
     "userAgent": "city-extract/0.1",
     "file": "data/viana-do-castelo.json",
     "route": {"points":[[41.69325,-8.83283],[41.69453,-8.82925],[41.69335,-8.82826],[41.69533,-8.821],[41.69203,-8.82672],[41.69073,-8.8278],[41.69013,-8.83031],[41.68901,-8.83817],[41.69121,-8.83429],[41.69325,-8.83283]],"return":"boucle"},
-    "lengthKm": 4.16, "climbM": 22
+    "lengthKm": 4.16, "climbM": 22, "hillM": 22
   },
   "vidauban-chateauneuf": {
     "itinerary": "vidauban-chateauneuf",
@@ -189,6 +189,6 @@
     "userAgent": "city-extract/0.1",
     "file": "data/vidauban-chateauneuf.json",
     "route": {"points":[[43.41555,6.42301],[43.41589,6.42037],[43.41406,6.41877],[43.41202,6.41665],[43.4109,6.41539],[43.41221,6.41294],[43.41296,6.41142],[43.41156,6.40969],[43.41031,6.40707],[43.4106,6.40411],[43.41124,6.40113],[43.41045,6.39858],[43.40949,6.39584],[43.40882,6.39297],[43.40793,6.38982],[43.40784,6.38936],[43.40859,6.39243],[43.40952,6.39545],[43.41034,6.39815],[43.41117,6.40084],[43.4106,6.40411],[43.41031,6.40707],[43.41156,6.40969],[43.41314,6.41127],[43.41221,6.41294],[43.41094,6.41538],[43.41202,6.41665],[43.41387,6.4185],[43.41589,6.42037],[43.41555,6.42301]],"return":"boucle"},
-    "lengthKm": 7.47, "climbM": 126
+    "lengthKm": 7.47, "climbM": 126, "hillM": 125
   }
 }

@@ -17,7 +17,8 @@ import { dU, dst } from './units.js';
 
 // itinéraire, nom dans la langue de l'appli, longueur de la boucle (km), dénivelé positif (m, avec le relief) : lus du catalogue,
 // où `npm run city` ajoute une ville et `npm run relief` met le dénivelé à jour
-export const VILLES = () => Object.values(catalog).map(c => [c.itinerary, L.lang === 'en' ? c.labelEn : c.label, c.lengthKm, c.climbM]);
+// le terrain se lit sur les montées soutenues (hillM) : les ponts de Venise font du D+, pas une ville vallonnée
+export const VILLES = () => Object.values(catalog).map(c => [c.itinerary, L.lang === 'en' ? c.labelEn : c.label, c.lengthKm, c.climbM, terrainOf(c.lengthKm, c.hillM)]);
 // la vignette d'une ville : sa mini capture en 3D, sa case dans la planche img/villes.webp (une seule image pour toutes, dans l'ordre de
 // ville/data/captures.json, `node tools/captures-villes.mjs`), avec la forme de sa boucle en petit dans un coin (ville/data/vignettes.json,
 // `npm run vignettes`), sur une teinte propre à la ville. Une ville sans capture encore : la boucle seule ; sans boucle non plus : la teinte.
@@ -27,12 +28,12 @@ export function thumb(id, d = shapes[id], at = shots.indexOf(id)) {
   return '<span class="vthumb' + (at >= 0 ? ' shot" style="background-position:0 ' + (-65 * at) + 'px;' : '" style="') + 'background-color:hsl(' + hue + ' 45% 20%)">' +
     (d ? '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + d + '" stroke="hsl(' + hue + ' 85% 72%)"/></svg>' : '') + '</span>';
 }
-const climb = m => m === undefined ? '' : ' · ' + t('D+ {m} m', {m});
+const climb = m => m === undefined ? '' : ' · ' + t('D+ {m} m', {m}).replace(/ /g, '\u00a0');   // « D+ 23 m » d'un bloc, jamais coupé
 /** La carte d'une ville ; sans relief encore calculé (`npm run relief` à relancer), pas de dénivelé. */
 // une ligne basse : la vignette, le nom et la boucle, puis la durée et « Choisir » (plus de villes à l'écran, moins à faire défiler)
-export const card = ([id, n, km, m]) => '<div class="card pitem vrow">' + thumb(id) + '<div class="vinfo"><div class="cap"><b>' + n + '</b><span>' +
-  t('Boucle de {d} · {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km, terrainOf(km, m)))}) + climb(m) + '</span><i class="vter t-' + terrainOf(km, m) + '">' + t(TERRAINS[terrainOf(km, m)]) + '</i></div>' +
-  '<button class="pri" data-city="' + id + '">' + t('Choisir') + '</button><small class="mute" id="cgi-' + id + '">' + goalHint(cityGoal(id), km, terrainOf(km, m)) + '</small></div></div>';
+export const card = ([id, n, km, m, tr]) => '<div class="card pitem vrow">' + thumb(id) + '<div class="vinfo"><div class="cap"><b>' + n + '</b><span>' +
+  t('Boucle de {d} · {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km, tr))}) + climb(m) + '</span><i class="vter t-' + tr + '">' + t(TERRAINS[tr]) + '</i></div>' +
+  '<button class="pri" data-city="' + id + '">' + t('Choisir') + '</button><small class="mute" id="cgi-' + id + '">' + goalHint(cityGoal(id), km, tr) + '</small></div></div>';
 // la durée d'une boucle, toujours annoncée : celle du parcours déjà choisi s'il fait une boucle (réglages compris), sinon celle qu'il
 // aura (au rythme prévu, 4,5 km/h en moyenne)
 const loopSec = (km, tr) => (6 + 5 * cyclesFor(km, tr)) * 60;
@@ -45,7 +46,7 @@ export const renderVilles = () => {
   $('pvils').innerHTML = show ? '<div class="vgoal"><label for="cgoal">' + t('Durée de la promenade') + '</label><select id="cgoal">' + goalOpts() + '</select></div>' +
     open.map(card).join('') + (shut.length ? '<h3 class="vwin">' + t('À gagner ({n})', {n: shut.length}) + '</h3>' + passNote(n, !open.length) + shut.map(v => shutRow(v, n)).join('') : '') : '';
   if (!show) return;
-  $('cgoal').onchange = e => { set.cityGoal = e.target.value; saveSet(); for (const [id, , km, m] of open) $('cgi-' + id).textContent = goalHint(set.cityGoal, km, terrainOf(km, m)); };
+  $('cgoal').onchange = e => { set.cityGoal = e.target.value; saveSet(); for (const [id, , km, , tr] of open) $('cgi-' + id).textContent = goalHint(set.cityGoal, km, tr); };
 };
 /** Sous « À gagner » : la première ville à choisir, les villes gagnées à choisir, ou comment gagner la prochaine. */
 export function passNote(n, first) {
@@ -54,8 +55,10 @@ export function passNote(n, first) {
     n > 1 ? t('Tu as {n} villes à choisir : ouvre celles que tu veux.', {n}) : n ? t('Tu as une ville à choisir : ouvre celle que tu veux.') :
     t('Prochaine ville à gagner : passe au niveau {n} (encore {x} XP) ou boucle une ville en entier, sur ton tapis.', {n: lv.n + 1, x: lv.need - lv.xp})) + '</p>';
 }
-// une ville fermée : sa capture en gris sous un cadenas (css), et « Ouvrir » s'il reste une ville gagnée à choisir
-const shutRow = ([id, nm, km], n) => '<div class="card pitem vrow vlock">' + thumb(id, null) + '<div class="vinfo"><div class="cap"><b>' + nm + '</b><span>' + t('Boucle de {d}', {d: n1(dst(km)) + ' ' + dU()}) + '</span></div>' +
+// une ville fermée : en couleur, avec son terrain et son dénivelé pour aider à choisir, un petit cadenas (css), et « Ouvrir » s'il reste
+// une ville gagnée à choisir
+const shutRow = ([id, nm, km, m, tr], n) => '<div class="card pitem vrow vlock">' + thumb(id) + '<div class="vinfo"><div class="cap"><b>' + nm + '</b><span>' +
+  t('Boucle de {d} · {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km, tr))}) + climb(m) + '</span><i class="vter t-' + tr + '">' + t(TERRAINS[tr]) + '</i></div>' +
   (n ? '<button data-pass="' + id + '" aria-label="' + t('Ouvrir {v}', {v: nm}) + '">' + t('Ouvrir') + '</button>' : '') + '</div></div>';
 /** Une ville gagnée dépensée sur la ville `id` : elle s'ouvre tout de suite (après confirmation). */
 export async function usePass(id) {
@@ -99,7 +102,7 @@ export const cyclesFor = (km, tr) => Math.max(MIN_CYCLES, Math.ceil(Math.round((
 // (15 m/km et plus : une allure régulière, la pente fait le travail). Sans relief calculé : vallonnée.
 export const TERRAINS = {plat: 'Plat · fractionné', vallon: 'Vallonné', montee: 'Montée'};
 export const terrainOf = (km, m) => m === undefined ? 'vallon' : m / km < 8 ? 'plat' : m / km < 15 ? 'vallon' : 'montee';
-const terrById = id => { const v = VILLES().find(x => x[0] === id); return terrainOf(v[2], v[3]); };
+const terrById = id => VILLES().find(x => x[0] === id)[4];
 // un cycle de 5 min par terrain : en plat, un vrai fractionné (2 min vives) ; vallonné, 3 min tranquilles et 2 plus soutenues ; en
 // montée, 5 min régulières
 const CYCLES = {

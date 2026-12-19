@@ -18,12 +18,12 @@ test('villes en 3D sous « Mes parcours » : une carte par ville du moteur (vill
   ctx.hist = VILLES().map(([city]) => ({at: 1, city, dur: 60}));   // toutes déjà marchées : toutes ouvertes
   e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville'; renderList(); const h = e.el('pvils').innerHTML;
   assert.equal(h.match(/class="card pitem vrow"/g).length, VILLES().length); assert.doesNotMatch(h, /vlock/);
-  assert.match(h, /<b>Doha, souk Waqif<\/b><span>Boucle de \d,\d km · \d+ min · D\+ 8 m<\/span><i class="vter t-plat">Plat · fractionné<\/i>/);
+  assert.match(h, /<b>Doha, souk Waqif<\/b><span>Boucle de \d,\d km · \d+ min · D\+\s8\sm<\/span><i class="vter t-plat">Plat · fractionné<\/i>/);
   assert.match(h, /Paris, la Cité et le Louvre<\/b><span>[^<]+<\/span><i class="vter t-vallon">Vallonné</); assert.match(h, /pont Dom-Luís<\/b><span>[^<]+<\/span><i class="vter t-montee">Montée</); assert.match(h, /data-city="rome">Choisir/);
   for (const [id, n, km, m] of VILLES()) { assert.ok(id && n && km > .5 && m >= 0, id); }
   assert.doesNotMatch(card(['x', 'X', 2, undefined]), /D\+/);   // relief pas encore calculé : pas de dénivelé
-  assert.match(h, /Porto, Ribeira et pont Dom-Luís<\/b><span>Boucle de 4,8 km · 1 h 11 · D\+ 121 m</);   // en montée : 13 cycles réguliers
-  villeProg('porto').steps.length = 2; renderList(); assert.match(e.el('pvils').innerHTML, /pont Dom-Luís<\/b><span>Boucle de 4,8 km · 1 h 11 · D\+ 121 m</);
+  assert.match(h, /Porto, Ribeira et pont Dom-Luís<\/b><span>Boucle de 4,8 km · 1 h 11 · D\+\s121\sm</);   // en montée : 13 cycles réguliers
+  villeProg('porto').steps.length = 2; renderList(); assert.match(e.el('pvils').innerHTML, /pont Dom-Luís<\/b><span>Boucle de 4,8 km · 1 h 11 · D\+\s121\sm</);
   L.lang = 'en'; assert.ok(VILLES().some(v => v[1] === 'Doha, Souq Waqif')); L.lang = 'fr';
   ctx.hist = []; done();
 });

@@ -17,6 +17,8 @@ export interface CityDescription {
   lengthKm?: number;
   /** Le dénivelé positif de la boucle (m), écrit avec son relief. */
   climbM?: number;
+  /** Les montées soutenues seules (m) : le terrain affiché (plat, vallonné, montée) sans les ponts ni les rampes. */
+  hillM?: number;
   place: string;
   name: string;
   bbox: { south: number; west: number; north: number; east: number };

@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.2.10', ['Villes à gagner : en couleur, avec leur terrain (Plat · fractionné, Vallonné, Montée), leur durée et leur dénivelé, pour bien choisir ; un petit cadenas dans le coin. Le terrain ne compte plus que les vraies montées : Venise et ses ponts passent en Plat, Podgorica en Vallonné.']],
   ['2.2.9', ['Pune, FC Road : fini l\'aller-retour en ligne droite. La ville est maintenant une vraie boucle de 3,4 km : FC Road à l\'aller, Jangli Maharaj Road au retour.']],
   ['2.2.8', ['Tapis arrêté par lui-même (son bouton Stop, un appel) : la séance se met en pause au lieu de continuer à annoncer ; relancé avec ses boutons, il retrouve la vitesse de l\'étape, et sa vitesse de reprise (1 km/h) n\'est plus prise pour ton choix. Consigne ignorée par le tapis : renvoyée. Nouveau mode débogage (Réglages › Tapis et sécurité) : ce que demande l\'appli à côté de ce que mesure le tapis.']],
   ['2.2.7', ['Gaming mood : chaque ville gagnée se choisit. Au départ, tu choisis ta première ville parmi toutes ; chaque niveau gagné et chaque ville bouclée en entier t\'en font gagner une autre, que tu ouvres toi-même (« Ouvrir »), même la plus longue.']],

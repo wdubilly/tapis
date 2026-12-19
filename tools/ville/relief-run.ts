@@ -20,6 +20,18 @@ export function summaryOf(key: string, grades: readonly number[]): string {
 export const climbOf = (profile: { stepM: number; grades: readonly number[] }): number =>
   Math.round((profile.grades.reduce((sum, g) => sum + Math.max(0, g), 0) * profile.stepM) / 100);
 
+/** Une montée plus courte (pas de 10 m) n'est qu'un pont ou une rampe : elle ne fait pas une ville vallonnée. */
+export const HILL_MIN_STEPS = 3;
+/** Les montées soutenues seules (m) : ce que lit le terrain de la carte (src/villes.js), sans les ponts de Venise. */
+export function hillOf(profile: { stepM: number; grades: readonly number[] }): number {
+  let [sum, run, len] = [0, 0, 0];
+  for (const g of [...profile.grades, 0]) {
+    if (g > 0) [run, len] = [run + g, len + 1];
+    else { if (len >= HILL_MIN_STEPS) sum += run; [run, len] = [0, 0]; }
+  }
+  return Math.round((sum * profile.stepM) / 100);
+}
+
 /** Les contours des grands bâtiments de l'extrait (plus de BIG_AREA_M2 au sol) : le modèle d'altitude y voit leur toit. */
 export function bigBuildings(extract: string): LonLat[][] {
   const { features } = JSON.parse(extract) as { features: { properties: { kind: string }; geometry: { type: string; coordinates: LonLat[][] } }[] };
@@ -43,7 +55,7 @@ export async function addRelief(fetchFn: typeof fetch, files: Files, catalog: Re
     Object.assign(loop.properties, { profile, terrain });
     files.write(path, `${JSON.stringify(loop)}\n`);
     lines.push(summaryOf(key, profile.grades));
-    climbs[key] = { ...city, climbM: climbOf(profile) };
+    climbs[key] = { ...city, climbM: climbOf(profile), hillM: hillOf(profile) };
   }
   files.write(CATALOG_FILE, catalogText(climbs));   // le dénivelé des cartes, à jour avec le relief
   return lines.join("\n");
