@@ -25,6 +25,11 @@ export interface CityDescription {
   userAgent: string;
   /** Fichier de l'extrait, relatif à `app/` ; la boucle est à côté, suffixée `-boucle`. */
   file: string;
+  /** Une autre boucle de la même ville (courte, longue…) : la ville de départ (sa clé dans le catalogue), le genre de boucle, et son
+   *  fichier de boucle à elle, à côté de l'extrait qu'elle partage. */
+  variantOf?: string;
+  variant?: string;
+  loop?: string;
   /** Départ, étapes et arrivée en [latitude, longitude], et le retour : par le même chemin ou par un chemin qui évite l'aller. */
   route: { points: number[][]; return: Retour };
 }
@@ -33,7 +38,7 @@ export type CityId = keyof typeof catalog;
 
 export const CITIES = catalog as Record<CityId, CityDescription>;
 
-export const loopFileOf = (city: Pick<CityDescription, "file">): string => city.file.replace(/\.json$/, "-boucle.json");
+export const loopFileOf = (city: Pick<CityDescription, "file" | "loop">): string => city.loop ?? city.file.replace(/\.json$/, "-boucle.json");
 
 /** Interroge Overpass pour la ville donnée et rend le texte de son fichier d'extrait. */
 export const extractCity = (fetchFn: typeof fetch, city: CityDescription): Promise<string> => extract(fetchFn, city.bbox, city.userAgent);

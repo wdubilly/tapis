@@ -7,9 +7,11 @@ import { t } from './i18n.js';
 import { ctx, set } from './store.js';
 
 const real = hist => hist.filter(r => !r.sim);
+// les villes elles-mêmes : leurs autres boucles (courte…) s'ouvrent avec elles et ne comptent ni dans la liste ni pour gagner
+const BASE = Object.values(catalog).filter(c => !c.variantOf);
 /** Les villes, de la boucle la plus courte à la plus longue : l'ordre de la liste. */
-export const ORDER = () => Object.values(catalog).sort((a, b) => a.lengthKm - b.lengthKm).map(c => c.itinerary);
-const KM = Object.fromEntries(Object.values(catalog).map(c => [c.itinerary, c.lengthKm]));
+export const ORDER = () => [...BASE].sort((a, b) => a.lengthKm - b.lengthKm).map(c => c.itinerary);
+const KM = Object.fromEntries(BASE.map(c => [c.itinerary, c.lengthKm]));
 /** Le niveau : une minute marchée sur un vrai tapis = 1 XP ; le niveau n demande 60 × n XP de plus que le précédent (1 h pour le 2). */
 export function level(hist = ctx.hist) {
   let xp = Math.round(real(hist).reduce((s, r) => s + (r.dur || 0), 0) / 60), n = 1;

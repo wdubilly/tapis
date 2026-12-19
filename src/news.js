@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.4.0', ['Villes en 3D : une boucle courte d\'environ 2 km dans 23 villes, à choisir sous « Choisir » (« Boucle courte · 2,1 km »), avec son terrain s\'il diffère de la grande boucle. Elle s\'ouvre avec sa ville.']],
   ['2.3.4', ['Journal Bluetooth : gardé d\'une ouverture à l\'autre seulement tant que le mode débogage (ou le journal détaillé) est activé. Désactivé, la copie gardée est effacée et le journal ne vit que le temps de l\'ouverture.']],
   ['2.3.3', ['Mon avatar se fait maintenant dans Moi › Profil, avec une allure masculine ou féminine (épaules, hanches). L\'accueil t\'invite à compléter ton profil et à faire ton avatar.']],
   ['2.3.2', ['Journal Bluetooth gardé d\'une ouverture à l\'autre : il est enregistré dès que l\'appli passe en arrière-plan ou se ferme, chaque ouverture y est marquée, et les trames répétées du tapis sont comptées au lieu d\'être recopiées, pour qu\'il couvre toute la séance.']],

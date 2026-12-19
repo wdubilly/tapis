@@ -7,7 +7,8 @@ import { renderList } from '../src/editor.js';
 import { L } from '../src/i18n.js';
 import { run } from '../src/runstate.js';
 import { ctx } from '../src/store.js';
-import { MIN_CYCLES, VILLES, card, cyclesFor, refit, villeProg } from '../src/villes.js';
+import { MIN_CYCLES, VILLES, card, cyclesFor, refit, variantsOf, villeProg } from '../src/villes.js';
+import { ORDER, unlocked } from '../src/unlock.js';
 
 let psel = 0;
 const init = async () => { const e = await setup(); bindEditor(); ctx.progs = [mkProg()]; psel = 0; e.el('psel').onchange = () => { psel++; }; return e; };
@@ -72,4 +73,13 @@ test('le terrain d\'une ville : plate sous 8 m de D+ par km, en montée dès 15,
 test('un parcours de ville en montée resté à sa forme de départ (31 min) reçoit la durée de sa boucle', async () => {
   await init(); const st = (d, s) => ({d, s, i: 0}), legacy = {id: 'm', city: 'porto', steps: [st(180, 3.5), ...Array(5).fill(st(300, 4.4)), {...st(180, 3.5), flat: true}]};
   assert.equal(refit(legacy), true); assert.equal(legacy.steps.length, 2 + 13); done();
+});
+test('autres boucles : une touche « Boucle courte » sous la ville, avec sa longueur et son terrain ; elles ne sont ni des villes à part ni à gagner', async () => {
+  const e = await init(); ctx.hist = VILLES().map(([city]) => ({at: 1, city, dur: 60}));
+  e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville'; renderList(); const h = e.el('pvils').innerHTML;
+  assert.match(h, /data-city="rome">Choisir<\/button><small[^>]*>[^<]*<\/small><button class="vchip" data-city="rome-courte">Boucle courte · 2,\d\u00a0km<\/button>/);
+  assert.match(h, /data-city="quebec-vieux-quebec-courte">Boucle courte · 1,\d\u00a0km · Vallonné</);   // terrain dit seulement s'il change
+  assert.equal(VILLES().some(v => /-courte$/.test(v[0])), false); assert.ok(variantsOf('rome').length === 1); assert.deepEqual(variantsOf('vidauban-chateauneuf'), []);
+  const p = villeProg('rome-courte'); assert.equal(p.name, 'Rome, centre historique · Boucle courte'); assert.ok(p.steps.length >= 3); assert.equal(villeProg('rome-courte'), p);
+  assert.ok(!ORDER().includes('rome-courte')); assert.ok(!unlocked().has('rome-courte')); done();
 });

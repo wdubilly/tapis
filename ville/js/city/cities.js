@@ -12,7 +12,8 @@ async function read(entry) {
     const stem = stemOf(entry.file);
     const [extract, loop] = await Promise.all([
         import(`../../data/${stem}.json`, { with: { type: "json" } }),
-        import(`../../data/${stem}-boucle.json`, { with: { type: "json" } }),
+        // une autre boucle de la ville (courte…) a son fichier à elle, sur le même extrait
+        import(`../../data/${entry.loop ? stemOf(entry.loop) : stem + "-boucle"}.json`, { with: { type: "json" } }),
     ]);
     const start = loop.default.geometry.coordinates[0];
     let print; // l'empreinte des données, calculée une fois, seulement si une mémoire est là (memo.js)

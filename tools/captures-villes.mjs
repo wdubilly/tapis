@@ -8,7 +8,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
-const all = Object.values(JSON.parse(readFileSync('ville/data/villes.json', 'utf8'))).map(c => c.itinerary), km = +arg('km', 0.06);
+const all = Object.values(JSON.parse(readFileSync('ville/data/villes.json', 'utf8'))).filter(c => !c.variantOf).map(c => c.itinerary)   // une capture par ville, pas par boucle, km = +arg('km', 0.06);
 const ids = arg('villes', all.join(',')).split(',').filter(id => all.includes(id));
 const LIST = 'ville/data/captures.json', SHEET = 'img/villes.webp', W = 240, H = 150;
 const before = existsSync(LIST) ? JSON.parse(readFileSync(LIST, 'utf8')) : [], shots = {};

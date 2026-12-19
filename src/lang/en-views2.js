@@ -139,4 +139,5 @@ export const EN_VIEWS2 = {
   'Consigne envoyée il y a {a}{p}': 'Command sent {a} ago{p}', 'en pause': 'paused',
   'Complète ton profil ({champs}) pour des calories justes, et fais ton avatar : il marchera avec toi dans les villes en 3D.': 'Complete your profile ({champs}) for accurate calories, and make your avatar: it will walk with you in the 3D cities.',
   'Fais ton avatar : il marchera avec toi dans les villes en 3D.': 'Make your avatar: it will walk with you in the 3D cities.', 'Faire mon avatar': 'Make my avatar',
+  'Boucle courte': 'Short loop',
 };

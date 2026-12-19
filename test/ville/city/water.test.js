@@ -62,11 +62,12 @@ describe("eau et rivage (gen-10)", () => {
         }
     });
     it("APP-003: les villes au bord de la mer (ou d'un estuaire, le Tage à Lisbonne) l'ont, le souk ses bassins ; l'extrait est converti en mètres", async () => {
-        const cities = await Promise.all(CATALOG.map((c) => loadCity(c.itinerary)));
-        expect(CATALOG.filter((_, k) => cities[k].water.some((w) => w.kind === "mer")).map((c) => c.itinerary).sort()).toEqual(
+        const towns = CATALOG.filter((c) => !c.variantOf);   // une autre boucle (courte…) partage l'eau de sa ville
+        const cities = await Promise.all(towns.map((c) => loadCity(c.itinerary)));
+        expect(towns.filter((_, k) => cities[k].water.some((w) => w.kind === "mer")).map((c) => c.itinerary).sort()).toEqual(
             ["doha-corniche", "dubrovnik-remparts", "lisbonne-alfama", "marseille-vieux-port", "miami-ocean-drive", "port-louis", "porto-san-giorgio"]);
         // une randonnée dans les terres (Vidauban) n'a ni rivière ni bassin dans son emprise
-        expect(CATALOG.filter((_, k) => cities[k].water.length === 0).map((c) => c.itinerary)).toEqual(["vidauban-chateauneuf"]);
+        expect(towns.filter((_, k) => cities[k].water.length === 0).map((c) => c.itinerary)).toEqual(["vidauban-chateauneuf"]);
         const loop = { geometry: { coordinates: [[51.53, 25.285], [51.531, 25.285]] } };
         const ring = [[51.53, 25.285], [51.531, 25.285], [51.531, 25.286], [51.53, 25.285]];
         const f = (properties, type, coordinates) => ({ properties, geometry: { type, coordinates } });

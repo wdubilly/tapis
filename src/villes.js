@@ -18,7 +18,14 @@ import { dU, dst } from './units.js';
 // itinéraire, nom dans la langue de l'appli, longueur de la boucle (km), dénivelé positif (m, avec le relief) : lus du catalogue,
 // où `npm run city` ajoute une ville et `npm run relief` met le dénivelé à jour
 // le terrain se lit sur les montées soutenues (hillM) : les ponts de Venise font du D+, pas une ville vallonnée
-export const VILLES = () => Object.values(catalog).map(c => [c.itinerary, L.lang === 'en' ? c.labelEn : c.label, c.lengthKm, c.climbM, terrainOf(c.lengthKm, c.hillM)]);
+// avec, pour une autre boucle de la même ville (courte…), l'itinéraire de sa ville et son genre ; VILLES : les villes seules, une carte chacune
+const ROWS = () => Object.values(catalog).map(c => [c.itinerary, L.lang === 'en' ? c.labelEn : c.label, c.lengthKm, c.climbM, terrainOf(c.lengthKm, c.hillM),
+  c.variantOf && catalog[c.variantOf].itinerary, c.variant]);
+export const VILLES = () => ROWS().filter(v => !v[5]);
+const row = id => ROWS().find(v => v[0] === id);
+/** Les autres boucles de la ville `id`. */
+export const variantsOf = id => ROWS().filter(v => v[5] === id);
+export const VARIANTS = {courte: 'Boucle courte'};
 // la vignette d'une ville : sa mini capture en 3D, sa case dans la planche img/villes.webp (une seule image pour toutes, dans l'ordre de
 // ville/data/captures.json, `node tools/captures-villes.mjs`), avec la forme de sa boucle en petit dans un coin (ville/data/vignettes.json,
 // `npm run vignettes`), sur une teinte propre à la ville. Une ville sans capture encore : la boucle seule ; sans boucle non plus : la teinte.
@@ -33,7 +40,10 @@ const climb = m => m === undefined ? '' : ' · ' + t('D+ {m} m', {m}).replace(/ 
 // une ligne basse : la vignette, le nom et la boucle, puis la durée et « Choisir » (plus de villes à l'écran, moins à faire défiler)
 export const card = ([id, n, km, m, tr]) => '<div class="card pitem vrow">' + thumb(id) + '<div class="vinfo"><div class="cap"><b>' + n + '</b><span>' +
   t('Boucle de {d} · {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km, tr))}) + climb(m) + '</span><i class="vter t-' + tr + '">' + t(TERRAINS[tr]) + '</i></div>' +
-  '<button class="pri" data-city="' + id + '">' + t('Choisir') + '</button><small class="mute" id="cgi-' + id + '">' + goalHint(cityGoal(id), km, tr) + '</small></div></div>';
+  '<button class="pri" data-city="' + id + '">' + t('Choisir') + '</button><small class="mute" id="cgi-' + id + '">' + goalHint(cityGoal(id), km, tr) + '</small>' + others(id, tr) + '</div></div>';
+// ses autres boucles, sous « Choisir » : une touche chacune, avec sa longueur, et son terrain s'il n'est pas celui de la ville
+const others = (id, at) => variantsOf(id).map(([w, , km, , tr, , kind]) => '<button class="vchip" data-city="' + w + '">' + t(VARIANTS[kind]) + ' · ' + n1(dst(km)) + '\u00a0' + dU() +
+  (tr === at ? '' : ' · ' + t(TERRAINS[tr])) + '</button>').join('');
 // la durée d'une boucle, toujours annoncée : celle du parcours déjà choisi s'il fait une boucle (réglages compris), sinon celle qu'il
 // aura (au rythme prévu, 4,5 km/h en moyenne)
 const loopSec = (km, tr) => (6 + 5 * cyclesFor(km, tr)) * 60;
@@ -102,7 +112,7 @@ export const cyclesFor = (km, tr) => Math.max(MIN_CYCLES, Math.ceil(Math.round((
 // (15 m/km et plus : une allure régulière, la pente fait le travail). Sans relief calculé : vallonnée.
 export const TERRAINS = {plat: 'Plat · fractionné', vallon: 'Vallonné', montee: 'Montée'};
 export const terrainOf = (km, m) => m === undefined ? 'vallon' : m / km < 8 ? 'plat' : m / km < 15 ? 'vallon' : 'montee';
-const terrById = id => VILLES().find(x => x[0] === id)[4];
+const terrById = id => row(id)[4];
 // un cycle de 5 min par terrain : en plat, un vrai fractionné (2 min vives) ; vallonné, 3 min tranquilles et 2 plus soutenues ; en
 // montée, 5 min régulières
 const CYCLES = {
@@ -112,7 +122,7 @@ const CYCLES = {
 };
 const rythme = (n, tr = 'vallon') => Array.from({length: n}, (_, k) => CYCLES[tr](k)).flat();
 const stepsFor = (n, tr) => paced([mkStep([3, 3.5, 0, 'Échauffement, on démarre en douceur.']), ...rythme(n, tr), {...mkStep([3, 3.5, 0, 'Retour au calme.']), flat:true}]);
-const kmOf = id => VILLES().find(v => v[0] === id)?.[2];
+const kmOf = id => row(id)?.[2];
 const shape = steps => steps.map(s => [s.d, s.s, s.i].join()).join(';');
 const kmWalked = steps => steps.reduce((a, s) => a + s.s * s.d / 3600, 0);
 /** Un parcours de ville trop court pour faire sa boucle (la carte la montre en entier) : resté tel qu'il a été créé (31 min, avant la
@@ -130,7 +140,8 @@ export function refit(p) {
 export function villeProg(id, g = curGoal(id)) {
   let p = ctx.progs.find(x => x.city === id);
   if (p && (p.goal || '') === g) return p;
-  if (!p) { p = {id:'v' + Date.now(), theme:'ville', name:VILLES().find(v => v[0] === id)[1], city:id}; ctx.progs.unshift(p); }
+  const v = row(id);
+  if (!p) { p = {id:'v' + Date.now(), theme:'ville', name:v[1] + (v[6] ? ' · ' + t(VARIANTS[v[6]]) : ''), city:id}; ctx.progs.unshift(p); }
   setGoal(p, g); saveProgs(); fillSelect(); return p;
 }
 /** Une durée pour le parcours de ville `p` : ses étapes, et le compte de pas qui l'arrête s'il y en a un. */
