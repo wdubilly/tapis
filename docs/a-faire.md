@@ -15,17 +15,10 @@ Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 
 ## Nouvelles villes (décidé le 2026-12-19)
 
-11. **À tracer sur le PC** (`npm run city`, OpenStreetMap n'est pas joignable depuis la session de Claude ; ensuite `npm run vignettes` et
-    `node tools/captures-villes.mjs --villes <id>`). Impératives : **Londres** (Westminster), **Barcelone** (Gothique, Ramblas), **Lisbonne**
-    (Alfama, Baixa), **Tokyo** (Shibuya ou Asakusa), **Amsterdam** (canaux), **Marrakech** (médina). Fortes : **Florence**, **Marseille**
-    (Vieux-Port, Notre-Dame-de-la-Garde), **San Francisco**, **Dubrovnik** (remparts), **Miami** (Ocean Drive, Art déco). Francophones :
-    **Bruxelles**, **Québec**, **Lyon** (Vieux-Lyon, Fourvière). Par où commencer : Londres, Lisbonne, Tokyo.
-12. **Longueur des boucles** : pas de boucle fixe d'une heure. Entre 2 et 6 km, quelques courtes pour commencer, quelques longues en
-    récompense : chaque ville gagnée se choisit (unlock.js, depuis la 2.2.5), et la durée se choisit à part (villes.js).
-13. **Recettes de région à créer** (`ville/assets/recette-regions.json`) : Royaume-Uni, Espagne, Japon, Pays-Bas, Maghreb ; et une
-    palette pastel pour Miami dans Amérique du Nord. Les autres villes de la liste ont déjà la leur.
-14. **Varier les terrains** : étiquettes et séances par terrain faites en 2.2.5 (villes.js, `terrainOf`). Reste : tracer des villes en
-    montée et plates (voir la liste du point 11).
+11. **Nouvelles villes** : les quatorze de la liste du 2026-12-19 sont tracées (Londres, Lisbonne, Tokyo, Barcelone, Amsterdam, Marrakech,
+    Florence, Marseille, San Francisco, Dubrovnik, Miami, Bruxelles, Québec, Lyon). `npm run city` marche depuis la session de Claude
+    sur le PC, hors bac à sable ; deux villes à la fois au plus (Panoramax répond 429 au-delà). Reste : les regarder sur téléphone et
+    refaire au besoin une capture face à un mur (`node tools/captures-villes.mjs --villes <id> --km 0.3`).
 15. **Profil marche ou course** : fait en 2.2.2 (`src/gait.js`), avec son coach en 2.2.6.
 
 16. **Mon avatar** : fait en 2.3.0 (`src/avatar.js`, `src/bind-avatar.js`, aperçu `ville/js/pc/preview.js`).

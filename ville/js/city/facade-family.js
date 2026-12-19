@@ -14,6 +14,8 @@ const REGION_WINDOWS = [
     // Les Pays-Bas, au nord de la Belgique (rangée avec la France du Nord) : brique sombre, encadrements blancs, canaux.
     { region: "pays-bas", south: 51.25, north: 53.6, west: 3.3, east: 7.3 },
     { region: "france-nord", south: 46, north: 51.2, west: -5.2, east: 8.3 },
+    // Le centre de la France (Lyon, Clermont, Limousin), sous la fenêtre du nord, sans la Savoie ni l'Italie.
+    { region: "france-nord", south: 44.4, north: 46, west: -1.8, east: 6.1 },
     // Le Maghreb (Maroc ; Algérie et Tunisie, avant l'Italie qui déborde sur Tunis) : enduit ocre-rouge, palmiers ; sans l'Andalousie.
     { region: "maghreb", south: 27, north: 35.95, west: -13.2, east: -1 },
     { region: "maghreb", south: 30, north: 37.4, west: -1, east: 11.7 },

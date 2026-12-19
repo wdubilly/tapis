@@ -23,22 +23,22 @@ restent des tables du code, avec repli sur « ailleurs ».
 
 | Région | Zone | Villes (faites ou prévues) | Caractère |
 |---|---|---|---|
-| `provence` | Camargue → Alpes-Maritimes | Vidauban | seule à avoir la famille provençale |
-| `france-nord` | France hors Provence, Belgique | Paris | zinc, pierre, brique |
-| `italie` | Italie, côte croate | Rome, Venise, Cisterna, Porto San Giorgio | coupoles, tuiles |
+| `provence` | Camargue → Alpes-Maritimes | Vidauban, Marseille | seule à avoir la famille provençale |
+| `france-nord` | France hors Provence (deux fenêtres : le nord et le centre), Belgique | Paris, Lyon, Bruxelles | zinc, pierre, brique |
+| `italie` | Italie, côte croate | Rome, Venise, Florence, Cisterna, Porto San Giorgio, Dubrovnik | coupoles, tuiles |
 | `balkans` | Monténégro, Serbie, Kosovo, Macédoine du Nord | Podgorica | |
-| `portugal` | Portugal continental | Porto, Viana do Castelo | azulejos |
+| `portugal` | Portugal continental | Porto, Viana do Castelo, Lisbonne | azulejos |
 | `caucase` | Arménie, Géorgie, Azerbaïdjan | Erevan | tuf rose |
 | `inde` | Inde | Pune | rickshaws, conduite à gauche |
 | `golfe` | péninsule Arabique | Doha | moucharabiehs |
 | `ocean-indien` | Maurice, La Réunion, Madagascar… | Port-Louis | varangues, conduite à gauche |
-| `amerique-nord` | États-Unis, Canada | Manhattan | brique, escaliers de secours |
-| `royaume-uni` | îles Britanniques | Londres (prévue) | brique brun-rouge et jaune (`briques`), pierre de Portland, ardoise, ciel gris, conduite à gauche |
-| `espagne` | Espagne, Baléares | Barcelone (prévue) | enduits ocre et sable, pierre dorée, tuiles, persiennes vertes |
-| `japon` | Kyushu, Honshu, Shikoku, Hokkaido, Okinawa | Tokyo (prévue) | enduits clairs, béton, bois, enseignes, végétation taillée, conduite à gauche |
-| `pays-bas` | Pays-Bas | Amsterdam (prévue) | brique sombre (`briques`), encadrements blancs, pignons, eau de canal, vélos |
-| `maghreb` | Maroc, Algérie, Tunisie | Marrakech (prévue) | enduit ocre-rouge, palmiers ; façades du jeu `golfe` |
-| `floride` | Floride (avant `amerique-nord`) | Miami (prévue) | pastels Art déco, palmiers, plages, police des États-Unis |
+| `amerique-nord` | États-Unis, Canada | Manhattan, San Francisco, Québec | brique, escaliers de secours |
+| `royaume-uni` | îles Britanniques | Londres | brique brun-rouge et jaune (`briques`), pierre de Portland, ardoise, ciel gris, conduite à gauche |
+| `espagne` | Espagne, Baléares | Barcelone | enduits ocre et sable, pierre dorée, tuiles, persiennes vertes |
+| `japon` | Kyushu, Honshu, Shikoku, Hokkaido, Okinawa | Tokyo | enduits clairs, béton, bois, enseignes, végétation taillée, conduite à gauche |
+| `pays-bas` | Pays-Bas | Amsterdam | brique sombre (`briques`), encadrements blancs, pignons, eau de canal, vélos |
+| `maghreb` | Maroc, Algérie, Tunisie | Marrakech | enduit ocre-rouge, palmiers ; façades du jeu `golfe` |
+| `floride` | Floride (avant `amerique-nord`) | Miami | pastels Art déco, palmiers, plages, police des États-Unis |
 | `ailleurs` | tout le reste | | repli, porte tous les champs |
 
 `batiments.briques` (facultatif) donne les teintes de la brique de la région ; sans lui, la brique garde sa terre cuite.

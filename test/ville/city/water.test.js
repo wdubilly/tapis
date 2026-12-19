@@ -61,9 +61,10 @@ describe("eau et rivage (gen-10)", () => {
             expect(() => surface.onBeforeRender()).not.toThrow();
         }
     });
-    it("APP-003: la Corniche, Port-Louis et Porto San Giorgio ont la mer, le souk ses bassins ; l'extrait est converti en mètres", async () => {
+    it("APP-003: les villes au bord de la mer (ou d'un estuaire, le Tage à Lisbonne) l'ont, le souk ses bassins ; l'extrait est converti en mètres", async () => {
         const cities = await Promise.all(CATALOG.map((c) => loadCity(c.itinerary)));
-        expect(cities.filter((c) => c.water.some((w) => w.kind === "mer"))).toHaveLength(3);
+        expect(CATALOG.filter((_, k) => cities[k].water.some((w) => w.kind === "mer")).map((c) => c.itinerary).sort()).toEqual(
+            ["doha-corniche", "dubrovnik-remparts", "lisbonne-alfama", "marseille-vieux-port", "miami-ocean-drive", "port-louis", "porto-san-giorgio"]);
         // une randonnée dans les terres (Vidauban) n'a ni rivière ni bassin dans son emprise
         expect(CATALOG.filter((_, k) => cities[k].water.length === 0).map((c) => c.itinerary)).toEqual(["vidauban-chateauneuf"]);
         const loop = { geometry: { coordinates: [[51.53, 25.285], [51.531, 25.285]] } };

@@ -41,7 +41,7 @@ test('?drw dans l\'adresse : toutes les villes ouvertes pour les essayer, les pa
 test('liste des villes : au départ, toutes à choisir sous cadenas, avec « Ouvrir »', async () => {
   const e = await fresh(); renderVilles(); const h = e.el('pvils').innerHTML;
   assert.doesNotMatch(h, /class="card pitem vrow"/); assert.equal((h.match(/class="card pitem vrow vlock"/g) || []).length, VILLES().length);
-  assert.match(h, /<h3 class="vwin">À gagner \(16\)<\/h3><p class="vpass">Choisis ta première ville/);
+  assert.ok(h.includes('<h3 class="vwin">À gagner (' + VILLES().length + ')</h3><p class="vpass">Choisis ta première ville'));
   assert.equal((h.match(/data-pass="/g) || []).length, VILLES().length); assert.match(h, /data-pass="porto" aria-label="Ouvrir Porto, Ribeira et pont Dom-Luís">Ouvrir</);
   done();
 });
