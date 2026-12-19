@@ -21,7 +21,7 @@ test('partage du journal : fichier partagé, annulation, échec puis télécharg
   navigator.canShare = undefined; await e.el('bshare').onclick(); assert.equal(e.doc.body.calls.filter(c => c[0] === 'append').length, 2); done();
 });
 test('effacer le journal : affichage et copie enregistrée', async () => {
-  const e = await setup(); e.storage.setItem('tapis.log.v1', JSON.stringify('ancien')); initLog(); bindDevice(); assert.equal(e.el('log').textContent, 'ancien'); e.el('bclr').onclick(); assert.equal(e.el('log').textContent, ''); assert.equal(e.storage.getItem('tapis.log.v1'), '""'); done();
+  const e = await setup(); e.storage.setItem('tapis.log.v1', JSON.stringify('ancien')); initLog(); bindDevice(); assert.match(e.el('log').textContent, /^ancien.*Appli ouverte/); e.el('bclr').onclick(); assert.equal(e.el('log').textContent, ''); assert.equal(e.storage.getItem('tapis.log.v1'), '""'); done();
 });
 test('journal détaillé : case cochée, réglage enregistré', async () => {
   const e = await setup(); set.diag = true; bindDevice(); assert.equal(e.el('ldiag').checked, true); e.el('ldiag').onchange({target: {checked: false}}); assert.equal(set.diag, false); assert.match(e.el('log').textContent, /Journal détaillé désactivé/);

@@ -1,6 +1,6 @@
 # À faire
 
-Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.3.1, le 2026-12-19).
+Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.3.3, le 2026-12-19).
 Avant de coder : lire [AGENTS.md](../AGENTS.md) (200 lignes par fichier, couverture 100 %, une branche par sujet, accord avant de fusionner dans `main`).
 Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 
@@ -21,7 +21,7 @@ Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
     refaire au besoin une capture face à un mur (`node tools/captures-villes.mjs --villes <id> --km 0.3`).
 15. **Profil marche ou course** : fait en 2.2.2 (`src/gait.js`), avec son coach en 2.2.6.
 
-16. **Mon avatar** : fait en 2.3.0 (`src/avatar.js`, `src/bind-avatar.js`, aperçu `ville/js/pc/preview.js`).
+16. **Mon avatar** : fait en 2.3.0, dans Moi › Profil depuis 2.3.2 (`src/avatar.js`, `src/bind-avatar.js`, aperçu `ville/js/pc/preview.js`).
 
 ## En attente d'un retour
 

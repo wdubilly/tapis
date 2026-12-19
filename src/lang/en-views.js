@@ -68,7 +68,7 @@ export const EN_VIEWS = {
   'Nom du parcours': 'Route name', 'Décor': 'Scenery', 'Ajouter une étape': 'Add a step', 'Enregistrer': 'Save',
   'Enregistrer comme copie': 'Save as a copy', 'Supprimer': 'Delete',
   'Avec mon avatar': 'With my avatar', 'Mon avatar': 'My avatar', 'Peau': 'Skin', 'Cheveux': 'Hair', 'Haut': 'Top', 'Bas': 'Bottom', 'Sac': 'Bag',
-  'Le personnage qui marche devant toi dans la ville. Retouche-le : « Je marche » passe à « Avec mon avatar ».': 'The character walking ahead of you in the city. Change it: “I walk” switches to “With my avatar”.',
+  'Le personnage qui marche devant toi dans les villes en 3D. Retouche-le : il est choisi pour marcher avec toi.': 'The character walking ahead of you in the 3D cities. Change it: it is picked to walk with you.', 'Allure': 'Look', 'Masculine': 'Masculine', 'Féminine': 'Feminine',
   'Aperçu de mon avatar, qui tourne sur lui-même': 'Preview of my avatar, turning around', 'Coupe': 'Haircut', 'Silhouette': 'Build', 'Barbe': 'Beard',
   'Lunettes de soleil': 'Sunglasses', 'Nom sur le sac': 'Name on the bag', 'Courts': 'Short', 'Queue de cheval': 'Ponytail', 'Afro': 'Afro', 'Rasés': 'Shaved',
   'Fine': 'Slim', 'Moyenne': 'Medium', 'Costaude': 'Sturdy', 'Teinte {n}': 'Shade {n}',
