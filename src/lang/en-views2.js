@@ -4,7 +4,7 @@ export const EN_VIEWS2 = {
   'Apparence': 'Appearance', 'Sombre': 'Dark', 'Énergique': 'Energetic', 'Nature': 'Nature', 'Langue': 'Language', 'Unités': 'Units', 'Langue et unités': 'Language and units',
   'Automatique (langue du téléphone)': 'Automatic (phone language)', 'Automatique (selon le pays)': 'Automatic (by country)',
   'Kilomètres (km/h)': 'Kilometres (km/h)', 'Miles (mph)': 'Miles (mph)',
-  'Profil': 'Profile', 'Prénom': 'First name', 'Sexe': 'Sex', 'Non renseigné': 'Not specified', 'Homme': 'Male', 'Femme': 'Female', 'Âge': 'Age',
+  'Profil': 'Profile', 'Prénom': 'First name', 'Marche ou course': 'Walk or run', 'Je marche': 'I walk', 'Je cours': 'I run', 'Se mettre à la course': 'Get into running', 'Sexe': 'Sex', 'Non renseigné': 'Not specified', 'Homme': 'Male', 'Femme': 'Female', 'Âge': 'Age',
   'Taille (cm)': 'Height (cm)', 'Poids (kg)': 'Weight (kg)', 'Calcul des calories': 'Calorie calculation',
   'Marche : vitesse, pente, poids + lest (recommandé)': 'Walking: speed, incline, weight + load (recommended)',
   'Cardio : fréquence cardiaque (Keytel)': 'Cardio: heart rate (Keytel)', 'FC max (bpm)': 'Max HR (bpm)',
@@ -122,4 +122,8 @@ export const EN_VIEWS2 = {
   'Tapis sans Bluetooth : règle ton tapis à la main sur la vitesse et la pente affichées. Pour gagner XP et villes, connecte une ceinture cardio, ou confirme à la fin que tu as marché.': 'Treadmill without Bluetooth: set your treadmill by hand to the speed and incline shown. To earn XP and cities, connect a heart-rate strap, or confirm at the end that you walked.',
   'Tapis sans Bluetooth : cette séance ne compte pas encore pour ton niveau et tes villes.': 'Treadmill without Bluetooth: this session does not count yet for your level and cities.',
   'Merci ! Séance comptée pour ton niveau et tes villes.': 'Thanks! Session counted for your level and cities.',
+  'Les séances, parcours et villes passent à des allures de footing (environ 7 à 11 km/h).': 'Sessions, routes and cities switch to jogging paces (about 7 to 11 km/h).',
+  'Les moments soutenus se courent, les autres se marchent : idéal pour débuter la course.': 'The harder moments are run, the others walked: ideal to start running.',
+  'Les séances, parcours et villes sont à des allures de marche (3 à 6 km/h).': 'Sessions, routes and cities are at walking paces (3 to 6 km/h).',
+  'Ton tapis va jusqu\'à {v} : les allures de course seront limitées à cette vitesse.': 'Your treadmill goes up to {v}: running paces will be limited to that speed.',
 };

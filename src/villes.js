@@ -10,6 +10,7 @@ import { hm, n1, nf } from './format.js';
 import { stepLen } from './energy.js';
 import { ORDER, level, unlocked } from './unlock.js';
 import { ask } from './dialog.js';
+import { paced } from './gait.js';
 import { L, t } from './i18n.js';
 import { ctx, saveProgs, saveSet, set } from './store.js';
 import { dU, dst } from './units.js';
@@ -75,25 +76,27 @@ export function goalHint(g, km) {
   const r = kmWalked(goalSteps(g)) / km;
   return r < 1 ? t('Un morceau de la boucle : environ {d}', {d: n1(dst(km * r)) + ' ' + dU()}) : t('Environ {n} tours de la boucle', {n: n1(r)});
 }
-// à 4,5 km/h en moyenne, le nombre de pas d'une minute (selon la taille, energy.js)
-const perMin = () => 4.5 / 3.6 / stepLen(4.5) * 60;
+// à la vitesse moyenne d'un cycle (4,5 km/h en marchant), le nombre de pas d'une minute (selon la taille, energy.js)
+const perMin = () => { const v = cycleKm() * 12; return v / 3.6 / stepLen(v) * 60; };
 /** Les minutes d'une séance de `n` pas (10 % de marge, la séance finit au compte), arrondies à 5. */
 export const minsFor = n => Math.max(20, Math.round(n / perMin() * 1.1 / 5) * 5);
 /** Les étapes d'une durée choisie : échauffement, cycles, un reste tranquille s'il en faut, retour au calme. */
 export function stepsForMin(m) {
   const n = Math.floor((m - 6) / 5), r = m - 6 - 5 * n, all = stepsFor(n);
   if (r) all.splice(-1, 0, mkStep([r, 4.2, 0, '']));
-  return all;
+  return paced(all);
 }
 const goalSteps = g => stepsForMin(g[0] === 'm' ? +g.slice(1) : minsFor(+g.slice(1)));
 // échauffement de 3 min, puis des cycles de 5 min (3 min tranquilles à 4,2 km/h, 2 min plus soutenues à 5 km/h : 4,5 km/h en moyenne),
 // retour au calme de 3 min, à plat (`flat` : le tapis ne suit pas la pente de la rue). Assez de cycles pour faire toute la boucle,
 // au moins 5 (31 min) : une petite boucle se refait.
 export const MIN_CYCLES = 5;
-const EASE_KM = 2 * 3 * 3.5 / 60, CYCLE_KM = (3 * 4.2 + 2 * 5) / 60;
-export const cyclesFor = km => Math.max(MIN_CYCLES, Math.ceil(Math.round((km - EASE_KM) / CYCLE_KM * 100) / 100));
+// à l'allure du profil (gait.js) : plus de distance par cycle en courant, donc moins de cycles pour la même boucle
+const kmOfSteps = st => paced(st).reduce((a, s) => a + s.s * s.d / 3600, 0);
+const cycleKm = () => kmOfSteps(stepsFor(1)) - kmOfSteps(stepsFor(0));
+export const cyclesFor = km => Math.max(MIN_CYCLES, Math.ceil(Math.round((km - kmOfSteps(stepsFor(0))) / cycleKm() * 100) / 100));
 const rythme = n => Array.from({length: n}, (_, k) => [mkStep([3, 4.2, 0, k ? 'On ralentit un peu, respire.' : '']), mkStep([2, 5, 0, 'On accélère un peu.'])]).flat();
-const stepsFor = n => [mkStep([3, 3.5, 0, 'Échauffement, on démarre en douceur.']), ...rythme(n), {...mkStep([3, 3.5, 0, 'Retour au calme.']), flat:true}];
+const stepsFor = n => paced([mkStep([3, 3.5, 0, 'Échauffement, on démarre en douceur.']), ...rythme(n), {...mkStep([3, 3.5, 0, 'Retour au calme.']), flat:true}]);
 const kmOf = id => VILLES().find(v => v[0] === id)?.[2];
 const shape = steps => steps.map(s => [s.d, s.s, s.i].join()).join(';');
 const kmWalked = steps => steps.reduce((a, s) => a + s.s * s.d / 3600, 0);
@@ -104,8 +107,8 @@ export function refit(p) {
   if (km === undefined || p.goal || kmWalked(p.steps) >= km) return false;   // une durée choisie reste celle-là
   if (shape(p.steps) === shape(stepsFor(MIN_CYCLES))) { p.steps = stepsFor(cyclesFor(km)); return true; }
   const last = p.steps.pop();
-  while (kmWalked([...p.steps, last]) < km) p.steps.push(...rythme(1));
-  p.steps.push(last); return true;
+  while (kmWalked(paced([...p.steps, last])) < km) p.steps.push(...rythme(1));
+  p.steps.push(last); paced(p.steps); return true;
 }
 // une ville déjà choisie garde son parcours (réglages compris), sauf si on change sa durée ; sinon celui-ci
 export function villeProg(id, g = curGoal(id)) {

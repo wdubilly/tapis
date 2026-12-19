@@ -1,6 +1,6 @@
 # À faire
 
-Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.2.1, le 2026-12-19).
+Liste des demandes en attente, tenue à jour à chaque version (dernière mise à jour : 2.2.2, le 2026-12-19).
 Avant de coder : lire [AGENTS.md](../AGENTS.md) (200 lignes par fichier, couverture 100 %, une branche par sujet, accord avant de fusionner dans `main`).
 Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 
@@ -27,9 +27,7 @@ Une ligne terminée s'enlève d'ici et devient une entrée de `src/news.js`.
 14. **Varier les terrains** : des villes en montée (Lisbonne, San Francisco, Marseille, Lyon, Dubrovnik : le tapis suit la pente) et des
     villes plates (Amsterdam, Miami, Florence, Bruxelles : faites pour le fractionné). Sur chaque ville, une étiquette « Montée » ou
     « Plat · fractionné » d'après son dénivelé ; une séance par défaut plus fractionnée en plat, plus régulière en côte.
-15. **Profil marche ou course** (idée du 2026-12-19, à préciser avec le propriétaire) : le choix dans le profil changerait les allures des
-    séances (marche 3 à 6 km/h, course 7 à 12 km/h et plus, selon le tapis), le rythme des villes, les phrases du coach et le calcul des
-    calories (la course a sa propre formule).
+15. **Profil marche ou course** : fait en 2.2.2 (`src/gait.js`). Reste à faire : des phrases de coach propres à la course (foulée, souffle).
 
 ## En attente d'un retour
 

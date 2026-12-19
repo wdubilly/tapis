@@ -6,12 +6,20 @@ import { $ } from './dom.js';
 import { esc } from './format.js';
 import { saveSet, set } from './store.js';
 import { ZONES, hrMax, zoneRange } from './zone.js';
-import { inSpd, toKmh } from './units.js';
+import { inSpd, sU, toKmh } from './units.js';
+import { gait, paceAll } from './gait.js';
+import { fillSelect } from './display.js';
 
 export const kcalNote = () => { $('kcalnote').textContent = (set.kcalM === 'cardio'
   ? t('Avec une fréquence cardiaque, formule de Keytel (sexe, âge, poids requis) ; sinon formule de marche. Elle surestime souvent la marche lente.')
   : t('Formule de marche de l\'ACSM : vitesse, pente, poids + lest. Calories actives, sans celles du repos. La plus fiable pour la marche. Le tapis ou une montre affichent souvent plus, parfois le double : ils comptent aussi le repos, un poids par défaut ou leur propre formule.')) +
   ' ' + t('FC max') + ' ' + (set.hrmax > 0 ? t('saisie') : hrMax() ? t('estimée à {v} (208 − 0,7 × âge)', {v: hrMax()}) : t('inconnue : renseigne ton âge')) + '. ' + t('Ce sont des estimations.'); };
+// l'allure et ce qu'elle change ; à la course, un tapis trop lent la limite (vitesse maximale des réglages, ou lue sur le tapis)
+function gaitNote() {
+  const g = gait();
+  $('lgaitn').textContent = (g === 'run' ? t('Les séances, parcours et villes passent à des allures de footing (environ 7 à 11 km/h).') : g === 'mix' ? t('Les moments soutenus se courent, les autres se marchent : idéal pour débuter la course.') : t('Les séances, parcours et villes sont à des allures de marche (3 à 6 km/h).')) +
+    (g !== 'walk' && set.smax < 8 ? ' ' + t('Ton tapis va jusqu\'à {v} : les allures de course seront limitées à cette vitesse.', {v: inSpd(set.smax) + ' ' + sU()}) : '');
+}
 export function fillZones() {
   const opt = (v, txt, dis) => '<option value="' + v + '"' + (dis ? ' disabled' : '') + '>' + esc(txt) + '</option>';
   $('zsel').innerHTML = opt('', t('Libre (pas de régulation)')) + Object.entries(ZONES).map(([k, z]) => { const r = zoneRange(k);
@@ -37,6 +45,8 @@ export function bindProfile() {
   $('lweight').onchange = e => { set.weight = Math.min(250, Math.max(30, +e.target.value || 70)); e.target.value = set.weight; saveSet(); };
   $('lname').value = set.name; $('lname').onchange = e => { set.name = e.target.value.trim().slice(0, 24); e.target.value = set.name; saveSet(); renderWelcome(); };
   $('lsex').value = set.sex; $('lage').value = set.age; $('lheight').value = set.height;
+  // marche ou course (gait.js) : tous les parcours de marche passent à la nouvelle allure
+  $('lgait').value = gait(); gaitNote(); $('lgait').onchange = e => { set.gait = e.target.value; saveSet(); paceAll(); fillSelect(); gaitNote(); };
   $('lsex').onchange = e => { set.sex = e.target.value; saveSet(); kcalNote(); renderWelcome(); Ct.walk?.view(set.cityV, set.sex); };   // le personnage « auto » suit le sexe du profil
   $('lage').onchange = e => { const v = Math.round(+e.target.value); set.age = v >= 12 && v <= 100 ? v : ''; e.target.value = set.age; saveSet(); fillZones(); kcalNote(); renderWelcome(); };
   $('zsel').onchange = e => { set.zone = e.target.value; saveSet(); };

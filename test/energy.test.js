@@ -32,7 +32,8 @@ test('calories par la fréquence cardiaque (Keytel), homme et femme, jamais sous
   set.kcalM = 'cardio'; set.sex = 'h'; set.age = ''; close(kcalPerSec(5, 0, 130), kcalPerSec(5, 0, 0)); done();
 });
 test('longueur de pas : taille connue ou valeur par défaut, vitesse bornée', async () => {
-  await setup(); set.height = 170; close(stepLen(4.5), 1.7 * (.26 + .033 * 4.5)); close(stepLen(1), 1.7 * (.26 + .033 * 2)); close(stepLen(20), 1.7 * (.26 + .033 * 7.5));
+  await setup(); set.height = 170; close(stepLen(4.5), 1.7 * (.26 + .033 * 4.5)); close(stepLen(1), 1.7 * (.26 + .033 * 2)); close(stepLen(7.5), 1.7 * (.26 + .033 * 7.5));
+  close(stepLen(10), 1.7 * .57); close(stepLen(20), 1.7 * (.45 + .012 * 16));   // en courant : foulée plus longue, bornée à 16 km/h
   set.height = ''; set.sex = 'f'; close(stepLen(4.5), 1.63 * (.26 + .033 * 4.5)); set.sex = 'h'; close(stepLen(4.5), 1.76 * (.26 + .033 * 4.5)); done();
 });
 test('kcalMode annonce le calcul par le cœur seulement s\'il est possible', async () => {
@@ -42,4 +43,9 @@ test('kcalMode annonce le calcul par le cœur seulement s\'il est possible', asy
 });
 test('kcalMode : le sexe peut être « f » ou « h », sinon calcul de marche', async () => {
   await setup(); Object.assign(set, {kcalM: 'cardio', sex: 'f', age: 40}); live.hrT = 120; live.hrTAt = Date.now(); assert.equal(kcalMode(), 'Calories (cœur)'); set.sex = ''; assert.equal(kcalMode(), 'Calories'); done();
+});
+test('calories en courant (dès 8 km/h) : l\'équation de course de l\'ACSM, moins coûteuse par mètre que la marche rapide', async () => {
+  await setup(); set.weight = 70; run.load = 0; set.kcalM = 'formule';
+  const v = 10 * 1000 / 60; close(kcalPerSec(10, 2, 0), ((.2 * v + .9 * v * .02) * 70 / 1000 * 5) / 60);
+  const w = 7.9 * 1000 / 60; close(kcalPerSec(7.9, 0, 0), (.1 * w * 70 / 1000 * 5) / 60); done();
 });

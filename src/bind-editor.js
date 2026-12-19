@@ -55,6 +55,7 @@ export function bindEditor() {
   $('pname').oninput = editSummary;
   $('ptheme').onchange = e => { ctx.edit.theme = e.target.value; editSummary(); };
   $('psave').onclick = () => { ctx.edit.name = $('pname').value.trim() || t('Sans nom'); const k = ctx.progs.findIndex(p => p.id === ctx.edit.id);
+    for (const s of ctx.edit.steps) delete s.s0;   // vitesses écrites à la main : celles-là, à n'importe quelle allure (gait.js)
     if (k >= 0) ctx.progs[k] = ctx.edit; else ctx.progs.push(ctx.edit); saveProgs(); fillSelect(); closeEdit(); renderList(); };
   // « Enregistrer comme copie » : les changements partent dans un nouveau parcours, l'original reste tel quel
   $('pcopy').onclick = () => { const nm = $('pname').value.trim() || t('Sans nom'), orig = ctx.progs.find(p => p.id === ctx.edit.id)?.name;

@@ -2,6 +2,7 @@
 import { pick } from './format.js';
 import { t } from './i18n.js';
 import { clampI, clampS } from './program.js';
+import { paced } from './gait.js';
 
 export const SAY = {
   wu:['Échauffement. On démarre en douceur, respire profondément.', 'On se met en route tranquillement. Relâche les épaules.', 'Échauffement : pas souples, regard loin devant.'],
@@ -32,5 +33,5 @@ export function genProg(min, lvl, type) {
     for (let k = 0; body > .25; k++) { const [m, sp, i, bank] = blk[k % blk.length], mm = Math.min(m, body); add(mm, sp, i, k < 4 || Math.random() < .35 ? t(pick(bank)) : ''); body -= mm; }
   }
   add(cd, L.s - .8, 0, say('cd'));
-  return {id:'p' + Date.now(), theme:{plat:'cote', cotes:'montagne', inter:'ville', prog:'montagne'}[type] || 'foret', name:t(GEN_N[type] || 'Séance') + ' · ' + min + ' min · ' + t(LVL_N[lvl]), steps:st};
+  return {id:'p' + Date.now(), theme:{plat:'cote', cotes:'montagne', inter:'ville', prog:'montagne'}[type] || 'foret', name:t(GEN_N[type] || 'Séance') + ' · ' + min + ' min · ' + t(LVL_N[lvl]), steps:paced(st)};   // à l'allure du profil (gait.js)
 }

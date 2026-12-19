@@ -28,6 +28,7 @@ import { bindSnapshot, recover } from './snapshot.js';
 import { subOf, viewOf } from './router.js';
 import { reloadOnUpdate, watchUpdate } from './update.js';
 import { ctx, initStore, saveProgs } from './store.js';
+import { paceAll } from './gait.js';
 import { modernize } from './gpx.js';
 import { refit } from './villes.js';
 import { forgetPlace } from './resume.js';
@@ -39,7 +40,7 @@ import { bindFeelShare } from './feelshare.js';
 // randonnées d'avant : échauffement converti pour se faire sur le sentier ; villes d'avant : la durée de leur boucle (une seule fois, enregistré)
 const upgrade = () => { const old = ctx.progs.filter(modernize), fit = ctx.progs.filter(refit); for (const p of [...old, ...fit]) forgetPlace(p.id); if (old.length || fit.length) saveProgs(); };
 export async function boot() {
-  initStore(); pickLang(); relang(ctx.progs); upgrade(); pickUnits(); trShell(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
+  initStore(); pickLang(); relang(ctx.progs); upgrade(); paceAll(); pickUnits(); trShell(); applyUi(); await loadViews(); initLog(); initVoice(); initMusic();
   bindNav(); bindRegNav(); bindAppearance(); bindShare(); bindRun(); bindDevice(); bindProfile(); bindHrSensor(); bindVoice(); bindEditor(); bindMedia(); bindBackup(); bindHistory(); bindSnapshot(); bindCity(); bindDiag(); bindModes(); bindFeelShare();
   checkBluetooth(); adaptPlatform(); setConn('', t('Connecter le tapis'));
   fillZones(); kcalNote(); bkStat(); fillSelect(); fillMediaSelects(); renderToday(); parkViews(); showView(viewOf(location.hash), true, subOf(location.hash));   // l'onglet de l'adresse (actualisation), sinon Parcours
