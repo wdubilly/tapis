@@ -113,7 +113,10 @@ const cycleKm = tr => kmOfSteps(stepsFor(1, tr)) - kmOfSteps(stepsFor(0, tr));
 export const cyclesFor = (km, tr) => Math.max(MIN_CYCLES, Math.ceil(Math.round((km - kmOfSteps(stepsFor(0, tr))) / cycleKm(tr) * 100) / 100));
 export { TERRAINS, terrainOf } from './cityterrain.js';
 // le mot sur la ville, replié sous « Le parcours » pour garder les cartes basses
-const about = id => aboutOf(id) && '<details class="vabout"><summary>' + t('Le parcours') + '</summary><p>' + aboutOf(id) + '</p></details>';   // le terrain d'une ville (plat, vallonné, montée)
+// (son texte n'est écrit qu'au dépliage, aboutOpen : une liste plus légère, EcoIndex)
+const about = id => aboutOf(id) && '<details class="vabout" data-about="' + id + '"><summary>' + t('Le parcours') + '</summary></details>';
+/** « Le parcours » déplié : son texte écrit, une fois. */
+export const aboutOpen = d => { if (d.open && d.dataset.about && !d.querySelector('p')) d.insertAdjacentHTML('beforeend', '<p>' + aboutOf(d.dataset.about) + '</p>'); };   // le terrain d'une ville (plat, vallonné, montée)
 const terrById = id => row(id)[4];
 // un cycle de 5 min par terrain : en plat, un vrai fractionné (2 min vives) ; vallonné, 3 min tranquilles et 2 plus soutenues ; en
 // montée, 5 min régulières

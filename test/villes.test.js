@@ -7,7 +7,7 @@ import { renderList } from '../src/editor.js';
 import { L } from '../src/i18n.js';
 import { run } from '../src/runstate.js';
 import { ctx } from '../src/store.js';
-import { MIN_CYCLES, VILLES, card, cyclesFor, refit, variantsOf, villeProg } from '../src/villes.js';
+import { MIN_CYCLES, VILLES, aboutOpen, card, cyclesFor, refit, variantsOf, villeProg } from '../src/villes.js';
 import { ABOUT, aboutOf } from '../src/cityabout.js';
 import { ORDER, unlocked } from '../src/unlock.js';
 
@@ -88,7 +88,10 @@ test('un mot sur chaque ville, replié sous « Le parcours », en français et e
   const e = await init(); ctx.hist = VILLES().map(([city]) => ({at: 1, city, dur: 60}));
   for (const [id] of VILLES()) { assert.ok(ABOUT[id], id); assert.ok(ABOUT[id][0].length > 40 && ABOUT[id][1].length > 40, id); }
   e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville'; renderList();
-  assert.match(e.el('pvils').innerHTML, /<details class="vabout"><summary>Le parcours<\/summary><p>Du Vieux-Port à Notre-Dame-de-la-Garde/);
+  assert.match(e.el('pvils').innerHTML, /<details class="vabout" data-about="marseille-vieux-port"><summary>Le parcours<\/summary><\/details>/);
+  const html = [], d = {open: false, dataset: {about: 'marseille-vieux-port'}, querySelector: () => html.length ? {} : null, insertAdjacentHTML: (w, h) => html.push(h)};
+  aboutOpen(d); assert.equal(html.length, 0, 'replié : rien'); d.open = true; aboutOpen(d); aboutOpen(d); assert.deepEqual(html, ['<p>' + aboutOf('marseille-vieux-port') + '</p>']);
+  aboutOpen({open: true, dataset: {}});
   L.lang = 'en'; assert.match(aboutOf('rome'), /^Squares, fountains/); L.lang = 'fr';
   assert.equal(aboutOf('ville-inconnue'), ''); assert.doesNotMatch(card(['ville-inconnue', 'X', 2, 10, 'plat']), /vabout/); done();
 });

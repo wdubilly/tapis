@@ -13,7 +13,7 @@ export const CUTS = {court: 'Courts', long: 'Queue de cheval', afro: 'Afro', cha
 /** Épaules, hanches, largeur du buste, selon l'allure : masculine (épaules larges) ou féminine (épaules étroites, hanches plus larges). */
 export const BUILDS = {h: {fin: [.22, .095, .96], moyen: [.24, .1, 1.05], costaud: [.26, .11, 1.18]}, f: {fin: [.2, .1, .88], moyen: [.21, .105, .95], costaud: [.23, .115, 1.06]}};
 export const GENDERS = {h: 'Masculine', f: 'Féminine'};
-export const BUILD_NAMES = {fin: 'Fine', moyen: 'Moyenne', costaud: 'Costaude'};
+export const BUILD_NAMES = {fin: 'Fine', moyen: 'Normale', costaud: 'Costaude'};
 /** Le nom sur le sac : court, pour rester lisible. */
 export const NAME_MAX = 12;
 // au départ, l'avatar ressemble au personnage du profil : Ley pour une femme, drwil sinon

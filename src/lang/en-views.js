@@ -71,7 +71,7 @@ export const EN_VIEWS = {
   'Le personnage qui marche devant toi dans les villes en 3D. Retouche-le : il est choisi pour marcher avec toi.': 'The character walking ahead of you in the 3D cities. Change it: it is picked to walk with you.', 'Allure': 'Look', 'Masculine': 'Masculine', 'Féminine': 'Feminine',
   'Aperçu de mon avatar, qui tourne sur lui-même': 'Preview of my avatar, turning around', 'Coupe': 'Haircut', 'Silhouette': 'Build', 'Barbe': 'Beard',
   'Lunettes de soleil': 'Sunglasses', 'Nom sur le sac': 'Name on the bag', 'Courts': 'Short', 'Queue de cheval': 'Ponytail', 'Afro': 'Afro', 'Rasés': 'Shaved',
-  'Fine': 'Slim', 'Moyenne': 'Medium', 'Costaude': 'Sturdy', 'Teinte {n}': 'Shade {n}',
+  'Fine': 'Slim', 'Normale': 'Medium', 'Costaude': 'Sturdy', 'Teinte {n}': 'Shade {n}',
   'Mode débogage': 'Debug mode', 'Voir et envoyer le journal': 'See and send the log',
   'Pendant la séance, ce que demande l\'appli à côté de ce que mesure le tapis, et chaque phrase du coach notée au journal. Le journal n\'est gardé d\'une ouverture à l\'autre que tant qu\'il est activé (ou le journal détaillé).': 'During the session, what the app asks next to what the treadmill measures, and every coach phrase written to the log. The log is kept from one opening to the next only while it is on (or the detailed log).',
   'Activer le mode débogage': 'Turn on debug mode',

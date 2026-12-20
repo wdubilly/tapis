@@ -14,14 +14,15 @@ rmSync(OUT, {recursive: true, force: true});
 for (const f of COPY) cpSync(f, OUT + '/' + f, {recursive: true});
 
 // JavaScript : tous les modules en un seul fichier, à la place du point d'entrée (app.html ne change pas)
-// la ville en 3D (ville/js/walk.js) reste à part : chargée seulement quand on choisit une ville
-const apart = {name: 'ville', setup: b => b.onResolve({filter: /\/ville\/js\/walk\.js$/}, a => ({path: a.path, external: true}))};
+// la ville en 3D (ville/js/walk.js) et l'aperçu de l'avatar (ville/js/pc/preview.js) restent à part : chargés seulement quand on en a
+// besoin (sans quoi three.js, 600 Ko, partirait dans le fichier de l'appli et à chaque première ouverture)
+const apart = {name: 'ville', setup: b => b.onResolve({filter: /\/ville\/js\/(walk|pc\/preview)\.js$/}, a => ({path: a.path, external: true}))};
 await build({entryPoints: ['src/entry.js'], bundle: true, minify: true, format: 'esm', target: 'es2022',
   outfile: OUT + '/src/entry.js', legalComments: 'none', logLevel: 'warning', plugins: [apart]});
 // ville en 3D : moteur et three.js regroupés ; chaque ville (données OpenStreetMap) et les figurants en morceaux à part, chargés
 // à la demande ; le transcodeur de textures (WebAssembly) copié tel quel. Sans compilation, app.html trouve three.js par sa carte
 // d'import (node_modules) : inutile en ligne, elle est retirée plus bas.
-await build({entryPoints: ['ville/js/walk.js'], bundle: true, splitting: true, minify: true, format: 'esm', target: 'es2022',
+await build({entryPoints: ['ville/js/walk.js', 'ville/js/pc/preview.js'], bundle: true, splitting: true, minify: true, format: 'esm', target: 'es2022',
   outdir: OUT + '/ville/js', chunkNames: 'morceaux/[name]-[hash]', legalComments: 'none', logLevel: 'warning',
   define: {'globalThis.__ENGINE_V__': JSON.stringify(engine.digest('hex').slice(0, 12))}});
 cpSync('ville/basis', OUT + '/ville/basis', {recursive: true});
