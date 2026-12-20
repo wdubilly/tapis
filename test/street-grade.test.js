@@ -32,3 +32,11 @@ test('ville en 3D : la pente de la rue part seule, sans renvoyer la vitesse au t
   Ct.walk = {hasRelief: true, gradeAt: () => 2}; terrainCtl([4, 0]); await Promise.resolve(); assert.deepEqual(sent, [['i', 2]]); assert.ok(run.cmdIAt > 0);
   ctx.dev = keep; Ct.walk = null; Object.assign(run, {on: false, tu: 0, tg: 0, tAt: 0}); done();
 });
+test('ville en 3D : une rue qui descend laisse la pente à 0 sans la renvoyer ; un tapis au point près ne reçoit que des points entiers', async () => {
+  await setup(); set.imax = 15; const sent = []; const { ctx } = await import('../src/store.js'), keep = ctx.dev;
+  ctx.dev = {ranges: {inclinaison: [0, 15, 1]}, setSpeed() {}, setIncline: v => sent.push(v)}; Object.assign(run, {on: true, paused: false, dist: .2, tu: 0, tg: 0, tAt: -1e12, i: 0, s: 4, climbSaid: 0});
+  Ct.walk = {hasRelief: true, gradeAt: () => -3}; terrainCtl([4, 0]); run.tAt = -1e12; terrainCtl([4, 0]); assert.deepEqual(sent, [], 'descente : rien à envoyer');
+  Ct.walk.gradeAt = () => 1.5; terrainCtl([4, 0]); assert.deepEqual(sent, [2]); assert.equal(run.i, 2);
+  run.tAt = -1e12; Ct.walk.gradeAt = () => .4; terrainCtl([4, 0]); assert.deepEqual(sent, [2, 0]);
+  ctx.dev = keep; Ct.walk = null; Object.assign(run, {on: false, tu: 0, tg: 0, tAt: 0, i: 0}); done();
+});

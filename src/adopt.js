@@ -5,7 +5,7 @@ import { live } from './live.js';
 import { log } from './log.js';
 import { run } from './runstate.js';
 import { ctx } from './store.js';
-import { applyTarget } from './control.js';
+import { applyTarget, iStep } from './control.js';
 
 /** Une mesure stable depuis ce temps (ms) n'est plus une montée en vitesse du tapis : quelqu'un l'a réglé. */
 export const STEADY_MS = 3000;
@@ -40,7 +40,7 @@ export function adoptTreadmill(now = Date.now()) {
   }
   // la pente n'est reprise que si la mesure a bougé depuis la dernière consigne : certains tapis annoncent une pente figée (0 %)
   // qui ne suit pas leur moteur, et la reprendre ramenait le tapis à plat sans qu'on puisse plus rien y faire
-  if (now - (run.cmdIAt || 0) >= SETTLE_MS && di >= STEADY_MS && seen.iMoved > (run.cmdIAt || 0) && Math.abs(live.incline - run.i) >= MIN_DI) {
+  if (now - (run.cmdIAt || 0) >= SETTLE_MS && di >= STEADY_MS && seen.iMoved > (run.cmdIAt || 0) && Math.abs(live.incline - run.i) >= Math.max(MIN_DI, iStep())) {   // moins d'un pas : l'arrondi du tapis
     const to = clampI(live.incline); log('Pente réglée sur le tapis, reprise :', live.incline);
     run.tu = Math.round((run.tu + to - run.i) * 100) / 100; run.i = to;   // gardée comme la pente ajoutée à la main : la rue et l'étape s'y ajoutent
   }

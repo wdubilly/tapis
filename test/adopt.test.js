@@ -54,3 +54,7 @@ test('ville en 3D : la pente de la rue change sans arrêt, la vitesse réglée s
   live.incline = 7; at(1100 + STEADY_MS); at(1200 + STEADY_MS); assert.equal(run.i, 3);   // la pente, elle, attend que le tapis ait rejoint sa consigne
   done();
 });
+test('pente : un écart plus petit que le pas du tapis (son arrondi) n\'est pas un réglage à la main', async () => {
+  await go({speed: 4, incline: 1.5}); ctx.dev.ranges = {inclinaison: [0, 15, 1]}; at(0); live.incline = 2.5; at(1000); at(1e5);
+  assert.equal(run.i, 3, 'un demi-point d\'écart sur un tapis au point près : son arrondi'); ctx.dev = null; run.on = false; done();
+});

@@ -8,6 +8,7 @@ import { run, walked } from './runstate.js';
 import { ctx, saveHist } from './store.js';
 import { V } from './voice.js';
 import { SIM } from './sim.js';
+import { tapTotals } from './tapmetrics.js';
 import { credits, wonSay } from './unlock.js';
 
 export function recordSession(done) {
@@ -22,6 +23,7 @@ export function recordSession(done) {
   // cardio montre un vrai effort (au moins la moitié de la séance, 85 bpm de moyenne), sinon sur la parole de l'utilisateur (honor.js)
   if (ctx.dev === SIM && SIM.manual) r.manual = true;
   if (!ctx.dev || ctx.dev === SIM && !(r.manual && run.hrT >= walked() / 2 && r.hrAvg >= 85)) r.sim = true;
+  const tap = tapTotals(); if (tap) r.tap = tap;   // ce que le tapis a compté lui-même (tapmetrics.js)
   if (run.zr) r.zone = run.zr.join('-');
   if (run.planKey) r.plan = run.planKey;
   const ref = refOf(p, run.planKey); if (ref) r.ref = ref;   // pour le partage anonyme des ressentis (feelshare.js), s'il est choisi

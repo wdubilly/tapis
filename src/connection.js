@@ -130,7 +130,7 @@ export async function attach(first) {
   setConn('on', ctx.btDevice.name || t('Tapis'));
 }
 export function onLost() {
-  log('Déconnecté'); ctx.dev?.close?.(); ctx.dev = null; live.speed = live.incline = live.dist = null;
+  log('Déconnecté'); ctx.dev?.close?.(); ctx.dev = null; live.speed = live.incline = live.dist = live.kcal = live.time = null;
   const wasRunning = run.on && !run.paused;
   if (wasRunning) { pauseRun(true); lostMsg(t('Connexion au tapis perdue. La séance est en pause. Reconnexion automatique en cours…'));
     V.say(t('Attention, connexion au tapis perdue. Je tente de me reconnecter.'), true); }

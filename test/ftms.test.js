@@ -55,3 +55,9 @@ test('tapis sans pente motorisée : consigne de pente absente des fonctions, ou 
   c = await run(0b11, [0, 0, 10]); assert.equal(FTMS.noIncline, true);
   c = await run(null); assert.equal(FTMS.noIncline, false); done();
 });
+test('parse : énergie dépensée et temps écoulé selon le tapis ; 0xFFFF : énergie inconnue', async () => {
+  await setup();   // drapeaux : énergie (128), pouls (256), équivalent métabolique (512), temps écoulé (1024)
+  FTMS.parse(frame(0x780, 0x2c, 0x01, 0x8c, 0, 0, 0, 0, 0x5a, 0x0a, 0x3c, 0x07)); assert.equal(live.kcal, 140); assert.equal(live.time, 1852); assert.equal(live.hrT, 90);
+  FTMS.parse(frame(0x080, 0x2c, 0x01, 0xff, 0xff, 0, 0, 0)); assert.equal(live.kcal, null);
+  live.time = null; FTMS.parse(frame(0x400, 0x2c, 0x01, 0x05)); assert.equal(live.time, null, 'trame coupée : rien'); done();
+});

@@ -14,7 +14,8 @@ const said = e => e.speech.spoken.map(u => u.text);
 test('première séance : enregistrée sans record annoncé', async () => {
   const e = await setup(); initVoice(); finish(e); recordSession(true); const r = ctx.hist[0];
   assert.equal(r.name, 'Test'); assert.equal(r.done, true); assert.equal(r.km, 1); assert.equal(r.avg, 20); assert.equal(r.maxS, 4); assert.equal(r.maxI, 5); assert.equal(r.hrAvg, 0); assert.equal(r.zone, undefined); assert.equal(r.plan, undefined);
-  assert.deepEqual(said(e), []); assert.ok(e.storage.getItem('tapis.history.v1')); done();
+  assert.deepEqual(said(e), []); assert.ok(e.storage.getItem('tapis.history.v1')); assert.equal(r.tap, undefined);
+  finish(e); run.tap = {dist: {acc: 0, from: 3, last: 4.2}}; recordSession(true); assert.deepEqual(ctx.hist[0].tap, {km: 1.2}); done();   // ce que le tapis a compté
 });
 test('records battus : annoncés ensemble', async () => {
   const e = await setup(); initVoice(); ctx.hist = [{id: 'a', at: 1, km: 1, climb: 5, dur: 100, steps: 10, load: 0}]; finish(e, {load: 3, dist: 2}); recordSession(false);

@@ -31,11 +31,15 @@ export function renderHist() {
       '<b>' + esc(retr(r.name)) + '</b>' + (r.done ? '' : ' <span class="mute">' + t('(arrêtée)') + '</span>') + '<div class="mute">' + esc(dfmt(r.at)) + '</div>' +
       '<div class="chips">' + (r.feel ? '<span title="' + esc(t(FEELS[r.feel - 1][1])) + '">' + feelIcon(r) + '</span>' : '') + '<span><b>' + fmt(r.dur) + '</b></span><span><b>' + n1(dst(r.km)) + '</b> ' + dU() + '</span><span>' + t('D+ {m} m', {m: '<b>' + r.climb + '</b>'}) + '</span><span><b>' + r.kcal + '</b> kcal</span>' + (r.steps ? '<span>' + t('{n} pas', {n: '<b>' + nf(r.steps) + '</b>'}) + '</span>' : '') + (r.load ? '<span>' + t('Lest {kg} kg', {kg: '<b>' + n0(r.load) + '</b>'}) + '</span>' : '') + '</div></div></summary>' +
       '<div class="body"><div class="chips"><span>' + t('Vitesse moyenne') + ' <b>' + n1(spd(r.avg)) + '</b> ' + sU() + '</span><span>' + t('Vitesse max') + ' <b>' + n1(spd(r.maxS)) + '</b> ' + sU() + '</span><span>' + t('Pente max') + ' <b>' + n0(r.maxI) + '</b> %</span>' +
-      (r.hrAvg ? '<span>' + t('Cœur moyen') + ' <b>' + r.hrAvg + '</b> bpm</span><span>' + t('Cœur max') + ' <b>' + r.hrMax + '</b> bpm</span>' : '') + '</div>' +
+      (r.hrAvg ? '<span>' + t('Cœur moyen') + ' <b>' + r.hrAvg + '</b> bpm</span><span>' + t('Cœur max') + ' <b>' + r.hrMax + '</b> bpm</span>' : '') + '</div>' + tapRow(r) +
       '<svg aria-label="' + t('Vitesse, pente et fréquence cardiaque pendant la séance') + '"></svg><div class="row"><div class="legend grow"><span><i style="background:var(--acc)"></i>' + t('Vitesse') + '</span><span><i style="background:var(--mute)"></i>' + t('Pente') + '</span>' +
       (r.hrAvg ? '<span><i style="background:var(--ink)"></i>' + t('Cœur') + '</span>' : '') + '</div>' +
       '<button data-tcx="' + esc(r.id) + '" title="' + t('Fichier pour Strava ou Garmin Connect') + '">TCX</button><button data-del="' + esc(r.id) + '">' + t('Supprimer') + '</button></div></div></details>').join('');
 }
+// l'appli et le tapis côte à côte : ce que chacun a compté (le tapis, seulement ce qu'il envoie)
+const tapRow = r => !r.tap ? '' : '<table class="tapcmp"><tr><th></th><th>' + t('Appli') + '</th><th>' + t('Tapis') + '</th></tr>' +
+  [['km', t('Distance'), v => n1(dst(v)) + ' ' + dU()], ['kcal', t('Calories'), v => v + ' kcal'], ['dur', t('Durée'), v => fmt(v)]].filter(([k]) => r.tap[k] != null)
+    .map(([k, l, f]) => '<tr><td>' + l + '</td><td>' + f(r[k]) + '</td><td>' + f(r.tap[k]) + '</td></tr>').join('') + '</table>';
 export function sessChart(svg, r) {
   const w = svg.clientWidth || 340, h = svg.clientHeight || 140, s = r.samples || [];
   if (s.length < 2) { svg.innerHTML = ''; return; }

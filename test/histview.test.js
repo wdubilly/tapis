@@ -67,3 +67,8 @@ test('bouton « Supprimer les séances arrêtées » : visible seulement s\'il y
   p = e.el('hclean').onclick(); await flush(); e.el('dlgok').onclick(); await p; assert.deepEqual(ctx.hist.map(r => r.id), ['a']); assert.equal(e.el('hclean').hidden, true);
   ctx.hist.push(sess('d', 4000, {done: false})); renderHist(); p = e.el('hclean').onclick(); await flush(); assert.match(e.el('dlgt').textContent, /Supprimer la séance arrêtée de/); e.el('dlgok').onclick(); await p; assert.equal(ctx.hist.length, 1); done();
 });
+test('le détail d\'une séance met côte à côte ce qu\'a compté l\'appli et ce qu\'a compté le tapis, s\'il l\'a envoyé', async () => {
+  const e = await setup(); ctx.hist = [sess('t', Date.now(), {km: 2.4, kcal: 150, dur: 1860, tap: {km: 2.38, dur: 1852}}), sess('u', Date.now() - 1e5)]; renderHist();
+  const h = e.el('hbody').innerHTML; assert.match(h, /<table class="tapcmp"><tr><th><\/th><th>Appli<\/th><th>Tapis<\/th><\/tr><tr><td>Distance<\/td><td>2,4 km<\/td><td>2,4 km<\/td><\/tr><tr><td>Durée<\/td>/);
+  assert.doesNotMatch(h, /<td>Calories/); assert.equal(h.match(/tapcmp/g).length, 1); done();
+});

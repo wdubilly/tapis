@@ -2,7 +2,7 @@
 // pente de l'étape, de la zone cardiaque et de ce que l'on a ajouté à la main. Le tapis ne descend jamais sous 0 ni au-delà
 // de la pente maximale des réglages (clampI) ; en pause, rien ne bouge.
 import { Ct } from './cityview.js';
-import { applyIncline } from './control.js';
+import { applyIncline, fitI } from './control.js';
 import { t as tr } from './i18n.js';
 import { run } from './runstate.js';
 import { V } from './voice.js';
@@ -22,7 +22,8 @@ export function terrainCtl(base, flat = false) {
   const now = Date.now();
   if (g >= CLIMB_SAY && run.tg < CLIMB_SAY && now - (run.climbSaid || 0) >= CLIMB_SAY_MS) { run.climbSaid = now; V.say(tr('Ça monte : {v} % de pente.', {v: g}), false, true); }
   run.tg = g;
-  const want = Math.round((base[1] + run.tu + g) * 2) / 2;
+  // une pente que le tapis sait faire : une rue qui descend reste à 0 (sans renvoi toutes les 4 s), 0,5 % n'est pas envoyé à un tapis au point près
+  const want = fitI(base[1] + run.tu + g);
   if (Math.abs(want - run.i) < .5 || now - run.tAt < TERRAIN_EVERY_MS) return;
   run.tAt = now; applyIncline(want);   // la pente seule : la vitesse reste celle du tapis
 }

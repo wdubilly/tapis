@@ -53,8 +53,10 @@ export const FTMS = {
     if (f & 16) o += 4;          // dénivelé positif / négatif
     if (f & 32) o += 1;          // allure instantanée
     if (f & 64) o += 1;          // allure moyenne
-    if (f & 128) o += 5;         // énergie dépensée
-    if (f & 256 && o < v.byteLength) setHrT(v.getUint8(o));
+    if (f & 128) { const e = v.getUint16(o, true); live.kcal = e === 0xffff ? null : e; o += 5; }   // énergie dépensée (kcal), 0xFFFF : inconnue
+    if (f & 256) { if (o < v.byteLength) setHrT(v.getUint8(o)); o += 1; }
+    if (f & 512) o += 1;         // équivalent métabolique
+    if (f & 1024 && o + 1 < v.byteLength) live.time = v.getUint16(o, true);   // temps écoulé selon le tapis (s)
   },
   start() { return this.cmd([0x00]).then(() => this.cmd([0x07])); },
   stop() { return this.cmd([0x08, 0x01]); },

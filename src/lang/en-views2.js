@@ -142,4 +142,5 @@ export const EN_VIEWS2 = {
   'Boucle courte': 'Short loop',
   '{g} villes offertes pour commencer, et une de plus en cadeau : touche « Ouvrir » sur celle que tu veux. Les suivantes se gagnent en marchant.': '{g} cities offered to start, and one more as a gift: tap “Open” on the one you want. The next ones are won by walking.',
   'Le parcours': 'The route',
+  'Appli': 'App', 'Durée': 'Duration',
 };
