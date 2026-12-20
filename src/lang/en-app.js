@@ -100,7 +100,7 @@ export const EN_APP = {
   'Zone cardio : entre {a} et {b} battements. J\'ajuste la pente et la vitesse pour t\'y garder.': 'Heart rate zone: between {a} and {b} beats. I adjust the incline and speed to keep you there.',
   'Parcours terminé, bravo{who} !': 'Route complete, well done{who}!', 'Séance arrêtée.': 'Session stopped.', '{duree}, {pas} pas, {dist}': '{duree}, {pas} steps, {dist}',
   'et {m} mètres de dénivelé.': 'and {m} metres of climbing.', 'Fréquence cardiaque moyenne : {v}.': 'Average heart rate: {v}.',
-  'Prochaine étape dans 10 secondes : {etape}, pendant {duree}.': 'Next step in 10 seconds: {etape}, for {duree}.',
+  'Prochaine étape dans 15 secondes : {etape}, pendant {duree}.': 'Next step in 15 seconds: {etape}, for {duree}.',
   'Mi-parcours{who}. Tu fais du bon travail, continue comme ça.': 'Halfway there{who}. You are doing great, keep it up.', 'Plus qu\'une minute{who} !': 'Just one minute left{who}!',
   'Cœur à {v}.': 'Heart rate {v}.', 'Étape {k}.': 'Step {k}.', '{etape}, pendant {duree}.': '{etape}, for {duree}.',
   // zone cardio

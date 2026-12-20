@@ -39,30 +39,30 @@ test('tick : la séance est sauvegardée toutes les 5 secondes et la zone cardio
   tick(4000); assert.match(e.storage.getItem('tapis.cur'), /"prog"/); tick(100000); assert.ok(run.nextZ > 60); done();
 });
 const long = () => { const p = mkProg([{d: 600, s: 4, i: 0, say: ''}, {d: 600, s: 5, i: 3, say: ''}, {d: 600, s: 4, i: 0, say: ''}]); Object.assign(run, {said: new Set(), nextHrSay: 300}); return p; };
-test('coach : prévient 10 secondes avant un changement, une seule fois', async () => {
+test('coach : prévient 15 secondes avant un changement, une seule fois', async () => {
   const e = await setup(); initVoice(); const p = long(); coach(p, 0, 595); coach(p, 0, 596); coach(p, 0, 100);
-  assert.deepEqual(said(e), ['Prochaine étape dans 10 secondes : 5 kilomètres heure, pente 3 pour cent, pendant 10 minutes.']); coach(mkProg([{d: 20, s: 3, i: 0}, {d: 20, s: 3, i: 0}]), 0, 15); assert.equal(said(e).length, 1); done();
+  assert.deepEqual(said(e), ['Prochaine étape dans 15 secondes : 5 kilomètres heure, pente 3 pour cent, pendant 10 minutes.']); coach(mkProg([{d: 20, s: 3, i: 0}, {d: 20, s: 3, i: 0}]), 0, 15); assert.equal(said(e).length, 1); done();
 });
 test('coach : mi-parcours et dernière minute, sauf si un changement est imminent', async () => {
   const e = await setup(); initVoice(); const p = long(); coach(p, 1, 900); coach(p, 2, 1750); coach(p, 2, 1795);
   assert.deepEqual(said(e), ['Mi-parcours. Tu fais du bon travail, continue comme ça.', 'Plus qu\'une minute !']);
   run.said = new Set(); coach(p, 2, 1795); assert.equal(said(e).length, 2); coach(mkProg([{d: 200, s: 3, i: 0}]), 0, 150); assert.equal(said(e).length, 2);
-  coach(p, 1, 1195); assert.equal(said(e).length, 3); assert.match(said(e)[2], /^Prochaine étape dans 10 secondes/); done();
+  coach(p, 1, 1195); assert.equal(said(e).length, 3); assert.match(said(e)[2], /^Prochaine étape dans 15 secondes/); done();
 });
 test('coach : fréquence cardiaque annoncée toutes les 5 minutes, loin des changements', async () => {
   const e = await setup(); initVoice(); const p = long(); coach(p, 0, 400); assert.equal(said(e).length, 0);
   live.hrT = 120; live.hrTAt = Date.now(); coach(p, 0, 400); assert.deepEqual(said(e), ['Cœur à 120.']); assert.equal(run.nextHrSay, 700); coach(p, 0, 410); assert.equal(said(e).length, 1);
-  run.nextHrSay = 0; coach(p, 1, 605); assert.equal(said(e).length, 1); coach(p, 0, 588); assert.equal(said(e).length, 1); assert.ok(ctx); done();
+  run.nextHrSay = 0; coach(p, 1, 605); assert.equal(said(e).length, 1); coach(p, 0, 582); assert.equal(said(e).length, 1); assert.ok(ctx); done();
 });
 test('tick : vitesse et pente ajoutées à la main sont gardées à l\'étape suivante, et la voix annonce ce qui est appliqué', async () => {
   const e = await setup(); initVoice(); useProg(e); await begin(e); nudge(.5, 1); await flush(); assert.deepEqual([run.su, run.tu], [.5, 1]);
   tick(61000); await flush(); assert.deepEqual([run.s, run.i], [4.5, 6]);
   assert.ok(said(e).some(t => /^Étape 2\. 4 virgule 5 kilomètres heure, pente 6 pour cent/.test(t))); tick(3000); done();
 });
-test('changement annoncé 10 s avant (valeurs réglées à la main comprises), compté 3, 2, 1, puis seulement confirmé', async () => {
+test('changement annoncé 15 s avant (valeurs réglées à la main comprises), compté 3, 2, 1, puis seulement confirmé', async () => {
   const e = await setup(); initVoice(); useProg(e, [{d: 40, s: 3, i: 0, say: ''}, {d: 40, s: 4, i: 2, say: 'Plus fort.'}]); await begin(e);
   run.su = .5; run.tu = 1; for (let k = 0; k < 41; k++) tick(1000); await flush(); const l = said(e);
-  assert.ok(l.includes('Prochaine étape dans 10 secondes : 4 virgule 5 kilomètres heure, pente 3 pour cent, pendant 40 secondes.'), l.join(' | '));
+  assert.ok(l.includes('Prochaine étape dans 15 secondes : 4 virgule 5 kilomètres heure, pente 3 pour cent, pendant 40 secondes.'), l.join(' | '));
   assert.deepEqual(l.filter(x => /^[123]$/.test(x)), ['3', '2', '1']); assert.equal(l.at(-1), 'C\'est parti. Plus fort.');
   assert.ok(!l.some(x => /^Étape 2/.test(x))); assert.deepEqual([run.s, run.i], [4.5, 3]); tick(3000); done();
 });

@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.4.4', ['Coach : l\'étape suivante est annoncée 15 secondes avant, au lieu de 10, pour que la voix ait le temps de tout dire avant le compte « 3, 2, 1 ».']],
   ['2.4.3', ['Pente des rues en ville 3D : arrondie au pas de ton tapis (un tapis au point près ne reçoit plus de demi-points, qu\'il arrondissait et que l\'appli prenait pour un réglage à la main), et une rue qui descend laisse la pente à 0 sans la renvoyer toutes les 4 secondes.', 'Historique : le détail d\'une séance met côte à côte ce qu\'a compté l\'appli et ce qu\'a compté le tapis (distance, calories, durée, selon ce qu\'il envoie).']],
   ['2.4.2', ['Villes en 3D : sous chaque ville, « Le parcours » déplie un petit mot sur ce qu\'on y voit, son terrain et la façon d\'y marcher, pour t\'aider à choisir.']],
   ['2.4.1', ['Gaming mood : 4 villes offertes au départ, tirées au hasard (une plate, une vallonnée, une en montée et une de plus), et une cinquième en cadeau, à choisir. Les suivantes se gagnent en marchant, comme avant.', 'Mode débogage : maintenant dans Réglages › Tapis et sécurité, en haut, avec « Voir et envoyer le journal ».', 'Rapport du tapis : il n\'est plus renvoyé à chaque connexion. Un tapis qui revient sous un autre identifiant est reconnu à son nom.']],

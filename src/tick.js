@@ -27,17 +27,19 @@ import { debugShow } from './debug.js';
 import { tapTrack } from './tapmetrics.js';
 
 // ville 3D avec relief : la pente suit la rue, la voix ne l'annonce pas avec l'étape
+/** La suite est annoncée tant de secondes avant le changement d'étape. */
+export const PRE_S = 15;
 export const street = () => !!run.prog?.city && !!Ct.walk?.hasRelief;
 export function coach(p, k, t) {
   const tot = total(p), left = stepEnd(p, k) - t, nx = p.steps[k + 1];
   const once = (key, txt) => { if (!run.said.has(key)) { run.said.add(key); V.say(txt); } };
-  // la suite annoncée 10 s avant, avec les valeurs qui seront appliquées (zone cardio et réglage à la main compris), puis comptée 3, 2, 1 (transition.js)
-  if (nx && left <= 10 && p.steps[k].d >= 30) { const [ns, ni] = tgtOf(p, k + 1);
-    once('pre' + k, tr('Prochaine étape dans 10 secondes : {etape}, pendant {duree}.', {etape: phrase(clampS(ns + run.su), clampI(ni + run.tu), street()), duree: minutes(nx.d)})); }
-  if (tot >= 900 && t >= tot / 2 && left > 12) once('mid', tr('Mi-parcours{who}. Tu fais du bon travail, continue comme ça.', {who: who()}));
-  if (tot >= 300 && remainSec(p, t, live.speed ?? run.s) <= 60 && left > 12) once('last', tr('Plus qu\'une minute{who} !', {who: who()}));
+  // la suite annoncée 15 s avant (la phrase prend 6 à 8 s : finie avant le 3, 2, 1), avec les valeurs qui seront appliquées (zone cardio et réglage à la main compris), puis comptée 3, 2, 1 (transition.js)
+  if (nx && left <= PRE_S && p.steps[k].d >= 30) { const [ns, ni] = tgtOf(p, k + 1);
+    once('pre' + k, tr('Prochaine étape dans 15 secondes : {etape}, pendant {duree}.', {etape: phrase(clampS(ns + run.su), clampI(ni + run.tu), street()), duree: minutes(nx.d)})); }
+  if (tot >= 900 && t >= tot / 2 && left > PRE_S + 2) once('mid', tr('Mi-parcours{who}. Tu fais du bon travail, continue comme ça.', {who: who()}));
+  if (tot >= 300 && remainSec(p, t, live.speed ?? run.s) <= 60 && left > PRE_S + 2) once('last', tr('Plus qu\'une minute{who} !', {who: who()}));
   const hr = heart();   // fréquence annoncée toutes les 5 minutes, hors des moments où le coach parle déjà
-  if (hr && t >= run.nextHrSay && left > 15 && t - (stepEnd(p, k) - p.steps[k].d) > 15) { run.nextHrSay = t + 300; V.say(tr('Cœur à {v}.', {v: hr.v}), false, true); }
+  if (hr && t >= run.nextHrSay && left > PRE_S + 5 && t - (stepEnd(p, k) - p.steps[k].d) > 15) { run.nextHrSay = t + 300; V.say(tr('Cœur à {v}.', {v: hr.v}), false, true); }
 }
 export function tick() {
   if (!run.on) return;

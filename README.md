@@ -40,7 +40,7 @@ Testée en **mode simulateur** et sur un tapis réel, où elle fonctionne très 
 | Ordinateur | Chrome ou Edge |
 
 **Départ** : un compte à rebours de 3 secondes (réglable dans ⚙, 0 = aucun) avec bips précède le démarrage du tapis ; « Annuler » l'interrompt avant que le tapis ne bouge.
-**Changement d'étape** : 10 secondes avant, la voix annonce la prochaine étape (vitesse, pente, durée) ; pendant les 3 dernières secondes, un grand 3, 2, 1 avec un bip par seconde s'affiche avec la suite.
+**Changement d'étape** : 15 secondes avant, la voix annonce la prochaine étape (vitesse, pente, durée) ; pendant les 3 dernières secondes, un grand 3, 2, 1 avec un bip par seconde s'affiche avec la suite.
 
 **Partager** : ⚙ → Partager l'appli envoie le lien (ou le copie si le téléphone n'a pas de feuille de partage).
 
@@ -64,7 +64,7 @@ Les écouteurs Bluetooth fonctionnent en même temps que le tapis.
 ### Faire une séance
 
 1. Onglet **Séance** : choisis un parcours, ton lest éventuel, une zone cardio, une musique, une vidéo.
-2. **Démarrer**. Le coach annonce chaque étape, prévient 10 s avant chaque changement et fait le bilan à l'arrivée.
+2. **Démarrer**. Le coach annonce chaque étape, prévient 15 s avant chaque changement et fait le bilan à l'arrivée.
 3. Les boutons **− / +** ajustent la vitesse et la pente en cours de route.
 4. **Pause** / **Stop**. La séance est enregistrée dans l'historique si elle dure plus d'une minute.
 
