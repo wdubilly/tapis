@@ -57,7 +57,7 @@ label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16
 nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,110px));justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--nav-bg);border-top:1px solid var(--line)}
 nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;border-radius:16px;color:var(--nav-fg);min-height:56px;padding:0 2px;font-size:11px;font-weight:600}
 nav button svg{width:22px;height:22px}
-nav button[aria-current=true]{background:var(--nav-act-bg);color:var(--nav-act-fg)}
+nav button[aria-current=true],nav #bset[aria-pressed=true]{background:var(--nav-act-bg);color:var(--nav-act-fg)}
 #log{font:12px/1.4 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 .svc{font-size:14px;padding-left:20px}.svc li{margin:2px 0;overflow-wrap:anywhere}
 dialog{border:0;border-radius:var(--r);background:var(--panel);color:var(--ink);max-width:420px;width:calc(100% - 32px)}
@@ -105,7 +105,7 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .skip{position:absolute;left:-9999px;top:8px;z-index:100;padding:10px 14px;border-radius:10px;background:var(--acc);color:var(--on);font-weight:700;text-decoration:none;min-height:0;border:0}.skip:focus{left:8px}main:focus{outline:0}
 #dlgt{white-space:pre-line}.toast{position:fixed;left:50%;top:68px;transform:translateX(-50%);z-index:70;max-width:calc(100% - 32px);background:var(--panel);color:var(--ink);border:1px solid var(--acc);border-radius:99px;padding:8px 16px;font-weight:600;box-shadow:0 4px 16px #0006}.toast[hidden]{display:none}
 .tiles .tile{position:relative}.flag{position:absolute;top:10px;right:10px;padding:2px 8px;border-radius:99px;background:var(--acc);color:var(--on);font-size:11px;font-weight:700;line-height:1.4;font-style:normal;letter-spacing:.02em}
-#bset{position:relative}#bset.fresh::after{content:'';position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}.vhist details{border-top:1px solid var(--line);padding:8px 0}.vhist summary{cursor:pointer;font-weight:700}.vhist ul{margin:6px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
+#bset{position:relative}#bset.fresh::after{content:'';position:absolute;top:4px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}.vhist details{border-top:1px solid var(--line);padding:8px 0}.vhist summary{cursor:pointer;font-weight:700}.vhist ul{margin:6px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
 #rowapropos.fresh small,#rowtreadtrek.fresh small{color:var(--acc);font-weight:700}#rowapropos.fresh b::after,#rowtreadtrek.fresh b::after{content:'';display:inline-block;width:9px;height:9px;margin-left:8px;border-radius:50%;background:var(--acc);vertical-align:middle}
 .plcal{display:flex;flex-direction:column;gap:6px;margin-top:10px}.plcal .row{flex-wrap:wrap;gap:6px}.plcal .chk{margin:0}
 /* bandeau de mise à jour (src/update.js) : en bas, au-dessus des onglets, pour ne pas croire à un blocage pendant le téléchargement */

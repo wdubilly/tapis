@@ -115,7 +115,7 @@ export const EN_APP = {
     'ACSM walking formula: speed, incline, weight + load. Active calories, without resting ones. The most reliable for walking. The treadmill or a watch often show more, sometimes twice as much: they also count resting calories, a default weight or their own formula.',
   'FC max': 'Max HR', 'saisie': 'entered', 'estimée à {v} (208 − 0,7 × âge)': 'estimated at {v} (208 − 0.7 × age)', 'inconnue : renseigne ton âge': 'unknown: enter your age',
   'Ce sont des estimations.': 'These are estimates.', 'Libre (pas de régulation)': 'Free (no regulation)', '(renseigne ton âge)': '(enter your age)',
-  'Zone perso': 'Custom zone', '(à régler dans Menu ☰ › Profil)': '(set it in Menu ☰ › Profile)',
+  'Zone perso': 'Custom zone', '(à régler dans Réglages › Profil)': '(set it in Settings › Profile)',
   // éditeur, Mes parcours, décors
   'On accélère un peu.': 'Pick it up a little.', 'On ralentit un peu, respire.': 'Ease off a little, breathe.',
   'Supprimer « {nom} » ?': 'Delete “{nom}”?', 'Mon parcours': 'My route', 'Échauffement, on démarre en douceur.': 'Warm-up, starting gently.', 'Retour au calme.': 'Cool-down.',
@@ -124,7 +124,7 @@ export const EN_APP = {
   'Commentaire du coach (facultatif)': 'Coach comment (optional)', 'Ex. : la montée commence, garde le rythme': 'e.g. the climb starts, keep the pace',
   'Forêt': 'Forest', 'Montagne': 'Mountain', 'Bord de mer': 'Seaside', 'Ville': 'City',
   // objectif, records
-  'Pense à exporter tes données de temps en temps : Menu ☰ › Mes données.': 'Remember to export your data from time to time: Menu ☰ › My data.',
+  'Pense à exporter tes données de temps en temps : Réglages › Mes données.': 'Remember to export your data from time to time: Settings › My data.',
   'Objectif de la semaine': 'Weekly goal', 'm de D+': 'm climb', 'Objectif atteint cette semaine !': 'Goal reached this week!',
   'Série : {n} semaines d\'affilée.': 'Streak: {n} weeks in a row.', 'Série : {n} semaine d\'affilée.': 'Streak: {n} week in a row.', 'Atteins-le pour lancer une série de semaines.': 'Reach it to start a weekly streak.',
   'Fixe-toi un objectif hebdomadaire en kilomètres, en dénivelé, ou les deux.': 'Set yourself a weekly goal for distance, climbing, or both.',

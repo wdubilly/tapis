@@ -22,7 +22,7 @@ export function renderGoals() {
   const bar = (v, goal, txt) => '<div class="row"><span class="grow">' + txt + '</span><b>' + Math.min(100, Math.round(v / goal * 100)) + ' %</b></div>' +
     '<div class="goal' + (v >= goal ? ' ok' : '') + '"><i style="width:' + Math.min(100, v / goal * 100) + '%"></i></div>';
   const old = ctx.hist.length >= 5 && Date.now() - (set.lastBackup || 0) > 30 * 864e5;
-  $('hgoal').innerHTML = (old ? '<div class="note" style="margin-bottom:14px">' + t('Pense à exporter tes données de temps en temps : Menu ☰ › Mes données.') + '</div>' : '') +
+  $('hgoal').innerHTML = (old ? '<div class="note" style="margin-bottom:14px">' + t('Pense à exporter tes données de temps en temps : Réglages › Mes données.') + '</div>' : '') +
     '<div class="card"><h2>' + t('Objectif de la semaine') + '</h2>' +
     (g.gk ? bar(g.km, g.gk, n1(dst(g.km)) + ' / ' + n0(dst(g.gk)) + ' ' + dU()) : '') + (g.gd ? bar(g.dp, g.gd, nf(g.dp) + ' / ' + nf(g.gd) + ' ' + t('m de D+')) : '') +
     (g.gk || g.gd ? '<p style="margin:0 0 12px"><b>' + (g.ok ? t('Objectif atteint cette semaine !') + ' ' : '') + '</b>' +

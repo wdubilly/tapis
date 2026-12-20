@@ -25,7 +25,7 @@ export function fillZones() {
   const opt = (v, txt, dis) => '<option value="' + v + '"' + (dis ? ' disabled' : '') + '>' + esc(txt) + '</option>';
   $('zsel').innerHTML = opt('', t('Libre (pas de régulation)')) + Object.entries(ZONES).map(([k, z]) => { const r = zoneRange(k);
     return opt(k, t(z[2]) + (r ? ' · ' + r[0] + '–' + r[1] : ' ' + t('(renseigne ton âge)')), !r); }).join('') +
-    opt('perso', t('Zone perso') + (zoneRange('perso') ? ' · ' + set.zlo + '–' + set.zhi : ' ' + t('(à régler dans Menu ☰ › Profil)')), !zoneRange('perso'));
+    opt('perso', t('Zone perso') + (zoneRange('perso') ? ' · ' + set.zlo + '–' + set.zhi : ' ' + t('(à régler dans Réglages › Profil)')), !zoneRange('perso'));
   if (!zoneRange(set.zone)) set.zone = '';
   $('zsel').value = set.zone;
 }

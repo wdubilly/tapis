@@ -25,7 +25,7 @@ const SUM = {
   auteur: () => t('Une appli née d\'une passion'),
   apropos: () => unseen().length ? t('Nouveautés de la version {v}', {v: APP_V}) : t('Version {v} · mentions légales', {v: APP_V}),
 };
-/** Les thèmes du menu ☰ qui ouvrent une liste (« Moi » ouvre directement le profil). */
+/** Les thèmes du menu Réglages qui ouvrent une liste (« Moi » ouvre directement le profil). */
 export const GROUPS = ['marche', 'appli', 'treadtrek'];
 // sub : rubrique de l'adresse (une page, ou « g-<thème> ») ; vide ou inconnue → le menu des thèmes, avec les résumés à jour
 export function showReg(sub) {
@@ -35,7 +35,7 @@ export function showReg(sub) {
   for (const p of PAGES) { $('rp-' + p).hidden = p !== k; if (!k) $('rs-' + p).textContent = SUM[p](); }
   if (k === 'apropos') renderHistory();
   avatarPage(k === 'profil');   // l'aperçu de mon avatar ne tourne que sur sa page
-  // la pastille du menu ☰ mène au thème Treadtrek, puis à la ligne À propos
+  // la pastille du menu Réglages mène au thème Treadtrek, puis à la ligne À propos
   const fresh = unseen().length > 0; $('rowapropos').classList.toggle('fresh', fresh); $('rowtreadtrek').classList.toggle('fresh', fresh);
 }
 export function bindRegNav() {
