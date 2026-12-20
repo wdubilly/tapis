@@ -26,6 +26,7 @@
   <div class="card rmenu">
     <a id="lkpres" href="./?site" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Présentation</b><small>Ce que fait l'appli, questions fréquentes</small></span><i aria-hidden="true">›</i></a>
     <button data-rp="auteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="m17 3 1 2 2 .5-1.5 1.5.5 2-2-1-2 1 .5-2L14 5.5l2-.5z"/></svg><span><b>L'auteur</b><small id="rs-auteur"></small></span><i aria-hidden="true">›</i></button>
+    <button data-rp="sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.2-6"/></svg><span><b>Léger et sobre</b><small id="rs-sobre"></small></span><i aria-hidden="true">›</i></button>
     <a id="lkdon" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg><span><b>Soutenir Treadtrek</b><small>Gratuit et sans pub : un café pour aider à ajouter des tapis</small></span><i aria-hidden="true">›</i></a>
     <a id="lkcontact" href="contact.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>Contact</b><small>Une question, une idée, une collaboration</small></span><i aria-hidden="true">›</i></a>
     <button data-rp="apropos" id="rowapropos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span><b>À propos</b><small id="rs-apropos"></small></span><i aria-hidden="true">›</i></button>
@@ -169,8 +170,15 @@
     <p>La musique qui accompagne tes randonnées fait aussi partie de l'histoire : tous les morceaux des playlists sont composés par mes soins, et tu peux aussi utiliser les tiens.</p>
     <p>Treadtrek est avant tout un projet personnel, construit avec passion et partagé avec tous ceux qui aiment explorer.</p>
     <p class="sig"><b>Build. Create. Explore.</b><span>Développeur full stack · DevOps · Product Builder · Écoconception · Beatmaker · Randonnée et rucking</span></p>
-    <a class="btn lnk" id="lksobre" href="sobre.html" target="_blank" rel="noopener">Léger et sobre : les chiffres</a>
+    <a class="btn lnk" id="lksobre" href="#reglages/sobre">Léger et sobre : les chiffres</a>
   </div>
+  </div>
+  <div class="rpage" id="rp-sobre" hidden>
+    <div class="libh"><button data-rback>← Réglages</button><h2>Léger et sobre</h2></div>
+  <div class="card sobre"><p class="lead" style="margin-top:0">Une page web moyenne pèse plus de 2 Mo sur téléphone. L'appli Treadtrek en télécharge plus de dix fois moins, puis presque plus rien. C'est de l'écoconception logicielle : ne transférer et ne calculer que le nécessaire.</p>
+    <div class="stats"><div><b>&lt; 200 Ko</b><span>l'appli à la première ouverture</span></div><div><b>0 Ko</b><span>aux ouvertures suivantes : l'appli est déjà sur ton téléphone</span></div><div><b>1 à 1,5 Mo</b><span>une ville en 3D, seulement si tu la choisis, puis gardée</span></div><div><b>1 fois</b><span>musiques et cartes ne sont téléchargées qu'une fois, puis gardées</span></div></div>
+    <ul class="checks"><li>Aucune publicité, aucun traceur, aucun cookie de suivi : juste une mesure d'audience anonyme.</li><li>Pas de serveur de calcul ni de compte : tout tourne sur ton téléphone, même sans connexion.</li><li>Chargé seulement à la demande : la carte en relief pour une randonnée, le moteur 3D et la ville choisie pour une promenade, les polices de ton ambiance.</li><li>Réglage « Image légère » pour les téléphones modestes : moins de calcul, moins de batterie.</li></ul>
+    <p class="mute small">Ces chiffres mesurent les données transférées, compressées comme le site les envoie (décembre 2026). Ils réduisent l'empreinte du service, sans mesurer tout son impact environnemental : fabrication du téléphone, réseau, centres de données.</p></div>
   </div>
   <div class="rpage" id="rp-apropos" hidden>
     <div class="libh"><button data-rback>← Réglages</button><h2>À propos</h2></div>

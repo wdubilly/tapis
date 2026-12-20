@@ -157,3 +157,5 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 /* le niveau et le défi dans la carte du bonjour */
 .card.welcome>.pgame{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .vmore{display:block;width:100%;margin:6px 0 12px}
+/* Réglages › Léger et sobre : les chiffres en grille */
+.sobre .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.sobre .stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute)}.sobre .stats b{display:block;font-size:22px;color:var(--acc)}.sobre .checks{padding-left:20px;line-height:1.45}.sobre .small{font-size:12px}

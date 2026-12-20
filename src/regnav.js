@@ -9,7 +9,7 @@ import { set } from './store.js';
 import { inSpd, sU } from './units.js';
 import { renderHistory, unseen } from './news.js';
 
-export const PAGES = ['profil', 'coach', 'tapis', 'ville', 'langue', 'apparence', 'donnees', 'auteur', 'apropos'];
+export const PAGES = ['profil', 'coach', 'tapis', 'ville', 'langue', 'apparence', 'donnees', 'auteur', 'sobre', 'apropos'];
 const UIN = {energique:'Énergique', nature:'Nature'};
 const QUA = {performance:'Image légère', qualite:'Belle image'};
 const num = n => n.toLocaleString(L.loc);
@@ -23,6 +23,7 @@ const SUM = {
   apparence: () => t(UIN[set.ui] || 'Sombre'),
   donnees: () => set.lastBackup ? t('Dernier export :') + ' ' + new Date(set.lastBackup).toLocaleDateString(L.loc) : t('Jamais exporté'),
   auteur: () => t('Une appli née d\'une passion'),
+  sobre: () => t('Moins de 200 Ko, sans traceur'),
   apropos: () => unseen().length ? t('Nouveautés de la version {v}', {v: APP_V}) : t('Version {v} · mentions légales', {v: APP_V}),
 };
 /** Les thèmes du menu Réglages qui ouvrent une liste (« Moi » ouvre directement le profil). */
