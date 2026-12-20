@@ -44,12 +44,12 @@
 /* accueil */
 .news{border:1px solid var(--acc)}.news ul{margin:8px 0 12px;padding-left:20px}
 .welcome{display:flex;flex-direction:column;gap:4px}.welcome .big{font-size:26px}.welcome .note{margin-top:8px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-/* en séance (portrait) : les chiffres d'abord, les réglages de départ disparaissent */
+/* en séance (portrait) : le lecteur reste en haut, les chiffres juste dessous ; les réglages de départ disparaissent */
 @media (orientation:portrait){
   body.running #v-run{display:flex;flex-direction:column}
   body.running #v-run>p.mute,body.running .opts>div:not(.keep){display:none}
   body.running .opts{grid-template-columns:1fr}
-  body.running .now,body.running #stepnow{order:-1}
+  body.running #scnWrap,body.running #vwrap,body.running #mbar,body.running #mpanel,body.running .now,body.running #stepnow{order:-1}
   body.running #gauge{order:1}
   body.running #nobt{display:none}
 }
