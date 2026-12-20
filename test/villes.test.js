@@ -8,6 +8,7 @@ import { L } from '../src/i18n.js';
 import { run } from '../src/runstate.js';
 import { ctx } from '../src/store.js';
 import { MIN_CYCLES, VILLES, card, cyclesFor, refit, variantsOf, villeProg } from '../src/villes.js';
+import { ABOUT, aboutOf } from '../src/cityabout.js';
 import { ORDER, unlocked } from '../src/unlock.js';
 
 let psel = 0;
@@ -82,4 +83,12 @@ test('autres boucles : une touche « Boucle courte » sous la ville, avec sa lon
   assert.equal(VILLES().some(v => /-courte$/.test(v[0])), false); assert.ok(variantsOf('rome').length === 1); assert.deepEqual(variantsOf('vidauban-chateauneuf'), []);
   const p = villeProg('rome-courte'); assert.equal(p.name, 'Rome, centre historique · Boucle courte'); assert.ok(p.steps.length >= 3); assert.equal(villeProg('rome-courte'), p);
   assert.ok(!ORDER().includes('rome-courte')); assert.ok(!unlocked().has('rome-courte')); done();
+});
+test('un mot sur chaque ville, replié sous « Le parcours », en français et en anglais ; une ville sans mot n\'en montre pas', async () => {
+  const e = await init(); ctx.hist = VILLES().map(([city]) => ({at: 1, city, dur: 60}));
+  for (const [id] of VILLES()) { assert.ok(ABOUT[id], id); assert.ok(ABOUT[id][0].length > 40 && ABOUT[id][1].length > 40, id); }
+  e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville'; renderList();
+  assert.match(e.el('pvils').innerHTML, /<details class="vabout"><summary>Le parcours<\/summary><p>Du Vieux-Port à Notre-Dame-de-la-Garde/);
+  L.lang = 'en'; assert.match(aboutOf('rome'), /^Squares, fountains/); L.lang = 'fr';
+  assert.equal(aboutOf('ville-inconnue'), ''); assert.doesNotMatch(card(['ville-inconnue', 'X', 2, 10, 'plat']), /vabout/); done();
 });

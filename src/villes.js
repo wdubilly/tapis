@@ -10,6 +10,7 @@ import { hm, n1, nf } from './format.js';
 import { stepLen } from './energy.js';
 import { GIFT, ORDER, level, passes, pick, unlocked } from './unlock.js';
 import { TERRAINS, terrainOf } from './cityterrain.js';
+import { aboutOf } from './cityabout.js';
 import { ask } from './dialog.js';
 import { paced } from './gait.js';
 import { L, t } from './i18n.js';
@@ -40,7 +41,7 @@ const climb = m => m === undefined ? '' : ' · ' + t('D+ {m} m', {m}).replace(/ 
 /** La carte d'une ville ; sans relief encore calculé (`npm run relief` à relancer), pas de dénivelé. */
 // une ligne basse : la vignette, le nom et la boucle, puis la durée et « Choisir » (plus de villes à l'écran, moins à faire défiler)
 export const card = ([id, n, km, m, tr]) => '<div class="card pitem vrow">' + thumb(id) + '<div class="vinfo"><div class="cap"><b>' + n + '</b><span>' +
-  t('Boucle de {d} · {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km, tr))}) + climb(m) + '</span><i class="vter t-' + tr + '">' + t(TERRAINS[tr]) + '</i></div>' +
+  t('Boucle de {d} · {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km, tr))}) + climb(m) + '</span><i class="vter t-' + tr + '">' + t(TERRAINS[tr]) + '</i>' + about(id) + '</div>' +
   '<button class="pri" data-city="' + id + '">' + t('Choisir') + '</button><small class="mute" id="cgi-' + id + '">' + goalHint(cityGoal(id), km, tr) + '</small>' + others(id, tr) + '</div></div>';
 // ses autres boucles, sous « Choisir » : une touche chacune, avec sa longueur, et son terrain s'il n'est pas celui de la ville
 const others = (id, at) => variantsOf(id).map(([w, , km, , tr, , kind]) => '<button class="vchip" data-city="' + w + '">' + t(VARIANTS[kind]) + ' · ' + n1(dst(km)) + '\u00a0' + dU() +
@@ -70,7 +71,7 @@ export function passNote(n, first) {
 // une ville fermée : en couleur, avec son terrain et son dénivelé pour aider à choisir, un petit cadenas (css), et « Ouvrir » s'il reste
 // une ville gagnée à choisir
 const shutRow = ([id, nm, km, m, tr], n) => '<div class="card pitem vrow vlock">' + thumb(id) + '<div class="vinfo"><div class="cap"><b>' + nm + '</b><span>' +
-  t('Boucle de {d} · {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km, tr))}) + climb(m) + '</span><i class="vter t-' + tr + '">' + t(TERRAINS[tr]) + '</i></div>' +
+  t('Boucle de {d} · {t}', {d: n1(dst(km)) + ' ' + dU(), t: hm(loopSec(km, tr))}) + climb(m) + '</span><i class="vter t-' + tr + '">' + t(TERRAINS[tr]) + '</i>' + about(id) + '</div>' +
   (n ? '<button data-pass="' + id + '" aria-label="' + t('Ouvrir {v}', {v: nm}) + '">' + t('Ouvrir') + '</button>' : '') + '</div></div>';
 /** Une ville gagnée dépensée sur la ville `id` : elle s'ouvre tout de suite (après confirmation). */
 export async function usePass(id) {
@@ -110,7 +111,9 @@ export const MIN_CYCLES = 5;
 const kmOfSteps = st => paced(st).reduce((a, s) => a + s.s * s.d / 3600, 0);
 const cycleKm = tr => kmOfSteps(stepsFor(1, tr)) - kmOfSteps(stepsFor(0, tr));
 export const cyclesFor = (km, tr) => Math.max(MIN_CYCLES, Math.ceil(Math.round((km - kmOfSteps(stepsFor(0, tr))) / cycleKm(tr) * 100) / 100));
-export { TERRAINS, terrainOf } from './cityterrain.js';   // le terrain d'une ville (plat, vallonné, montée)
+export { TERRAINS, terrainOf } from './cityterrain.js';
+// le mot sur la ville, replié sous « Le parcours » pour garder les cartes basses
+const about = id => aboutOf(id) && '<details class="vabout"><summary>' + t('Le parcours') + '</summary><p>' + aboutOf(id) + '</p></details>';   // le terrain d'une ville (plat, vallonné, montée)
 const terrById = id => row(id)[4];
 // un cycle de 5 min par terrain : en plat, un vrai fractionné (2 min vives) ; vallonné, 3 min tranquilles et 2 plus soutenues ; en
 // montée, 5 min régulières

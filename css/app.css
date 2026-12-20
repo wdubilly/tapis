@@ -148,3 +148,5 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .swatch{width:34px;height:34px;min-height:0;padding:0;margin:0 6px 0 0;border-radius:50%;border:2px solid var(--line)}.swatch[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
 /* les autres boucles d'une ville (villes.js) : une touche chacune sous « Choisir » */
 .vchip{display:inline-block;margin:8px 6px 0 0;min-height:36px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:600}
+/* le mot sur la ville (cityabout.js), replié sous la carte */
+.vabout{margin:4px 0 0;font-size:13px}.vabout summary{cursor:pointer;color:var(--mute);min-height:28px;display:flex;align-items:center}.vabout summary::-webkit-details-marker{display:none}.vabout summary::before{content:'▸';margin-right:6px}.vabout[open] summary::before{content:'▾'}.vabout p{margin:2px 0 4px;line-height:1.35}

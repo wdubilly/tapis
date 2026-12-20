@@ -1,5 +1,6 @@
 // Anglais : les nouveautés des versions récentes (encadré « Quoi de neuf », src/news.js). Clé = texte français.
 export const EN_NEWS = {
+  'Villes en 3D : sous chaque ville, « Le parcours » déplie un petit mot sur ce qu\'on y voit, son terrain et la façon d\'y marcher, pour t\'aider à choisir.': '3D cities: under each city, “The route” unfolds a short note on what you see there, its terrain and how to walk it, to help you choose.',
   'Gaming mood : 4 villes offertes au départ, tirées au hasard (une plate, une vallonnée, une en montée et une de plus), et une cinquième en cadeau, à choisir. Les suivantes se gagnent en marchant, comme avant.': 'Gaming mood: 4 cities offered at the start, drawn at random (a flat one, a rolling one, a climbing one and one more), and a fifth as a gift, of your choice. The next ones are won by walking, as before.',
   'Mode débogage : maintenant dans Réglages › Tapis et sécurité, en haut, avec « Voir et envoyer le journal ».': 'Debug mode: now in Settings › Treadmill and safety, at the top, with “See and send the log”.',
   'Rapport du tapis : il n\'est plus renvoyé à chaque connexion. Un tapis qui revient sous un autre identifiant est reconnu à son nom.': 'Treadmill report: no longer sent again at every connection. A treadmill coming back under another identifier is recognised by its name.',

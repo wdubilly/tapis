@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.4.2', ['Villes en 3D : sous chaque ville, « Le parcours » déplie un petit mot sur ce qu\'on y voit, son terrain et la façon d\'y marcher, pour t\'aider à choisir.']],
   ['2.4.1', ['Gaming mood : 4 villes offertes au départ, tirées au hasard (une plate, une vallonnée, une en montée et une de plus), et une cinquième en cadeau, à choisir. Les suivantes se gagnent en marchant, comme avant.', 'Mode débogage : maintenant dans Réglages › Tapis et sécurité, en haut, avec « Voir et envoyer le journal ».', 'Rapport du tapis : il n\'est plus renvoyé à chaque connexion. Un tapis qui revient sous un autre identifiant est reconnu à son nom.']],
   ['2.4.0', ['Villes en 3D : une boucle courte d\'environ 2 km dans 23 villes, à choisir sous « Choisir » (« Boucle courte · 2,1 km »), avec son terrain s\'il diffère de la grande boucle. Elle s\'ouvre avec sa ville.']],
   ['2.3.4', ['Journal Bluetooth : gardé d\'une ouverture à l\'autre seulement tant que le mode débogage (ou le journal détaillé) est activé. Désactivé, la copie gardée est effacée et le journal ne vit que le temps de l\'ouverture.']],
