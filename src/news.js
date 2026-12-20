@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.4.5', ['Marcher : « Reprendre » remonte juste sous le bonjour, et disparaît quand la dernière séance est allée au bout.', 'Séance : on démarre en portrait, comme on tient le téléphone ; le bouton « ↻ Paysage » propose le grand écran, et la fin de séance ne fait plus rien basculer. Le bouton plein écran du haut, qui recouvrait le nom de l\'appli, disparaît.']],
   ['2.4.4', ['Coach : l\'étape suivante est annoncée 15 secondes avant, au lieu de 10, pour que la voix ait le temps de tout dire avant le compte « 3, 2, 1 ».']],
   ['2.4.3', ['Pente des rues en ville 3D : arrondie au pas de ton tapis (un tapis au point près ne reçoit plus de demi-points, qu\'il arrondissait et que l\'appli prenait pour un réglage à la main), et une rue qui descend laisse la pente à 0 sans la renvoyer toutes les 4 secondes.', 'Historique : le détail d\'une séance met côte à côte ce qu\'a compté l\'appli et ce qu\'a compté le tapis (distance, calories, durée, selon ce qu\'il envoie).']],
   ['2.4.2', ['Villes en 3D : sous chaque ville, « Le parcours » déplie un petit mot sur ce qu\'on y voit, son terrain et la façon d\'y marcher, pour t\'aider à choisir.']],

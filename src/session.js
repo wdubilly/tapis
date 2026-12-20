@@ -17,7 +17,7 @@ import { kmAtTime } from './route-pace.js';
 import { snap } from './snapshot.js';
 import { applause, beep } from './sound.js';
 import { countdown } from './countdown.js';
-import { ctx, set } from './store.js';
+import { ctx, save, set } from './store.js';
 import { tick } from './tick.js';
 import { Orient } from './orient.js';
 import { Vd } from './video.js';
@@ -69,8 +69,9 @@ export async function pauseRun(silent) {
 }
 export async function stopRun(done) {
   if (!run.on) return;
-  run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer); M.fadeOut(); Vd.finish(); Vd.theater(false); Orient.stop(); lostMsg('');
+  run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer); M.fadeOut(); Vd.finish(); Vd.theater(false); lostMsg('');
   localStorage.removeItem('tapis.cur'); keepPlace(run.prog, run.acc, done);
+  if (done) save('tapis.lastDone', run.prog.id); else localStorage.removeItem('tapis.lastDone');   // allée au bout : rien à reprendre (modes.js)
   const dur = walked();   // temps marché aujourd'hui (une reprise part du milieu du parcours)
   try { await run.wake?.release(); } catch {} run.wake = null;
   if (ctx.dev) await ctx.dev.stop();

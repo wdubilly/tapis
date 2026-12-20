@@ -67,11 +67,6 @@ test('plein écran de la vidéo et de l\'appli', async () => {
   e.doc.fullscreenElement = w; e.el('vfull').onclick(); assert.equal(w.classList.contains('theater'), false); e.doc.fullscreenElement = null; e.el('vfull').onclick(); e.doc.documentElement.requestFullscreen = undefined; e.doc.fullscreenElement = null; e.el('vfull').onclick();
   w.classList.add('theater'); e.doc.emit('fullscreenchange'); assert.equal(w.classList.contains('theater'), false); w.classList.add('theater'); e.doc.fullscreenElement = w; e.doc.emit('fullscreenchange'); assert.equal(w.classList.contains('theater'), true); Vd.cur = null; done();
 });
-test('plein écran de l\'appli : entrée avec verrouillage paysage, sortie, refus, absence de prise en charge', async () => {
-  const e = await init(); await e.el('bfull').onclick(); assert.deepEqual(e.orient.locked, ['landscape']); e.doc.fullscreenElement = {}; await e.el('bfull').onclick();
-  e.doc.fullscreenElement = null; e.doc.documentElement.requestFullscreen = () => Promise.reject(new Error('non')); await e.el('bfull').onclick(); assert.deepEqual(e.orient.locked, ['landscape']);
-  e.doc.documentElement.requestFullscreen = undefined; bindMedia(); assert.equal(e.el('bfull').hidden, true); done();
-});
 test('plein écran : les infos s\'estompent après 4 s sans toucher, et reviennent au toucher', async () => {
   const e = await init(); const w = e.el('vwrap'); w.emit('pointerdown'); assert.equal(w.classList.contains('idle'), false); tick(3900); assert.equal(w.classList.contains('idle'), false); tick(200); assert.equal(w.classList.contains('idle'), true);
   w.emit('pointerdown'); assert.equal(w.classList.contains('idle'), false); tick(3000); w.emit('pointerdown'); tick(3000); assert.equal(w.classList.contains('idle'), false); tick(1100); assert.equal(w.classList.contains('idle'), true); done();

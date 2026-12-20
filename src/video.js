@@ -1,4 +1,5 @@
 // Vidéo de parcours : fichier ou YouTube, lue à la vitesse du tapis. Même cadre, mêmes commandes pour la carte du parcours.
+import { Orient } from './orient.js';
 import { segs } from './display.js';
 import { $, PAUSE } from './dom.js';
 import { esc, n0, n1, nf } from './format.js';
@@ -82,7 +83,7 @@ export const Vd = {
   theater(on) {
     const w = $('vwrap'); if (on && !this.cur && !Mp.p && !Ct.p) return;
     w.classList.toggle('theater', on); w.classList.remove('idle');
-    if (on) { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); } else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (on) { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); } else if (document.fullscreenElement && Orient.mode !== 'landscape') document.exitFullscreen().catch(() => {});
   },
   // Baisse le son de la vidéo pendant que le coach parle : descente rapide, remontée douce.
   duck(on) {

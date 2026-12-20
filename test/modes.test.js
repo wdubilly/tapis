@@ -18,6 +18,7 @@ test('Marcher : « Reprendre » le dernier parcours, s\'il existe encore ; il ou
   const e = await setup(); nav(e); bindModes(); ctx.progs = [{id: 'c1', name: 'Sentier forestier', steps: [{d: 60, s: 4, i: 0}]}];
   save('tapis.last', 'zz'); renderResume(); assert.equal(e.el('presume').hidden, true); assert.equal(e.el('presumen').textContent, '');
   save('tapis.last', 'c1'); renderResume(); assert.equal(e.el('presume').hidden, false); assert.equal(e.el('presumen').textContent, 'Sentier forestier');
+  save('tapis.lastDone', 'c1'); renderResume(); assert.equal(e.el('presume').hidden, true, 'allée au bout : rien à reprendre'); localStorage.removeItem('tapis.lastDone'); renderResume();
   let changed = 0; e.el('psel').onchange = () => { changed++; }; e.el('presume').onclick(); assert.equal(e.el('psel').value, 'c1'); assert.equal(changed, 1); assert.equal(e.el('v-run').hidden, false); done();
 });
 test('onglets : l\'écran de départ appartient à Marcher ; pendant une séance, Marcher ramène au lecteur', async () => {

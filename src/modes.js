@@ -22,9 +22,9 @@ export function openMode(m, url = true) {
 export function focusMode(on) {
   $('phome').classList.toggle('focus', on); $('pmodes').hidden = !on;
 }
-/** Le parcours de la dernière séance préparée, à reprendre d'un geste ; caché s'il n'existe plus. */
+/** Le parcours de la dernière séance préparée, à reprendre d'un geste ; caché s'il n'existe plus, ou si sa dernière séance est allée au bout. */
 export function renderResume() {
-  const p = ctx.progs.find(x => x.id === load('tapis.last', ''));
+  const id = load('tapis.last', ''), p = id !== load('tapis.lastDone', '') && ctx.progs.find(x => x.id === id);
   $('presume').hidden = !p; $('presumen').textContent = p ? p.name : '';
   renderSalles();
 }

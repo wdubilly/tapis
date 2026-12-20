@@ -78,10 +78,4 @@ export function bindMedia() {
   // en plein écran, les infos s'estompent après 4 s sans toucher l'écran
   let idle; $('vwrap').addEventListener('pointerdown', () => { const w = $('vwrap'); w.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => w.classList.add('idle'), 4000); });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('vwrap').classList.remove('theater'); });
-  // plein écran de toute l'appli + verrouillage en paysage (Android ; sur iPhone, tourner le téléphone suffit)
-  if (!document.documentElement.requestFullscreen) $('bfull').hidden = true;
-  $('bfull').onclick = async () => {
-    if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
-    try { await document.documentElement.requestFullscreen(); await screen.orientation?.lock?.('landscape'); } catch {}
-  };
 }

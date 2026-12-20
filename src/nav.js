@@ -15,6 +15,7 @@ import { newsBadge } from './news.js';
 import { showReg } from './regnav.js';
 import { focusMode, renderResume } from './modes.js';
 import { run } from './runstate.js';
+import { Orient } from './orient.js';
 
 let last = 'prog'; // écran affiché avant les réglages, pour y revenir (l'appli s'ouvre sur Parcours)
 // replace : l'adresse est remplacée au lieu d'ajouter une entrée d'historique (démarrage, Précédent / Suivant)
@@ -32,7 +33,7 @@ export const showView = (v, replace, sub) => {
   if (v === 'hist') renderHist();
   if (v === 'prog') { focusMode(false); renderResume(); showLib(false); $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = $('pmapc').hidden = true; Pv.hide(); $('plan').hidden = !ctx.plan; renderWelcome(); newsBadge(); renderPlan(); renderList(); if (sub) reopenEdit(sub); }
   if (v === 'reg') showReg(sub);
-  if (v === 'run') ui();
+  if (v === 'run') ui(); else Orient.stop();   // en quittant l'écran Séance, l'orientation choisie pour la séance est rendue
   scrollTo(0, 0);
 };
 export function bindNav() {
