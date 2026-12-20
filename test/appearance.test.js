@@ -23,7 +23,7 @@ test('apparence : appliquée avant le chargement des écrans (pas encore de bout
 test('langue : choix affiché, enregistré, puis page rechargée pour refaire tous les textes', async () => {
   const e = await setup(); set.lang = undefined; bindAppearance(); assert.equal(e.el('llang').value, ''); assert.match(e.el('appver').textContent, /^Treadtrek version \d+\.\d+\.\d+ du \d+ \S+ 20\d\d$/);
   assert.equal(e.el('lkpres').href, './?site'); assert.equal(e.el('lklegal').href, 'legal.html'); L.lang = 'en'; bindAppearance();
-  assert.equal(e.el('lkpres').href, 'en/?site'); assert.equal(e.el('lkcontact').href, 'en/contact.html'); assert.equal(e.el('lksobre').href, 'en/?site#sobre'); L.lang = 'fr';
+  assert.equal(e.el('lkpres').href, 'en/?site'); assert.equal(e.el('lkcontact').href, 'en/contact.html'); assert.equal(e.el('lksobre').href, 'en/sobre.html'); L.lang = 'fr';
   showDonate(''); assert.equal(e.el('lkdon').hidden, true); showDonate('https://ko-fi.com/x'); assert.equal(e.el('lkdon').hidden, false); assert.equal(e.el('lkdon').href, 'https://ko-fi.com/x');   // dons : cachés tant que rien n'est configuré
   e.el('llang').onchange({target: {value: 'en'}}); assert.equal(set.lang, 'en'); assert.equal(location.reloads, 1); bindAppearance(); assert.equal(e.el('llang').value, 'en'); set.lang = ''; done();
 });

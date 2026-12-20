@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 
 const OUT = process.argv[2] || 'dist';
-const COPY = ['index.html', 'legal.html', 'contact.html', 'en', 'app.html', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'llms.txt', 'og.png', 'og-en.png', 'favicon.ico', 'favicon-32.png',
+const COPY = ['index.html', 'sobre.html', 'legal.html', 'contact.html', 'en', 'app.html', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'llms.txt', 'og.png', 'og-en.png', 'favicon.ico', 'favicon-32.png',
   'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'css', 'fonts', 'img', 'gpx', 'music', 'views'];
 // empreinte du moteur de la ville (tout ville/js) : les calculs gardés sur l'appareil ne servent que pour le code qui les a produits
 const engine = createHash('sha1'); for (const f of readdirSync('ville/js', {recursive: true}).filter(f => f.endsWith('.js')).sort()) engine.update(f + readFileSync('ville/js/' + f));

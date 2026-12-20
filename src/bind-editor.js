@@ -20,7 +20,7 @@ import { run } from './runstate.js';
 import { ctx, savePlan, saveProgs, set } from './store.js';
 import { THEMES } from './themes.js';
 import { toKmh } from './units.js';
-import { usePass, villeProg, aboutOpen } from './villes.js';
+import { usePass, villeProg, aboutOpen, moreVilles } from './villes.js';
 import { calClick } from './plancal.js';
 import { stepsProg } from './steps.js';
 
@@ -70,7 +70,7 @@ export function bindEditor() {
   $('pvil').onclick = () => openMode('ville');
   $('pill').onclick = () => openMode('illus');
   $('pvils').addEventListener('toggle', e => aboutOpen(e.target), true);   // « Le parcours » : texte écrit au dépliage
-  $('pvils').onclick = e => { const ps = e.target.closest('button[data-pass]'); if (ps) { usePass(ps.dataset.pass); return; }   // le passe d'une ville fermée
+  $('pvils').onclick = e => { if (e.target.closest('#vmore')) { moreVilles(); return; } const ps = e.target.closest('button[data-pass]'); if (ps) { usePass(ps.dataset.pass); return; }   // le passe d'une ville fermée
     const b = e.target.closest('button[data-city]'); if (!b || run.on) return; const p = villeProg(b.dataset.city, set.cityGoal);   // la durée choisie en tête de liste (sinon celle de la ville)
     renderList(); showLib(false); leaveSub('prog', () => { $('psel').value = p.id; $('psel').onchange(); showView('run'); }); };
   $('plibback').onclick = () => { showLib(false); leaveSub('prog'); };

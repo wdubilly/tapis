@@ -148,4 +148,5 @@ export const EN_VIEWS2 = {
   '{g} randonnée en Natural mood': '{g} hike in Natural mood', 'Défi de la semaine': 'Weekly challenge', 'Réussi · +{x} XP': 'Done · +{x} XP',
   'Défi de la semaine réussi : {x} XP de plus !': 'Weekly challenge done: {x} more XP!',
   'durée': 'duration', 'de D+': 'climb', 'Marché sur mon tapis avec Treadtrek': 'Walked on my treadmill with Treadtrek',
+  'Voir les {k} autres villes': 'See the {k} other cities',
 };

@@ -17,7 +17,7 @@ export function applyUi() {
 export const showDonate = (url = DON_URL) => { $('lkdon').hidden = !url; $('lkdon').href = url || '#'; };
 export function bindAppearance() {
   // liens de la carte Aide : pages du site dans la langue de l'appli
-  const en = L.lang === 'en' ? 'en/' : ''; $('lkpres').href = (en || './') + '?site'; $('lksobre').href = (en || './') + '?site#sobre'; $('lkcontact').href = en + 'contact.html'; $('lklegal').href = en + 'legal.html';
+  const en = L.lang === 'en' ? 'en/' : ''; $('lkpres').href = (en || './') + '?site'; $('lksobre').href = en + 'sobre.html'; $('lkcontact').href = en + 'contact.html'; $('lklegal').href = en + 'legal.html';
   showDonate();
   $('appver').textContent = t('Treadtrek version {v} du {d}', {v: APP_V, d: new Date(APP_DATE + 'T12:00').toLocaleDateString(L.loc, {day:'numeric', month:'long', year:'numeric'})});
   $('llang').value = set.lang || '';

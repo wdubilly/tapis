@@ -52,12 +52,23 @@ const loopSec = (km, tr) => (6 + 5 * cyclesFor(km, tr)) * 60;
 // dessinées seulement quand la liste des villes est ouverte : fermée, la page garde ses quelque 230 éléments de moins (EcoIndex)
 // les villes se gagnent (unlock.js) : les ouvertes, de la plus courte à la plus longue, puis celles à gagner sous cadenas, avec « Ouvrir »
 // tant qu'il reste une ville gagnée à choisir
+// les villes à gagner, par paquets : les suivantes s'écrivent quand on arrive au bas de la liste (ou d'un geste sur « Voir … »), pour
+// une page plus légère à l'ouverture (EcoIndex) ; la liste est finie, on voit combien il en reste
+export const BATCH = 6;
+const later = {rest: [], n: 0};
+const more = (rest, n) => { Object.assign(later, {rest: rest.slice(BATCH), n});
+  return rest.slice(0, BATCH).map(v => shutRow(v, n)).join('') + (later.rest.length ? '<button class="vmore" id="vmore">' + t('Voir les {k} autres villes', {k: later.rest.length}) + '</button>' : ''); };
+/** Le paquet suivant des villes à gagner, à la place de « Voir … ». */
+export function moreVilles() { if (!later.rest.length) return; const b = $('vmore'); const h = more(later.rest, later.n); b.insertAdjacentHTML('afterend', h); b.remove(); watchMore(); }
+const watchMore = () => { if (!later.rest.length || !globalThis.IntersectionObserver) return; const b = $('vmore');
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); moreVilles(); } }, {rootMargin: '400px'}); io.observe(b); };
 export const renderVilles = () => {
   const show = !$('plib').hidden && $('plib').dataset.mode === 'ville', won = unlocked(), all = ORDER().map(id => VILLES().find(v => v[0] === id)), n = passes();
   const open = all.filter(v => won.has(v[0])), shut = all.filter(v => !won.has(v[0]));
   $('pvils').innerHTML = show ? '<div class="vgoal"><label for="cgoal">' + t('Durée de la promenade') + '</label><select id="cgoal">' + goalOpts() + '</select></div>' +
-    open.map(card).join('') + (shut.length ? '<h3 class="vwin">' + t('À gagner ({n})', {n: shut.length}) + '</h3>' + passNote(n, !picks().length) + shut.map(v => shutRow(v, n)).join('') : '') : '';
+    open.map(card).join('') + (shut.length ? '<h3 class="vwin">' + t('À gagner ({n})', {n: shut.length}) + '</h3>' + passNote(n, !picks().length) + more(shut, n) : '') : '';
   if (!show) return;
+  watchMore();
   $('cgoal').onchange = e => { set.cityGoal = e.target.value; saveSet(); for (const [id, , km, , tr] of open) $('cgi-' + id).textContent = goalHint(set.cityGoal, km, tr); };
 };
 /** Sous « À gagner » : la première ville à choisir, les villes gagnées à choisir, ou comment gagner la prochaine. */

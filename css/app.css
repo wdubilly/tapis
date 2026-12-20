@@ -156,3 +156,4 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .pgame{flex-wrap:wrap}.gweek{order:3;flex:1 1 100%;display:flex;align-items:center;gap:10px;margin:0;padding:10px 12px;border:1px dashed var(--acc);border-radius:var(--r);font-size:14px}.gweek svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--acc);stroke-width:2}.gweek>span{flex:1;display:flex;flex-direction:column}.gweek small{color:var(--mute);font-size:12px}.gweek strong{white-space:nowrap}.gweek.ok{border-style:solid;background:color-mix(in srgb,var(--acc) 12%,transparent)}
 /* le niveau et le défi dans la carte du bonjour */
 .card.welcome>.pgame{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.vmore{display:block;width:100%;margin:6px 0 12px}

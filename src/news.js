@@ -9,7 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
-  ['2.4.11', ['Appli plus légère : le moteur 3D n\'est plus téléchargé à la première ouverture (il l\'était depuis l\'avatar, 2.3.0) mais seulement pour une ville ou l\'aperçu de l\'avatar, et le mot « Le parcours » de chaque ville n\'est écrit qu\'au dépliage.']],
+  ['2.4.11', ['Appli plus légère : le moteur 3D n\'est plus téléchargé à la première ouverture (il l\'était depuis l\'avatar, 2.3.0) mais seulement pour une ville ou l\'aperçu de l\'avatar, le mot « Le parcours » de chaque ville n\'est écrit qu\'au dépliage, et les villes à gagner s\'affichent par paquets, au fil du défilement.']],
   ['2.4.10', ['Réglages : le menu ☰ du haut devient une roue « Réglages » dans la barre du bas ; « Partager l\'appli » prend sa place en haut.']],
   ['2.4.9', ['Marcher : ton niveau, ta série de jours et le défi de la semaine sont maintenant dans la carte du bonjour. Options de la séance : plus de liste des parcours (elle ignorait les villes à gagner) ; le parcours se choisit dans Marcher.']],
   ['2.4.8', ['Bilan à partager : dans l\'historique, « Partager » fait de ta séance une image (parcours, date, distance en grand, durée, D+, calories, pas, et la forme de la boucle pour une ville en 3D), à envoyer par la feuille de partage du téléphone.', 'Marcher : ton niveau et le défi de la semaine remontent sous le bonjour, puis « Reprendre », puis « 4 salles, 4 moods » juste au-dessus des salles.']],
