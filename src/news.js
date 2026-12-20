@@ -9,6 +9,7 @@ import { ctx, saveSet, set } from './store.js';
 // nouveautés, de la plus récente à la plus ancienne, écrites en français (traduites à l'affichage).
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 export const NEWS = [
+  ['2.4.8', ['Bilan à partager : dans l\'historique, « Partager » fait de ta séance une image (parcours, date, distance en grand, durée, D+, calories, pas, et la forme de la boucle pour une ville en 3D), à envoyer par la feuille de partage du téléphone.', 'Marcher : ton niveau et le défi de la semaine remontent sous le bonjour, puis « Reprendre », puis « 4 salles, 4 moods » juste au-dessus des salles.']],
   ['2.4.7', ['Défi de la semaine : chaque lundi, un nouveau défi sous ton niveau (10 km, 2 villes différentes, 150 m de D+, 2 villes vallonnées, 4 séances de 20 minutes, une rando en Natural mood). Réussi sur ton tapis, il rapporte 60 XP, de quoi gagner un niveau, donc une ville, au début.']],
   ['2.4.6', ['Séance en portrait : le lecteur (ville, carte ou vidéo) reste en haut une fois la séance lancée, au-dessus des chiffres, au lieu de passer dessous.']],
   ['2.4.5', ['Marcher : « Reprendre » remonte juste sous le bonjour, et disparaît quand la dernière séance est allée au bout.', 'Séance : on démarre en portrait, comme on tient le téléphone ; le bouton « ↻ Paysage » propose le grand écran, et la fin de séance ne fait plus rien basculer. Le bouton plein écran du haut, qui recouvrait le nom de l\'appli, disparaît.']],

@@ -122,6 +122,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `gait` | marche, course ou « se mettre à la course » (profil) : les vitesses des parcours de marche à l'allure choisie, la vitesse de marche gardée (`s0`) |
 | `avatar` | mon avatar : nuanciers, coupe, silhouette ; la silhouette 3D qu'en tire la ville |
 | `bind-avatar` | l'atelier de l'avatar (Réglages › Ville en 3D) et son aperçu qui tourne |
+| `sharecard` | le bilan d'une séance en image (1080 × 1350), partagé ou enregistré |
 | `weekly` | le défi de la semaine : un par lundi, 60 XP s'il est réussi sur un vrai tapis |
 | `tapmetrics` | ce que le tapis a compté lui-même (distance, calories, temps), gardé avec la séance pour l'historique |
 | `cityabout` | un mot sur chaque ville en 3D (terrain, façon d'y marcher), en français et en anglais ; à écrire pour chaque nouvelle ville |

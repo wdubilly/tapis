@@ -1,4 +1,5 @@
 // Onglet Historique : liste des séances, graphiques, export CSV.
+import { shareCard } from './sharecard.js';
 import { ask } from './dialog.js';
 import { $ } from './dom.js';
 import { download, esc, fmt, hm, n0, n1, nf, sum } from './format.js';
@@ -34,7 +35,7 @@ export function renderHist() {
       (r.hrAvg ? '<span>' + t('Cœur moyen') + ' <b>' + r.hrAvg + '</b> bpm</span><span>' + t('Cœur max') + ' <b>' + r.hrMax + '</b> bpm</span>' : '') + '</div>' + tapRow(r) +
       '<svg aria-label="' + t('Vitesse, pente et fréquence cardiaque pendant la séance') + '"></svg><div class="row"><div class="legend grow"><span><i style="background:var(--acc)"></i>' + t('Vitesse') + '</span><span><i style="background:var(--mute)"></i>' + t('Pente') + '</span>' +
       (r.hrAvg ? '<span><i style="background:var(--ink)"></i>' + t('Cœur') + '</span>' : '') + '</div>' +
-      '<button data-tcx="' + esc(r.id) + '" title="' + t('Fichier pour Strava ou Garmin Connect') + '">TCX</button><button data-del="' + esc(r.id) + '">' + t('Supprimer') + '</button></div></div></details>').join('');
+      '<button data-shr="' + esc(r.id) + '">' + t('Partager') + '</button><button data-tcx="' + esc(r.id) + '" title="' + t('Fichier pour Strava ou Garmin Connect') + '">TCX</button><button data-del="' + esc(r.id) + '">' + t('Supprimer') + '</button></div></div></details>').join('');
 }
 // l'appli et le tapis côte à côte : ce que chacun a compté (le tapis, seulement ce qu'il envoie)
 const tapRow = r => !r.tap ? '' : '<table class="tapcmp"><tr><th></th><th>' + t('Appli') + '</th><th>' + t('Tapis') + '</th></tr>' +
@@ -63,6 +64,7 @@ export function bindHistory() {
     if (e.target.id === 'ggk') set.goalKm = v && Math.round(toKm(v) * 10) / 10; else if (e.target.id === 'ggd') set.goalDp = v; else if (e.target.id === 'ggs') set.stepGoal = v; else return; saveSet(); renderGoals(); };
   $('hbody').addEventListener('toggle', e => { if (e.target.open) { const r = ctx.hist.find(x => x.id === e.target.dataset.id); if (r) sessChart(e.target.querySelector('svg'), r); } }, true);
   $('hbody').onclick = async e => {
+    const sh = e.target.closest('button[data-shr]'); if (sh) { const r = ctx.hist.find(h => h.id === sh.dataset.shr); if (r) await shareCard(r); return; }   // le bilan en image
     const x = e.target.closest('button[data-tcx]');
     if (x) { const r = ctx.hist.find(h => h.id === x.dataset.tcx); if (r) download('marche-' + new Date(r.at).toLocaleString('sv-SE').slice(0, 16).replace(/\D/g, '') + '.tcx', tcx(r), 'application/vnd.garmin.tcx+xml'); return; }
     const b = e.target.closest('button[data-del]'); if (!b) return;

@@ -72,3 +72,11 @@ test('le détail d\'une séance met côte à côte ce qu\'a compté l\'appli et 
   const h = e.el('hbody').innerHTML; assert.match(h, /<table class="tapcmp"><tr><th><\/th><th>Appli<\/th><th>Tapis<\/th><\/tr><tr><td>Distance<\/td><td>2,4 km<\/td><td>2,4 km<\/td><\/tr><tr><td>Durée<\/td>/);
   assert.doesNotMatch(h, /<td>Calories/); assert.equal(h.match(/tapcmp/g).length, 1); done();
 });
+test('« Partager » dans le détail d\'une séance : le bilan en image', async () => {
+  const e = await setup(); const { CARD } = await import('../src/sharecard.js'); ctx.hist = [sess('p', Date.now())]; renderHist(); bindHistory();
+  assert.match(e.el('hbody').innerHTML, /<button data-shr="p">Partager<\/button>/); let n = 0;
+  CARD.canvas = () => ({getContext: () => new Proxy({}, {get: (o, k) => k === 'measureText' ? () => ({width: 1}) : k === 'createLinearGradient' ? () => ({addColorStop() {}}) : () => {}}), toBlob: ok => { n++; ok(new Blob([''])); }});
+  globalThis.File ||= class { constructor(b, name) { this.name = name; } };
+  await e.el('hbody').onclick({target: {closest: q => q === 'button[data-shr]' ? {dataset: {shr: 'p'}} : null}}); assert.equal(n, 1);
+  await e.el('hbody').onclick({target: {closest: q => q === 'button[data-shr]' ? {dataset: {shr: 'absente'}} : null}}); assert.equal(n, 1); done();
+});
