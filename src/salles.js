@@ -2,6 +2,7 @@
 // couleur, sa vraie capture d'écran (img/salles.webp, une image pour les quatre), son ton et son défi ; en tête, le niveau (une minute marchée = 1 XP) et la série de jours.
 // « Pour toi » : la salle la plus marchée ces derniers temps, une idée seulement, toutes restent ouvertes. Les quatre boutons gardent
 // leur identifiant (pvil, pmap, pill, tplan) et leur action.
+import { BONUS, challenge } from './weekly.js';
 import { $ } from './dom.js';
 import { nf } from './format.js';
 import { weekStart } from './history.js';
@@ -47,10 +48,14 @@ export function quest(id, hist = ctx.hist, now = Date.now()) {
 const IC = {flame: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 3 1 3-3z"/>', star: '<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/>',
   medal: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>', go: '<path d="M5 12h14M13 6l6 6-6 6"/>'};
 const icon = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + '</svg>';
+// le défi de la semaine, sous le niveau : son intitulé, où l'on en est, ce qu'il rapporte
+const weekCard = () => { const c = challenge(ctx.hist);
+  return '<div class="gweek' + (c.done ? ' ok' : '') + '">' + icon('medal') + '<span><small>' + t('Défi de la semaine') + '</small>' + c.label + '</span><strong>' +
+    (c.done ? t('Réussi · +{x} XP', {x: BONUS}) : c.have + ' / ' + c.goal + ' · +' + BONUS + ' XP') + '</strong></div>'; };
 export function renderSalles() {
   const lv = level(), s = streak(), pick = forYou();
   $('pgame').innerHTML = '<div class="glvl"><b>' + t('Niveau {n}', {n: lv.n}) + '</b><span>' + t('{x} XP avant le niveau {n}', {x: lv.need - lv.xp, n: lv.n + 1}) + '</span>' +
-    '<i><em style="width:' + Math.round(lv.xp / lv.need * 100) + '%"></em></i></div>' + (s ? '<span class="gstreak">' + icon('flame') + t('{n} j d\'affilée', {n: s}) + '</span>' : '');
+    '<i><em style="width:' + Math.round(lv.xp / lv.need * 100) + '%"></em></i></div>' + weekCard() + (s ? '<span class="gstreak">' + icon('flame') + t('{n} j d\'affilée', {n: s}) + '</span>' : '');
   for (const x of SALLES) {
     const [q, v] = quest(x.id), meta = x.id === 'ville' ? t('{n} villes', {n: VILLES().length}) + ' · ' + t('Expérimental') : '';
     const b = $(x.btn); b.className = 'salle s-' + x.id + (x.id === pick ? ' pick' : '');

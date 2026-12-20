@@ -7,6 +7,7 @@
 import catalog from '../ville/data/villes.json' with { type: 'json' };
 import { t } from './i18n.js';
 import { terrainOf } from './cityterrain.js';
+import { bonusXp } from './weekly.js';
 import { ctx, saveSet, set } from './store.js';
 
 const real = hist => hist.filter(r => !r.sim);
@@ -15,9 +16,9 @@ const BASE = Object.values(catalog).filter(c => !c.variantOf);
 /** Les villes, de la boucle la plus courte à la plus longue : l'ordre de la liste. */
 export const ORDER = () => [...BASE].sort((a, b) => a.lengthKm - b.lengthKm).map(c => c.itinerary);
 const KM = Object.fromEntries(BASE.map(c => [c.itinerary, c.lengthKm]));
-/** Le niveau : une minute marchée sur un vrai tapis = 1 XP ; le niveau n demande 60 × n XP de plus que le précédent (1 h pour le 2). */
+/** Le niveau : une minute marchée sur un vrai tapis = 1 XP, et 60 de plus par défi de la semaine réussi (weekly.js) ; le niveau n demande 60 × n XP de plus que le précédent (1 h pour le 2). */
 export function level(hist = ctx.hist) {
-  let xp = Math.round(real(hist).reduce((s, r) => s + (r.dur || 0), 0) / 60), n = 1;
+  let xp = Math.round(real(hist).reduce((s, r) => s + (r.dur || 0), 0) / 60) + bonusXp(hist), n = 1;
   while (xp >= 60 * n) { xp -= 60 * n; n++; }
   return {n, xp, need: 60 * n};
 }

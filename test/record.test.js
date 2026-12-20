@@ -61,3 +61,10 @@ test('tapis sans Bluetooth : compté avec une ceinture cardio qui montre l\'effo
   finish(e); run.acc = 1200; run.off = 0; run.hrT = 900; run.hrSum = 900 * 70; recordSession(true); assert.equal(ctx.hist[0].sim, true);   // effort trop faible
   SIM.manual = false; finish(e); recordSession(true); assert.equal(ctx.hist[0].manual, undefined); assert.equal(ctx.hist[0].sim, true); ctx.dev = keep; done();
 });
+test('la séance qui réussit le défi de la semaine l\'annonce, avec ses XP', async () => {
+  const e = await setup(); initVoice(); const { challengeOf } = await import('../src/weekly.js'); const { ctx } = await import('../src/store.js'); const now = Date.now();
+  const keep = ctx.dev; ctx.dev = {name: 'FTMS', async stop() {}}; const key = challengeOf(now)[0];
+  ctx.hist = [{id: 'a', at: now - 1000, dur: 1200, km: 9.5, climb: 140, city: 'paris'}, {id: 'b', at: now - 900, dur: 1200, km: 0, climb: 0}, {id: 'c', at: now - 800, dur: 1200, km: 0, climb: 0}];
+  finish(e, {acc: 1300}); if (key === 'nature') run.prog.route = [[0, 0]]; else run.prog.city = 'porto';
+  recordSession(true); assert.ok(said(e).some(x => /Défi de la semaine réussi : 60 XP de plus !/.test(x)), key + ' : ' + said(e).join(' | ')); ctx.dev = keep; done();
+});
