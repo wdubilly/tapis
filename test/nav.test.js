@@ -28,7 +28,7 @@ test('onglet Réglages : comme les autres ; rouvert depuis une de ses pages, il 
   bs[2].onclick(); showView('reg', false, 'coach'); assert.equal(e.el('rp-coach').hidden, false); assert.equal(reg.attrs['aria-current'], true); assert.equal(bs[2].attrs['aria-current'], false);
   reg.onclick(); assert.equal(e.el('v-reg').hidden, false); assert.equal(e.el('rp-coach').hidden, true); assert.equal(e.el('rmenu').hidden, false); assert.equal(e.el('v-media').hidden, true); done();
 });
-test('onglet Parcours : le plan d\'entraînement ne s\'affiche que s\'il est en cours (sinon par sa tuile)', async () => {
-  const e = await setup(); buttons(e); ctx.plan = null; showView('prog'); assert.equal(e.el('plan').hidden, true);
-  ctx.plan = {id: 'rando', start: Date.now(), load0: 0, done: []}; showView('prog'); assert.equal(e.el('plan').hidden, false); ctx.plan = null; done();
+test('accueil : la carte du plan n\'y est jamais (elle est dans Training mood) ; un plan en cours n\'y laisse qu\'une ligne', async () => {
+  const e = await setup(); buttons(e); ctx.plan = null; showView('prog'); assert.equal(e.el('plan').hidden, true); assert.equal(e.el('pplan').hidden, true);
+  ctx.plan = {id: 'rando', start: Date.now() - 864e5, load0: 0, done: []}; showView('prog'); assert.equal(e.el('plan').hidden, true); assert.equal(e.el('pplan').hidden, false); ctx.plan = null; done();
 });

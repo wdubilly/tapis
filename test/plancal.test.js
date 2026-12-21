@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
-import { calClick, calHtml, calOf, defDays, firstDate, gcal, ics, rule } from '../src/plancal.js';
+import { calClick, calHtml, calOf, defDays, firstDate, gcal, ics, rule, calDay } from '../src/plancal.js';
 import { PLANS } from '../src/plans.js';
 import { ctx, load } from '../src/store.js';
 
@@ -22,12 +22,12 @@ test('fichier .ics et lien Google : répétition chaque semaine jusqu\'à la fin
   const f = ics(cal, p, PLANS.perte, MON); assert.match(f, /^BEGIN:VCALENDAR\r\n/); assert.match(f, /DTSTART:20270104T180000\r\n/); assert.match(f, /TRIGGER:-PT10M/); assert.match(f, /SUMMARY:Treadtrek : marche du plan « Perte de poids »/);
   const u = new URL(gcal(cal, p, PLANS.perte, MON)); assert.equal(u.searchParams.get('dates'), '20270104T180000/20270104T184500'); assert.equal(u.searchParams.get('recur'), 'RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR;UNTIL=20270228T235959');
 });
-test('sous le plan : cases des jours, heure ; Google ouvre le lien, .ics se télécharge ; sans jour coché, rien', async () => {
-  const e = await setup(); ctx.plan = plan(); const h = calHtml(ctx.plan, 3); assert.match(h, /id="plcd0" checked/); assert.doesNotMatch(h, /id="plcd1" checked/); assert.match(h, /value="18:00"/);
-  for (let k = 0; k < 7; k++) e.el('plcd' + k).checked = k === 1 || k === 3; e.el('plcalat').value = '07:15'; const opened = [];
+test('sous le plan : jours en pastilles, heure ; Google ouvre le lien, .ics se télécharge ; sans jour, rien', async () => {
+  const e = await setup(); ctx.plan = plan(); const h = calHtml(ctx.plan, 3); assert.match(h, /data-cd="0" aria-pressed="true"/); assert.match(h, /data-cd="1" aria-pressed="false"/); assert.match(h, /value="18:00"/);
+  e.el('plcalat').value = '07:15'; for (const k of [0, 2, 4, 1, 3]) calDay(ctx.plan, 3, k); assert.deepEqual(ctx.plan.cal, {days: [1, 3], at: '07:15'}); const opened = [];
   assert.equal(calClick({dataset: {calg: '1'}}, ctx.plan, PLANS.perte, u => opened.push(u)), true); assert.deepEqual(ctx.plan.cal, {days: [1, 3], at: '07:15'});
   assert.match(opened[0], /^https:\/\/calendar\.google\.com\/calendar\/render\?/); assert.deepEqual(load('tapis.plan.v1').cal, {days: [1, 3], at: '07:15'});
   e.el('plcalat').value = ''; assert.equal(calClick({dataset: {calics: '1'}}, ctx.plan, PLANS.perte), true); assert.equal(ctx.plan.cal.at, '18:00');
-  for (let k = 0; k < 7; k++) e.el('plcd' + k).checked = false; assert.equal(calClick({dataset: {calg: '1'}}, ctx.plan, PLANS.perte, u => opened.push(u)), false); assert.equal(opened.length, 1);
-  globalThis.window.open = u => opened.push(u); e.el('plcd2').checked = true; calClick({dataset: {calg: '1'}}, ctx.plan, PLANS.perte); assert.equal(opened.length, 2); done();
+  calDay(ctx.plan, 3, 1); calDay(ctx.plan, 3, 3); assert.equal(calClick({dataset: {calg: '1'}}, ctx.plan, PLANS.perte, u => opened.push(u)), false); assert.equal(opened.length, 1);
+  globalThis.window.open = u => opened.push(u); e.el('plcalat').value = ''; calDay(ctx.plan, 3, 2); assert.equal(ctx.plan.cal.at, '18:00'); calClick({dataset: {calg: '1'}}, ctx.plan, PLANS.perte); assert.equal(opened.length, 2); done();
 });

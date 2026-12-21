@@ -93,7 +93,7 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 
 .diagv{font:700 22px/1.2 var(--font-d);margin:12px 0 4px}.diagv.compatible{color:var(--acc)}.diagv.partiel,.diagv.incomplet{color:#f5b041}.diagv.non{color:#ff6b5b}
 .diagl{list-style:none;padding:0;margin:6px 0 10px}.diagl li{margin:4px 0}.diagl li::before{content:none}.diagl b{display:inline-block;width:1.4em}#diagtech{white-space:pre-wrap;word-break:break-word}
-#phome.focus .tiles,#phome.focus .tiles-h,#phome.focus #welcome,#phome.focus #news,#phome.focus .resume{display:none}
+#phome.focus .tiles,#phome.focus .tiles-h,#phome.focus .card.welcome,#phome.focus #welcome,#phome.focus #news,#phome.focus .resume{display:none}
 /* retour : un lien « ‹ » au-dessus du titre, sans cadre, à la couleur de l'appli (comme sur un téléphone) */
 .back{display:inline-flex;align-items:center;gap:8px;background:none;border:0;box-shadow:none;padding:6px 4px 6px 0;min-height:40px;color:var(--acc);font-weight:600}.back::before{content:'';width:8px;height:8px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}
 .resume{display:block;width:100%;margin:12px 0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -183,3 +183,11 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .sline{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;box-shadow:none;min-height:44px;padding:4px 0;font-weight:500}
 .sline small{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .editbar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:6;background:var(--bg);padding:10px 0}.editdel{margin-top:28px;justify-content:flex-start}
+/* salle Training (plan.js) : cartes de plan, avancement, semaine, arrêt discret */
+.plcards{display:grid;gap:10px;margin:6px 0 14px}.plcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;border-radius:16px;min-height:0;font-weight:400}
+.plcard b{font-size:16.5px}.plcard .mute{font-size:13.5px;line-height:1.4}.plcard[aria-pressed=true]{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.plmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-top:2px}.plweek .ftag,.plmeta .ftag{text-transform:capitalize}
+.plprog{display:flex;gap:5px;margin:8px 0 4px}.plprog i{flex:1;height:10px;border-radius:5px;background:var(--line)}.plprog i.ok{background:var(--acc)}.plprog i.nx{background:none;outline:2px solid var(--acc);outline-offset:-2px}
+.plcount{margin:0 0 6px}.plweek li{display:flex;align-items:center;gap:8px}.plweek li button{min-height:36px;width:44px;padding:0}
+button.wide{width:100%}.linkstop{display:block;margin:18px auto 0;background:none;border:0;box-shadow:none;color:var(--mute);text-decoration:underline;font-weight:500;min-height:40px}
+.resume.plan{background:var(--card);color:var(--ink);border:2px solid var(--acc)}.resume.plan span{font-weight:700}

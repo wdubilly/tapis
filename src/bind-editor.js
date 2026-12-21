@@ -13,7 +13,7 @@ import { t } from './i18n.js';
 import { Pv } from './mapview.js';
 import { weekStart } from './history.js';
 import { showView } from './nav.js';
-import { planNext, preparePlan, renderPlan, renderToday, shiftPlan } from './plan.js';
+import { PICK, planNext, preparePlan, renderPlan, renderToday, shiftPlan } from './plan.js';
 import { PLANS } from './plans.js';
 import { forgetPlace } from './resume.js';
 import { clampI, clampS } from './program.js';
@@ -22,7 +22,7 @@ import { ctx, savePlan, saveProgs, set } from './store.js';
 import { THEMES } from './themes.js';
 import { toKmh } from './units.js';
 import { usePass, villeProg, aboutOpen, moreVilles } from './villes.js';
-import { calClick } from './plancal.js';
+import { calClick, calDay } from './plancal.js';
 import { stepsProg } from './steps.js';
 
 // supprime un parcours (avec son endroit de reprise) ; liste vide : les parcours fournis reviennent
@@ -82,10 +82,13 @@ export function bindEditor() {
   $('ggo').onclick = () => { const m = Math.min(180, Math.max(10, Math.round(+$('gmin').value || 40))), n = +$('gsteps').value; $('pgen').hidden = true;
     openEdit(n ? stepsProg(n, +$('glvl').value, $('gtype').value) : genProg(m, +$('glvl').value, $('gtype').value)); };   // un nombre de pas choisi : la durée en découle
   $('plan').onclick = async e => { const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.plgo) { const id = $('plsel').value; ctx.plan = {id, start:weekStart(Date.now()), load0:PLANS[id].lest ? Math.max(1, +$('plload').value || 5) : 0, done:[]}; savePlan(); renderPlan(); renderToday(); }
+    if (b.dataset.plpick) { PICK.id = b.dataset.plpick; renderPlan(); }
+    if (b.dataset.cd) { calDay(ctx.plan, planNext().ss.length, +b.dataset.cd); renderPlan(); }
+    if (b.dataset.plgo) { const id = PICK.id; ctx.plan = {id, start:weekStart(Date.now()), load0:PLANS[id].lest ? Math.max(1, +$('plload').value || 5) : 0, done:[]}; savePlan(); renderPlan(); renderToday(); }
     if (b.dataset.prep) preparePlan();
     if (b.dataset.plshift) shiftPlan();
     if (b.dataset.calg || b.dataset.calics) calClick(b, ctx.plan, PLANS[ctx.plan.id]);
     if (b.dataset.plstop && (planNext()?.end || await ask(t('Arrêter le plan en cours ? Les séances déjà faites restent dans l\'historique.'), t('Arrêter')))) { ctx.plan = null; savePlan(); renderPlan(); renderToday(); } };
+  $('pplan').onclick = preparePlan;   // accueil : la séance du jour du plan
   $('today').onclick = e => { if (e.target.closest('button[data-prep]')) preparePlan(); };
 }

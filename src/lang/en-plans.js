@@ -77,4 +77,5 @@ export const EN_PLANS = {
   'Treadtrek déménage sur treadtrek.club. Transfère tes séances, parcours, villes et réglages, puis continue là-bas (réinstalle l\'appli depuis là si elle est sur ton écran d\'accueil).': 'Treadtrek is moving to treadtrek.club. Transfer your sessions, routes, cities and settings, then carry on there (reinstall the app from there if it is on your home screen).',
   'Ouvrir treadtrek.club': 'Open treadtrek.club', 'Transférer et ouvrir treadtrek.club': 'Transfer and open treadtrek.club',
   'Remplacer les données de Treadtrek sur ce téléphone par celles de l\'ancienne adresse ?': 'Replace Treadtrek\'s data on this phone with the data from the old address?', 'Remplacer': 'Replace', 'Garder les miennes': 'Keep mine',
+  'Commencer « {p} » cette semaine': 'Start “{p}” this week', '{d} séances sur {n}': '{d} of {n} sessions', '{n} séances faites': '{n} sessions done', '{n} séances par semaine': '{n} sessions a week',
 };

@@ -36,13 +36,16 @@ export function gcal(cal, plan, P, now = Date.now()) {
 export function calHtml(plan, n) {
   const c = calOf(plan, n), day = k => new Date(2024, 0, 1 + k).toLocaleDateString(L.loc, {weekday: 'short'});
   return '<div class="plcal"><b>' + esc(t('Rappels dans ton calendrier')) + '</b><div class="row">' +
-    RR.map((_, k) => '<label class="chk"><input type="checkbox" id="plcd' + k + '"' + (c.days.includes(k) ? ' checked' : '') + '> ' + esc(day(k)) + '</label>').join('') +
-    '<input type="time" id="plcalat" value="' + c.at + '" aria-label="' + esc(t('Heure')) + '"></div><div class="row"><button data-calg="1">' + esc(t('Google Agenda')) +
+    '</div><div class="days" role="group" aria-label="' + esc(t('Jours du rappel')) + '">' + RR.map((_, k) => '<button type="button" class="day" data-cd="' + k + '" aria-pressed="' + c.days.includes(k) + '">' + esc(day(k)) + '</button>').join('') +
+    '</div><div class="row"><input type="time" id="plcalat" value="' + c.at + '" aria-label="' + esc(t('Heure')) + '"><button data-calg="1">' + esc(t('Google Agenda')) +
     '</button><button data-calics="1">' + esc(t('Autre calendrier (.ics)')) + '</button></div></div>';
 }
+/** Un jour touché : ajouté ou retiré, gardé dans le plan (l'heure aussi). */
+export function calDay(plan, n, k) { const c = calOf(plan, n), d = c.days.includes(k) ? c.days.filter(x => x !== k) : [...c.days, k].sort();
+  plan.cal = {days: d, at: $('plcalat').value || c.at}; savePlan(); }
 /** Un appui sur l'un des deux boutons : jours et heure gardés dans le plan, puis le calendrier. */
 export function calClick(b, plan, P, open = u => window.open(u, '_blank', 'noopener')) {
-  const days = RR.map((_, k) => k).filter(k => $('plcd' + k).checked), at = $('plcalat').value || '18:00';
+  const {days} = calOf(plan, P.s(0).length), at = $('plcalat').value || '18:00';
   if (!days.length) return false;
   plan.cal = {days, at}; savePlan();
   if (b.dataset.calg) { open(gcal(plan.cal, plan, P)); return true; }
