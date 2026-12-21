@@ -18,8 +18,12 @@ test('démarrage : en portrait, rien de verrouillé ; le bouton propose « Paysa
 test('le bouton alterne paysage et portrait ; le plein écran n\'est demandé qu\'une fois ; un refus est ignoré', async () => {
   const e = await setup({coarse: true}); reset(); Orient.start(); await Orient.toggle(); assert.equal(Orient.mode, 'landscape'); assert.deepEqual(e.orient.locked, ['landscape']);
   assert.deepEqual(e.doc.documentElement.calls.at(-1), ['fs']); e.doc.fullscreenElement = e.doc.documentElement; const n = e.doc.documentElement.calls.length;
-  await Orient.toggle(); assert.equal(Orient.mode, 'portrait'); assert.equal(e.el('bori').textContent, '↻ Paysage'); assert.equal(e.doc.documentElement.calls.length, n);
-  e.orient.lock = async () => { throw new Error('non'); }; await Orient.toggle(); assert.equal(Orient.mode, 'landscape'); assert.equal(e.el('vori').textContent, '↻ Portrait'); done();
+  matchMedia = q => ({matches: true}); await Orient.toggle(); assert.equal(Orient.mode, 'portrait'); assert.equal(e.doc.documentElement.calls.length, n);
+  matchMedia = q => ({matches: !q.includes('landscape')}); e.orient.lock = async () => { throw new Error('non'); }; await Orient.toggle(); assert.equal(Orient.mode, 'landscape'); done();
+});
+test('le bouton propose l\'inverse de l\'orientation réelle : téléphone couché sans rien verrouiller → « Portrait », et il suit quand on le tourne', async () => {
+  const e = await setup({coarse: true, land: true}); reset(); Orient.start(); assert.equal(e.el('bori').textContent, '↻ Portrait');
+  matchMedia = q => ({matches: !q.includes('landscape')}); screen.orientation.onchange(); assert.equal(e.el('vori').textContent, '↻ Paysage'); done();
 });
 test('quitter l\'écran Séance : orientation libérée, plein écran quitté, boutons masqués', async () => {
   const e = await setup({coarse: true}); reset(); await Orient.stop(); assert.equal(e.orient.unlocked, 0); Orient.start(); e.doc.fullscreenElement = e.doc.documentElement; await Orient.stop();

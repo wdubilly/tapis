@@ -24,7 +24,7 @@ export function installEnv(o = {}) {
   const session = new Map(), sess = {getItem: k => session.has(k) ? session.get(k) : null, removeItem: k => session.delete(k), setItem: (k, v) => { if (o.quota) throw new Error('quota'); session.set(k, String(v)); }};
   const orient = {locked: [], unlocked: 0, unlock() { orient.unlocked++; }, lock: async function (x) { orient.locked.push(x); }};
   def('window', globalThis); def('document', doc); def('localStorage', storage); def('navigator', nav); def('location', loc); def('history', hist); def('sessionStorage', sess);
-  def('screen', {orientation: orient}); def('matchMedia', o.coarse ? () => ({matches: true}) : undefined); def('AudioContext', AudioCtx); def('Audio', FakeAudio); def('SpeechSynthesisUtterance', Utter);
+  def('screen', {orientation: orient}); def('matchMedia', o.coarse ? q => ({matches: !q.includes('landscape') || !!o.land}) : undefined); def('AudioContext', AudioCtx); def('Audio', FakeAudio); def('SpeechSynthesisUtterance', Utter);
   if (o.speech !== false) def('speechSynthesis', speech); else delete globalThis.speechSynthesis;
   def('indexedDB', idb); def('scrollTo', () => {});
   def('addEventListener', (t, f) => (win[t] ||= []).push(f));

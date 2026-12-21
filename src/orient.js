@@ -3,19 +3,20 @@
 // Verrouiller l'orientation exige le plein écran ; réservé aux écrans tactiles (téléphone, tablette).
 import { $ } from './dom.js';
 
+const land = () => !!window.matchMedia?.('(orientation: landscape)').matches;
 export const Orient = {
   mode: null,
   ok() { return !!screen.orientation?.lock && !!window.matchMedia?.('(pointer: coarse)').matches; },
   async lock(mode) {
     try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); await screen.orientation.lock(mode); } catch {}
   },
-  start() { if (!this.ok()) return; this.mode ||= 'portrait'; this.sync(); },   // rien de verrouillé : le bouton propose le paysage
-  async toggle() { this.mode = this.mode === 'landscape' ? 'portrait' : 'landscape'; this.sync(); await this.lock(this.mode); },
+  start() { if (!this.ok()) return; this.mode ||= 'portrait'; screen.orientation.onchange = () => this.sync(); this.sync(); },   // rien de verrouillé : le bouton propose le paysage
+  async toggle() { this.mode = land() ? 'portrait' : 'landscape'; this.sync(); await this.lock(this.mode); },
   async stop() {
     if (!this.mode) return; this.mode = null; this.sync();
     try { screen.orientation.unlock(); if (document.fullscreenElement) await document.exitFullscreen(); } catch {}
   },
   sync() {
-    for (const id of ['bori', 'vori']) { const b = $(id); b.hidden = !this.mode; b.textContent = this.mode === 'landscape' ? '↻ Portrait' : '↻ Paysage'; }
+    for (const id of ['bori', 'vori']) { const b = $(id); b.hidden = !this.mode; b.textContent = land() ? '↻ Portrait' : '↻ Paysage'; }
   },
 };

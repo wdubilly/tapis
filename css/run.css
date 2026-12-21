@@ -61,8 +61,8 @@
   main{max-width:none;padding:10px 12px}
   #v-run{display:grid;gap:10px;align-items:start;
     grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);
-    grid-template-areas:"sel sel sel" "vis clock spd" "mbar gauge inc" "say gauge inc" "ctl gauge inc"}
-  #v-run > .row:first-child{grid-area:sel;margin:0!important}
+    grid-template-areas:"today today today" "back day opt" "vis clock spd" "mbar gauge inc" "say gauge inc" "ctl gauge inc"}
+  #pback{grid-area:back;justify-self:start}#today{grid-area:today}#stepday{grid-area:day;margin:0}.optsd{grid-area:opt;margin:0}
   #scnWrap,#vwrap{grid-area:vis;margin:0}
   #scnWrap svg{height:min(190px,40vh)}
   #mbar{grid-area:mbar;margin:0}#mbar input{width:80px;flex:none}
@@ -81,7 +81,12 @@
   .tile .big{font-size:clamp(30px,10vh,52px)}
   .gauge{gap:12px}.gauge svg{width:min(118px,28vh)}.gauge .gi b{font-size:17px}.gauge .gi .nx{font-size:13px;margin-top:2px}
   .adj{margin-top:4px}.adj button{min-height:44px}
-  body.running header,body.running nav,body.running #v-run > .row:first-child{display:none}
+  /* en séance : rien que le parcours, la musique, l'annonce et les commandes à gauche, les chiffres à droite ; le parcours tout en haut */
+  body.running header,body.running nav,body.running #pback,body.running #today,body.running #stepday,body.running .optsd,body.running #nobt{display:none}
+  body.running #v-run{grid-template-areas:"vis clock spd" "mbar clock spd" "say gauge inc" "ctl gauge inc"}
+  body.running .ctl{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px}body.running .ctl button{min-height:44px;font-size:17px}body.running .ctl #bori{padding:0 10px;font-size:15px}
+  body.running #scnWrap svg{height:min(150px,34vh)}body.running #stepnow{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  body.running #v-run{gap:8px}
   body.running{padding-bottom:0}body.running main{padding-top:8px;padding-bottom:8px}
 }
 .feel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:10px}.feel>span{flex-basis:100%}.feel button{flex:1 1 0;min-width:0;max-width:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;padding:4px 6px;min-height:56px}.feel small{font-size:12px}
