@@ -6,12 +6,12 @@ import { esc } from './format.js';
 import { L, t } from './i18n.js';
 import { savePlan } from './store.js';
 
-const RR = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'], WK = 6048e5, APP = 'https://treadtrek.netlify.app/app.html';
+export const RR = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'], WK = 6048e5, APP = 'https://treadtrek.netlify.app/app.html';
 /** Jours proposés d'office (0 = lundi) selon le nombre de séances par semaine. */
 export const defDays = n => ({4: [0, 1, 3, 5], 5: [0, 1, 2, 3, 4]})[n] || [0, 2, 4];
 export const calOf = (plan, n) => plan.cal || {days: defDays(n), at: '18:00'};
 const two = v => String(v).padStart(2, '0');
-const stamp = d => d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + 'T' + two(d.getHours()) + two(d.getMinutes()) + '00';
+export const stamp = d => d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + 'T' + two(d.getHours()) + two(d.getMinutes()) + '00';
 /** Premier rendez-vous : le prochain jour choisi, à l'heure choisie, pas avant maintenant. */
 export function firstDate({days, at}, now) {
   const [h, m] = at.split(':').map(Number);

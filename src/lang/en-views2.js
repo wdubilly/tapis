@@ -10,8 +10,8 @@ export const EN_VIEWS2 = {
   'Cardio : fréquence cardiaque (Keytel)': 'Cardio: heart rate (Keytel)', 'FC max (bpm)': 'Max HR (bpm)',
   'Zone perso min': 'Custom zone min', 'Zone perso max': 'Custom zone max',
   'Coach vocal': 'Voice coach', 'Commenter le parcours à voix haute': 'Comment on the route out loud', 'Voix': 'Voice', 'Débit': 'Rate', 'Tester': 'Test',
-  'Annonce chaque étape, prévient 10 secondes avant chaque changement et fait le bilan à l\'arrivée. Monte le son du téléphone ou mets des écouteurs.':
-    'Announces each step, warns 10 seconds before each change and sums up at the finish. Turn up the phone volume or use headphones.',
+  'Annonce chaque étape, prévient 15 secondes avant chaque changement et fait le bilan à l\'arrivée. Monte le son du téléphone ou mets des écouteurs.':
+    'Announces each step, warns 15 seconds before each change and sums up at the finish. Turn up the phone volume or use headphones.',
   'Bip et vibration à chaque changement d\'étape': 'Beep and vibrate at each step change',
   'Compte à rebours avant le départ (secondes, 0 = aucun)': 'Countdown before the start (seconds, 0 = none)',
   'Sur iPhone, le volume de la vidéo ne peut pas baisser tout seul quand le coach parle : règle-le avec les boutons du téléphone.':
@@ -164,4 +164,6 @@ export const EN_VIEWS2 = {
   'Réglage « Image légère » pour les téléphones modestes : moins de calcul, moins de batterie.': '“Light picture” setting for modest phones: less computing, less battery.',
   "Ces chiffres mesurent les données transférées, compressées comme le site les envoie (décembre 2026). Ils réduisent l'empreinte du service, sans mesurer tout son impact environnemental : fabrication du téléphone, réseau, centres de données.": "These figures measure transferred data, compressed as the site sends it (December 2026). They shrink the service's footprint without measuring its whole environmental impact: phone manufacturing, network, data centres.",
   'Moins de 200 Ko, sans traceur': 'Under 200 KB, no trackers',
+  'Rappel de marche': 'Walk reminder', 'Jours du rappel': 'Reminder days', 'Treadtrek : marche sur mon tapis': 'Treadtrek: walk on my treadmill',
+  'Ton agenda te prévient aux jours et à l\'heure choisis, même appli fermée (un plan en cours a ses propres rappels, sous le plan).': 'Your calendar reminds you on the chosen days and time, even with the app closed (a running plan has its own reminders, under the plan).',
 };
