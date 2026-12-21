@@ -23,11 +23,11 @@ function gaitNote() {
     (g !== 'walk' && set.smax < 8 ? ' ' + t('Ton tapis va jusqu\'à {v} : les allures de course seront limitées à cette vitesse.', {v: inSpd(set.smax) + ' ' + sU()}) : '');
 }
 // marche ou course (gait.js), en pastilles dans Moi › Profil et dans la carte du bonjour (Marcher) : le même réglage, tous les parcours
-// de marche passent à la nouvelle allure
+// de marche passent à la nouvelle allure. À l'accueil, seulement tant qu'aucun choix n'a été fait : il reste ensuite dans le profil
 function showGait() {
   const P = [['walk', t('Je marche')], ['run', t('Je cours')], ['mix', t('Se mettre à la course')]];
   for (const id of ['lgait', 'pgait']) { chips(id, P, gait()); $(id).onchange = e => { set.gait = e.target.value; saveSet(); paceAll(); fillSelect(); showGait(); }; }
-  gaitNote();
+  $('pgait').hidden = set.gait != null; gaitNote();
 }
 export function fillZones() {
   const opt = (v, txt, dis) => '<option value="' + v + '"' + (dis ? ' disabled' : '') + '>' + esc(txt) + '</option>';

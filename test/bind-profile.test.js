@@ -52,8 +52,8 @@ test('sexe du profil : le personnage « auto » de la ville ouverte est redemand
 });
 test('marche ou course : l\'allure choisie passe à tous les parcours, avec son explication ; un tapis lent est signalé', async () => {
   const { ctx } = await import('../src/store.js'); const e = await setup(); delete set.gait; set.smax = 12; ctx.progs = [{id: 'a', name: 'A', steps: [{d: 60, s: 4.2}, {d: 60, s: 5}, {d: 60, s: 4.2}]}]; bindProfile();
-  assert.equal(e.el('lgait').value, 'walk'); assert.match(e.el('pgait').innerHTML, /data-v="walk" aria-pressed="true">Je marche</); assert.match(e.el('lgaitn').textContent, /allures de marche/);
-  e.el('pgait').onchange(ev('run')); assert.equal(set.gait, 'run'); assert.equal(e.el('lgait').value, 'run', 'les deux pastilles suivent'); assert.equal(ctx.progs[0].steps[0].s, 8); assert.match(e.el('lgaitn').textContent, /footing/); assert.doesNotMatch(e.el('lgaitn').textContent, /limitées/);
+  assert.equal(e.el('lgait').value, 'walk'); assert.match(e.el('pgait').innerHTML, /data-v="walk" aria-pressed="true">Je marche</); assert.equal(e.el('pgait').hidden, false, 'pas encore choisi : à l\'accueil'); assert.match(e.el('lgaitn').textContent, /allures de marche/);
+  e.el('pgait').onchange(ev('run')); assert.equal(set.gait, 'run'); assert.equal(e.el('lgait').value, 'run', 'les deux pastilles suivent'); assert.equal(e.el('pgait').hidden, true, 'choisi : l\'accueil ne le montre plus'); assert.equal(ctx.progs[0].steps[0].s, 8); assert.match(e.el('lgaitn').textContent, /footing/); assert.doesNotMatch(e.el('lgaitn').textContent, /limitées/);
   set.smax = 6; e.el('lgait').onchange(ev('mix')); assert.match(e.el('lgaitn').textContent, /débuter la course\. Ton tapis va jusqu'à 6 km\/h : les allures de course seront limitées/);
   e.el('lgait').onchange(ev('walk')); assert.equal(ctx.progs[0].steps[0].s, 4.2); delete set.gait; set.smax = 12; ctx.progs = []; done();
 });
