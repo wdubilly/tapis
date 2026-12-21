@@ -79,4 +79,7 @@ export const EN_VIEWS = {
   'Sur iPhone, ouvre Treadtrek dans l\'appli gratuite Bluefy pour connecter ton tapis.': 'On iPhone, open Treadtrek in the free Bluefy app to connect your treadmill.', 'Tu peux aussi essayer sans tapis.': 'You can also try without a treadmill.',
   'Aucun tapis connecté. Connecte-le avec le bouton en haut de l\'écran, ou essaie la séance avec le simulateur.': 'No treadmill connected. Connect it with the button at the top of the screen, or try the session with the simulator.',
   'Séances à essayer': 'Sessions to try', 'Mes randonnées importées': 'My imported hikes', 'Training mood': 'Training mood', 'Gaming mood': 'Gaming mood', 'Natural mood': 'Natural mood', 'Fitness mood': 'Fitness mood',
+  '+ Créer la mienne': '+ Create my own', 'Plat': 'Flat', ',': '.', '30 min ou moins': '30 min or less', 'Créer ma séance': 'Create my session', 'Faite ✓ ×{n}': 'Done ✓ ×{n}', 'Faite ✓': 'Done ✓',
+  'Filtrer les séances': 'Filter sessions', 'Pas encore faites': 'Not done yet', 'Supprimer cette séance': 'Delete this session', 'Toutes': 'All', '{n} min': '{n} min',
+  'Une séance prête en deux choix, ou la tienne, étape par étape.': 'A ready-made session in two taps, or your own, step by step.',
 };

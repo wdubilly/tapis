@@ -99,7 +99,7 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .resume{display:block;width:100%;margin:12px 0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .optsd{margin:0 0 10px}.optsd>summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0}
 .modeact{margin:0 0 12px;flex-wrap:wrap}
-#plib[data-mode=ville] :is(.modeact,#plibx,.savedh,#plist,.gpxsrc),#plib[data-mode=rando] :is(#pvilx,#pvils,#pgenb,#pnew,#plist>.pitem:not([data-k=rando])),#plib[data-mode=illus] :is(#pvilx,#pvils,#plibx,#tgpx,.gpxsrc,#plist>.pitem:not([data-k=illus])){display:none}
+#plib[data-mode=ville] :is(.modeact,#plibx,.savedh,#plist,.gpxsrc,#pfilt,#pmake),#plib[data-mode=rando] :is(#pvilx,#pvils,#pfilt,#pmake,#plist>.pitem:not([data-k=rando])),#plib[data-mode=illus] :is(#pvilx,#pvils,#plibx,.modeact,.gpxsrc,#plist>.pitem:not([data-k=illus])){display:none}
 #plib[data-mode=ville] #pvilx{display:none}
 .about .lead{color:var(--mute);font-size:17px}.about .sig{margin:16px 0;padding-top:12px;border-top:1px solid var(--line)}.about .sig b{display:block;letter-spacing:.04em;text-transform:uppercase}.about .sig span{color:var(--mute);font-size:14px}
 .wm{letter-spacing:-.02em}.wm b{color:#F28A2E;font-weight:inherit}
@@ -173,3 +173,13 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 /* pas de Bluetooth (bind-device.js) : discret, sur l'accueil seulement */
 .btnote{border-left:4px solid var(--acc);margin-bottom:14px}.btnote p{margin:0 0 10px}body:not(.home) #nobt.btnote,body:has(#wfirst) #nobt.btnote,body:has(#plib:not([hidden])) #nobt.btnote{display:none}   /* ni dans une salle, ni en doublon de « Première visite » */
 .s-training .sdeco::before{display:none}.salle .sart{position:absolute;inset:0;width:100%;height:100%;color:var(--sink)}
+/* salle Fitness (fitlist.js) : repères des cartes, filtres, « Créer ma séance » sous la liste */
+.ftags{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0}.ftag{padding:3px 10px;border-radius:99px;background:var(--line);font-size:12.5px;font-weight:600}
+.ftag.l0{background:#dcfce7;color:#14532d}.ftag.l1{background:#fef3c7;color:#713f12}.ftag.l2{background:#fee2e2;color:#7f1d1d}.ftag.done{background:var(--acc);color:#fff}
+.fitf{margin:0 0 12px}.pitem .scene[data-r]{cursor:pointer}.pitem .row button.pen{flex:0 0 auto;width:48px;padding:0}
+.fitmake{margin-top:16px}.fitmake h3{margin:0 0 4px}.fitmake p{margin:0 0 10px}
+/* éditeur : une étape par ligne (touchée, elle s'ouvre) ; Enregistrer toujours visible ; Supprimer à part */
+.step.mini{display:flex;align-items:center;gap:8px;padding:6px 10px}.step.mini .n{padding:0}
+.sline{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;box-shadow:none;min-height:44px;padding:4px 0;font-weight:500}
+.sline small{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.editbar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:6;background:var(--bg);padding:10px 0}.editdel{margin-top:28px;justify-content:flex-start}

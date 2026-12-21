@@ -14,16 +14,20 @@ import { profD, stepsEl, traceD } from './shape.js';
 import { caption, scene } from './scene.js';
 import { ctx, set } from './store.js';
 import { inSpd, sU } from './units.js';
+import { fitFilters, keep, tagsOf } from './fitlist.js';
+
+const PEN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 
 // écran Parcours : l'accueil (tuiles) ou la liste « Mes parcours » (#parcours/mes-parcours)
 export const LIB = 'mes-parcours';
 export const showLib = on => { $('phome').hidden = on; $('plib').hidden = !on; for (const f of libHooks) f(on); };
 export function renderList() {
   // chaque parcours enregistré est rangé dans son mode : ville, randonnée sur carte ou parcours illustré
-  $('plist').innerHTML = ctx.progs.map(p => '<div class="card pitem" data-k="' + (p.city ? 'ville' : p.route ? 'rando' : 'illus') + '">' + (p.route ? mapScene(esc(p.name), esc(info(p)), [traceD(p.route), profD(stepsEl(p))])
-      : '<div class="scene sm"><svg data-p="' + esc(p.id) + '" aria-hidden="true"></svg><div class="cap"></div></div>') +
-    '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">' + t('Choisir') + '</button><button data-e="' + esc(p.id) + '">' + t('Modifier') + '</button>' + (p.route || p.city ? '<button data-d="' + esc(p.id) + '">' + t('Supprimer') + '</button>' : '') + '</div></div>').join('');
-  drawList(); renderSamples(); renderVilles();
+  // séance illustrée : ses repères (difficulté, type, faite), la carte entière la choisit, « Modifier » en petit crayon ; les filtres la cachent
+  $('plist').innerHTML = ctx.progs.map(p => { const il = !p.city && !p.route; return '<div class="card pitem" data-k="' + (p.city ? 'ville' : p.route ? 'rando' : 'illus') + '"' + (il && !keep(p) ? ' hidden' : '') + '>' + (p.route ? mapScene(esc(p.name), esc(info(p)), [traceD(p.route), profD(stepsEl(p))])
+      : '<div class="scene sm" data-r="' + esc(p.id) + '"><svg data-p="' + esc(p.id) + '" aria-hidden="true"></svg><div class="cap"></div></div>' + tagsOf(p)) +
+    '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">' + t('Choisir') + '</button>' + (il ? '<button class="pen" data-e="' + esc(p.id) + '" aria-label="' + t('Modifier') + '" title="' + t('Modifier') + '">' + PEN + '</button>' : '<button data-e="' + esc(p.id) + '">' + t('Modifier') + '</button>') + (p.route || p.city ? '<button data-d="' + esc(p.id) + '">' + t('Supprimer') + '</button>' : '') + '</div></div>'; }).join('');
+  fitFilters(renderList); drawList(); renderSamples(); renderVilles();
 }
 export function drawList() {
   for (const svg of $('plist').querySelectorAll('svg[data-p]')) { const p = ctx.progs.find(x => x.id === svg.dataset.p); if (!p) continue;
@@ -38,10 +42,15 @@ export function openEdit(p) {
   ctx.edit = JSON.parse(JSON.stringify(p)); toUrl('prog', false, 'modifier/' + encodeURIComponent(ctx.edit.id));
   $('plistWrap').hidden = true; $('peditWrap').hidden = false; $('pname').value = ctx.edit.name; chips('ptheme', Object.entries(THEMES).map(([k, th]) => [k, t(th.n)]), ctx.edit.theme);
   $('pdel').hidden = $('pcopy').hidden = !ctx.progs.some(x => x.id === ctx.edit.id);
-  renderSteps(); scrollTo(0, 0);
+  ED.open = -1; renderSteps(); scrollTo(0, 0);
 }
+/** Étape ouverte dans l'éditeur (-1 : aucune) ; les autres tiennent sur une ligne, qu'on touche pour la modifier. */
+export const ED = {open: -1};
+const dec = v => String(v).replace('.', t(','));
+const mini = (s, k) => '<div class="card step mini" data-k="' + k + '"><span class="n">' + (k + 1) + '</span><button class="sline" data-a="open" aria-expanded="false"><span><b>' +
+  t('{n} min', {n: dec(Math.round(s.d / 6) / 10)}) + '</b> · ' + dec(inSpd(s.s)) + ' ' + sU() + ' · ' + s.i + ' %</span>' + (s.say ? '<small>' + esc(s.say) + '</small>' : '') + '</button></div>';
 export function renderSteps() {
-  $('psteps').innerHTML = ctx.edit.steps.map((s, k) => '<div class="card step" data-k="' + k + '"><span class="n">' + (k + 1) + '</span>' +
+  $('psteps').innerHTML = ctx.edit.steps.map((s, k) => k !== ED.open ? mini(s, k) : '<div class="card step" data-k="' + k + '"><span class="n">' + (k + 1) + '</span>' +
     '<div><label>' + t('Durée (min)') + '</label><input type="number" step="0.5" min="0.5" inputmode="decimal" data-f="d" aria-label="' + t('Durée (min)') + '" value="' + (s.d / 60) + '"></div>' +
     '<div><label>' + t('Vitesse ({u})', {u: sU()}) + '</label><input type="number" step="0.1" aria-label="' + t('Vitesse ({u})', {u: sU()}) + '" min="' + inSpd(set.smin) + '" max="' + inSpd(set.smax) + '" inputmode="decimal" data-f="s" value="' + inSpd(s.s) + '"></div>' +
     '<div><label>' + t('Pente (%)') + '</label><input type="number" step="1" aria-label="' + t('Pente (%)') + '" min="0" max="' + set.imax + '" inputmode="numeric" data-f="i" value="' + s.i + '"></div>' +

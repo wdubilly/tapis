@@ -46,7 +46,7 @@
    </div>
    <div id="plib" hidden>
     <div class="libh"><button class="back" id="plibback">Retour aux moods</button><h2 id="plibh">Mes parcours</h2></div>
-    <div class="row modeact"><button class="pri" id="tgpx">+ Importer un GPX</button><button id="pgenb">+ Générer une séance</button><button id="pnew">+ Créer le mien</button></div>
+    <div class="row modeact"><button class="pri" id="tgpx">+ Importer un GPX</button></div>
     <details class="gpxsrc card" open><summary>Où trouver un parcours GPX ?</summary>
       <p>Dessine ta randonnée sur <a href="https://gpx.studio/fr" target="_blank" rel="noopener">gpx.studio</a> (gratuit, sans compte), exporte-la en GPX, puis importe-la ici.</p></details>
     <h3 class="tiles-h" id="pvilx">Promenades en ville 3D</h3>
@@ -56,7 +56,10 @@
       <div class="plist" id="plibs"></div>
     </div>
     <h3 class="tiles-h savedh" id="psaved">Séances à essayer</h3>
+    <div class="chips fitf" id="pfilt" role="group" aria-label="Filtrer les séances"></div>
     <div class="plist" id="plist"></div>
+    <div class="card fitmake" id="pmake"><h3>Créer ma séance</h3><p class="mute">Une séance prête en deux choix, ou la tienne, étape par étape.</p>
+      <div class="row"><button class="pri" id="pgenb">+ Générer une séance</button><button id="pnew">+ Créer la mienne</button></div></div>
    </div>
   </div>
   <div id="peditWrap" hidden>
@@ -67,10 +70,9 @@
     </div>
     <div class="steps" id="psteps"></div>
     <div class="row" style="margin:12px 0"><button id="padd">Ajouter une étape</button></div>
-    <div class="row">
+    <div class="row editbar">
       <button class="pri grow" id="psave">Enregistrer</button>
-      <button id="pcopy">Enregistrer comme copie</button>
       <button id="pcancel">Annuler</button>
-      <button id="pdel" class="stop">Supprimer</button>
     </div>
+    <div class="row editdel"><button id="pcopy">Enregistrer comme copie</button><button id="pdel" class="stop">Supprimer cette séance</button></div>
   </div>

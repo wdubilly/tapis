@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { setup, tick, done, flush } from './helpers/setup.js';
 import { useProg, begin, mkProg } from './helpers/prog.js';
 import { bindEditor } from '../src/bind-editor.js';
+import { ED } from '../src/editor.js';
 import { ctx } from '../src/store.js';
 import { run } from '../src/runstate.js';
 
-const btn = (o, sub) => ({target: {closest: s => s === 'button' ? {dataset: o, closest: () => sub ?? null} : sub?.[s] ?? null}});
+const btn = (o, sub) => ({target: {closest: s => s.startsWith('button') ? {dataset: o, closest: () => sub ?? null} : sub?.[s] ?? null}});
 const stepEl = k => ({dataset: {k}});
 const inp = (f, v, k = 0) => ({target: {dataset: {f}, value: v, closest: () => stepEl(k)}});
 const init = async () => { const e = await setup(); bindEditor(); ctx.progs = [mkProg()]; return e; };
@@ -33,6 +34,7 @@ test('boutons d\'étape : monter, descendre, dupliquer, supprimer, limites', asy
   const e = await init(); edit(e); const st = () => ctx.edit.steps.map(s => s.s).join(','); const act = (a, k) => e.el('psteps').onclick(btn({a}, {closest: () => stepEl(k), '.step': stepEl(k)}));
   const click = (a, k) => e.el('psteps').onclick({target: {closest: () => ({dataset: {a}, closest: () => stepEl(k)})}});
   click('up', 0); assert.equal(st(), '3,4,3'); click('up', 1); assert.equal(st(), '4,3,3'); click('dn', 2); assert.equal(st(), '4,3,3'); click('dn', 0); assert.equal(st(), '3,4,3');
+  click('open', 2); assert.equal(ED.open, 2); click('open', 2); assert.equal(ED.open, -1, 'touchée à nouveau : elle se referme');
   click('dup', 1); assert.equal(ctx.edit.steps.length, 4); assert.equal(ctx.edit.steps[2].say, ''); click('rm', 0); assert.equal(ctx.edit.steps.length, 3); assert.ok(act);
   ctx.edit.steps.splice(1); click('rm', 0); assert.equal(ctx.edit.steps.length, 1); click('xx', 0); e.el('psteps').onclick({target: {closest: () => null}}); done();
 });

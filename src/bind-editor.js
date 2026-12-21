@@ -6,7 +6,7 @@ import { ask } from './dialog.js';
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
 import { chips } from './chips.js';
-import { LIB, closeEdit, drawList, editSummary, openEdit, renderList, renderSteps, showLib } from './editor.js';
+import { ED, LIB, closeEdit, drawList, editSummary, openEdit, renderList, renderSteps, showLib } from './editor.js';
 import { leaveSub, toUrl } from './router.js';
 import { genProg } from './generator.js';
 import { t } from './i18n.js';
@@ -36,7 +36,7 @@ export function bindEditor() {
   chips('gsteps', [['', t('Non, la durée')], ['3400', t('3 400 pas (3 fois par jour)')], ['5000', t('5 000 pas (2 fois par jour)')], ['10000', t('10 000 pas d\'un coup')]], '');
   chips('glvl', [['0', t('Facile')], ['1', t('Moyenne')], ['2', t('Soutenue')]], '1');
   chips('gtype', [['plat', t('Plat, allure variée')], ['cotes', t('Côtes')], ['inter', t('Intervalles')], ['prog', t('Montée progressive')]], 'plat');
-  $('plist').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  $('plist').onclick = e => { const b = e.target.closest('button,[data-r]'); if (!b) return;   // la carte illustrée entière choisit sa séance
     if (b.dataset.e) openEdit(ctx.progs.find(p => p.id === b.dataset.e));
     if (b.dataset.d) delProg(ctx.progs.find(p => p.id === b.dataset.d));   // parcours importé d'un GPX
     if (b.dataset.r && !run.on) { $('psel').value = b.dataset.r; $('psel').onchange(); showView('run'); } };
@@ -49,12 +49,13 @@ export function bindEditor() {
     editSummary(); };
   $('psteps').onchange = e => { const f = e.target.dataset.f; if (f && f !== 'say') renderSteps(); };
   $('psteps').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = +b.closest('.step').dataset.k, st = ctx.edit.steps;
-    if (b.dataset.a === 'up' && k > 0) [st[k - 1], st[k]] = [st[k], st[k - 1]];
-    if (b.dataset.a === 'dn' && k < st.length - 1) [st[k + 1], st[k]] = [st[k], st[k + 1]];
-    if (b.dataset.a === 'dup') st.splice(k + 1, 0, {...st[k], say:''});
-    if (b.dataset.a === 'rm' && st.length > 1) st.splice(k, 1);
+    if (b.dataset.a === 'open') ED.open = ED.open === k ? -1 : k;
+    if (b.dataset.a === 'up' && k > 0) { [st[k - 1], st[k]] = [st[k], st[k - 1]]; ED.open = k - 1; }
+    if (b.dataset.a === 'dn' && k < st.length - 1) { [st[k + 1], st[k]] = [st[k], st[k + 1]]; ED.open = k + 1; }
+    if (b.dataset.a === 'dup') { st.splice(k + 1, 0, {...st[k], say:''}); ED.open = k + 1; }
+    if (b.dataset.a === 'rm' && st.length > 1) { st.splice(k, 1); ED.open = -1; }
     renderSteps(); };
-  $('padd').onclick = () => { ctx.edit.steps.push({...(ctx.edit.steps.at(-1) || mkStep([5,4,0])), say:''}); renderSteps(); };
+  $('padd').onclick = () => { ctx.edit.steps.push({...(ctx.edit.steps.at(-1) || mkStep([5,4,0])), say:''}); ED.open = ctx.edit.steps.length - 1; renderSteps(); };
   $('pname').oninput = editSummary;
   $('ptheme').onchange = e => { ctx.edit.theme = e.target.value; editSummary(); };
   $('psave').onclick = () => { ctx.edit.name = $('pname').value.trim() || t('Sans nom'); const k = ctx.progs.findIndex(p => p.id === ctx.edit.id);
