@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
-import { fillVoices, bindVoice } from '../src/bind-voice.js';
+import { fillVoices, bindVoice, bindPitch } from '../src/bind-voice.js';
 import { initVoice, V } from '../src/voice.js';
 import { set } from '../src/store.js';
 
@@ -29,7 +29,8 @@ test('test de la voix : phrase prononcée même coach coupé, réglage restauré
 });
 test('timbre de la voix : grave, naturel ou aigu, le même réglage dans Réglages et dans le panneau ⚙ ; essai depuis le panneau', async () => {
   const e = await setup({voices}); initVoice(); set.voice = true; set.pitch = 1; bindVoice();
-  assert.equal(e.el('vpitch').value, '1'); e.el('rpitch').onchange({target: {value: '0.7'}}); assert.equal(set.pitch, 0.7); assert.equal(e.el('vpitch').value, '0.7');
+  assert.equal(e.el('vpitch').value, '1'); e.el('rpitch').onchange({target: {value: '1.3'}}); assert.equal(set.pitch, 1.3); assert.equal(e.el('vpitch').value, '1.3');
+  set.pitch = 0.7; bindPitch('vpitch'); assert.equal(set.pitch, 1, 'l\'ancien « plus grave » revient au naturel'); assert.equal(e.el('vpitch').value, '1');
   e.el('vpitch').onchange({target: {value: '1.3'}}); assert.equal(e.el('rpitch').value, '1.3');
   e.el('rtest').onclick(); assert.equal(e.speech.spoken.at(-1).pitch, 1.3); done();
 });

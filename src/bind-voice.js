@@ -12,8 +12,9 @@ export const fillVoices = () => {
 };
 /** Une phrase d'essai, même si la voix est coupée. */
 export const testVoice = () => { const was = set.voice; set.voice = true; V.say(t('Bonjour ! Prêt pour la montée au col ? {etape}.', {etape: phrase(4.5, 8)}), true); set.voice = was; };
-/** Timbre de la voix (plus grave / naturel / plus aigu) : le même réglage dans Réglages et dans le panneau du lecteur. */
-export const bindPitch = (...ids) => { const show = () => ids.forEach(i => { $(i).value = String(set.pitch); });
+/** Timbre de la voix (naturel / plus aigu) : le même réglage dans Réglages et dans le panneau du lecteur. Le « plus grave » (0,7), retiré en 2.4.13,
+ * sonnait faux : qui l'avait choisi revient au naturel. */
+export const bindPitch = (...ids) => { if (set.pitch < 1) { set.pitch = 1; saveSet(); } const show = () => ids.forEach(i => { $(i).value = String(set.pitch); });
   ids.forEach(i => { $(i).onchange = e => { set.pitch = +e.target.value; saveSet(); show(); }; }); show(); };
 export function bindVoice() {
   $('von').checked = set.voice; $('vrate').value = set.rate;

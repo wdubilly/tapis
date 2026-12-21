@@ -87,7 +87,7 @@ export const EN_VIEWS2 = {
   'Options du lecteur': 'Player options', 'Voix du coach': 'Coach voice', 'Mesures et commandes': 'Measures and controls', 'Temps de l\'étape': 'Step time', 'Phrase du coach': 'Coach\'s line', 'Barre des étapes': 'Step bar',
   'Jauges (temps, vitesse, pente, cœur)': 'Gauges (time, speed, incline, heart)', 'puis {v}': 'then {v}',
   'Commandes du tapis (vitesse, pente, ▶ ■)': 'Treadmill controls (speed, incline, ▶ ■)', 'Barre audio complète en plein écran': 'Full audio bar in full screen',
-  'Timbre': 'Pitch', 'Naturel': 'Natural', 'Plus grave (voix d\'homme)': 'Lower (male-sounding voice)', 'Plus aigu (voix de femme)': 'Higher (female-sounding voice)', 'Timbre de la voix': 'Voice pitch', 'Tester la voix': 'Test the voice',
+  'Timbre': 'Pitch', 'Naturel': 'Natural', 'Plus aigu (voix de femme)': 'Higher (female-sounding voice)', 'Timbre de la voix': 'Voice pitch', 'Tester la voix': 'Test the voice',
   'Vue': 'View', 'À hauteur d\'yeux': 'Eye level', 'Avec un personnage (vue de derrière)': 'With a character (view from behind)',
   'Personnage': 'Character', 'Automatique (selon le profil)': 'Automatic (from the profile)', 'Drwil': 'Drwil', 'Ley': 'Ley', 'Un chien': 'A dog',
   'C\'est parti.': 'Here we go.', 'Seul(e), à hauteur d\'yeux': 'Alone, at eye level', 'Avec un personnage (selon mon profil)': 'With a character (from my profile)', 'Avec drwil': 'With drwil', 'Avec Ley': 'With Ley', 'Avec mon chien': 'With my dog',
