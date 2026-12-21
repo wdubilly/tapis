@@ -10,6 +10,7 @@ import { ctx } from '../src/store.js';
 import { renderList } from '../src/editor.js';
 import { SAMPLES } from '../src/samples.js';
 import { run } from '../src/runstate.js';
+import { HIKE } from '../src/hikelist.js';
 
 let psel = 0;
 const init = async () => { const e = await setup(); bindEditor(); ctx.progs = [mkProg()]; psel = 0; e.el('psel').onchange = () => { psel++; }; return e; };
@@ -21,7 +22,7 @@ test('import GPX : parcours gardé tout de suite, en tête de Mes parcours, avec
   const e = await init(); await e.el('gpxf').onchange({target: {files: [], value: 'x'}}); assert.equal(ctx.gpxCur, null); assert.equal(ctx.progs.length, 1);
   const t = {files: [file(hill(80))], value: 'x'}; await e.el('gpxf').onchange({target: t}); const p = ctx.progs[0];
   assert.equal(t.value, ''); assert.equal(ctx.progs.length, 2); assert.equal(p.name, 'Tour'); assert.equal(p.src, 'Sortie.gpx'); assert.ok(p.route.length > 10); assert.equal(p.id, ctx.gpxCur.id);
-  assert.match(e.storage.getItem('tapis.programs.v1'), /"src":"Sortie\.gpx"/); assert.match(e.el('psel').innerHTML, /Tour/); assert.match(e.el('plist').innerHTML, />Supprimer</);
+  assert.match(e.storage.getItem('tapis.programs.v1'), /"src":"Sortie\.gpx"/); assert.match(e.el('psel').innerHTML, /Tour/); assert.match(e.el('plist').innerHTML, /class="pen" data-d="[^"]+" aria-label="Supprimer"/); assert.match(e.el('plist').innerHTML, /<div class="ftags"><span class="ftag">(Plat|Vallonné|Montagne)<\/span>/);
   assert.equal(e.el('pgpx').hidden, false); assert.equal(e.el('pgen').hidden, true); assert.equal(e.el('xname').value, 'Tour'); assert.equal(e.el('gpxmap').hidden, false);
   assert.match(e.el('gpxinfo').textContent, /km · D\+ \d+ m · environ .* à 4,5 km\/h/); e.el('xspd').value = '99'; e.el('xspd').oninput(); assert.match(e.el('gpxinfo').textContent, /à 8,0 km\/h/); done();
 });
@@ -78,9 +79,11 @@ test('tuile Randonnées sur carte : ses randonnées prêtes à l\'emploi et « +
 test('exemples sous « Mes parcours » : cartes d\'aperçu des seuls exemples pas encore ajoutés ; « Voir la carte » ouvre la fiche, « Choisir » lance la séance', async () => {
   const e = await init(); globalThis.fetch = async () => ({ok: true, text: async () => hill(80)}); renderList();
   assert.match(e.el('samples').innerHTML, /data-gx="vidauban-thoronet.gpx">Vidauban, boucle du Thoronet <i>3,1 km · D\+ 7 m/); assert.equal(e.el('plibx').hidden, false);
+  HIKE.f = 'neuf'; ctx.hist = [{at: 1, dur: 0, name: 'Vidauban, les hauteurs'}]; renderList(); assert.match(e.el('plibs').innerHTML, /<div class="card pitem" hidden><div data-gx="vidauban-hauteurs.gpx"/, 'faite : cachée par le filtre');
+  HIKE.f = 'all'; ctx.hist = []; renderList();
   const h = e.el('plibs').innerHTML; assert.equal(h.match(/class="card pitem"/g).length, SAMPLES.length);
-  assert.match(h, /<b>Vidauban, boucle du Thoronet<\/b><span>3,1 km · D\+ 7 m · ≈ 45 min à pied/); assert.match(h, /<circle cx="\d+" cy="\d+" r="5"\/>/); assert.match(h, /data-gx="vidauban-thoronet.gpx" data-go="1">Choisir/);
-  const b = (gx, go) => ({target: {closest: s => s === 'button[data-gx]' ? {dataset: {gx, ...go && {go}}} : null}});
+  assert.match(h, /<b>Vidauban, boucle du Thoronet<\/b><span>3,1 km · D\+ 7 m · ≈ 45 min à pied/); assert.match(h, /<circle cx="\d+" cy="\d+" r="5"\/>/); assert.match(h, /data-gx="vidauban-thoronet.gpx" data-go="1">Choisir/); assert.match(h, /<span class="ftag">Plat<\/span><span class="ftag l0">Facile<\/span><\/div>/); assert.match(h, /class="pen" data-gx="vidauban-thoronet.gpx" aria-label="Voir la carte"/);
+  const b = (gx, go) => ({target: {closest: s => s.includes('[data-gx]') ? {dataset: {gx, ...go && {go}}} : null}});
   assert.equal(e.el('plibs').onclick({target: {closest: () => null}}), undefined);
   e.el('plib').hidden = false; e.el('plibs').onclick(b('vidauban-thoronet.gpx')); await flush(); await flush();
   assert.equal(e.el('plib').hidden, true); assert.equal(e.el('pgpx').hidden, false); assert.equal(ctx.progs[0].src, 'vidauban-thoronet.gpx');

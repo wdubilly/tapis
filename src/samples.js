@@ -7,6 +7,9 @@ import { SHAPES } from './sample-shapes.js';
 import { startOf } from './shape.js';
 import { ctx } from './store.js';
 import { dU, dst } from './units.js';
+import { hikeKeep, hikeTags } from './hikelist.js';
+
+export const MAPI = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>';
 
 export const SAMPLES = [
   ['vidauban-thoronet.gpx', 'Vidauban, boucle du Thoronet', 3.1, 7], ['vidauban-hauteurs.gpx', 'Vidauban, les hauteurs', 3.5, 3],
@@ -21,8 +24,8 @@ export const mapScene = (name, line, [tr, pr]) => { const [x, y] = startOf(tr);
     '<svg class="rtrace" viewBox="-8 -8 116 116" aria-hidden="true"><path d="' + tr + '"/><circle cx="' + x + '" cy="' + y + '" r="5"/></svg>' +
     '<div class="cap"><b>' + name + '</b><span>' + line + '</span></div></div>'; };
 const card = ([f, n, km, dp]) =>
-  '<div class="card pitem">' + mapScene(n, t('{d} · D+ {m} m', {d: n1(dst(km)) + ' ' + dU(), m: dp}) + ' · ' + t('≈ {h} à pied', {h: hm(km * 1000 / 1.25 * 1.08)}), SHAPES[f]) +
-    '<div class="row"><button class="pri grow" data-gx="' + f + '" data-go="1">' + t('Choisir') + '</button><button data-gx="' + f + '">' + t('Voir la carte') + '</button></div></div>';
+  '<div class="card pitem"' + (hikeKeep(n, km, dp) ? '' : ' hidden') + '><div data-gx="' + f + '" data-go="1">' + mapScene(n, t('{d} · D+ {m} m', {d: n1(dst(km)) + ' ' + dU(), m: dp}) + ' · ' + t('≈ {h} à pied', {h: hm(km * 1000 / 1.25 * 1.08)}), SHAPES[f]) + '</div>' + hikeTags(n, km, dp) +
+    '<div class="row"><button class="pri grow" data-gx="' + f + '" data-go="1">' + t('Choisir') + '</button><button class="pen" data-gx="' + f + '" aria-label="' + t('Voir la carte') + '" title="' + t('Voir la carte') + '">' + MAPI + '</button></div></div>';
 // toutes dans la carte d'import ; sous « Mes parcours », en cartes, seulement celles pas encore ajoutées (rubrique masquée sinon)
 export function renderSamples() {
   const todo = SAMPLES.filter(([f]) => !ctx.progs.some(p => p.route && p.src === f));

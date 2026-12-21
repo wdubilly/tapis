@@ -124,6 +124,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `bind-avatar` | l'atelier de l'avatar (Réglages › Ville en 3D) et son aperçu qui tourne |
 | `sharecard` | le bilan d'une séance en image (1080 × 1350), partagé ou enregistré |
 | `weekly` | le défi de la semaine : un par lundi, 60 XP s'il est réussi sur un vrai tapis |
+| `hikelist` | salle Natural : terrain, difficulté, « Faite ✓ » et meilleur temps, filtres en pastilles |
 | `fitlist` | salle Fitness : difficulté et type lus dans les étapes, « Faite ✓ », filtres en pastilles |
 | `chips` | les pastilles à toucher qui remplacent les listes déroulantes des pages de création (`.value`, `onchange` comme une liste) |
 | `move` | le déménagement vers treadtrek.club : à l'ancienne adresse, transfert des clés « tapis.* » à la nouvelle par message entre les deux pages |

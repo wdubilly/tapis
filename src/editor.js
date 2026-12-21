@@ -6,7 +6,7 @@ import { THEMES } from './themes.js';
 import { esc } from './format.js';
 import { t } from './i18n.js';
 import { leaveSub, toUrl } from './router.js';
-import { info } from './program.js';
+import { dplus, info, km } from './program.js';
 import { mapScene, renderSamples } from './samples.js';
 import { renderVilles } from './villes.js';
 import { libHooks } from './libhooks.js';
@@ -15,6 +15,8 @@ import { caption, scene } from './scene.js';
 import { ctx, set } from './store.js';
 import { inSpd, sU } from './units.js';
 import { fitFilters, keep, tagsOf } from './fitlist.js';
+import { hikeFilters, hikeKeep, hikeTags } from './hikelist.js';
+const BIN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 
 const PEN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 
@@ -24,10 +26,10 @@ export const showLib = on => { $('phome').hidden = on; $('plib').hidden = !on; f
 export function renderList() {
   // chaque parcours enregistré est rangé dans son mode : ville, randonnée sur carte ou parcours illustré
   // séance illustrée : ses repères (difficulté, type, faite), la carte entière la choisit, « Modifier » en petit crayon ; les filtres la cachent
-  $('plist').innerHTML = ctx.progs.map(p => { const il = !p.city && !p.route; return '<div class="card pitem" data-k="' + (p.city ? 'ville' : p.route ? 'rando' : 'illus') + '"' + (il && !keep(p) ? ' hidden' : '') + '>' + (p.route ? mapScene(esc(p.name), esc(info(p)), [traceD(p.route), profD(stepsEl(p))])
+  $('plist').innerHTML = ctx.progs.map(p => { const il = !p.city && !p.route; return '<div class="card pitem" data-k="' + (p.city ? 'ville' : p.route ? 'rando' : 'illus') + '"' + ((il ? !keep(p) : p.route && !hikeKeep(p.name, km(p), dplus(p))) ? ' hidden' : '') + '>' + (p.route ? mapScene(esc(p.name), esc(info(p)), [traceD(p.route), profD(stepsEl(p))]) + hikeTags(p.name, km(p), Math.round(dplus(p)))
       : '<div class="scene sm" data-r="' + esc(p.id) + '"><svg data-p="' + esc(p.id) + '" aria-hidden="true"></svg><div class="cap"></div></div>' + tagsOf(p)) +
-    '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">' + t('Choisir') + '</button>' + (il ? '<button class="pen" data-e="' + esc(p.id) + '" aria-label="' + t('Modifier') + '" title="' + t('Modifier') + '">' + PEN + '</button>' : '<button data-e="' + esc(p.id) + '">' + t('Modifier') + '</button>') + (p.route || p.city ? '<button data-d="' + esc(p.id) + '">' + t('Supprimer') + '</button>' : '') + '</div></div>'; }).join('');
-  fitFilters(renderList); drawList(); renderSamples(); renderVilles();
+    '<div class="row"><button class="pri grow" data-r="' + esc(p.id) + '">' + t('Choisir') + '</button>' + (!p.city ? '<button class="pen" data-e="' + esc(p.id) + '" aria-label="' + t('Modifier') + '" title="' + t('Modifier') + '">' + PEN + '</button>' : '<button data-e="' + esc(p.id) + '">' + t('Modifier') + '</button>') + (p.route ? '<button class="pen" data-d="' + esc(p.id) + '" aria-label="' + t('Supprimer') + '" title="' + t('Supprimer') + '">' + BIN + '</button>' : p.city ? '<button data-d="' + esc(p.id) + '">' + t('Supprimer') + '</button>' : '') + '</div></div>'; }).join('');
+  fitFilters(renderList); hikeFilters(renderList); $('plib').classList.toggle('noroute', !ctx.progs.some(p => p.route)); drawList(); renderSamples(); renderVilles();
 }
 export function drawList() {
   for (const svg of $('plist').querySelectorAll('svg[data-p]')) { const p = ctx.progs.find(x => x.id === svg.dataset.p); if (!p) continue;

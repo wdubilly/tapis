@@ -82,4 +82,5 @@ export const EN_VIEWS = {
   '+ Créer la mienne': '+ Create my own', 'Plat': 'Flat', ',': '.', '30 min ou moins': '30 min or less', 'Créer ma séance': 'Create my session', 'Faite ✓ ×{n}': 'Done ✓ ×{n}', 'Faite ✓': 'Done ✓',
   'Filtrer les séances': 'Filter sessions', 'Pas encore faites': 'Not done yet', 'Supprimer cette séance': 'Delete this session', 'Toutes': 'All', '{n} min': '{n} min',
   'Une séance prête en deux choix, ou la tienne, étape par étape.': 'A ready-made session in two taps, or your own, step by step.',
+  '5 km ou moins': '5 km or less', 'Ajouter ma randonnée': 'Add my hike', 'Faite ✓ · {t}': 'Done ✓ · {t}', 'Filtrer les randonnées': 'Filter hikes', 'Plates': 'Flat', 'Vallonnées': 'Hilly',
 };

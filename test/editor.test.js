@@ -41,5 +41,5 @@ test('renderList : aperçu de carte (tracé, profil, départ) dessiné à la vol
 });
 test('renderList : « Supprimer » seulement pour un parcours importé d\'un GPX', async () => {
   const e = await setup(); ctx.progs = [mkProg(), {...mkProg(), id: 'g', route: [[45, 6], [45.01, 6]]}]; renderList(); const h = e.el('plist').innerHTML;
-  assert.match(h, /data-d="g">Supprimer/); assert.equal((h.match(/>Supprimer</g) || []).length, 1); done();
+  assert.match(h, /class="pen" data-d="g" aria-label="Supprimer"/); assert.equal((h.match(/data-d=/g) || []).length, 1); done();
 });
