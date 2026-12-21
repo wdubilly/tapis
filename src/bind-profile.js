@@ -10,6 +10,7 @@ import { ZONES, hrMax, zoneRange } from './zone.js';
 import { inSpd, sU, toKmh } from './units.js';
 import { gait, paceAll } from './gait.js';
 import { fillSelect } from './display.js';
+import { chips } from './chips.js';
 
 export const kcalNote = () => { $('kcalnote').textContent = (set.kcalM === 'cardio'
   ? t('Avec une fréquence cardiaque, formule de Keytel (sexe, âge, poids requis) ; sinon formule de marche. Elle surestime souvent la marche lente.')
@@ -20,6 +21,13 @@ function gaitNote() {
   const g = gait();
   $('lgaitn').textContent = (g === 'run' ? t('Les séances, parcours et villes passent à des allures de footing (environ 7 à 11 km/h).') : g === 'mix' ? t('Les moments soutenus se courent, les autres se marchent : idéal pour débuter la course.') : t('Les séances, parcours et villes sont à des allures de marche (3 à 6 km/h).')) +
     (g !== 'walk' && set.smax < 8 ? ' ' + t('Ton tapis va jusqu\'à {v} : les allures de course seront limitées à cette vitesse.', {v: inSpd(set.smax) + ' ' + sU()}) : '');
+}
+// marche ou course (gait.js), en pastilles dans Moi › Profil et dans la carte du bonjour (Marcher) : le même réglage, tous les parcours
+// de marche passent à la nouvelle allure
+function showGait() {
+  const P = [['walk', t('Je marche')], ['run', t('Je cours')], ['mix', t('Se mettre à la course')]];
+  for (const id of ['lgait', 'pgait']) { chips(id, P, gait()); $(id).onchange = e => { set.gait = e.target.value; saveSet(); paceAll(); fillSelect(); showGait(); }; }
+  gaitNote();
 }
 export function fillZones() {
   const opt = (v, txt, dis) => '<option value="' + v + '"' + (dis ? ' disabled' : '') + '>' + esc(txt) + '</option>';
@@ -46,8 +54,7 @@ export function bindProfile() {
   $('lweight').onchange = e => { set.weight = Math.min(250, Math.max(30, +e.target.value || 70)); e.target.value = set.weight; saveSet(); };
   $('lname').value = set.name; $('lname').onchange = e => { set.name = e.target.value.trim().slice(0, 24); e.target.value = set.name; saveSet(); renderWelcome(); };
   $('lsex').value = set.sex; $('lage').value = set.age; $('lheight').value = set.height;
-  // marche ou course (gait.js) : tous les parcours de marche passent à la nouvelle allure
-  $('lgait').value = gait(); gaitNote(); $('lgait').onchange = e => { set.gait = e.target.value; saveSet(); paceAll(); fillSelect(); gaitNote(); };
+  showGait();
   $('lsex').onchange = e => { set.sex = e.target.value; saveSet(); kcalNote(); renderWelcome(); Ct.walk?.view(set.cityV, set.sex, avatarWalk()); };   // le personnage « auto » suit le sexe du profil
   $('lage').onchange = e => { const v = Math.round(+e.target.value); set.age = v >= 12 && v <= 100 ? v : ''; e.target.value = set.age; saveSet(); fillZones(); kcalNote(); renderWelcome(); };
   $('zsel').onchange = e => { set.zone = e.target.value; saveSet(); };
