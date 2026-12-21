@@ -8,7 +8,7 @@ import { t as tr } from './i18n.js';
 import { heart, live } from './live.js';
 import { M } from './music.js';
 import { clampI, clampS, total } from './program.js';
-import { clock, elapsed, run, stepAt, stepEnd } from './runstate.js';
+import { clock, elapsed, run, stepAt, stepEnd, walked } from './runstate.js';
 import { remainSec } from './route-pace.js';
 import { stopRun } from './session.js';
 import { snap } from './snapshot.js';
@@ -52,6 +52,7 @@ export function tick() {
     const ck = clock(); if (ck >= run.nextSample) { run.samples.push([Math.round(ck - run.off), Math.round(sp * 10) / 10, Math.round(inc * 10) / 10, hr]); run.nextSample = ck + 10; } }
   adoptTreadmill(); beltWatch(); debugShow(); tapTrack();
   if (k === -1 || p.stopSteps && run.steps >= p.stopSteps) { stopRun(true); return; }   // séance au nombre de pas : finie au compte
+  if (run.stage && walked() >= run.stage && total(p) - run.acc > 300) { V.say(tr('Étape du jour terminée. On s\'arrête ici, la suite la prochaine fois.'), true); stopRun(false); return; }
   if (k !== run.idx) {
     run.idx = k; const st = p.steps[k], [ts, ti] = tgtOf(p, k); applyTarget(ts + run.su, ti + run.tu);   // le réglage fait à la main est gardé, comme la voix l'annonce
     // étape déjà annoncée et comptée : on confirme seulement, sans tout redire ; sinon (début, étape courte) l'annonce complète

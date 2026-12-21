@@ -7,6 +7,7 @@ import { refOf } from './feelshare.js';
 import { total } from './program.js';
 import { run, walked } from './runstate.js';
 import { ctx, saveHist } from './store.js';
+import { resumeAt } from './resume.js';
 import { V } from './voice.js';
 import { SIM } from './sim.js';
 import { tapTotals } from './tapmetrics.js';
@@ -15,7 +16,7 @@ import { credits, wonSay } from './unlock.js';
 export function recordSession(done) {
   const p = run.prog;
   const sp = run.samples.map(x => x[1]);
-  const r = {id:'s' + run.startAt, at:run.startAt, name:p.name, theme:p.theme, done:!!done, dur:Math.round(walked()), load:run.load || 0,
+  const r = {id:'s' + run.startAt, at:run.startAt, name:p.name, theme:p.theme, done:!!done, part:run.off > 0 || resumeAt(p) > 0, dur:Math.round(walked()), load:run.load || 0,
     km:Math.round(run.dist * 1000) / 1000, climb:Math.round(run.climb), kcal:Math.round(run.kcal),
     avg:walked() > 0 ? Math.round(run.dist / walked() * 36000) / 10 : 0, maxS:Math.max(0, ...sp), maxI:Math.max(0, ...run.samples.map(x => x[2])),
     steps:Math.round(run.steps), hrAvg:run.hrT > 30 ? Math.round(run.hrSum / run.hrT) : 0, hrMax:run.hrT > 30 ? run.hrMax : 0, samples:run.samples};

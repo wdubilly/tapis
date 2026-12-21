@@ -11,6 +11,7 @@ import { M } from './music.js';
 import { km, total } from './program.js';
 import { recordSession } from './record.js';
 import { keepPlace, resumeAt } from './resume.js';
+import { stageDone, stageOf } from './traverse.js';
 import { bindThanks, thanksHtml } from './thanks.js';
 import { curProg, elapsed, run, walked } from './runstate.js';
 import { kmAtTime } from './route-pace.js';
@@ -53,7 +54,7 @@ export async function startRun() {
   V.say(t(off ? 'On reprend là où tu t\'étais arrêté. C\'est parti !' : 'C\'est parti !'));
   const zr = zoneRange(set.zone);
   Object.assign(run, {load:set.load,on:true, paused:false, acc:off, off, real:0, d0:kmAtTime(p, off), t0:Date.now(), idx:-1, prog:JSON.parse(JSON.stringify(p)), dist:0, climb:0, kcal:0, lastT:Date.now(), said:new Set(), samples:[], startAt:Date.now(), nextSample:off, hrSum:0, hrT:0, hrMax:0, nextHrSay:off + 300, steps:0,
-    zr, zone:zr ? set.zone : '', zs:0, zi:0, tu:0, su:0, moved:false, beltStop:false, retried:false, tap:{}, tg:0, tAt:0, nextZ:off + (p.steps.length >= 3 && !off ? p.steps[0].d + 60 : 60), nextZSay:0, planKey:p.planKey || null, snapAt:0});
+    zr, zone:zr ? set.zone : '', zs:0, zi:0, tu:0, su:0, moved:false, beltStop:false, retried:false, tap:{}, tg:0, tAt:0, nextZ:off + (p.steps.length >= 3 && !off ? p.steps[0].d + 60 : 60), nextZSay:0, planKey:p.planKey || null, snapAt:0, stage:stageOf(p)});
   if (zr) V.say(t('Zone cardio : entre {a} et {b} battements. J\'ajuste la pente et la vitesse pour t\'y garder.', {a: zr[0], b: zr[1]}));
   try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
   Vd.begin(); M.start(); Vd.resume(); Orient.start(); Vd.theater(true);
@@ -85,11 +86,12 @@ export async function stopRun(done) {
     (run.climb >= 1 ? ' ' + t('et {m} mètres de dénivelé.', {m: Math.round(run.climb)}) : '.') +
     (run.hrT > 30 ? ' ' + t('Fréquence cardiaque moyenne : {v}.', {v: Math.round(run.hrSum / run.hrT)}) : ''), true);
   ui();
-  const saved = dur >= 60, kept = resumeAt(run.prog) > 0;
+  const saved = dur >= 60, kept = resumeAt(run.prog) > 0, n = saved ? stageDone(run.prog, kept) : 0;   // grande traversée : étapes
   if (saved) recordSession(done);
-  $('stepnow').innerHTML = '<b>' + t(done ? 'Parcours terminé' : 'Séance arrêtée') + '</b> · ' + fmt(dur) + ' · ' + t('{n} pas', {n: nf(run.steps)}) + ' · ' + n1(dst(run.dist)) + ' ' + dU() + ' · ' + t('D+ {m} m', {m: Math.round(run.climb)}) + ' · ' + Math.round(run.kcal) + ' kcal' +
+  $('stepnow').innerHTML = '<b>' + t(done ? 'Parcours terminé' : n && kept ? 'Étape terminée' : 'Séance arrêtée') + '</b> · ' + fmt(dur) + ' · ' + t('{n} pas', {n: nf(run.steps)}) + ' · ' + n1(dst(run.dist)) + ' ' + dU() + ' · ' + t('D+ {m} m', {m: Math.round(run.climb)}) + ' · ' + Math.round(run.kcal) + ' kcal' +
     (run.hrT > 30 ? ' · ♥ ' + t('{v} moy.', {v: Math.round(run.hrSum / run.hrT)}) : '') + (saved ? '<br><span class="mute">' + t('Séance enregistrée dans l\'historique.') + ' ' + t(KCAL_WHY) + '</span>' : '') +
-    (kept ? '<br><span class="mute">' + t('Endroit gardé : la prochaine fois, tu pourras reprendre ce parcours ici.') + '</span>' : '') +
+    (kept ? '<br><span class="mute">' + t(n ? 'Étape {n} faite : la prochaine fois, tu repars d\'ici.' : 'Endroit gardé : la prochaine fois, tu pourras reprendre ce parcours ici.', {n}) + '</span>' : '') +
+    (done && n > 1 ? '<br><b>' + t('Traversée terminée en {n} étapes, bravo !', {n}) + '</b>' : '') +
     (saved ? honorHtml(ctx.hist[0]) + feelHtml() : '') + (done && saved ? thanksHtml(ctx.hist) : '');   // merci discret, après un parcours terminé seulement
   bindThanks(); if (saved) { bindHonor(); bindFeel(); setTimeout(() => !run.on && feelDialog(), FEEL_DELAY_MS); }
 }

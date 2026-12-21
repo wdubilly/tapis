@@ -12,7 +12,8 @@ import { ctx } from './store.js';
 export const hikeLvl = (km, m) => { const s = km + m / 100; return s < 5 ? 0 : s < 10 ? 1 : 2; };
 const LVL = ['Facile', 'Moyenne', 'Soutenue'], TER = {plat: 'Plat', vallon: 'Vallonné', montee: 'Montagne'};
 /** Marchée combien de fois, et en combien de temps au mieux (l'historique garde le nom de la randonnée). */
-export const bestOf = name => { const d = ctx.hist.filter(r => r.name === name).map(r => r.dur || 0); return d.length ? Math.min(...d) : null; };
+// une étape de traversée (partie du milieu ou arrêtée en route) ne compte pas pour le meilleur temps, mais la randonnée reste « faite »
+export const bestOf = name => { const d = ctx.hist.filter(r => r.name === name && !r.part).map(r => r.dur || 0); return d.length ? Math.min(...d) : null; };
 /** Les étiquettes d'une randonnée. */
 export function hikeTags(name, km, m) {
   const l = hikeLvl(km, m), b = bestOf(name);

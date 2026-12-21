@@ -8,7 +8,8 @@ import { M } from './music.js';
 import { Orient } from './orient.js';
 import { run } from './runstate.js';
 import { pauseRun, startRun, stopRun } from './session.js';
-import { save } from './store.js';
+import { ctx, save } from './store.js';
+import { stageChips } from './traverse.js';
 import { V } from './voice.js';
 
 export function bindRun() {
@@ -21,7 +22,7 @@ export function bindRun() {
   both(['bori', 'vori'], () => Orient.toggle());
   both(['sm', 'vsm'], () => nudge(-.5, 0)); both(['sp', 'vsp'], () => nudge(.5, 0));
   both(['im', 'vim'], () => nudge(0, -1)); both(['ip', 'vip'], () => nudge(0, 1));
-  $('psel').onchange = () => { save('tapis.last', $('psel').value); fillMediaSelects(); run.acc = 0; run.dist = 0; run.climb = 0; run.kcal = 0; run.steps = 0; run.prog = null;
+  $('psel').onchange = () => { save('tapis.last', $('psel').value); fillMediaSelects(); stageChips(ctx.progs.find(p => p.id === $('psel').value)); run.acc = 0; run.dist = 0; run.climb = 0; run.kcal = 0; run.steps = 0; run.prog = null;
     $('stepnow').textContent = t('Prêt. Appuie sur Démarrer.'); ui(); };
   document.addEventListener('visibilitychange', async () => {
     if (run.on && document.visibilityState === 'visible') try { run.wake = await navigator.wakeLock?.request('screen'); } catch {} });

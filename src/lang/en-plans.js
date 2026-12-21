@@ -78,4 +78,9 @@ export const EN_PLANS = {
   'Ouvrir treadtrek.club': 'Open treadtrek.club', 'Transférer et ouvrir treadtrek.club': 'Transfer and open treadtrek.club',
   'Remplacer les données de Treadtrek sur ce téléphone par celles de l\'ancienne adresse ?': 'Replace Treadtrek\'s data on this phone with the data from the old address?', 'Remplacer': 'Replace', 'Garder les miennes': 'Keep mine',
   'Commencer « {p} » cette semaine': 'Start “{p}” this week', '{d} séances sur {n}': '{d} of {n} sessions', '{n} séances faites': '{n} sessions done', '{n} séances par semaine': '{n} sessions a week',
+  '1 h': '1 h', '30 min': '30 min', '45 min': '45 min', 'Étape du jour': 'Today\'s stage', 'Tout d\'un coup': 'All in one go', 'Traversée terminée en {n} étapes, bravo !': 'Crossing finished in {n} stages, well done!',
+  'Étape {n} faite · {d} sur {all} {u}': 'Stage {n} done · {d} of {all} {u}', 'Étape {n} faite : la prochaine fois, tu repars d\'ici.': 'Stage {n} done: next time, you set off from here.',
+  'Étape du jour terminée. On s\'arrête ici, la suite la prochaine fois.': 'Today\'s stage is done. We stop here, the rest next time.',
+  'Une longue randonnée se fait en plusieurs fois : à la fin de l\'étape, la séance s\'arrête et tu repars de là la fois suivante.': 'A long hike is done in several goes: at the end of the stage, the session stops and you set off from there next time.',
+  'Étape terminée': 'Stage done',
 };

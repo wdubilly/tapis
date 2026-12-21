@@ -193,3 +193,6 @@ button.wide{width:100%}.linkstop{display:block;margin:18px auto 0;background:non
 .resume.plan{background:var(--card);color:var(--ink);border:2px solid var(--acc)}.resume.plan span{font-weight:700}
 /* salle Natural (hikelist.js) : la carte d'exemple entière choisit sa randonnée */
 #plibs .pitem>[data-gx]{cursor:pointer}
+/* grande traversée (traverse.js) : l'étape du jour au départ, l'avancement sur la carte */
+.stagew label{display:block;font-weight:700;margin-bottom:2px}.stagew p{margin:8px 0 0;font-size:13.5px}
+.trav{padding:8px 12px 0}.travbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.travbar i{display:block;height:100%;background:var(--acc)}.trav span{display:block;font-size:13px;font-weight:600;margin-top:4px}
