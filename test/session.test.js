@@ -46,6 +46,12 @@ test('pauseRun silencieuse et reprise sans tapis', async () => {
   const e = await setup(); initVoice(); useProg(e); await begin(e); const n = said(e).length; await pauseRun(true); assert.equal(run.paused, true); assert.equal(said(e).length, n);
   await pauseRun(); assert.equal(run.paused, false); assert.equal(e.el('lost').hidden, true); done();
 });
+test('Stop dans les dernières minutes : la séance compte comme allée au bout (rien à reprendre à l\'accueil)', async () => {
+  const e = await setup(); initVoice(); const p = useProg(e, [{d: 600, s: 4, i: 0}]); ctx.dev = fakeDev(); e.storage.setItem('tapis.lastDone', '"x"');
+  await begin(e); tick(3 * 60000); await stopRun(false); assert.equal(e.storage.getItem('tapis.lastDone'), null, 'arrêtée au milieu : à reprendre');
+  const f = await setup(); initVoice(); useProg(f, [{d: 600, s: 4, i: 0}]); ctx.dev = fakeDev(); await begin(f); tick(8.5 * 60000); await stopRun(false);
+  assert.equal(f.storage.getItem('tapis.lastDone'), JSON.stringify(p.id), '1 min 30 avant la fin'); done();
+});
 test('stopRun : sans séance, rien', async () => { await setup(); await stopRun(false); assert.equal(run.on, false); done(); });
 test('stopRun avant une minute : séance non enregistrée', async () => {
   const e = await setup(); initVoice(); useProg(e); ctx.dev = fakeDev(); await begin(e); tick(5000); await stopRun(false);

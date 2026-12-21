@@ -73,8 +73,10 @@ export async function pauseRun(silent) {
 export async function stopRun(done) {
   if (!run.on) return;
   run.acc = Math.min(elapsed(), total(run.prog)); run.on = false; clearTimeout(run.timer); M.fadeOut(); Vd.finish(); Vd.theater(false); lostMsg('');
-  localStorage.removeItem('tapis.cur'); keepPlace(run.prog, run.acc, done);
-  if (done) save('tapis.lastDone', run.prog.id); else localStorage.removeItem('tapis.lastDone');   // allée au bout : rien à reprendre (modes.js)
+  // allée au bout, ou arrêtée dans ses toutes dernières minutes (le retour au calme) : rien à reprendre (modes.js, resume.js)
+  const end = done || total(run.prog) - run.acc <= Math.max(120, total(run.prog) / 10);
+  localStorage.removeItem('tapis.cur'); keepPlace(run.prog, run.acc, end);
+  if (end) save('tapis.lastDone', run.prog.id); else localStorage.removeItem('tapis.lastDone');
   const dur = walked();   // temps marché aujourd'hui (une reprise part du milieu du parcours)
   try { await run.wake?.release(); } catch {} run.wake = null;
   if (ctx.dev) await ctx.dev.stop();
