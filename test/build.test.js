@@ -14,7 +14,7 @@ test('assemblage : un seul fichier de code, sans import restant ; une seule feui
   const js = read('src/entry.js'); assert.doesNotMatch(js, /from ?["']\.\//); assert.ok(js.length > 20000);
   assert.deepEqual(readdirSync(join(out, 'src')), ['entry.js']);
   const app = read('app.html'); assert.deepEqual([...app.matchAll(/rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]), ['css/bundle.css']);
-  assert.match(app, /<script type="module" src="src\/entry.js">/); for (const p of [app, read('index.html'), read('en/index.html')]) assert.match(p, /cloud\.umami\.is\/script\.js" data-website-id="[0-9a-f-]{36}" data-domains="treadtrek\.netlify\.app"/); assert.match(read('css/bundle.css'), /url\(\.\.\/fonts\/inter\.woff2\)/);
+  assert.match(app, /<script type="module" src="src\/entry.js">/); for (const p of [app, read('index.html'), read('en/index.html')]) assert.match(p, /cloud\.umami\.is\/script\.js" data-website-id="[0-9a-f-]{36}" data-domains="treadtrek\.club"/); assert.match(read('css/bundle.css'), /url\(\.\.\/fonts\/inter\.woff2\)/);
 });
 test('assemblage : le service worker ne garde hors ligne que des fichiers présents, dont le code et la feuille regroupés', () => {
   const sw = read('sw.js'), files = [...sw.match(/const SHELL = \[([\s\S]*?)\];/)[1].matchAll(/'(\.\/[^']*)'/g)].map(m => m[1]).filter(f => f !== './');   // toutes les entrées, même plusieurs par ligne
@@ -26,7 +26,7 @@ test('assemblage : le moteur de la ville porte l\'empreinte de son code (calculs
   const js = read('ville/js/walk.js'); assert.doesNotMatch(js, /__ENGINE_V__/); assert.match(js, /"[0-9a-f]{12}"/);
 });
 test('référencement : chaque adresse du plan du site existe, et chaque page publique y figure', () => {
-  const urls = [...read('sitemap.xml').matchAll(/<loc>https:\/\/treadtrek\.netlify\.app([^<]*)<\/loc>/g)].map(m => m[1]);
+  const urls = [...read('sitemap.xml').matchAll(/<loc>https:\/\/treadtrek\.club([^<]*)<\/loc>/g)].map(m => m[1]);
   const file = u => u === '/app' ? 'app.html' : u.endsWith('/') ? u.slice(1) + 'index.html' : u.slice(1);
   for (const u of urls) assert.ok(existsSync(join(out, file(u))), u);
   for (const page of ['/', '/en/', '/app', '/contact.html', '/en/contact.html', '/legal.html', '/en/legal.html'])

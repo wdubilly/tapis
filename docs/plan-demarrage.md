@@ -17,7 +17,7 @@ Plan pour un agent IA (ou une personne). Chaque phase se suit dans l'ordre. Une 
 
 Déjà en place : page d'accueil FR/EN, `hreflang`, canonical, balises Open Graph et Twitter, données structurées (JSON-LD),
 `sitemap.xml`, `robots.txt`, `llms.txt`, manifeste de PWA, service worker, audit d'accessibilité RGAA ([accessibilite.md](accessibilite.md)),
-mesure d'audience Umami, captures d'écran dans `img/`. Domaine actuel : `treadtrek.netlify.app`.
+mesure d'audience Umami, captures d'écran dans `img/`. Domaine actuel : `treadtrek.club`.
 À mesurer ou à faire : tout le reste ci-dessous.
 
 ## Phase 1 : mesurer (aucune modification de l'appli)
@@ -97,7 +97,7 @@ Critère : pages indexées (suivi dans la Search Console) ; aucune page orphelin
 
 À faire seulement quand les phases 1 à 7 sont stables.
 1. Choisir et acheter le nom (décision de la personne propriétaire : nom, extension, bureau d'enregistrement). L'agent ne l'achète pas.
-2. Brancher le domaine sur Netlify (DNS, HTTPS), garder `treadtrek.netlify.app` en redirection permanente (301) vers le nouveau nom.
+2. Brancher le domaine sur Netlify (DNS, HTTPS), garder `treadtrek.club` en redirection permanente (301) vers le nouveau nom.
 3. Remplacer l'adresse partout : canonical, `hreflang`, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt`, manifeste.
 4. Ajouter le nouveau nom dans Umami (`data-domains`), la Search Console (déclarer le nouveau site et l'ancien changement d'adresse).
 5. Vérifier : aucune boucle de redirection, certificat valide, service worker qui se met à jour, anciennes adresses qui redirigent.

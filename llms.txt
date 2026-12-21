@@ -30,11 +30,11 @@
 
 ## Links
 
-- [Presentation (French)](https://treadtrek.netlify.app/): features, compatibility, FAQ
-- [Presentation (English)](https://treadtrek.netlify.app/en/)
-- [Open the app](https://treadtrek.netlify.app/app)
-- [Contact](https://treadtrek.netlify.app/contact.html)
-- [Legal notice and privacy](https://treadtrek.netlify.app/legal.html)
+- [Presentation (French)](https://treadtrek.club/): features, compatibility, FAQ
+- [Presentation (English)](https://treadtrek.club/en/)
+- [Open the app](https://treadtrek.club/app)
+- [Contact](https://treadtrek.club/contact.html)
+- [Legal notice and privacy](https://treadtrek.club/legal.html)
 - [Support the project (Ko-fi)](https://ko-fi.com/treadtrek)
 
 ## En français

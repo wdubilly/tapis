@@ -18,11 +18,11 @@ Règle du dépôt : **200 lignes au maximum par fichier**, code comme documentat
 | `sw.js` | service worker : réseau d'abord pour l'appli, cache en secours ; polices en cache ; musiques de Treadtrek (`tapis-musique`) et carte des randonnées (`tapis-carte`, 600 éléments max) et morceaux du moteur de la ville 3D (`tapis-ville`, 120 max) gardés d'une version à l'autre, sans nouveau téléchargement |
 | `manifest.webmanifest`, `icon-*.png` | appli installable |
 | `og.png`, `sitemap.xml`, `robots.txt` | référencement : image d'aperçu des liens partagés (1200 × 630), plan du site pour la Search Console ; titre, description et données structurées dans le `<head>` de `index.html` et `app.html` |
-| mesure d'audience | script Umami Cloud dans `index.html` et `app.html` (site partagé avec un autre projet : filtrer par *Hostname* `treadtrek.netlify.app`) ; `data-domains` : rien n'est compté en local ni ailleurs ; les onglets (`#…`) comptent comme des pages |
+| mesure d'audience | script Umami Cloud dans `index.html` et `app.html` (site partagé avec un autre projet : filtrer par *Hostname* `treadtrek.club`) ; `data-domains` : rien n'est compté en local ni ailleurs ; les onglets (`#…`) comptent comme des pages |
 | `fonts/`, `css/fonts.css` | polices hébergées avec l'appli (Inter, Space Grotesk, Bricolage Grotesque, Fraunces ; sous-ensemble latin ; licence `fonts/OFL.txt`) : aucune requête vers Google |
 | `en/index.html` | page de présentation en anglais (`/en/`), liée à la française par `hreflang` et dans `sitemap.xml` |
 | `index.html`, `css/site.css`, `img/` | page de présentation à la racine du site, statique (sans JavaScript, sauf le renvoi vers l'appli d'un ancien lien `#onglet` ou de l'appli installée) : fonctions, compatibilité, questions fréquentes (données structurées FAQPage), captures d'écran |
-| `netlify.toml` | hébergement Netlify (`treadtrek.netlify.app`) : publie `dist/` après `npm run build`, `/app` → `app.html`, en-têtes de cache et de sécurité |
+| `netlify.toml` | hébergement Netlify (`treadtrek.club`) : publie `dist/` après `npm run build`, `/app` → `app.html`, en-têtes de cache et de sécurité |
 | `tools/check-lines.mjs` | vérifie la limite de 200 lignes |
 | `ville/`, `tools/ville/` | ville en 3D (moteur, données, commandes de fabrication) : voir [ville/README.md](ville/README.md) |
 | `tools/captures-villes.mjs` | mini captures des villes en 3D, toutes dans une planche (`img/villes.webp`, ordre dans `ville/data/captures.json`), faites dans Chrome, site servi en local |
@@ -125,6 +125,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `sharecard` | le bilan d'une séance en image (1080 × 1350), partagé ou enregistré |
 | `weekly` | le défi de la semaine : un par lundi, 60 XP s'il est réussi sur un vrai tapis |
 | `chips` | les pastilles à toucher qui remplacent les listes déroulantes des pages de création (`.value`, `onchange` comme une liste) |
+| `move` | le déménagement vers treadtrek.club : à l'ancienne adresse, transfert des clés « tapis.* » à la nouvelle par message entre les deux pages |
 | `reminder` | le rappel de marche (Coach et séance) : jours et heure, Google Agenda ou fichier .ics, sur les briques de `plancal` |
 | `tapmetrics` | ce que le tapis a compté lui-même (distance, calories, temps), gardé avec la séance pour l'historique |
 | `cityabout` | un mot sur chaque ville en 3D (terrain, façon d'y marcher), en français et en anglais ; à écrire pour chaque nouvelle ville |

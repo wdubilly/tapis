@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://treadtrek.netlify.app/sitemap.xml
+Sitemap: https://treadtrek.club/sitemap.xml

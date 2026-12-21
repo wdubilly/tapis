@@ -33,6 +33,54 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# Déménagement vers treadtrek.club (2.4.17) : à l'ancienne adresse, les pages de présentation renvoient pour de bon vers la nouvelle
+# (Google y suit le site) ; l'appli y reste ouverte, le temps de transférer ses données (src/move.js), qui sont rangées par adresse.
+[[redirects]]
+  from = "https://treadtrek.netlify.app/"
+  to = "https://treadtrek.club/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/index.html"
+  to = "https://treadtrek.club/index.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/en/*"
+  to = "https://treadtrek.club/en/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/sobre.html"
+  to = "https://treadtrek.club/sobre.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/legal.html"
+  to = "https://treadtrek.club/legal.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/contact.html"
+  to = "https://treadtrek.club/contact.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/robots.txt"
+  to = "https://treadtrek.club/robots.txt"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/sitemap.xml"
+  to = "https://treadtrek.club/sitemap.xml"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/llms.txt"
+  to = "https://treadtrek.club/llms.txt"
+  status = 301
+  force = true
+
 # l'appli est servie sur /app (fichier app.html) ; la présentation est la racine
 [[redirects]]
   from = "/app"

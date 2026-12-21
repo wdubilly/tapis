@@ -73,4 +73,8 @@ export const EN_PLANS = {
     'City in 3D: each card shows the planned duration of the route (about 1 h 06 for Porto at the planned pace; walk faster and you finish sooner).',
   'Calories : le bilan de séance et le profil expliquent pourquoi le tapis ou une montre en affichent souvent plus, parfois le double (calories du repos, poids par défaut).':
     'Calories: the session summary and the profile explain why the treadmill or a watch often show more, sometimes twice as much (resting calories, default weight).',
+  'Tes données ont été transférées. Treadtrek continue sur treadtrek.club : ouvre-le, et réinstalle l\'appli depuis là si elle est sur ton écran d\'accueil.': 'Your data has been transferred. Treadtrek now lives at treadtrek.club: open it, and reinstall the app from there if it is on your home screen.',
+  'Treadtrek déménage sur treadtrek.club. Transfère tes séances, parcours, villes et réglages, puis continue là-bas (réinstalle l\'appli depuis là si elle est sur ton écran d\'accueil).': 'Treadtrek is moving to treadtrek.club. Transfer your sessions, routes, cities and settings, then carry on there (reinstall the app from there if it is on your home screen).',
+  'Ouvrir treadtrek.club': 'Open treadtrek.club', 'Transférer et ouvrir treadtrek.club': 'Transfer and open treadtrek.club',
+  'Remplacer les données de Treadtrek sur ce téléphone par celles de l\'ancienne adresse ?': 'Replace Treadtrek\'s data on this phone with the data from the old address?', 'Remplacer': 'Replace', 'Garder les miennes': 'Keep mine',
 };

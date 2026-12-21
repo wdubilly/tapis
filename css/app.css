@@ -166,3 +166,5 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .form>div:has(>.chips),.row>div:has(>.chips){grid-column:1/-1;flex-basis:100% !important}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chip{min-height:38px;padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .card.welcome>.gaitchips{margin-top:12px}
+/* déménagement vers treadtrek.club (move.js) */
+.card.move{border:2px solid var(--acc)}.card.move p{margin:0 0 10px}

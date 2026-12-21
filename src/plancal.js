@@ -6,7 +6,7 @@ import { esc } from './format.js';
 import { L, t } from './i18n.js';
 import { savePlan } from './store.js';
 
-export const RR = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'], WK = 6048e5, APP = 'https://treadtrek.netlify.app/app.html';
+export const RR = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'], WK = 6048e5, APP = 'https://treadtrek.club/app.html';
 /** Jours proposés d'office (0 = lundi) selon le nombre de séances par semaine. */
 export const defDays = n => ({4: [0, 1, 3, 5], 5: [0, 1, 2, 3, 4]})[n] || [0, 2, 4];
 export const calOf = (plan, n) => plan.cal || {days: defDays(n), at: '18:00'};
