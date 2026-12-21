@@ -1,6 +1,8 @@
 // Parcours de test courts et démarrage d'une séance complète.
 import { ctx } from '../../src/store.js';
-import { startRun } from '../../src/session.js';
+import { NOTAP, startRun } from '../../src/session.js';
+// sans tapis, « Démarrer » propose le simulateur ; ces tests suivent la séance sans tapis (consignes seules)
+NOTAP.sim = async () => {};
 import { flush } from './reset.js';
 
 export const STEPS = [{d: 60, s: 3, i: 0, say: 'Allez'}, {d: 60, s: 4, i: 5, say: ''}, {d: 60, s: 3, i: 0, say: ''}];

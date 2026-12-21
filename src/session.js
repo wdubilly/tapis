@@ -1,6 +1,6 @@
 // Démarrage, pause et arrêt d'une séance.
 import { bindHonor, honorHtml } from './honor.js';
-import { lostMsg } from './connection.js';
+import { lostMsg, startSim } from './connection.js';
 import { resend } from './control.js';
 import { ask } from './dialog.js';
 import { ui } from './display.js';
@@ -34,11 +34,14 @@ export const KCAL_WHY = 'Calories de l\'effort seul : le tapis ou une montre en 
 export const FEEL_DELAY_MS = 1500;
 import { stepTip } from './steps.js';
 
+/** Sans tapis, « Démarrer » allume le simulateur (crochet : les tests suivent la séance sans tapis, consignes seules). */
+export const NOTAP = {sim: startSim};
 export async function startRun() {
   const p = paced(curProg()); if (!p || !p.steps.length) return;
   // le son se prépare pendant l'appui sur « Démarrer » : après les questions et le compte à rebours, le navigateur le refuserait
   if (M.mode !== 'off') M.prime();
-  if (!ctx.dev) { if (!await ask(t('Aucun tapis connecté. Lancer quand même la séance en minuteur seul ?'), t('Lancer'))) return; }
+  // sans tapis : essayer avec le simulateur (un tapis sans Bluetooth passe par « Mon tapis n'a pas de Bluetooth », le tapis réglé à la main)
+  if (!ctx.dev) { if (!await ask(t('Aucun tapis connecté. Connecte-le avec le bouton en haut de l\'écran, ou essaie la séance avec le simulateur.'), t('Essayer avec le simulateur'))) return; await NOTAP.sim(); }
   else if (!await ask(t('Le tapis va démarrer. Pose les pieds sur les bords latéraux et vérifie que la clé de sécurité est attachée.'), t('C\'est parti'))) return;
   beep(1);
   V.say(t('On y va{who}. {nom}. {duree}, {dist}{lest}.', {who: who(), nom: p.name, duree: minutes(total(p)), dist: sayDist(km(p)),

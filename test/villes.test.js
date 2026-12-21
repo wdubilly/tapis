@@ -46,8 +46,8 @@ test('choisir une ville : son parcours plat (créé une seule fois, supprimable)
 });
 test('tuile « Ville en 3D » : ses villes prêtes à l\'emploi, avec leur adresse ; « Parcours illustrés » de même', async () => {
   const e = await init(); e.el('pvil').onclick();
-  assert.equal(e.el('plib').hidden, false); assert.equal(e.el('plib').dataset.mode, 'ville'); assert.equal(e.el('plibh').textContent, 'Ville en 3D'); assert.equal(location.hash, '#parcours/mes-parcours/ville');
-  e.el('pill').onclick(); assert.equal(e.el('plib').dataset.mode, 'illus'); assert.equal(e.el('plibh').textContent, 'Parcours illustrés'); done();
+  assert.equal(e.el('plib').hidden, false); assert.equal(e.el('plib').dataset.mode, 'ville'); assert.equal(e.el('plibh').innerHTML, 'Gaming mood<small>Ville en 3D</small>'); assert.equal(location.hash, '#parcours/mes-parcours/ville');
+  e.el('pill').onclick(); assert.equal(e.el('plib').dataset.mode, 'illus'); assert.equal(e.el('plibh').innerHTML, 'Fitness mood<small>Séances illustrées</small>'); assert.equal(e.el('psaved').textContent, 'Séances à essayer'); done();
 });
 test('une grande boucle : assez de cycles pour la parcourir en entier ; un parcours de ville d\'avant (31 min) prend la durée de sa boucle', async () => {
   await init(); assert.equal(cyclesFor(1.5), MIN_CYCLES); assert.equal(cyclesFor(4.83), 12);

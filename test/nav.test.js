@@ -12,7 +12,7 @@ test('showView : un seul écran visible, bouton courant marqué', async () => {
 });
 test('showView : médias, séance, parcours (listes, plan) et appareil', async () => {
   const e = await setup(); buttons(e); showView('media'); assert.match(e.el('mlist').innerHTML, /Aucune musique/);
-  e.el('peditWrap').hidden = false; showView('prog'); assert.equal(e.el('plistWrap').hidden, false); assert.equal(e.el('peditWrap').hidden, true); assert.equal(e.el('pgen').hidden, true); assert.equal(e.el('pgpx').hidden, true); assert.match(e.el('plan').innerHTML, /Plan d'entraînement/); assert.ok(e.el('plist').innerHTML.includes('pitem') || ctx.progs.length === 0);
+  e.el('peditWrap').hidden = false; showView('prog'); assert.equal(e.el('plistWrap').hidden, false); assert.equal(e.el('peditWrap').hidden, true); assert.equal(e.el('pgen').hidden, true); assert.equal(e.el('pgpx').hidden, true); assert.match(e.el('plan').innerHTML, /Training mood<small>Plan sur plusieurs jours/); assert.ok(e.el('plist').innerHTML.includes('pitem') || ctx.progs.length === 0);
   showView('run'); assert.equal(e.el('v-run').hidden, false); showView('dev'); assert.equal(e.el('v-dev').hidden, false); assert.equal(e.el('v-run').hidden, true); done();
 });
 test('bindNav : les boutons changent d\'écran', async () => {

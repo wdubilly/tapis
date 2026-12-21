@@ -32,10 +32,15 @@ test('copie du journal : réussite puis échec, libellé rétabli', async () => 
   const e = await setup(); bindDevice(); await e.el('bcopy').onclick(); assert.equal(e.el('bcopy').textContent, 'Copié'); assert.match(navigator.clipboard.text, /^Treadtrek/); tick(1600); assert.equal(e.el('bcopy').textContent, 'Copier');
   navigator.clipboard.writeText = async () => { throw new Error('refusé'); }; await e.el('bcopy').onclick(); assert.equal(e.el('bcopy').textContent, 'Échec'); await flush(); done();
 });
-test('checkBluetooth : message adapté au navigateur, rien si disponible', async () => {
-  const e = await setup({bluetooth: false}); checkBluetooth(); assert.equal(e.el('nobt').hidden, false); assert.match(e.el('nobt').textContent, /Utilise Chrome ou Edge/);
-  const f = await setup({bluetooth: false, ua: 'iPhone Safari'}); checkBluetooth(); assert.match(f.el('nobt').textContent, /Bluefy/);
-  const g = await setup({bluetooth: false, ua: 'Linux; Android 14 Firefox'}); checkBluetooth(); assert.match(g.el('nobt').textContent, /Android, ouvre cette page dans Chrome/); done();
+test('checkBluetooth : encadré discret adapté au navigateur, essai sans tapis, « Compris » le range pour de bon', async () => {
+  const e = await setup({bluetooth: false}); delete set.btSeen; checkBluetooth(); assert.equal(e.el('nobt').hidden, false); assert.equal(e.el('nobt').className, 'card btnote');
+  assert.match(e.el('nobt').innerHTML, /Chrome ou Edge pour connecter ton tapis\. Tu peux aussi essayer sans tapis\.<\/p><div class="row"><button class="pri" id="nbsim">Essayer sans tapis/);
+  const f = await setup({bluetooth: false, ua: 'iPhone Safari'}); checkBluetooth(); assert.match(f.el('nobt').innerHTML, /Bluefy/);
+  const g = await setup({bluetooth: false, ua: 'Linux; Android 14 Firefox'}); checkBluetooth(); assert.match(g.el('nobt').innerHTML, /Ouvre Treadtrek dans Chrome pour/);
+  g.el('nobt').onclick({target: {id: 'x'}}); assert.equal(g.el('nobt').hidden, false);
+  g.el('nobt').onclick({target: {id: 'nbsim'}}); await flush(); assert.ok(ctx.dev, 'le simulateur est allumé');
+  g.el('nobt').onclick({target: {id: 'nbok'}}); assert.equal(g.el('nobt').hidden, true); assert.equal(set.btSeen, true);
+  const h = await setup({bluetooth: false}); h.el('nobt').innerHTML = ''; set.btSeen = true; checkBluetooth(); assert.equal(h.el('nobt').innerHTML, '', 'déjà rangé'); delete set.btSeen; ctx.dev = null; done();
 });
 test('checkBluetooth : navigateur compatible', async () => {
   const e = await setup({bluetooth: {}}); checkBluetooth(); assert.equal(e.el('nobt').hidden, false); assert.equal(e.el('nobt').textContent, ''); done();

@@ -14,6 +14,8 @@ import { VILLES } from './villes.js';
 import { level, unlocked } from './unlock.js';
 export { level };
 
+// la salle Training : un dessin (deux semaines de séances, faites cochées, celle du jour entourée) plutôt qu'une capture illisible
+const PLAN_ART = '<svg class="sart" viewBox="0 0 360 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="24" y="18" width="36" height="34" rx="8" fill="currentColor" opacity=".9"/><path d="M34 36l6 6 11-13" fill="none" stroke="#0b1628" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="70" y="18" width="36" height="34" rx="8" fill="currentColor" opacity=".12"/><rect x="116" y="18" width="36" height="34" rx="8" fill="currentColor" opacity=".9"/><path d="M126 36l6 6 11-13" fill="none" stroke="#0b1628" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="162" y="18" width="36" height="34" rx="8" fill="currentColor" opacity=".12"/><rect x="208" y="18" width="36" height="34" rx="8" fill="currentColor" opacity=".9"/><path d="M218 36l6 6 11-13" fill="none" stroke="#0b1628" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="254" y="18" width="36" height="34" rx="8" fill="currentColor" opacity=".12"/><rect x="300" y="18" width="36" height="34" rx="8" fill="currentColor" opacity=".12"/><rect x="24" y="62" width="36" height="34" rx="8" fill="currentColor" opacity=".9"/><path d="M34 80l6 6 11-13" fill="none" stroke="#0b1628" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="70" y="62" width="36" height="34" rx="8" fill="currentColor" opacity=".12"/><rect x="116" y="62" width="36" height="34" rx="8" fill="currentColor" opacity=".9"/><path d="M126 80l6 6 11-13" fill="none" stroke="#0b1628" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="162" y="62" width="36" height="34" rx="8" fill="currentColor" opacity=".12"/><rect x="208" y="62" width="36" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="226" cy="79" r="5" fill="currentColor"/><rect x="254" y="62" width="36" height="34" rx="8" fill="currentColor" opacity=".12"/><rect x="300" y="62" width="36" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2" opacity=".55" stroke-dasharray="4 4"/></svg>';
 export const SALLES = [
   {id: 'ville', btn: 'pvil', tag: 'Salle 1 · Gaming mood', title: 'Ville en 3D', line: 'Porto, Doha, New York… Ton tapis devient la manette : chaque pas fait avancer la ville.'},
   {id: 'nature', btn: 'pmap', tag: 'Salle 2 · Natural mood', title: 'Randonnées', line: 'De vrais sentiers sur la carte : la pente du tapis suit chaque montée et chaque descente.'},
@@ -54,12 +56,12 @@ const weekCard = () => { const c = challenge(ctx.hist);
     (c.done ? t('Réussi · +{x} XP', {x: BONUS}) : c.have + ' / ' + c.goal + ' · +' + BONUS + ' XP') + '</strong></div>'; };
 export function renderSalles() {
   const lv = level(), s = streak(), pick = forYou();
-  $('pgame').innerHTML = '<div class="glvl"><b>' + t('Niveau {n}', {n: lv.n}) + '</b><span>' + t('{x} XP avant le niveau {n}', {x: lv.need - lv.xp, n: lv.n + 1}) + '</span>' +
+  $('pgame').innerHTML = !ctx.hist.length ? '' : '<div class="glvl"><b>' + t('Niveau {n}', {n: lv.n}) + '</b><span>' + t('{x} XP avant le niveau {n}', {x: lv.need - lv.xp, n: lv.n + 1}) + '</span>' +
     '<i><em style="width:' + Math.round(lv.xp / lv.need * 100) + '%"></em></i></div>' + weekCard() + (s ? '<span class="gstreak">' + icon('flame') + t('{n} j d\'affilée', {n: s}) + '</span>' : '');
   for (const x of SALLES) {
-    const [q, v] = quest(x.id), meta = x.id === 'ville' ? t('{n} villes', {n: VILLES().length}) + ' · ' + t('Expérimental') : '';
+    const [q, v] = quest(x.id), meta = x.id === 'ville' ? t('{n} villes', {n: VILLES().length}) : '';
     const b = $(x.btn); b.className = 'salle s-' + x.id + (x.id === pick ? ' pick' : '');
-    b.innerHTML = '<span class="sdeco"><span class="stag">' + t(x.tag) + '</span>' + (x.id === pick ? '<span class="sfor">' + icon('star') + t('Pour toi') + '</span>' : '') + '</span>' +
+    b.innerHTML = '<span class="sdeco">' + (x.id === 'training' ? PLAN_ART : '') + '<span class="stag">' + t(x.tag) + '</span>' + (x.id === pick ? '<span class="sfor">' + icon('star') + t('Pour toi') + '</span>' : '') + '</span>' +
       '<span class="sbody"><b>' + t(x.title) + '</b>' + (meta ? '<small>' + meta + '</small>' : '') + '<span>' + t(x.line) + '</span>' +
       '<span class="squest">' + icon('medal') + '<span>' + q + '</span><strong>' + v + '</strong></span><span class="sgo">' + t('Entrer') + icon('go') + '</span></span>';
   }

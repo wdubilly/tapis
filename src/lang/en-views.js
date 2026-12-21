@@ -74,4 +74,9 @@ export const EN_VIEWS = {
   'Mode débogage': 'Debug mode', 'Voir et envoyer le journal': 'See and send the log',
   'Pendant la séance, ce que demande l\'appli à côté de ce que mesure le tapis, et chaque phrase du coach notée au journal. Le journal n\'est gardé d\'une ouverture à l\'autre que tant qu\'il est activé (ou le journal détaillé).': 'During the session, what the app asks next to what the treadmill measures, and every coach phrase written to the log. The log is kept from one opening to the next only while it is on (or the detailed log).',
   'Activer le mode débogage': 'Turn on debug mode',
+  'Compris': 'Got it', 'Essayer avec le simulateur': 'Try with the simulator', 'Pas de Bluetooth dans ce navigateur.': 'No Bluetooth in this browser.',
+  'Ouvre Treadtrek dans Chrome ou Edge pour connecter ton tapis.': 'Open Treadtrek in Chrome or Edge to connect your treadmill.', 'Ouvre Treadtrek dans Chrome pour connecter ton tapis.': 'Open Treadtrek in Chrome to connect your treadmill.',
+  'Sur iPhone, ouvre Treadtrek dans l\'appli gratuite Bluefy pour connecter ton tapis.': 'On iPhone, open Treadtrek in the free Bluefy app to connect your treadmill.', 'Tu peux aussi essayer sans tapis.': 'You can also try without a treadmill.',
+  'Aucun tapis connecté. Connecte-le avec le bouton en haut de l\'écran, ou essaie la séance avec le simulateur.': 'No treadmill connected. Connect it with the button at the top of the screen, or try the session with the simulator.',
+  'Séances à essayer': 'Sessions to try', 'Mes randonnées importées': 'My imported hikes', 'Training mood': 'Training mood', 'Gaming mood': 'Gaming mood', 'Natural mood': 'Natural mood', 'Fitness mood': 'Fitness mood',
 };

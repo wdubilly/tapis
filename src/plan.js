@@ -48,7 +48,7 @@ export function renderToday() {
 }
 export function renderPlan() {
   const n = planNext(), el = $('plan');
-  if (!n) { el.innerHTML = '<h2>' + t('Plan d\'entraînement') + '</h2><p class="mute" style="margin-top:0">' + t('Un programme sur plusieurs semaines : l\'appli te propose à chaque fois la prochaine séance, et la coche quand tu l\'as faite.') + '</p>' +
+  if (!n) { el.innerHTML = '<h2>' + t('Training mood') + '<small>' + t('Plan sur plusieurs jours') + '</small></h2><p class="mute" style="margin-top:0">' + t('Un programme sur plusieurs semaines : l\'appli te propose à chaque fois la prochaine séance, et la coche quand tu l\'as faite.') + '</p>' +
       '<div class="form"><div class="wide"><label id="plsel-l">' + t('Plan') + '</label><div class="chips" id="plsel" role="group" aria-labelledby="plsel-l"></div></div>' +
       '<div id="pll0"><label for="plload">' + t('Lest de départ (kg)') + '</label><input id="plload" type="number" min="1" max="40" step="0.5" inputmode="decimal" value="' + (set.load || 5) + '"></div></div>' +
       '<p class="mute" id="pldesc"></p><button class="pri" data-plgo="1">' + t('Commencer cette semaine') + '</button>';

@@ -10,12 +10,12 @@ import { toUrl } from './router.js';
 import { ctx, load } from './store.js';
 
 /** Les modes ouverts dans la page des parcours, et leur titre ; chacun n'y montre que ses parcours (styles par data-mode). */
-export const MODES = {ville: 'Ville en 3D', rando: 'Randonnées sur carte', illus: 'Parcours illustrés'};
+export const MODES = {ville: ['Gaming mood', 'Ville en 3D', 'Mes parcours'], rando: ['Natural mood', 'Randonnées', 'Mes randonnées importées'], illus: ['Fitness mood', 'Séances illustrées', 'Séances à essayer']};   // comme les cartes des salles
 /** Ouvre un mode : ses parcours prêts à l'emploi, en cartes, avec sa propre adresse (le retour arrière revient aux tuiles). */
 export function openMode(m, url = true) {
   const mode = MODES[m] ? m : 'illus';
   if (url) toUrl('prog', false, LIB + '/' + mode);
-  showLib(true); $('plib').dataset.mode = mode; $('plibh').textContent = t(MODES[mode]); renderVilles(); scrollTo(0, 0);
+  showLib(true); $('plib').dataset.mode = mode; $('plibh').innerHTML = t(MODES[mode][0]) + '<small>' + t(MODES[mode][1]) + '</small>'; $('psaved').textContent = t(MODES[mode][2]); renderVilles(); scrollTo(0, 0);
 }
 
 /** Le mode choisi prend l'écran : tuiles, accueil et nouveautés s'effacent, « Retour aux moods » apparaît. */

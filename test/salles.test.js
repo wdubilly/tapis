@@ -39,16 +39,18 @@ test('les défis : villes gagnées (celles choisies et celles déjà marchées),
   ctx.plan = {id: 'reprise', start: weekStart(Date.now()), done: ['0-1']}; assert.deepEqual(quest('training'), ['Semaine 1 du plan', '1 / 3']); ctx.plan = null; done();
 });
 test('l\'onglet Marcher : quatre salles, leur décor, leur défi ; niveau et série en tête ; « Pour toi » sur une seule', async () => {
-  const e = await setup(); ctx.hist = []; renderSalles();
+  const e = await setup(); ctx.hist = []; renderSalles(); assert.equal(e.el('pgame').innerHTML, '', 'pas encore marché : ni niveau ni défi');
+  ctx.hist = [{id: 'o', at: 1, dur: 0}]; renderSalles();
   assert.match(e.el('pgame').innerHTML, /Niveau 1<\/b><span>60 XP avant le niveau 2/); assert.doesNotMatch(e.el('pgame').innerHTML, /affilée/);
-  for (const s of SALLES) { const h = e.el(s.btn).innerHTML; assert.equal(e.el(s.btn).className, 'salle s-' + s.id); assert.match(h, /^<span class="sdeco"><span class="stag">/); assert.match(h, /class="squest"/); assert.match(h, /Entrer/); assert.doesNotMatch(h, /Pour toi/); }
-  assert.match(e.el('pvil').innerHTML, /Salle 1 · Gaming mood.*<small>\d+ villes · Expérimental<\/small>/); assert.doesNotMatch(e.el('pmap').innerHTML, /<small>/);
+  for (const s of SALLES) { const h = e.el(s.btn).innerHTML; assert.match(e.el(s.btn).className, new RegExp('^salle s-' + s.id + '( pick)?$')); assert.match(h, s.id === 'training' ? /^<span class="sdeco"><svg class="sart" viewBox="0 0 360 112"[^]*<\/svg><span class="stag">/ : /^<span class="sdeco"><span class="stag">/); assert.match(h, /class="squest"/); assert.match(h, /Entrer/); }
+  assert.equal(SALLES.filter(s => / pick$/.test(e.el(s.btn).className)).length, 1, '« Pour toi » sur une seule');
+  assert.match(e.el('pvil').innerHTML, /Salle 1 · Gaming mood.*<small>\d+ villes<\/small>/); assert.doesNotMatch(e.el('pmap').innerHTML, /<small>/);
   ctx.hist = [rec({at: Date.now(), salle: 'nature', dur: 4000})]; renderSalles();
   assert.match(e.el('pgame').innerHTML, /1 j d'affilée/); assert.equal(e.el('pmap').className, 'salle s-nature pick'); assert.match(e.el('pmap').innerHTML, /Pour toi/);
   assert.match(e.el('pgame').innerHTML, /<em style="width:\d+%">/); ctx.hist = []; done();
 });
 test('liste « Mes parcours » ouverte : les salles de l\'accueil se vident, et reviennent à la fermeture', async () => {
-  const e = await setup(); ctx.hist = []; const { showLib } = await import('../src/editor.js'); await import('../src/salles.js');
+  const e = await setup(); ctx.hist = [{id: 'o', at: 1, dur: 0}]; const { showLib } = await import('../src/editor.js'); await import('../src/salles.js');
   showLib(true); assert.equal(e.el('pvil').innerHTML, ''); assert.equal(e.el('pgame').innerHTML, '');
   showLib(false); assert.match(e.el('pvil').innerHTML, /Ville en 3D/); assert.match(e.el('pgame').innerHTML, /Niveau 1/); done();
 });

@@ -11,7 +11,8 @@ export const SIM = {
       live.incline = +(live.incline + Math.sign(this.tgt.i - live.incline) * Math.min(.5, Math.abs(this.tgt.i - live.incline))).toFixed(1);
       if (this.run) setHrT(Math.round(68 + live.speed * 9 + live.incline * 2.6));   // pouls simulé
     }, 250); },
-  start() { this.run = true; log('SIM démarrage'); }, stop() { this.run = false; this.tgt.i = 0; log('SIM arrêt'); }, pause() { this.run = false; log('SIM pause'); },
+  // start rend une promesse, comme un vrai tapis (adopt.js enchaîne dessus quand une consigne a été ignorée)
+  async start() { this.run = true; log('SIM démarrage'); }, stop() { this.run = false; this.tgt.i = 0; log('SIM arrêt'); }, pause() { this.run = false; log('SIM pause'); },
   setSpeed(k) { this.tgt.s = k; log('SIM vitesse', k); }, setIncline(p) { this.tgt.i = p; log('SIM pente', p); },
   close() { clearInterval(this.iv); },
 };

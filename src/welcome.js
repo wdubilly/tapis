@@ -1,5 +1,5 @@
-// Accueil de l'écran Séance : bonjour à son prénom, encouragement, invitation à compléter son profil et à faire son avatar,
-// et, à la toute première visite (ni séance, ni tapis connecté), le choix : connecter son tapis ou essayer sans tapis.
+// Accueil de l'écran Séance : bonjour à son prénom, encouragement ; à la toute première visite (ni séance, ni tapis connecté), le choix :
+// connecter son tapis ou essayer sans tapis ; après la première séance seulement, l'invitation au profil et à l'avatar.
 import { $ } from './dom.js';
 import { esc } from './format.js';
 import { weekStart } from './history.js';
@@ -24,16 +24,25 @@ const invite = miss => !miss.length && !noAvatar() ? '' : '<div class="note">' +
   miss.length ? t('Complète ton profil ({champs}) pour des calories justes.', {champs: miss.map(m => t(m)).join(', ')}) : t('Fais ton avatar : il marchera avec toi dans les villes en 3D.')) +
   ' <button id="wprof" class="pri">' + t(miss.length ? 'Compléter' : 'Faire mon avatar') + '</button>' + (noAvatar() ? ' <button id="wavl">' + t('Plus tard') + '</button>' : '') + '</div>';
 const seen = () => { set.welcomed = true; saveSet(); renderWelcome(); };
+/** Essayer sans tapis : le simulateur, puis une première séance prête à démarrer (le Sentier forestier, illustré et sans grosse pente). */
+export async function trySim() {
+  await startSim(); seen();
+  if (ctx.progs.some(p => p.id === FIRST_RUN)) { $('psel').value = FIRST_RUN; $('psel').onchange?.(); }
+  showView('run');
+}
+const FIRST_RUN = 'c1';
 
 export function renderWelcome(now = new Date()) {
   const n = ctx.hist.filter(r => r.at >= weekStart(now.getTime())).length, miss = missing();
   $('welcome').innerHTML = '<b class="big">' + esc(greeting(now.getHours())) + '</b><div class="mute">' + cheer(n) + '</div>' +
-    (firstVisit() ? FIRST() : '') + invite(miss);
+    (firstVisit() ? FIRST() : '') + (ctx.hist.length ? invite(miss) : '');
+  // marche ou course : à l'accueil après la première séance, tant qu'aucun choix n'est fait (ensuite dans Moi › Profil)
+  $('pgait').hidden = set.gait != null || !ctx.hist.length;
   $('welcome').onclick = async e => {
     const id = e.target.id;
     if (id === 'wprof') showView('reg', false, 'profil');   // directement la page Profil des réglages
     else if (id === 'wconn') $('cbtn').onclick();   // comme la pastille du bandeau : connexion, ou explication si le navigateur n'a pas de Bluetooth
-    else if (id === 'wsim') { await startSim(); seen(); }
+    else if (id === 'wsim') await trySim();
     else if (id === 'wman') { await startSim(true); seen(); }
     else if (id === 'wlater') seen();
     else if (id === 'wavl') { set.avatarLater = true; saveSet(); renderWelcome(); }

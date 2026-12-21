@@ -168,3 +168,8 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .card.welcome>.gaitchips{margin-top:12px}
 /* déménagement vers treadtrek.club (move.js) */
 .card.move{border:2px solid var(--acc)}.card.move p{margin:0 0 10px}
+/* titre d'une salle : son mood, et le nom de la carte dessous */
+#plibh small,#plan h2 small{display:block;font:500 15px Inter,sans-serif;color:var(--mute);margin-top:2px}
+/* pas de Bluetooth (bind-device.js) : discret, sur l'accueil seulement */
+.btnote{border-left:4px solid var(--acc);margin-bottom:14px}.btnote p{margin:0 0 10px}body:not(.home) #nobt.btnote,body:has(#wfirst) #nobt.btnote,body:has(#plib:not([hidden])) #nobt.btnote{display:none}   /* ni dans une salle, ni en doublon de « Première visite » */
+.s-training .sdeco::before{display:none}.salle .sart{position:absolute;inset:0;width:100%;height:100%;color:var(--sink)}

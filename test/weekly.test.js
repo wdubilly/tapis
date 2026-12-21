@@ -32,7 +32,7 @@ test('un défi réussi rapporte 60 XP, une fois par semaine : de quoi passer un 
   assert.deepEqual([level(four).n, level(four).xp], [2, 80], '80 min + 60 XP = 140 XP : niveau 2, et 80 XP vers le 3'); done();
 });
 test('accueil : le défi de la semaine sous le niveau, avec où l\'on en est, puis « Réussi »', async () => {
-  const e = await setup(); ctx.hist = []; renderSalles(); assert.match(e.el('pgame').innerHTML, /<div class="gweek"><svg[^>]*>.*<\/svg><span><small>Défi de la semaine<\/small>[^<]+<\/span><strong>0 \/ \d+ · \+60 XP<\/strong>/);
+  const e = await setup(); ctx.hist = [{id: 'o', at: 1, dur: 0}]; renderSalles(); assert.match(e.el('pgame').innerHTML, /<div class="gweek"><svg[^>]*>.*<\/svg><span><small>Défi de la semaine<\/small>[^<]+<\/span><strong>0 \/ \d+ · \+60 XP<\/strong>/);
   const c = challengeOf(Date.now()), now = Date.now();
   ctx.hist = [{at: now, dur: 1800, km: 20, climb: 400, city: 'porto', salle: 'nature'}, {at: now, dur: 1800, km: 1, climb: 1, city: 'lyon-fourviere'},
     {at: now, dur: 1800, km: 1, climb: 1}, {at: now, dur: 1800, km: 1, climb: 1}];

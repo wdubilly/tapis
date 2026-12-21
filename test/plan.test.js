@@ -27,7 +27,7 @@ test('renderToday : sans plan, séance suivante (avec ou sans lest), semaine bou
   plan('reprise', 0, ['0-0', '0-1', '0-2']); renderToday(); assert.match(e.el('today').innerHTML, /Semaine 1 du plan bouclée/); plan('reprise', 9); renderToday(); assert.match(e.el('today').innerHTML, /Plan terminé/); done();
 });
 test('renderPlan : choix d\'un plan, description et lest de départ', async () => {
-  const e = await setup(); e.el('plsel').value = 'rando'; renderPlan(); assert.match(e.el('plan').innerHTML, /Plan d'entraînement/); assert.equal(e.el('pldesc').textContent, PLANS.rando.d); assert.match(e.el('plan').innerHTML, /data-plgo/);
+  const e = await setup(); e.el('plsel').value = 'rando'; renderPlan(); assert.match(e.el('plan').innerHTML, /Training mood<small>Plan sur plusieurs jours/); assert.equal(e.el('pldesc').textContent, PLANS.rando.d); assert.match(e.el('plan').innerHTML, /data-plgo/);
   e.el('plsel').value = 'lest'; e.el('plsel').onchange(); assert.equal(e.el('pldesc').textContent, PLANS.lest.d); assert.equal(e.el('pll0').hidden, false);
   e.el('plsel').value = 'rando'; e.el('plsel').onchange(); assert.equal(e.el('pll0').hidden, true); done();
 });

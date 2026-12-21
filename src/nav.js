@@ -29,6 +29,7 @@ export const showView = (v, replace, sub) => {
   for (const x of ['run', 'prog', 'media', 'hist', 'dev', 'reg']) $('v-' + x).hidden = x !== v;
   if (v === 'media') renderMedia();
   if (v === 'hist') renderHist();
+  document.body.classList.toggle('home', v === 'prog');   // l'encadré « pas de Bluetooth » n'est que sur l'accueil
   if (v === 'prog') { focusMode(false); renderResume(); showLib(false); $('plistWrap').hidden = false; $('peditWrap').hidden = true; $('pgen').hidden = $('pgpx').hidden = $('pmapc').hidden = true; Pv.hide(); $('plan').hidden = !ctx.plan; renderWelcome(); newsBadge(); renderPlan(); renderList(); if (sub) reopenEdit(sub); }
   if (v === 'reg') showReg(sub);
   if (v === 'run') ui(); else Orient.stop();   // en quittant l'écran Séance, l'orientation choisie pour la séance est rendue

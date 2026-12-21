@@ -27,7 +27,7 @@ function gaitNote() {
 function showGait() {
   const P = [['walk', t('Je marche')], ['run', t('Je cours')], ['mix', t('Se mettre à la course')]];
   for (const id of ['lgait', 'pgait']) { chips(id, P, gait()); $(id).onchange = e => { set.gait = e.target.value; saveSet(); paceAll(); fillSelect(); showGait(); }; }
-  $('pgait').hidden = set.gait != null; gaitNote();
+  renderWelcome(); gaitNote();   // l'accueil décide s'il montre encore les pastilles
 }
 export function fillZones() {
   const opt = (v, txt, dis) => '<option value="' + v + '"' + (dis ? ' disabled' : '') + '>' + esc(txt) + '</option>';

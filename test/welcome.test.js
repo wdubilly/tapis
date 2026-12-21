@@ -13,7 +13,7 @@ test('accueil : bonjour, bon après-midi ou bonsoir, avec le prénom si on le co
   set.name = 'Wilfried'; assert.equal(greeting(14), 'Bon après-midi Wilfried'); assert.equal(greeting(20), 'Bonsoir Wilfried'); assert.equal(who(), ', Wilfried'); done();
 });
 test('accueil : rappel tant que le profil est incomplet, bouton qui ouvre la page Profil des réglages', async () => {
-  const e = await setup(); Object.assign(set, {name: '', age: '', sex: '', height: ''}); ctx.hist = [];
+  const e = await setup(); Object.assign(set, {name: '', age: '', sex: '', height: ''}); ctx.hist = [{at: 1}];   // le profil vient après la première séance
   assert.deepEqual(missing(), ['prénom', 'âge', 'sexe', 'taille']); renderWelcome(new Date(2026, 11, 12, 9));
   const h = e.el('welcome').innerHTML; assert.match(h, /Bonjour/); assert.match(h, /Complète ton profil \(prénom, âge, sexe, taille\)/); assert.match(h, /Une petite marche/);
   e.doc.all['nav button[data-v]'] = []; e.el('welcome').onclick({target: {id: 'autre'}}); assert.equal(location.hash, '');
@@ -39,7 +39,9 @@ test('première visite : « Plus tard » masque le choix pour de bon, « Essayer
   const e = await setup(); ctx.hist = []; ctx.dev = null; set.welcomed = false; renderWelcome();
   await e.el('welcome').onclick({target: {id: 'wlater'}}); assert.equal(set.welcomed, true); assert.doesNotMatch(e.el('welcome').innerHTML, /Première visite/);
   assert.equal(JSON.parse(e.storage.getItem('tapis.settings.v1')).welcomed, true);
-  set.welcomed = false; renderWelcome(); await e.el('welcome').onclick({target: {id: 'wsim'}}); assert.equal(ctx.dev.name, 'Simulateur'); assert.equal(set.welcomed, true);
+  set.welcomed = false; renderWelcome(); let picked; ctx.progs = [{id: 'c1', name: 'Sentier', steps: []}]; e.el('psel').onchange = () => { picked = e.el('psel').value; };
+  await e.el('welcome').onclick({target: {id: 'wsim'}}); assert.equal(ctx.dev.name, 'Simulateur'); assert.equal(set.welcomed, true);
+  assert.equal(picked, 'c1', 'la première séance est choisie'); assert.equal(e.el('v-run').hidden, false, 'prête à démarrer');
   assert.doesNotMatch(e.el('welcome').innerHTML, /Première visite/);
   ctx.dev = null; set.welcomed = false; renderWelcome(); assert.match(e.el('welcome').innerHTML, /id="wman">Mon tapis n'a pas de Bluetooth/); await e.el('welcome').onclick({target: {id: 'wman'}}); assert.equal(ctx.dev.manual, true); ctx.dev.manual = false; done();
 });
@@ -48,7 +50,7 @@ test('première visite : « Connecter mon tapis » fait comme la pastille du ban
   await e.el('welcome').onclick({target: {id: 'wconn'}}); assert.equal(n, 1); assert.equal(set.welcomed, false); done();
 });
 test('accueil : invitation à faire son avatar, avec le profil ou seule ; « Plus tard » la retire, un avatar fait aussi', async () => {
-  const e = await setup(); delete set.avatar; delete set.avatarLater; Object.assign(set, {name: '', age: '', sex: '', height: '', welcomed: true}); ctx.hist = [];
+  const e = await setup(); delete set.avatar; delete set.avatarLater; Object.assign(set, {name: '', age: '', sex: '', height: '', welcomed: true}); ctx.hist = [{at: 1}];
   renderWelcome(new Date(2026, 11, 12, 9)); assert.match(e.el('welcome').innerHTML, /Complète ton profil \(prénom, âge, sexe, taille\) pour des calories justes, et fais ton avatar/);
   Object.assign(set, {name: 'Wil', age: 50, sex: 'h', height: 171}); renderWelcome(); let h = e.el('welcome').innerHTML;
   assert.match(h, /Fais ton avatar : il marchera avec toi/); assert.match(h, /id="wprof" class="pri">Faire mon avatar/); assert.match(h, /id="wavl"/);
