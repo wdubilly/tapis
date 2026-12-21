@@ -2,7 +2,7 @@
    <div id="phome">
     <div class="card welcome"><div class="welcome" id="welcome"></div><div class="pgame" id="pgame"></div></div>
     <button class="pri resume" id="presume" hidden>▶ Reprendre : <span id="presumen"></span></button>
-    <button class="linkback" id="pmodes" hidden>← Changer de mood</button>
+    <button class="back" id="pmodes" hidden>Retour aux moods</button>
     <h2 class="tiles-h salles-h"><span>4 salles,</span> <span>4 moods</span></h2>
     <div class="tiles salles">
       <input type="file" id="gpxf" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
@@ -24,9 +24,9 @@
       <h2>Générer une séance</h2>
       <div class="form">
         <div><label for="gmin">Durée (min)</label><input id="gmin" type="number" min="10" max="180" step="5" value="40" inputmode="numeric"></div>
-        <div><label for="gsteps">Ou un nombre de pas</label><select id="gsteps"><option value="">Non, la durée</option><option value="3400">3 400 pas (3 fois par jour)</option><option value="5000">5 000 pas (2 fois par jour)</option><option value="10000">10 000 pas d'un coup</option></select></div>
-        <div><label for="glvl">Difficulté</label><select id="glvl"><option value="0">Facile</option><option value="1" selected>Moyenne</option><option value="2">Soutenue</option></select></div>
-        <div><label for="gtype">Type</label><select id="gtype"><option value="plat">Plat, allure variée</option><option value="cotes">Côtes</option><option value="inter">Intervalles</option><option value="prog">Montée progressive</option></select></div>
+        <div><label id="gsteps-l">Ou un nombre de pas</label><div class="chips" id="gsteps" role="group" aria-labelledby="gsteps-l"></div></div>
+        <div><label id="glvl-l">Difficulté</label><div class="chips" id="glvl" role="group" aria-labelledby="glvl-l"></div></div>
+        <div><label id="gtype-l">Type</label><div class="chips" id="gtype" role="group" aria-labelledby="gtype-l"></div></div>
       </div>
       <div class="row"><button class="pri grow" id="ggo">Créer et modifier</button><button id="gno">Annuler</button></div>
     </div>
@@ -44,7 +44,7 @@
     </div>
    </div>
    <div id="plib" hidden>
-    <div class="libh"><button id="plibback">← Changer de mood</button><h2 id="plibh">Mes parcours</h2></div>
+    <div class="libh"><button class="back" id="plibback">Retour aux moods</button><h2 id="plibh">Mes parcours</h2></div>
     <div class="row modeact"><button class="pri" id="tgpx">+ Importer un GPX</button><button id="pgenb">+ Générer une séance</button><button id="pnew">+ Créer le mien</button></div>
     <details class="gpxsrc card" open><summary>Où trouver ou dessiner un parcours GPX ?</summary>
       <p>Des milliers de vraies randonnées, à télécharger puis importer :
@@ -69,7 +69,7 @@
     <div class="scene"><svg id="pscn" aria-hidden="true"></svg><div class="cap" id="pcap"></div></div>
     <div class="card row">
       <div class="grow" style="flex-basis:220px"><label for="pname">Nom du parcours</label><input id="pname" maxlength="60"></div>
-      <div class="grow" style="flex-basis:160px"><label for="ptheme">Décor</label><select id="ptheme"></select></div>
+      <div class="grow" style="flex-basis:160px"><label id="ptheme-l">Décor</label><div class="chips" id="ptheme" role="group" aria-labelledby="ptheme-l"></div></div>
     </div>
     <div class="steps" id="psteps"></div>
     <div class="row" style="margin:12px 0"><button id="padd">Ajouter une étape</button></div>

@@ -124,6 +124,7 @@ Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SH
 | `bind-avatar` | l'atelier de l'avatar (Réglages › Ville en 3D) et son aperçu qui tourne |
 | `sharecard` | le bilan d'une séance en image (1080 × 1350), partagé ou enregistré |
 | `weekly` | le défi de la semaine : un par lundi, 60 XP s'il est réussi sur un vrai tapis |
+| `chips` | les pastilles à toucher qui remplacent les listes déroulantes des pages de création (`.value`, `onchange` comme une liste) |
 | `reminder` | le rappel de marche (Coach et séance) : jours et heure, Google Agenda ou fichier .ics, sur les briques de `plancal` |
 | `tapmetrics` | ce que le tapis a compté lui-même (distance, calories, temps), gardé avec la séance pour l'historique |
 | `cityabout` | un mot sur chaque ville en 3D (terrain, façon d'y marcher), en français et en anglais ; à écrire pour chaque nouvelle ville |

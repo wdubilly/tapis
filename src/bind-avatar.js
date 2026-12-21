@@ -4,18 +4,19 @@
 import { BUILD_NAMES, CUTS, GENDERS, NAME_MAX, SWATCHES, avatarOf, avatarWalk } from './avatar.js';
 import { Ct } from './cityview.js';
 import { $ } from './dom.js';
+import { chips } from './chips.js';
 import { t } from './i18n.js';
 import { saveSet, set } from './store.js';
 
 export const AV = {open: () => import('../ville/js/pc/preview.js'), prev: null, want: false};   // open : remplacé dans les tests
 const hex = c => '#' + c.toString(16).padStart(6, '0');
-const opts = (o, v) => Object.entries(o).map(([k, n]) => '<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + t(n) + '</option>').join('');
+const opts = (id, o, v) => chips(id, Object.entries(o).map(([k, n]) => [k, t(n)]), v);
 /** Les réglages affichés comme l'avatar est. */
 export function renderAvatar() {
   const a = avatarOf();
   for (const [k, list] of Object.entries(SWATCHES)) $('av-' + k).innerHTML = list.map((c, i) => '<button type="button" class="swatch" data-av="' + k + '" data-i="' + i +
     '" style="background:' + hex(c) + '" aria-pressed="' + (a[k] === i) + '" aria-label="' + t('Teinte {n}', {n: i + 1}) + '"></button>').join('');
-  $('avgen').innerHTML = opts(GENDERS, a.gender); $('avcut').innerHTML = opts(CUTS, a.cut); $('avbuild').innerHTML = opts(BUILD_NAMES, a.build);
+  opts('avgen', GENDERS, a.gender); opts('avcut', CUTS, a.cut); opts('avbuild', BUILD_NAMES, a.build);
   $('avbeard').checked = !!a.beard; $('avglass').checked = !!a.glasses; $('avname').value = a.name;
 }
 /** Une retouche : gardée, l'avatar choisi pour marcher, l'aperçu et la ville refaits. */

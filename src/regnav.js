@@ -1,5 +1,5 @@
 // Réglages : un menu de rubriques (2 cartes : réglages, puis partager / présentation / contact / à propos), chacune résumée d'une ligne, et une page par rubrique (#reglages/profil…) ;
-// « ← Réglages » ou le retour arrière du téléphone reviennent au menu.
+// « Réglages » (‹) ou le retour arrière du téléphone reviennent au menu.
 import { avatarPage } from './bind-avatar.js';
 import { $ } from './dom.js';
 import { APP_V } from './config.js';

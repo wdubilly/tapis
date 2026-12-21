@@ -6,6 +6,7 @@ import shots from '../ville/data/captures.json' with { type: 'json' };
 import { mkStep } from './courses.js';
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
+import { chips } from './chips.js';
 import { hm, n1, nf } from './format.js';
 import { stepLen } from './energy.js';
 import { GIFT, ORDER, level, passes, pick, unlocked } from './unlock.js';
@@ -65,10 +66,10 @@ const watchMore = () => { if (!later.rest.length || !globalThis.IntersectionObse
 export const renderVilles = () => {
   const show = !$('plib').hidden && $('plib').dataset.mode === 'ville', won = unlocked(), all = ORDER().map(id => VILLES().find(v => v[0] === id)), n = passes();
   const open = all.filter(v => won.has(v[0])), shut = all.filter(v => !won.has(v[0]));
-  $('pvils').innerHTML = show ? '<div class="vgoal"><label for="cgoal">' + t('Durée de la promenade') + '</label><select id="cgoal">' + goalOpts() + '</select></div>' +
+  $('pvils').innerHTML = show ? '<div class="vgoal"><label id="cgoal-l">' + t('Durée de la promenade') + '</label><div class="chips" id="cgoal" role="group" aria-labelledby="cgoal-l"></div></div>' +
     open.map(card).join('') + (shut.length ? '<h3 class="vwin">' + t('À gagner ({n})', {n: shut.length}) + '</h3>' + passNote(n, !picks().length) + more(shut, n) : '') : '';
   if (!show) return;
-  watchMore();
+  watchMore(); chips('cgoal', GOALS.map(g => [g, goalName(g)]), set.cityGoal ?? '');
   $('cgoal').onchange = e => { set.cityGoal = e.target.value; saveSet(); for (const [id, , km, , tr] of open) $('cgi-' + id).textContent = goalHint(set.cityGoal, km, tr); };
 };
 /** Sous « À gagner » : la première ville à choisir, les villes gagnées à choisir, ou comment gagner la prochaine. */
@@ -96,7 +97,6 @@ const cityGoal = id => set.cityGoal ?? curGoal(id);
 export const GOALS = ['', 'm20', 'm30', 'm45', 'm60', 'm90', 'p5000', 'p8000', 'p10000'];
 const curGoal = id => ctx.progs.find(x => x.city === id)?.goal || '';
 export const goalName = g => !g ? t('Une boucle') : g[0] === 'm' ? hm(+g.slice(1) * 60) : '👣 ' + t('{n} pas', {n: nf(+g.slice(1))});
-const goalOpts = () => GOALS.map(g => '<option value="' + g + '"' + (g === (set.cityGoal ?? '') ? ' selected' : '') + '>' + goalName(g) + '</option>').join('');
 /** Sous le choix : la part de la boucle qu'on marchera, ou le nombre de tours. */
 export function goalHint(g, km, tr) {
   if (!g) return '';

@@ -5,6 +5,7 @@ import { bindGpx } from './bind-gpx.js';
 import { ask } from './dialog.js';
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
+import { chips } from './chips.js';
 import { LIB, closeEdit, drawList, editSummary, openEdit, renderList, renderSteps, showLib } from './editor.js';
 import { leaveSub, toUrl } from './router.js';
 import { genProg } from './generator.js';
@@ -32,7 +33,9 @@ async function delProg(p) {
 }
 export function bindEditor() {
   bindGpx();
-  $('ptheme').innerHTML = Object.entries(THEMES).map(([k, th]) => '<option value="' + k + '">' + t(th.n) + '</option>').join('');
+  chips('gsteps', [['', t('Non, la durée')], ['3400', t('3 400 pas (3 fois par jour)')], ['5000', t('5 000 pas (2 fois par jour)')], ['10000', t('10 000 pas d\'un coup')]], '');
+  chips('glvl', [['0', t('Facile')], ['1', t('Moyenne')], ['2', t('Soutenue')]], '1');
+  chips('gtype', [['plat', t('Plat, allure variée')], ['cotes', t('Côtes')], ['inter', t('Intervalles')], ['prog', t('Montée progressive')]], 'plat');
   $('plist').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.e) openEdit(ctx.progs.find(p => p.id === b.dataset.e));
     if (b.dataset.d) delProg(ctx.progs.find(p => p.id === b.dataset.d));   // parcours importé d'un GPX

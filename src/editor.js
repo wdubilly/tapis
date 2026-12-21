@@ -1,6 +1,8 @@
 // Éditeur de parcours.
 import { openMode } from './modes.js';
 import { $ } from './dom.js';
+import { chips } from './chips.js';
+import { THEMES } from './themes.js';
 import { esc } from './format.js';
 import { t } from './i18n.js';
 import { leaveSub, toUrl } from './router.js';
@@ -34,7 +36,7 @@ const sess = f => { try { return f(sessionStorage); } catch { return null; } };
 const draft = () => sess(s => JSON.parse(s.getItem(DRAFT)));
 export function openEdit(p) {
   ctx.edit = JSON.parse(JSON.stringify(p)); toUrl('prog', false, 'modifier/' + encodeURIComponent(ctx.edit.id));
-  $('plistWrap').hidden = true; $('peditWrap').hidden = false; $('pname').value = ctx.edit.name; $('ptheme').value = ctx.edit.theme;
+  $('plistWrap').hidden = true; $('peditWrap').hidden = false; $('pname').value = ctx.edit.name; chips('ptheme', Object.entries(THEMES).map(([k, th]) => [k, t(th.n)]), ctx.edit.theme);
   $('pdel').hidden = $('pcopy').hidden = !ctx.progs.some(x => x.id === ctx.edit.id);
   renderSteps(); scrollTo(0, 0);
 }

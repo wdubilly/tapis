@@ -47,7 +47,7 @@ test('brouillon illisible ou stockage refusé : on repart du parcours enregistr�
   let e = await init(); e.sess.setItem('tapis.brouillon', '{abîmé'); showView('prog', true, 'modifier/t'); assert.equal(ctx.edit.name, 'Test'); done();
   e = await init({quota: true}); showView('prog'); open(e); assert.equal(e.sess.getItem('tapis.brouillon'), null); assert.equal(location.hash, '#parcours/modifier/t'); done();
 });
-test('page d\'un mode : sa propre adresse (#parcours/mes-parcours/<mode>), « ← Changer de mood » ou retour arrière → les tuiles', async () => {
+test('page d\'un mode : sa propre adresse (#parcours/mes-parcours/<mode>), « Retour aux moods » ou retour arrière → les tuiles', async () => {
   const e = await init(); showView('prog'); assert.equal(e.el('phome').hidden, false); assert.equal(e.el('plib').hidden, true);
   ctx.progs = [mkProg(), mkProg(undefined, 'u')]; showView('prog'); e.el('pill').onclick(); assert.equal(location.hash, '#parcours/mes-parcours/illus'); assert.equal(e.el('phome').hidden, true); assert.equal(e.el('plib').hidden, false);
   assert.match(e.el('plist').innerHTML, /data-k="illus"/);

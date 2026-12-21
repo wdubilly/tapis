@@ -22,7 +22,7 @@ test('la silhouette 3D : nuanciers, col plus sombre, barbe de la couleur des che
 });
 test('l\'atelier : chaque retouche est gardée, choisit « Avec mon avatar » et refait l\'aperçu et la ville ouverte', async () => {
   const e = await setup(); delete set.avatar; set.sex = 'h'; set.cityV = 'moi'; bindAvatar();
-  assert.match(e.el('av-skin').innerHTML, /data-av="skin" data-i="2"[^>]*aria-pressed="true"/); assert.match(e.el('avcut').innerHTML, /value="court" selected/);
+  assert.match(e.el('av-skin').innerHTML, /data-av="skin" data-i="2"[^>]*aria-pressed="true"/); assert.match(e.el('avcut').innerHTML, /data-v="court" aria-pressed="true">Courts</);
   const made = [], views = [], was = Ct.walk; AV.prev = {set: (st, nm) => made.push([st.cut, nm]), stop() {}}; Ct.walk = {view: (...a) => views.push(a)};
   e.el('avcard').onclick({target: {closest: () => ({dataset: {av: 'hair', i: '4'}})}}); assert.equal(set.avatar.hair, 4); assert.equal(set.cityV, 'avatar'); assert.equal(e.el('cvv').value, 'avatar');
   e.el('avcard').onclick({target: {closest: () => null}}); e.el('avcard').onclick({target: {}});

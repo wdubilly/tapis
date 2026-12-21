@@ -19,7 +19,7 @@ test('réglages : menu avec un résumé par rubrique ; rubrique inconnue → le 
   assert.match(e.el('rs-tapis').textContent, /^0.6 to 7.5 mph/); assert.equal(e.el('rs-langue').textContent, 'English · mph'); assert.equal(e.el('rs-apparence').textContent, 'Dark'); assert.match(e.el('rs-donnees').textContent, /2026/);
   U.mi = false; L.lang = 'fr'; done();
 });
-test('réglages : une rubrique ouvre sa page (#reglages/<rubrique>), « ← Réglages » revient au menu', async () => {
+test('réglages : une rubrique ouvre sa page (#reglages/<rubrique>), « Réglages » (‹) revient au menu', async () => {
   const e = await setup(); bindRegNav(); click(e, {});
   click(e, {rp: 'apropos'}); assert.equal(e.el('rp-apropos').hidden, false); assert.equal(e.el('rmenu').hidden, true);
   click(e, {rp: 'coach'}); assert.equal(location.hash, '#reglages/coach'); assert.equal(e.el('rmenu').hidden, true); assert.equal(e.el('rp-coach').hidden, false); assert.equal(e.el('rp-profil').hidden, true);

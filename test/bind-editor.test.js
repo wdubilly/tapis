@@ -18,7 +18,7 @@ test('liste : modifier, choisir (pas pendant une séance), clic hors bouton', as
   useProg(e); await begin(e); e.el('plist').onclick(btn({r: 't'})); assert.equal(n, 1); assert.equal(run.on, true); done();
 });
 test('nouveau parcours, thèmes proposés', async () => {
-  const e = await init(); assert.match(e.el('ptheme').innerHTML, /value="foret"/); e.el('pnew').onclick(); assert.equal(ctx.edit.name, 'Mon parcours'); assert.equal(ctx.edit.steps.length, 3); assert.equal(e.el('pdel').hidden, true); done();
+  const e = await init(); e.el('pnew').onclick(); assert.match(e.el('ptheme').innerHTML, /data-v="foret" aria-pressed="true">Forêt</); assert.equal(e.el('ptheme').value, 'foret'); assert.equal(ctx.edit.name, 'Mon parcours'); assert.equal(ctx.edit.steps.length, 3); assert.equal(e.el('pdel').hidden, true); done();
 });
 test('saisie des étapes : durée, vitesse, pente, commentaire bornés', async () => {
   const e = await init(); edit(e); const s = () => ctx.edit.steps[0]; e.el('psteps').oninput({target: {dataset: {}}});

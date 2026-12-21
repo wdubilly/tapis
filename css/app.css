@@ -57,7 +57,7 @@ label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16
 nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,110px));justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--nav-bg);border-top:1px solid var(--line)}
 nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;border-radius:16px;color:var(--nav-fg);min-height:56px;padding:0 2px;font-size:11px;font-weight:600}
 nav button svg{width:22px;height:22px}
-nav button[aria-current=true],nav #bset[aria-pressed=true]{background:var(--nav-act-bg);color:var(--nav-act-fg)}
+nav button[aria-current=true]{background:var(--nav-act-bg);color:var(--nav-act-fg)}
 #log{font:12px/1.4 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 .svc{font-size:14px;padding-left:20px}.svc li{margin:2px 0;overflow-wrap:anywhere}
 dialog{border:0;border-radius:var(--r);background:var(--panel);color:var(--ink);max-width:420px;width:calc(100% - 32px)}
@@ -76,7 +76,7 @@ dialog::backdrop{background:#0008}
 .tiles .tile:hover{border-color:var(--acc)}
 .tiles .tile.wide{grid-column:1/-1}
 /* liste « Mes parcours », ouverte par la tuile « Lancer un parcours » */
-.libh{display:flex;align-items:center;gap:12px;margin:6px 0 12px}.libh h2{margin:0}
+.libh{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0 0 12px}.libh h2{margin:0}
 details.gpxsrc{margin:0 0 14px;font-size:14px}details.gpxsrc summary{cursor:pointer;color:var(--mute)}details.gpxsrc p{margin:8px 0 0;line-height:1.5}details.gpxsrc a{color:var(--acc)}
 .pitem .scene{position:relative}.badge{position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:99px;background:#123150e6;color:#ffd23f;font-size:12px;font-weight:700}
 .samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}.samples span{flex-basis:100%}
@@ -94,7 +94,8 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .diagv{font:700 22px/1.2 var(--font-d);margin:12px 0 4px}.diagv.compatible{color:var(--acc)}.diagv.partiel,.diagv.incomplet{color:#f5b041}.diagv.non{color:#ff6b5b}
 .diagl{list-style:none;padding:0;margin:6px 0 10px}.diagl li{margin:4px 0}.diagl li::before{content:none}.diagl b{display:inline-block;width:1.4em}#diagtech{white-space:pre-wrap;word-break:break-word}
 #phome.focus .tiles,#phome.focus .tiles-h,#phome.focus #welcome,#phome.focus #news,#phome.focus .resume{display:none}
-.linkback{background:none;border:0;padding:6px 0;min-height:0;color:var(--acc);font-weight:600}
+/* retour : un lien « ‹ » au-dessus du titre, sans cadre, à la couleur de l'appli (comme sur un téléphone) */
+.back{display:inline-flex;align-items:center;gap:8px;background:none;border:0;box-shadow:none;padding:6px 4px 6px 0;min-height:40px;color:var(--acc);font-weight:600}.back::before{content:'';width:8px;height:8px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}
 .resume{display:block;width:100%;margin:12px 0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .optsd{margin:0 0 10px}.optsd>summary{cursor:pointer;color:var(--mute);font-size:14px;padding:6px 0}
 .modeact{margin:0 0 12px;flex-wrap:wrap}
@@ -161,3 +162,6 @@ a.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 .sobre .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.sobre .stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute)}.sobre .stats b{display:block;font-size:22px;color:var(--acc)}.sobre .checks{padding-left:20px;line-height:1.45}.sobre .small{font-size:12px}
 /* rappel de marche (reminder.js) : les jours en pastilles */
 .days{display:flex;gap:4px;margin-top:8px}.day{flex:1 1 0;min-width:0;min-height:40px;padding:0;border-radius:999px;font-size:13px;font-weight:600;text-transform:capitalize}.day[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+/* pastilles à la place des listes déroulantes (chips.js) : leur champ prend toute la largeur */
+.form>div:has(>.chips),.row>div:has(>.chips){grid-column:1/-1;flex-basis:100% !important}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chip{min-height:38px;padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}

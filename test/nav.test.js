@@ -23,9 +23,10 @@ test('redimensionnement : redessine la séance et les parcours ou l\'éditeur', 
   const e = await setup(); buttons(e); e.doc.one.main = new El('main'); bindNav(); const f = ResizeObserver.last.f; e.el('v-prog').hidden = true; f();
   showView('prog'); e.el('peditWrap').hidden = true; f(); ctx.edit = {id: 'x', name: 'N', theme: 'foret', steps: []}; e.el('peditWrap').hidden = false; f(); assert.ok(e.el('pcap')); done();
 });
-test('bouton ⚙ : ouvre les réglages sans toucher à la nav, un second appui revient à l\'écran précédent', async () => {
-  const e = await setup(); const bs = buttons(e); e.doc.one.main = new El('main'); bindNav(); bs[2].onclick(); e.el('bset').onclick(); assert.equal(e.el('v-reg').hidden, false); assert.equal(e.el('v-media').hidden, true); assert.equal(e.el('bset').attrs['aria-pressed'], true);
-  assert.ok(bs.every(b => b.attrs['aria-current'] === false)); e.el('bset').onclick(); assert.equal(e.el('v-reg').hidden, true); assert.equal(e.el('v-media').hidden, false); assert.equal(e.el('bset').attrs['aria-pressed'], false); done();
+test('onglet Réglages : comme les autres ; rouvert depuis une de ses pages, il revient à son menu (et non à l\'écran d\'avant)', async () => {
+  const e = await setup(); const bs = buttons(e), reg = Object.assign(new El('', 'button'), {dataset: {v: 'reg'}}); e.doc.all['nav button[data-v]'].push(reg); e.doc.one.main = new El('main'); bindNav();
+  bs[2].onclick(); showView('reg', false, 'coach'); assert.equal(e.el('rp-coach').hidden, false); assert.equal(reg.attrs['aria-current'], true); assert.equal(bs[2].attrs['aria-current'], false);
+  reg.onclick(); assert.equal(e.el('v-reg').hidden, false); assert.equal(e.el('rp-coach').hidden, true); assert.equal(e.el('rmenu').hidden, false); assert.equal(e.el('v-media').hidden, true); done();
 });
 test('onglet Parcours : le plan d\'entraînement ne s\'affiche que s\'il est en cours (sinon par sa tuile)', async () => {
   const e = await setup(); buttons(e); ctx.plan = null; showView('prog'); assert.equal(e.el('plan').hidden, true);

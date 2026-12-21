@@ -6,7 +6,7 @@
     <button data-rg="treadtrek" id="rowtreadtrek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span><b>Treadtrek</b><small>Présentation, auteur, soutien, contact, à propos</small></span><i aria-hidden="true">›</i></button>
   </div>
   <div class="rgrp" id="rg-marche" hidden>
-    <div class="libh"><button data-rback>← Menu</button><h2>Pendant la marche</h2></div>
+    <div class="libh"><button class="back" data-rback>Réglages</button><h2>Pendant la marche</h2></div>
   <div class="card rmenu">
     <button data-rp="coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span><b>Coach et séance</b><small id="rs-coach"></small></span><i aria-hidden="true">›</i></button>
     <button data-rp="tapis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span><b>Tapis et sécurité</b><small id="rs-tapis"></small></span><i aria-hidden="true">›</i></button>
@@ -14,7 +14,7 @@
   </div>
   </div>
   <div class="rgrp" id="rg-appli" hidden>
-    <div class="libh"><button data-rback>← Menu</button><h2>L'appli</h2></div>
+    <div class="libh"><button class="back" data-rback>Réglages</button><h2>L'appli</h2></div>
   <div class="card rmenu">
     <button data-rp="langue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg><span><b>Langue et unités</b><small id="rs-langue"></small></span><i aria-hidden="true">›</i></button>
     <button data-rp="apparence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span><b>Apparence</b><small id="rs-apparence"></small></span><i aria-hidden="true">›</i></button>
@@ -22,7 +22,7 @@
   </div>
   </div>
   <div class="rgrp" id="rg-treadtrek" hidden>
-    <div class="libh"><button data-rback>← Menu</button><h2>Treadtrek</h2></div>
+    <div class="libh"><button class="back" data-rback>Réglages</button><h2>Treadtrek</h2></div>
   <div class="card rmenu">
     <a id="lkpres" href="./?site" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Présentation</b><small>Ce que fait l'appli, questions fréquentes</small></span><i aria-hidden="true">›</i></a>
     <button data-rp="auteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="m17 3 1 2 2 .5-1.5 1.5.5 2-2-1-2 1 .5-2L14 5.5l2-.5z"/></svg><span><b>L'auteur</b><small id="rs-auteur"></small></span><i aria-hidden="true">›</i></button>
@@ -34,7 +34,7 @@
   </div>
   </div>
   <div class="rpage" id="rp-profil" hidden>
-    <div class="libh"><button data-rback>← Réglages</button><h2>Profil</h2></div>
+    <div class="libh"><button class="back" data-rback>Réglages</button><h2>Profil</h2></div>
   <div class="card">
     <div style="margin-bottom:10px"><label for="lname">Prénom</label><input id="lname" type="text" maxlength="24" autocomplete="given-name"></div>
     <div class="row">
@@ -65,13 +65,13 @@
     <canvas class="avprev" id="avprev" role="img" aria-label="Aperçu de mon avatar, qui tourne sur lui-même"></canvas>
     <div class="avsw"><span>Peau</span><div id="av-skin"></div></div><div class="avsw"><span>Cheveux</span><div id="av-hair"></div></div>
     <div class="avsw"><span>Haut</span><div id="av-top"></div></div><div class="avsw"><span>Bas</span><div id="av-bottom"></div></div><div class="avsw"><span>Sac</span><div id="av-pack"></div></div>
-    <div class="row" style="flex-wrap:wrap"><div class="grow" style="flex-basis:150px"><label for="avgen">Allure</label><select id="avgen"></select></div><div class="grow" style="flex-basis:150px"><label for="avcut">Coupe</label><select id="avcut"></select></div><div class="grow" style="flex-basis:150px"><label for="avbuild">Silhouette</label><select id="avbuild"></select></div></div>
+    <div class="row" style="flex-wrap:wrap"><div class="grow" style="flex-basis:150px"><label id="avgen-l">Allure</label><div class="chips" id="avgen" role="group" aria-labelledby="avgen-l"></div></div><div class="grow" style="flex-basis:150px"><label id="avcut-l">Coupe</label><div class="chips" id="avcut" role="group" aria-labelledby="avcut-l"></div></div><div class="grow" style="flex-basis:150px"><label id="avbuild-l">Silhouette</label><div class="chips" id="avbuild" role="group" aria-labelledby="avbuild-l"></div></div></div>
     <label class="chk"><input type="checkbox" id="avbeard"> Barbe</label> <label class="chk"><input type="checkbox" id="avglass"> Lunettes de soleil</label>
     <label for="avname">Nom sur le sac</label><input id="avname" autocomplete="off">
   </div>
   </div>
   <div class="rpage" id="rp-coach" hidden>
-    <div class="libh"><button data-rback>← Réglages</button><h2>Coach et séance</h2></div>
+    <div class="libh"><button class="back" data-rback>Réglages</button><h2>Coach et séance</h2></div>
   <div class="card">
     <label class="chk"><input type="checkbox" id="von"> Commenter le parcours à voix haute</label>
     <div class="row" style="margin-top:12px">
@@ -90,7 +90,7 @@
     <div class="row" style="margin-top:10px;align-items:flex-end"><div><label for="rtime">Heure</label><input id="rtime" type="time"></div><button id="rgcal">Google Agenda</button><button id="rics">Autre calendrier (.ics)</button></div></div>
   </div>
   <div class="rpage" id="rp-tapis" hidden>
-    <div class="libh"><button data-rback>← Réglages</button><h2>Tapis et sécurité</h2></div>
+    <div class="libh"><button class="back" data-rback>Réglages</button><h2>Tapis et sécurité</h2></div>
   <div class="card">
     <h2>Mode débogage</h2>
     <p class="mute" style="margin-top:0">Pendant la séance, ce que demande l'appli à côté de ce que mesure le tapis, et chaque phrase du coach notée au journal. Le journal n'est gardé d'une ouverture à l'autre que tant qu'il est activé (ou le journal détaillé).</p>
@@ -123,7 +123,7 @@
   </div>
   </div>
   <div class="rpage" id="rp-ville" hidden>
-    <div class="libh"><button data-rback>← Réglages</button><h2>Ville en 3D</h2></div>
+    <div class="libh"><button class="back" data-rback>Réglages</button><h2>Ville en 3D</h2></div>
   <div class="card">
     <div class="row" style="flex-wrap:wrap">
       <div class="grow" style="flex-basis:240px"><label for="cvq">Image</label><select id="cvq"><option value="performance">Légère (téléphone modeste)</option><option value="equilibre">Équilibrée</option><option value="qualite">Belle (ombres, plus de détails)</option></select></div>
@@ -135,7 +135,7 @@
   </div>
   </div>
   <div class="rpage" id="rp-langue" hidden>
-    <div class="libh"><button data-rback>← Réglages</button><h2>Langue et unités</h2></div>
+    <div class="libh"><button class="back" data-rback>Réglages</button><h2>Langue et unités</h2></div>
   <div class="card">
     <div class="row" style="flex-wrap:wrap">
       <div class="grow" style="flex-basis:240px"><label for="llang">Langue</label><select id="llang"><option value="">Automatique (langue du téléphone)</option><option value="fr">Français</option><option value="en">English</option></select></div>
@@ -144,7 +144,7 @@
   </div>
   </div>
   <div class="rpage" id="rp-apparence" hidden>
-    <div class="libh"><button data-rback>← Réglages</button><h2>Apparence</h2></div>
+    <div class="libh"><button class="back" data-rback>Réglages</button><h2>Apparence</h2></div>
   <div class="card">
     <div class="ui-pick" id="uipick">
       <button data-ui="sombre" aria-pressed="false"><i><b style="background:#0b0f14"></b><b style="background:#f28a2e"></b><b style="background:#1e2833"></b></i>Sombre</button>
@@ -154,7 +154,7 @@
   </div>
   </div>
   <div class="rpage" id="rp-donnees" hidden>
-    <div class="libh"><button data-rback>← Réglages</button><h2>Mes données</h2></div>
+    <div class="libh"><button class="back" data-rback>Réglages</button><h2>Mes données</h2></div>
   <div class="card">
     <p class="mute" style="margin-top:0">Tes séances, parcours, plan et réglages ne sont gardés que dans ce navigateur. Exporte-les de temps en temps dans un fichier (Drive, mail…) pour ne rien perdre. Les fichiers de musique et de vidéo ne sont pas inclus ; les liens YouTube le sont.</p>
     <div class="row">
@@ -166,7 +166,7 @@
   </div>
   </div>
   <div class="rpage" id="rp-auteur" hidden>
-    <div class="libh"><button data-rback>← Réglages</button><h2>L'auteur</h2></div>
+    <div class="libh"><button class="back" data-rback>Réglages</button><h2>L'auteur</h2></div>
   <div class="card about">
     <p class="lead" style="margin-top:0">Treadtrek est un projet indépendant, imaginé et développé par un ingénieur passionné de technologie, de randonnée et de rucking.</p>
     <p>Développeur full stack, DevOps et Product Builder, j'aime concevoir des outils utiles qui répondent à de vrais besoins. Et je les veux sobres : c'est l'écoconception logicielle, un code léger, rapide, qui ne consomme que les ressources nécessaires. Treadtrek en est l'exemple : pas de compte, pas de publicité, tout tourne sur ton téléphone.</p>
@@ -177,14 +177,14 @@
   </div>
   </div>
   <div class="rpage" id="rp-sobre" hidden>
-    <div class="libh"><button data-rback>← Réglages</button><h2>Léger et sobre</h2></div>
+    <div class="libh"><button class="back" data-rback>Réglages</button><h2>Léger et sobre</h2></div>
   <div class="card sobre"><p class="lead" style="margin-top:0">Une page web moyenne pèse plus de 2 Mo sur téléphone. L'appli Treadtrek en télécharge plus de dix fois moins, puis presque plus rien. C'est de l'écoconception logicielle : ne transférer et ne calculer que le nécessaire.</p>
     <div class="stats"><div><b>&lt; 200 Ko</b><span>l'appli à la première ouverture</span></div><div><b>0 Ko</b><span>aux ouvertures suivantes : l'appli est déjà sur ton téléphone</span></div><div><b>1 à 1,5 Mo</b><span>une ville en 3D, seulement si tu la choisis, puis gardée</span></div><div><b>1 fois</b><span>musiques et cartes ne sont téléchargées qu'une fois, puis gardées</span></div></div>
     <ul class="checks"><li>Aucune publicité, aucun traceur, aucun cookie de suivi : juste une mesure d'audience anonyme.</li><li>Pas de serveur de calcul ni de compte : tout tourne sur ton téléphone, même sans connexion.</li><li>Chargé seulement à la demande : la carte en relief pour une randonnée, le moteur 3D et la ville choisie pour une promenade, les polices de ton ambiance.</li><li>Réglage « Image légère » pour les téléphones modestes : moins de calcul, moins de batterie.</li></ul>
     <p class="mute small">Ces chiffres mesurent les données transférées, compressées comme le site les envoie (décembre 2026). Ils réduisent l'empreinte du service, sans mesurer tout son impact environnemental : fabrication du téléphone, réseau, centres de données.</p></div>
   </div>
   <div class="rpage" id="rp-apropos" hidden>
-    <div class="libh"><button data-rback>← Réglages</button><h2>À propos</h2></div>
+    <div class="libh"><button class="back" data-rback>Réglages</button><h2>À propos</h2></div>
   <div class="card">
     <p style="margin-top:0" id="appver"></p>
     <p class="mute">Gratuit, sans publicité et sans compte : tes séances, parcours et réglages restent sur ton téléphone.</p>

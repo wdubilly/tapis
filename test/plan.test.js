@@ -55,7 +55,7 @@ test('nouveaux plans : 10 km atteints la dernière semaine, entretien sans fin e
   const e = await setup(); assert.equal(PLANS.dixkm.s(5)[2][0], 100); assert.equal(PLANS.perte.s(0).length, 4); assert.equal(PLANS.pas.s(0).length, 5);
   assert.notEqual(PLANS.entretien.s(0)[1][2], PLANS.entretien.s(1)[1][2]); plan('entretien', 30); assert.equal(planNext().end, undefined);
   renderToday(); assert.match(e.el('today').innerHTML, /semaine 31\/∞/); renderPlan(); assert.match(e.el('plan').innerHTML, /Semaine 31 sur ∞/);
-  ctx.plan = null; e.el('plsel').value = 'entretien'; renderPlan(); assert.match(e.el('plan').innerHTML, /Entretien \(sans fin\)/); assert.match(e.el('plan').innerHTML, /Perte de poids \(8 sem\.\)/); done();
+  ctx.plan = null; renderPlan(); assert.match(e.el('plsel').innerHTML, /data-v="entretien" aria-pressed="false">Entretien · sans fin</); assert.match(e.el('plsel').innerHTML, /Perte de poids · 8 sem\./); done();
 });
 test('séances manquées la semaine d\'avant : le plan propose de se décaler d\'une semaine', async () => {
   const e = await setup(); plan('reprise', 0); assert.equal(missed(planNext()), 0);

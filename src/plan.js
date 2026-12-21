@@ -1,6 +1,7 @@
 // Plan d'entraînement sur plusieurs semaines.
 import { fillSelect } from './display.js';
 import { $ } from './dom.js';
+import { chips } from './chips.js';
 import { esc, n0, n1, nf } from './format.js';
 import { stepsProg } from './steps.js';
 import { FEELS } from './feel.js';
@@ -48,10 +49,11 @@ export function renderToday() {
 export function renderPlan() {
   const n = planNext(), el = $('plan');
   if (!n) { el.innerHTML = '<h2>' + t('Plan d\'entraînement') + '</h2><p class="mute" style="margin-top:0">' + t('Un programme sur plusieurs semaines : l\'appli te propose à chaque fois la prochaine séance, et la coche quand tu l\'as faite.') + '</p>' +
-      '<div class="form"><div><label for="plsel">' + t('Plan') + '</label><select id="plsel">' + Object.entries(PLANS).map(([k, P]) => '<option value="' + k + '">' + esc(t(P.n)) + ' (' + (P.w === Infinity ? t('sans fin') : t('{n} sem.', {n: P.w})) + ')</option>').join('') + '</select></div>' +
+      '<div class="form"><div class="wide"><label id="plsel-l">' + t('Plan') + '</label><div class="chips" id="plsel" role="group" aria-labelledby="plsel-l"></div></div>' +
       '<div id="pll0"><label for="plload">' + t('Lest de départ (kg)') + '</label><input id="plload" type="number" min="1" max="40" step="0.5" inputmode="decimal" value="' + (set.load || 5) + '"></div></div>' +
       '<p class="mute" id="pldesc"></p><button class="pri" data-plgo="1">' + t('Commencer cette semaine') + '</button>';
     const sync = () => { const P = PLANS[$('plsel').value]; $('pldesc').textContent = t(P.d); $('pll0').hidden = !P.lest; };
+    chips('plsel', Object.entries(PLANS).map(([k, P]) => [k, t(P.n) + ' · ' + (P.w === Infinity ? t('sans fin') : t('{n} sem.', {n: P.w}))]), Object.keys(PLANS)[0]);
     $('plsel').onchange = sync; sync(); return; }
   el.innerHTML = '<h2>' + esc(t('Plan : {n}', {n: t(n.P.n)})) + '</h2>' +
     (n.end ? '<p><b>' + t('Plan terminé, bravo !') + '</b> ' + esc(planReport()) + '</p>'
