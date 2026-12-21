@@ -27,6 +27,7 @@ Règle du dépôt : **200 lignes au maximum par fichier**, code comme documentat
 | `ville/`, `tools/ville/` | ville en 3D (moteur, données, commandes de fabrication) : voir [ville/README.md](ville/README.md) |
 | `tools/captures-villes.mjs` | mini captures des villes en 3D, toutes dans une planche (`img/villes.webp`, ordre dans `ville/data/captures.json`), faites dans Chrome, site servi en local |
 | `tools/vignettes.mjs` | vignettes des villes (`ville/data/vignettes.json`, la forme de chaque boucle) : `npm run vignettes` après `npm run city` |
+| `tools/sentier.ts` | grande traversée : `npm run sentier -- <relation OSM>… "<nom>" [--fin <village>]` télécharge un GR d'OpenStreetMap (tronçons dépliés, relief des tuiles AWS, villages en points nommés), écrit `gpx/<nom>.gpx`, l'ajoute à `src/samples.js` et redessine `src/sample-shapes.js` ; à lancer sur son PC (OpenStreetMap n'est pas joignable depuis la session de Claude), puis changer de version |
 | `tools/build.mjs` | version en ligne : copie le site dans `dist/`, regroupe les modules (esbuild) en `src/entry.js` et les feuilles de l'appli en `css/bundle.css`, adapte la liste du service worker |
 
 Tout nouveau fichier de `src/` ou de `views/` doit être ajouté à la liste `SHELL` de `sw.js` (un test le vérifie).
