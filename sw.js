@@ -2,7 +2,7 @@
 // Pages de l'appli : réseau d'abord, toujours revalidé (jamais de mélange ancien/nouveau avec le cache HTTP), cache en secours.
 // Polices Google : cache d'abord. YouTube et le reste : jamais mis en cache.
 // Morceaux de la ville 3D (nom = empreinte du contenu : jamais périmé) : téléchargés une fois, gardés d'une version à l'autre.
-const C = 'tapis-v2.4.13';   // = APP_V de src/config.js (vérifié par un test)
+const C = 'tapis-v2.4.14';   // = APP_V de src/config.js (vérifié par un test)
 const SHELL = [
   './',
   './index.html',
@@ -166,15 +166,18 @@ const SHELL = [
 // à l'installation, le numéro de la nouvelle version aux pages ouvertes : leur bandeau de mise à jour l'affiche (src/update.js)
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); self.clients.matchAll({includeUncontrolled: true}).then(cs => cs.forEach(c => c.postMessage({maj: C.slice(7)}))); });
 // gardés d'une version à l'autre (sobriété) : musiques de Treadtrek, et carte des randonnées (relief, photos satellite, bibliothèque)
-const MUS = 'tapis-musique', MAP = 'tapis-carte', VIL = 'tapis-ville', VILMAX = 120, MAPMAX = 600, MAPHOSTS = ['s3.amazonaws.com', 'server.arcgisonline.com', 'unpkg.com'];
+const MUS = 'tapis-musique', MAP = 'tapis-carte', VIL = 'tapis-ville', VILMAX = 400, MAPMAX = 600, MAPHOSTS = ['s3.amazonaws.com', 'server.arcgisonline.com', 'unpkg.com'];
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![C, MUS, MAP, VIL].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // lecture audio : le navigateur demande des morceaux du fichier (Range) ; on les découpe dans le fichier complet gardé
 const part = async (r, res) => { const m = /bytes=(\d+)-(\d*)/.exec(r.headers.get('range') || ''); if (!m) return res;
   const b = await res.blob(), a = +m[1], z = m[2] ? Math.min(+m[2], b.size - 1) : b.size - 1;
   return new Response(b.slice(a, z + 1), {status: 206, headers: {'Content-Type': res.headers.get('Content-Type') || 'audio/mpeg', 'Content-Range': `bytes ${a}-${z}/${b.size}`, 'Content-Length': String(z - a + 1), 'Accept-Ranges': 'bytes'}}); };
-// déjà gardé : rien n'est téléchargé ; sinon le fichier complet est téléchargé une fois puis gardé (carte : les plus anciens partent au-delà de MAPMAX)
-const keep = async (name, r, max = Infinity) => { const c = await caches.open(name), hit = await c.match(r.url); if (hit) return part(r, hit);
+// déjà gardé : rien n'est téléchargé ; sinon le fichier complet est téléchargé une fois puis gardé (les plus anciens partent au-delà de max).
+// Ville : un morceau porte l'empreinte de son contenu (paris-K4FRKLDU.js) ; sa nouvelle version remplace l'ancienne, gardée pour rien sinon.
+const stem = u => String(u.url ?? u).replace(/-[A-Z0-9]{8}\.js$/, '');
+const keep = async (name, r, max = Infinity, swap = false) => { const c = await caches.open(name), hit = await c.match(r.url); if (hit) return part(r, hit);
   const res = await fetch(r.headers.get('range') ? r.url : r); if (!res.ok) return res;
+  if (swap) await Promise.all((await c.keys()).filter(k => stem(k) === stem(r)).map(k => c.delete(k)));
   await c.put(r.url, res.clone()); const ks = await c.keys(); await Promise.all(ks.slice(0, Math.max(0, ks.length - max)).map(k => c.delete(k)));
   return part(r, res); };
 const put = (req, res) => { if (res.ok || res.type === 'opaque') { const cp = res.clone(); caches.open(C).then(c => c.put(req, cp)); } return res; };
@@ -182,7 +185,7 @@ self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin === location.origin && u.pathname.includes('/music/')) e.respondWith(keep(MUS, r));
-  else if (u.origin === location.origin && u.pathname.includes('/ville/js/morceaux/')) e.respondWith(keep(VIL, r, VILMAX));
+  else if (u.origin === location.origin && u.pathname.includes('/ville/js/morceaux/')) e.respondWith(keep(VIL, r, VILMAX, true));
   else if (MAPHOSTS.includes(u.host)) e.respondWith(keep(MAP, r, MAPMAX));
   else if (u.origin === location.origin)
     e.respondWith(fetch(r, {cache:'no-cache'}).then(res => put(r, res)).catch(() => caches.match(r, {ignoreSearch:true}).then(m => m || caches.match('./app.html'))));

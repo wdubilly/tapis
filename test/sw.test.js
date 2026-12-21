@@ -71,12 +71,15 @@ test('carte (relief, photos satellite, bibliothèque) : gardée, au plus 600 él
 });
 
 // morceaux de la ville 3D : leur nom porte l'empreinte du contenu, ils sont gardés d'une version à l'autre et jamais retéléchargés
-test('ville 3D : un morceau est téléchargé une fois puis gardé (rangement à part), au plus 120, les plus anciens partent', async () => {
+test('ville 3D : un morceau est téléchargé une fois puis gardé (rangement à part) ; sa nouvelle version remplace l\'ancienne ; au plus 400', async () => {
   const u = 'https://wdubilly.github.io/tapis/ville/js/morceaux/manhattan-ABCD1234.js'; let calls = net('export default 1');
   assert.equal(await txt(fire('fetch', { request: R(u) }).p), 'export default 1'); assert.equal(calls.length, 1); assert.ok(named['tapis-ville'].m.has(u));
   calls = net('autre'); assert.equal(await txt(fire('fetch', { request: R(u) }).p), 'export default 1'); assert.equal(calls.length, 0);
-  net('x'); for (let i = 0; i < 125; i++) await fire('fetch', { request: R('https://wdubilly.github.io/tapis/ville/js/morceaux/c' + i + '.js') }).p;
-  assert.equal(named['tapis-ville'].m.size, 120); assert.equal(named['tapis-ville'].m.has(u), false);
+  const M = 'https://wdubilly.github.io/tapis/ville/js/morceaux/', v2 = M + 'manhattan-WXYZ9876.js', loop = M + 'manhattan-boucle-QQQQ1111.js';
+  net('x'); await fire('fetch', { request: R(loop) }).p; await fire('fetch', { request: R(M + 'chunk-GMZTETW6.js') }).p; await fire('fetch', { request: R(v2) }).p;
+  assert.equal(named['tapis-ville'].m.has(u), false, 'ancienne Manhattan retirée'); assert.ok(named['tapis-ville'].m.has(v2)); assert.ok(named['tapis-ville'].m.has(loop), 'sa boucle reste');
+  for (let i = 0; i < 400; i++) await fire('fetch', { request: R(M + 'c' + i + '.js') }).p;
+  assert.equal(named['tapis-ville'].m.size, 400); assert.equal(named['tapis-ville'].m.has(loop), false, 'au-delà de 400, les plus anciens partent');
 });
 test('ville 3D : le moteur lui-même (walk.js, sans empreinte) reste revérifié à chaque fois, comme le reste de l\'appli', async () => {
   let opt; globalThis.fetch = async (_, o) => { opt = o; return res(); };
