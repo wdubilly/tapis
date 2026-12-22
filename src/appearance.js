@@ -1,7 +1,7 @@
 // Apparence : trois ambiances au choix (énergique, claire, par défaut), mémorisées dans les réglages.
 import { $ } from './dom.js';
 import { APP_DATE, APP_V, DON_URL } from './config.js';
-import { L, t } from './i18n.js';
+import { L, t, toFrench } from './i18n.js';
 import { saveSet, set } from './store.js';
 
 export const UIS = {sombre:'#0b0f14', energique:'#fff6ec', nature:'#f4efe2'};
@@ -23,7 +23,7 @@ export function bindAppearance() {
   $('llang').value = set.lang || '';
   $('lunits').value = set.units || '';
   $('lunits').onchange = e => { set.units = e.target.value; saveSet(); location.reload(); };   // vitesses et distances refaites en km ou en miles
-  $('llang').onchange = e => { set.lang = e.target.value; set.voiceName = ''; saveSet(); location.reload(); };   // tous les textes sont refaits ; voix de la nouvelle langue
+  $('llang').onchange = e => { toFrench(); set.lang = e.target.value; set.voiceName = ''; saveSet(); location.reload(); };   // tous les textes sont refaits ; voix de la nouvelle langue
   picks().forEach(b => { b.onclick = () => { set.ui = b.dataset.ui; saveSet(); applyUi(); }; });
   applyUi();
 }

@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 
 const OUT = process.argv[2] || 'dist';
-const COPY = ['index.html', 'sobre.html', 'legal.html', 'contact.html', 'en', 'de', 'es', 'app.html', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'llms.txt', 'og.png', 'og-en.png', 'favicon.ico', 'favicon-32.png',
+const COPY = ['index.html', 'sobre.html', 'legal.html', 'contact.html', 'en', 'de', 'es', 'it', 'pt', 'nl', 'pl', 'ja', 'zh', 'app.html', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'llms.txt', 'og.png', 'og-en.png', 'favicon.ico', 'favicon-32.png',
   'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'css', 'fonts', 'img', 'gpx', 'music', 'views'];
 // empreinte du moteur de la ville (tout ville/js) : les calculs gardés sur l'appareil ne servent que pour le code qui les a produits
 const engine = createHash('sha1'); for (const f of readdirSync('ville/js', {recursive: true}).filter(f => f.endsWith('.js')).sort()) engine.update(f + readFileSync('ville/js/' + f));
@@ -14,11 +14,14 @@ rmSync(OUT, {recursive: true, force: true});
 for (const f of COPY) cpSync(f, OUT + '/' + f, {recursive: true});
 
 // JavaScript : tous les modules en un seul fichier, à la place du point d'entrée (app.html ne change pas)
-// la ville en 3D (ville/js/walk.js) et l'aperçu de l'avatar (ville/js/pc/preview.js) restent à part : chargés seulement quand on en a
+// les dictionnaires (src/lang), la ville en 3D (ville/js/walk.js) et l'aperçu de l'avatar (ville/js/pc/preview.js) restent à part : chargés seulement quand on en a
 // besoin (sans quoi three.js, 600 Ko, partirait dans le fichier de l'appli et à chaque première ouverture)
-const apart = {name: 'ville', setup: b => b.onResolve({filter: /\/ville\/js\/(walk|pc\/preview)\.js$/}, a => ({path: a.path, external: true}))};
+const apart = {name: 'ville', setup: b => b.onResolve({filter: /\/ville\/js\/(walk|pc\/preview)\.js$|^\.\/lang\/[a-z]{2}\.js$/}, a => ({path: a.path, external: true}))};
 await build({entryPoints: ['src/entry.js'], bundle: true, minify: true, format: 'esm', target: 'es2022',
   outfile: OUT + '/src/entry.js', legalComments: 'none', logLevel: 'warning', plugins: [apart]});
+// dictionnaires des langues (chargés à la demande, src/i18n.js) : un fichier par langue
+const LANG = readdirSync('src/lang').filter(f => /^[a-z]{2}\.js$/.test(f)).map(f => 'src/lang/' + f);
+await build({entryPoints: LANG, bundle: true, minify: true, format: 'esm', target: 'es2022', outdir: OUT + '/src/lang', legalComments: 'none', logLevel: 'warning'});
 // ville en 3D : moteur et three.js regroupés ; chaque ville (données OpenStreetMap) et les figurants en morceaux à part, chargés
 // à la demande ; le transcodeur de textures (WebAssembly) copié tel quel. Sans compilation, app.html trouve three.js par sa carte
 // d'import (node_modules) : inutile en ligne, elle est retirée plus bas.

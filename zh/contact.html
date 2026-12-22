@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treadtrek:联系与合作</title>
+<meta name="description" content="提议合作、报告无法识别的跑步机,或询问关于 Treadtrek 的问题。">
+<link rel="canonical" href="https://treadtrek.club/zh/contact.html">
+<link rel="alternate" hreflang="fr" href="https://treadtrek.club/contact.html">
+<link rel="alternate" hreflang="en" href="https://treadtrek.club/en/contact.html"><link rel="alternate" hreflang="de" href="https://treadtrek.club/de/contact.html"><link rel="alternate" hreflang="es" href="https://treadtrek.club/es/contact.html"><link rel="alternate" hreflang="it" href="https://treadtrek.club/it/contact.html"><link rel="alternate" hreflang="pt" href="https://treadtrek.club/pt/contact.html"><link rel="alternate" hreflang="nl" href="https://treadtrek.club/nl/contact.html"><link rel="alternate" hreflang="pl" href="https://treadtrek.club/pl/contact.html"><link rel="alternate" hreflang="ja" href="https://treadtrek.club/ja/contact.html"><link rel="alternate" hreflang="zh" href="https://treadtrek.club/zh/contact.html">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="../img/brand/icon.svg"><link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="../css/site.css">
+<script>/* même ambiance que l'appli (Réglages > Apparence) */try{const u=JSON.parse(localStorage.getItem('tapis.settings.v1')||'{}').ui||'energique';if(u==='energique'||u==='nature'){document.documentElement.dataset.ui=u;document.querySelector('meta[name=theme-color]')?.setAttribute('content',u==='nature'?'#f4efe2':'#fff6ec')}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">跳到内容</a>
+<header class="top">
+  <a class="brand" href="./"><img src="../img/brand/icon.svg" alt="" width="32" height="32"><span class="wm">tread<b>trek</b></span></a>
+  <a class="btn small" href="../app">打开应用</a>
+</header>
+
+<main id="contenu" tabindex="-1">
+<section>
+  <h1>联系与合作</h1>
+  <p class="lead">跑步机制造商、路线创作者、开发者、译者,或者只是一个想法:都可以写在这里。你也可以报告无法识别的跑步机。</p>
+  <p class="ok" id="merci" hidden>谢谢,你的消息已发送。回复将发送到你填写的地址。</p>
+  <form class="contact" name="contact" method="POST" action="/en/contact.html?sent" data-netlify="true" netlify-honeypot="site-web">
+    <input type="hidden" name="form-name" value="contact">
+    <p class="hp"><label>请勿填写 <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+    <label>主题
+      <select name="sujet">
+        <option value="Collaboration">合作</option>
+        <option value="Tapis non reconnu">跑步机无法识别</option>
+        <option value="Question ou idée">问题或想法</option>
+        <option value="Autre">其他</option>
+      </select></label>
+    <label>名字(可选) <input name="nom" maxlength="80" autocomplete="name"></label>
+    <label>电子邮箱,以便我们回复 <input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <label>消息 <textarea name="message" required maxlength="5000"></textarea></label>
+    <p class="small" style="margin:0">你的消息和电子邮箱仅用于回复你,对话结束后即删除。请参阅 <a href="legal.html">法律声明和隐私</a>.</p>
+    <button class="btn" type="submit">发送</button>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p>Treadtrek · <a href="../app">应用</a> · <a href="./">首页</a> · <a href="../contact.html" hreflang="fr" lang="fr">Français</a></p>
+</footer>
+<script>if (location.search.includes('sent')) document.getElementById('merci').hidden = false;</script>
+</body>
+</html>

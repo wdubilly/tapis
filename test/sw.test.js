@@ -5,7 +5,7 @@ import { readdirSync, existsSync, readFileSync } from 'node:fs';
 
 // service worker : exécuté dans un faux contexte de worker, une seule fois par processus
 const handlers = {}, store = new Map(), log = { skip: 0, claim: 0, added: null, deleted: [], fetched: [] };
-const cache = { addAll: async l => { log.added = l; }, put: async (r, v) => { store.set(r.url, v); } };
+const cache = { addAll: async l => { if (log.added) log.kept = l; else log.added = l; }, keys: async () => [{url: 'https://wdubilly.github.io/tapis/src/main.js'}, {url: 'https://wdubilly.github.io/tapis/src/lang/de.js'}], put: async (r, v) => { store.set(r.url, v); } };
 globalThis.self = { addEventListener: (t, f) => { handlers[t] = f; }, skipWaiting: () => { log.skip++; }, clients: { claim: () => { log.claim++; }, matchAll: async o => { log.matchOpt = o; return [{ postMessage: m => { log.posted = m; } }]; } } };
 globalThis.location = { origin: 'https://wdubilly.github.io' };
 // rangements gardés d'une version à l'autre (musiques, carte) : un faux par nom
@@ -19,6 +19,7 @@ const fire = (type, ev) => { const e = { ...ev, waitUntil: p => { e.p = p; }, re
 
 test('installation : tous les fichiers de l\'appli sont mis en cache, activation immédiate', async () => {
   await fire('install', {}).p; assert.equal(log.skip, 1); assert.ok(log.added.includes('./src/main.js'));
+  assert.deepEqual(log.kept, ['https://wdubilly.github.io/tapis/src/lang/de.js'], 'langue des versions d\'avant : gardée hors ligne');
   await Promise.resolve(); assert.deepEqual(log.matchOpt, { includeUncontrolled: true }); assert.deepEqual(log.posted, { maj: APP_V });   // le numéro aux pages ouvertes (bandeau de mise à jour)
 });
 test('la liste du cache contient tous les fichiers du dépôt qui servent à l\'appli, et rien d\'inexistant', () => {

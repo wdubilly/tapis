@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treadtrek: contatti e collaborazione</title>
+<meta name="description" content="Proponi una collaborazione, segnala un tapis roulant non riconosciuto o fai una domanda su Treadtrek.">
+<link rel="canonical" href="https://treadtrek.club/it/contact.html">
+<link rel="alternate" hreflang="fr" href="https://treadtrek.club/contact.html">
+<link rel="alternate" hreflang="en" href="https://treadtrek.club/en/contact.html"><link rel="alternate" hreflang="de" href="https://treadtrek.club/de/contact.html"><link rel="alternate" hreflang="es" href="https://treadtrek.club/es/contact.html"><link rel="alternate" hreflang="it" href="https://treadtrek.club/it/contact.html"><link rel="alternate" hreflang="pt" href="https://treadtrek.club/pt/contact.html"><link rel="alternate" hreflang="nl" href="https://treadtrek.club/nl/contact.html"><link rel="alternate" hreflang="pl" href="https://treadtrek.club/pl/contact.html"><link rel="alternate" hreflang="ja" href="https://treadtrek.club/ja/contact.html"><link rel="alternate" hreflang="zh" href="https://treadtrek.club/zh/contact.html">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="../img/brand/icon.svg"><link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="../css/site.css">
+<script>/* même ambiance que l'appli (Réglages > Apparence) */try{const u=JSON.parse(localStorage.getItem('tapis.settings.v1')||'{}').ui||'energique';if(u==='energique'||u==='nature'){document.documentElement.dataset.ui=u;document.querySelector('meta[name=theme-color]')?.setAttribute('content',u==='nature'?'#f4efe2':'#fff6ec')}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Vai al contenuto</a>
+<header class="top">
+  <a class="brand" href="./"><img src="../img/brand/icon.svg" alt="" width="32" height="32"><span class="wm">tread<b>trek</b></span></a>
+  <a class="btn small" href="../app">Apri l'app</a>
+</header>
+
+<main id="contenu" tabindex="-1">
+<section>
+  <h1>Contatti e collaborazione</h1>
+  <p class="lead">Produttore di tapis roulant, creatore di percorsi, sviluppatore, traduttore, o semplicemente un'idea: scrivi qui. Puoi anche segnalare un tapis roulant non riconosciuto.</p>
+  <p class="ok" id="merci" hidden>Grazie, il tuo messaggio è stato inviato. Riceverai una risposta all'indirizzo indicato.</p>
+  <form class="contact" name="contact" method="POST" action="/en/contact.html?sent" data-netlify="true" netlify-honeypot="site-web">
+    <input type="hidden" name="form-name" value="contact">
+    <p class="hp"><label>Non compilare <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+    <label>Oggetto
+      <select name="sujet">
+        <option value="Collaboration">Collaborazione</option>
+        <option value="Tapis non reconnu">Tapis roulant non riconosciuto</option>
+        <option value="Question ou idée">Domanda o idea</option>
+        <option value="Autre">Altro</option>
+      </select></label>
+    <label>Nome (facoltativo) <input name="nom" maxlength="80" autocomplete="name"></label>
+    <label>E-mail, per risponderti <input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <label>Messaggio <textarea name="message" required maxlength="5000"></textarea></label>
+    <p class="small" style="margin:0">Il tuo messaggio e la tua e-mail servono solo a risponderti e vengono cancellati a conversazione conclusa. Vedi le <a href="legal.html">note legali e privacy</a>.</p>
+    <button class="btn" type="submit">Invia</button>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p>Treadtrek · <a href="../app">L'app</a> · <a href="./">Home</a> · <a href="../contact.html" hreflang="fr" lang="fr">Français</a></p>
+</footer>
+<script>if (location.search.includes('sent')) document.getElementById('merci').hidden = false;</script>
+</body>
+</html>

@@ -44,7 +44,7 @@ Testée en **mode simulateur** et sur un tapis réel, où elle fonctionne très 
 
 **Partager** : ⚙ → Partager l'appli envoie le lien (ou le copie si le téléphone n'a pas de feuille de partage).
 
-**Apparence** : bouton ⚙ → Apparence, trois ambiances au choix (énergique par défaut, sombre, nature), la langue (français, anglais, allemand ou espagnol, selon le téléphone par défaut) et les unités (km/h ou mph, selon le pays par défaut). Pendant une séance, les chiffres passent en premier et Démarrer / Pause / Stop restent collés au-dessus de la barre du bas.
+**Apparence** : bouton ⚙ → Apparence, trois ambiances au choix (énergique par défaut, sombre, nature), la langue (français, anglais, allemand, espagnol, italien, portugais, néerlandais, polonais, japonais ou chinois, selon le téléphone par défaut) et les unités (km/h ou mph, selon le pays par défaut). Pendant une séance, les chiffres passent en premier et Démarrer / Pause / Stop restent collés au-dessus de la barre du bas.
 
 L'appli s'adapte à l'appareil : sur **iPhone**, elle indique d'utiliser Bluefy pour le Bluetooth et prévient que le volume de la vidéo ne baisse pas tout seul quand le coach parle ; sur **Android**, elle demande Chrome si le navigateur ne gère pas le Bluetooth ; le paysage verrouillé n'est proposé que là où le navigateur le permet.
 

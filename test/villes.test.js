@@ -4,7 +4,7 @@ import { setup, done, flush } from './helpers/setup.js';
 import { mkProg } from './helpers/prog.js';
 import { bindEditor } from '../src/bind-editor.js';
 import { renderList } from '../src/editor.js';
-import { L } from '../src/i18n.js';
+import { L, loadLang } from '../src/i18n.js';
 import { run } from '../src/runstate.js';
 import { ctx } from '../src/store.js';
 import { MIN_CYCLES, VILLES, aboutOpen, card, cyclesFor, refit, variantsOf, villeProg } from '../src/villes.js';
@@ -84,14 +84,14 @@ test('autres boucles : une touche « Boucle courte » sous la ville, avec sa lon
   const p = villeProg('rome-courte'); assert.equal(p.name, 'Rome, centre historique · Boucle courte'); assert.ok(p.steps.length >= 3); assert.equal(villeProg('rome-courte'), p);
   assert.ok(!ORDER().includes('rome-courte')); assert.ok(!unlocked().has('rome-courte')); done();
 });
-test('un mot sur chaque ville, replié sous « Le parcours », en français et en anglais ; une ville sans mot n\'en montre pas', async () => {
+test('un mot sur chaque ville, replié sous « Le parcours », dans la langue de l\'appli ; une ville sans mot n\'en montre pas', async () => {
   const e = await init(); ctx.hist = VILLES().map(([city]) => ({at: 1, city, dur: 60}));
-  for (const [id] of VILLES()) { assert.ok(ABOUT[id], id); assert.ok(ABOUT[id][0].length > 40 && ABOUT[id][1].length > 40, id); }
+  for (const [id] of VILLES()) { assert.ok(ABOUT[id], id); assert.ok(ABOUT[id].length > 40, id); }
   e.el('plib').hidden = false; e.el('plib').dataset.mode = 'ville'; renderList();
   assert.match(e.el('pvils').innerHTML, /<details class="vabout" data-about="marseille-vieux-port"><summary>Le parcours<\/summary><\/details>/);
   const html = [], d = {open: false, dataset: {about: 'marseille-vieux-port'}, querySelector: () => html.length ? {} : null, insertAdjacentHTML: (w, h) => html.push(h)};
   aboutOpen(d); assert.equal(html.length, 0, 'replié : rien'); d.open = true; aboutOpen(d); aboutOpen(d); assert.deepEqual(html, ['<p>' + aboutOf('marseille-vieux-port') + '</p>']);
   aboutOpen({open: true, dataset: {}});
-  L.lang = 'en'; assert.match(aboutOf('rome'), /^Squares, fountains/); L.lang = 'de'; assert.match(aboutOf('lyon-fourviere'), /^Vom Vieux-Lyon/); L.lang = 'es'; assert.match(aboutOf('lyon-fourviere'), /^Del Vieux-Lyon/); L.lang = 'fr';
+  await loadLang('de'); await loadLang('es'); L.lang = 'en'; assert.match(aboutOf('rome'), /^Squares, fountains/); L.lang = 'de'; assert.match(aboutOf('lyon-fourviere'), /^Vom Vieux-Lyon/); L.lang = 'es'; assert.match(aboutOf('lyon-fourviere'), /^Del Vieux-Lyon/); L.lang = 'fr';
   assert.equal(aboutOf('ville-inconnue'), ''); assert.doesNotMatch(card(['ville-inconnue', 'X', 2, 10, 'plat']), /vabout/); done();
 });

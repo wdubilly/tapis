@@ -46,6 +46,36 @@
   status = 301
   force = true
 [[redirects]]
+  from = "https://treadtrek.netlify.app/it/*"
+  to = "https://treadtrek.club/it/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/pt/*"
+  to = "https://treadtrek.club/pt/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/nl/*"
+  to = "https://treadtrek.club/nl/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/pl/*"
+  to = "https://treadtrek.club/pl/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/ja/*"
+  to = "https://treadtrek.club/ja/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/zh/*"
+  to = "https://treadtrek.club/zh/:splat"
+  status = 301
+  force = true
+[[redirects]]
   from = "https://treadtrek.netlify.app/de/*"
   to = "https://treadtrek.club/de/:splat"
   status = 301

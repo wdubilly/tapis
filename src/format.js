@@ -9,9 +9,8 @@ export const n0 = v => (+v).toLocaleString(L.loc, {maximumFractionDigits:1});
 export const nf = v => Math.round(v).toLocaleString(L.loc);
 export const hm = s => { const h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return h ? h + ' h ' + String(m).padStart(2, '0') : m + ' min'; };
 export const sum = (a, f) => a.reduce((x, r) => x + (+r[f] || 0), 0);
-// nombre prononcé par le coach : « 4 virgule 5 » en français, « 4.5 » (lu « four point five ») en anglais
-// nombre à voix haute : la virgule se dit dans la langue du coach
-export const sn = v => { const s = String(Math.round(v * 10) / 10), c = {fr: ' virgule ', de: ' Komma ', es: ' coma '}[L.lang]; return c ? s.replace('.', c) : s; };
+// nombre prononcé par le coach : « 4 virgule 5 » en français, « 4.5 » (lu « four point five ») en anglais, japonais, chinois
+export const sn = v => { const s = String(Math.round(v * 10) / 10), c = {fr: ' virgule ', de: ' Komma ', es: ' coma ', it: ' virgola ', pt: ' vírgula ', nl: ' komma ', pl: ' przecinek '}[L.lang]; return c ? s.replace('.', c) : s; };
 // distance annoncée par le coach : « 12 virgule 2 kilomètres » (ou en miles)
 export const sayDist = km => t(U.mi ? '{v} miles' : '{v} kilomètres', {v: sn(dst(km))});
 /** La consigne dite par le coach ; `street` : en ville 3D, la pente suit la rue, elle n'est pas annoncée. */

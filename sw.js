@@ -84,15 +84,12 @@ const SHELL = [
   './src/histview.js',
   './src/hrsensor.js',
   './src/i18n.js',
-  './src/lang/en-app.js',
-  './src/lang/en-content.js',
-  './src/lang/en-views.js',
-  './src/lang/en-views2.js',
-  './src/lang/en-plans.js',
-  './src/lang/en-news.js',
-  './src/lang/de.js', './src/lang/de-1.js', './src/lang/de-2.js', './src/lang/de-3.js',
-  './src/lang/en.js',
-  './src/lang/es.js', './src/lang/es-1.js', './src/lang/es-2.js', './src/lang/es-3.js',
+  './src/lang/de-1.js', './src/lang/de-2.js', './src/lang/de-3.js', './src/lang/de.js', './src/lang/en-app.js', './src/lang/en-content.js',
+  './src/lang/en-news.js', './src/lang/en-plans.js', './src/lang/en-views.js', './src/lang/en-views2.js', './src/lang/en.js', './src/lang/es-1.js',
+  './src/lang/es-2.js', './src/lang/es-3.js', './src/lang/es.js', './src/lang/it-1.js', './src/lang/it-2.js', './src/lang/it-3.js', './src/lang/it.js',
+  './src/lang/ja-1.js', './src/lang/ja-2.js', './src/lang/ja.js', './src/lang/nl-1.js', './src/lang/nl-2.js', './src/lang/nl-3.js', './src/lang/nl.js',
+  './src/lang/pl-1.js', './src/lang/pl-2.js', './src/lang/pl-3.js', './src/lang/pl.js', './src/lang/pt-1.js', './src/lang/pt-2.js',
+  './src/lang/pt-3.js', './src/lang/pt.js', './src/lang/zh-1.js', './src/lang/zh-2.js', './src/lang/zh.js',
   './src/live.js',
   './src/log.js',
   './src/main.js',
@@ -171,7 +168,10 @@ const SHELL = [
   './src/zone.js',
 ];
 // à l'installation, le numéro de la nouvelle version aux pages ouvertes : leur bandeau de mise à jour l'affiche (src/update.js)
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); self.clients.matchAll({includeUncontrolled: true}).then(cs => cs.forEach(c => c.postMessage({maj: C.slice(7)}))); });
+// dictionnaire de la langue de l'appli (chargé à la demande, src/i18n.js) : celui des versions d'avant, retéléchargé pour rester hors ligne
+const langs = async () => [...new Set((await Promise.all((await caches.keys()).filter(k => k !== C && k.startsWith('tapis-v'))
+  .map(async k => (await (await caches.open(k)).keys()).map(r => r.url).filter(u => u.includes('/src/lang/'))))).flat())];
+self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(async c => { await c.addAll(SHELL); await c.addAll(await langs()); })); self.skipWaiting(); self.clients.matchAll({includeUncontrolled: true}).then(cs => cs.forEach(c => c.postMessage({maj: C.slice(7)}))); });
 // gardés d'une version à l'autre (sobriété) : musiques de Treadtrek, et carte des randonnées (relief, photos satellite, bibliothèque)
 const MUS = 'tapis-musique', MAP = 'tapis-carte', VIL = 'tapis-ville', VILMAX = 400, MAPMAX = 600, MAPHOSTS = ['s3.amazonaws.com', 'server.arcgisonline.com', 'unpkg.com'];
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![C, MUS, MAP, VIL].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
