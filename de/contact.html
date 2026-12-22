@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treadtrek: Kontakt und Zusammenarbeit</title>
+<meta name="description" content="Schlag eine Zusammenarbeit vor, melde ein nicht erkanntes Laufband oder stell eine Frage zu Treadtrek.">
+<link rel="canonical" href="https://treadtrek.club/de/contact.html">
+<link rel="alternate" hreflang="fr" href="https://treadtrek.club/contact.html">
+<link rel="alternate" hreflang="en" href="https://treadtrek.club/en/contact.html"><link rel="alternate" hreflang="de" href="https://treadtrek.club/de/contact.html"><link rel="alternate" hreflang="es" href="https://treadtrek.club/es/contact.html">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="../img/brand/icon.svg"><link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="../css/site.css">
+<script>/* même ambiance que l'appli (Réglages > Apparence) */try{const u=JSON.parse(localStorage.getItem('tapis.settings.v1')||'{}').ui||'energique';if(u==='energique'||u==='nature'){document.documentElement.dataset.ui=u;document.querySelector('meta[name=theme-color]')?.setAttribute('content',u==='nature'?'#f4efe2':'#fff6ec')}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Zum Inhalt springen</a>
+<header class="top">
+  <a class="brand" href="./"><img src="../img/brand/icon.svg" alt="" width="32" height="32"><span class="wm">tread<b>trek</b></span></a>
+  <a class="btn small" href="../app">App öffnen</a>
+</header>
+
+<main id="contenu" tabindex="-1">
+<section>
+  <h1>Kontakt und Zusammenarbeit</h1>
+  <p class="lead">Laufbandhersteller, Streckenautor, Entwickler, Übersetzer oder einfach eine Idee: Schreib hier. Du kannst auch ein nicht erkanntes Laufband melden.</p>
+  <p class="ok" id="merci" hidden>Danke, deine Nachricht wurde gesendet. Die Antwort kommt an die angegebene Adresse.</p>
+  <form class="contact" name="contact" method="POST" action="/en/contact.html?sent" data-netlify="true" netlify-honeypot="site-web">
+    <input type="hidden" name="form-name" value="contact">
+    <p class="hp"><label>Nicht ausfüllen <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+    <label>Betreff
+      <select name="sujet">
+        <option value="Collaboration">Zusammenarbeit</option>
+        <option value="Tapis non reconnu">Laufband nicht erkannt</option>
+        <option value="Question ou idée">Frage oder Idee</option>
+        <option value="Autre">Sonstiges</option>
+      </select></label>
+    <label>Name (optional) <input name="nom" maxlength="80" autocomplete="name"></label>
+    <label>E-Mail, damit wir antworten können <input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <label>Nachricht <textarea name="message" required maxlength="5000"></textarea></label>
+    <p class="small" style="margin:0">Deine Nachricht und deine E-Mail dienen nur dazu, dir zu antworten, und werden gelöscht, sobald das Gespräch beendet ist. Siehe <a href="legal.html">Impressum und Datenschutz</a>.</p>
+    <button class="btn" type="submit">Senden</button>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p>Treadtrek · <a href="../app">Die App</a> · <a href="./">Startseite</a> · <a href="../contact.html" hreflang="fr" lang="fr">Français</a></p>
+</footer>
+<script>if (location.search.includes('sent')) document.getElementById('merci').hidden = false;</script>
+</body>
+</html>

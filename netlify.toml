@@ -46,6 +46,16 @@
   status = 301
   force = true
 [[redirects]]
+  from = "https://treadtrek.netlify.app/de/*"
+  to = "https://treadtrek.club/de/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://treadtrek.netlify.app/es/*"
+  to = "https://treadtrek.club/es/:splat"
+  status = 301
+  force = true
+[[redirects]]
   from = "https://treadtrek.netlify.app/en/*"
   to = "https://treadtrek.club/en/:splat"
   status = 301

@@ -3,7 +3,7 @@
 import { avatarPage } from './bind-avatar.js';
 import { $ } from './dom.js';
 import { APP_V } from './config.js';
-import { L, t } from './i18n.js';
+import { L, LANGS, t } from './i18n.js';
 import { leaveSub, toUrl } from './router.js';
 import { set } from './store.js';
 import { inSpd, sU } from './units.js';
@@ -19,7 +19,7 @@ const SUM = {
   coach: () => t(set.voice ? 'Coach vocal activé' : 'Coach vocal coupé') + ' · ' + (set.cd > 0 ? t('départ dans {n} s', {n: set.cd}) : t('départ immédiat')),
   tapis: () => t('{a} à {b} {u} · pente {i} % max', {a: num(inSpd(set.smin)), b: num(inSpd(set.smax)), u: sU(), i: set.imax}),
   ville: () => [t(QUA[set.cityQ] || 'Image équilibrée'), set.cityW === 'pluie' && t('pluie')].filter(Boolean).join(' · '),
-  langue: () => (L.lang === 'en' ? 'English' : 'Français') + ' · ' + sU(),
+  langue: () => LANGS[L.lang] + ' · ' + sU(),
   apparence: () => t(UIN[set.ui] || 'Sombre'),
   donnees: () => set.lastBackup ? t('Dernier export :') + ' ' + new Date(set.lastBackup).toLocaleDateString(L.loc) : t('Jamais exporté'),
   auteur: () => t('Une appli née d\'une passion'),

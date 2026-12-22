@@ -92,6 +92,6 @@ test('un mot sur chaque ville, replié sous « Le parcours », en français et e
   const html = [], d = {open: false, dataset: {about: 'marseille-vieux-port'}, querySelector: () => html.length ? {} : null, insertAdjacentHTML: (w, h) => html.push(h)};
   aboutOpen(d); assert.equal(html.length, 0, 'replié : rien'); d.open = true; aboutOpen(d); aboutOpen(d); assert.deepEqual(html, ['<p>' + aboutOf('marseille-vieux-port') + '</p>']);
   aboutOpen({open: true, dataset: {}});
-  L.lang = 'en'; assert.match(aboutOf('rome'), /^Squares, fountains/); L.lang = 'fr';
+  L.lang = 'en'; assert.match(aboutOf('rome'), /^Squares, fountains/); L.lang = 'de'; assert.match(aboutOf('lyon-fourviere'), /^Vom Vieux-Lyon/); L.lang = 'es'; assert.match(aboutOf('lyon-fourviere'), /^Del Vieux-Lyon/); L.lang = 'fr';
   assert.equal(aboutOf('ville-inconnue'), ''); assert.doesNotMatch(card(['ville-inconnue', 'X', 2, 10, 'plat']), /vabout/); done();
 });

@@ -4,12 +4,12 @@
 import { avatarWalk } from './avatar.js';
 import { $ } from './dom.js';
 import catalog from '../ville/data/villes.json' with { type: 'json' };
-import { L, t } from './i18n.js';
+import { cityLabel, t } from './i18n.js';
 import { set } from './store.js';
 import { walkedTo } from './mapview.js';
 
 // le nom de la ville, dans la langue de l'appli (catalogue des villes) ; ville inconnue du catalogue : le nom du parcours
-export const cityName = p => { const c = Object.values(catalog).find(e => e.itinerary === p.city); return c ? (L.lang === 'en' ? c.labelEn : c.label) : p.name; };
+export const cityName = p => { const c = Object.values(catalog).find(e => e.itinerary === p.city); return c ? cityLabel(c) : p.name; };
 /** Le nom de la ville et de la rue reste NAME_MS à l'écran, puis s'efface (il revient à la rue suivante) : il cachait la ville. */
 export const NAME_MS = 5000;
 let nameTimer = 0;

@@ -14,7 +14,7 @@ import { TERRAINS, terrainOf } from './cityterrain.js';
 import { aboutOf } from './cityabout.js';
 import { ask } from './dialog.js';
 import { paced } from './gait.js';
-import { L, t } from './i18n.js';
+import { cityLabel, t } from './i18n.js';
 import { ctx, saveProgs, saveSet, set } from './store.js';
 import { dU, dst } from './units.js';
 
@@ -22,7 +22,7 @@ import { dU, dst } from './units.js';
 // où `npm run city` ajoute une ville et `npm run relief` met le dénivelé à jour
 // le terrain se lit sur les montées soutenues (hillM) : les ponts de Venise font du D+, pas une ville vallonnée
 // avec, pour une autre boucle de la même ville (courte…), l'itinéraire de sa ville et son genre ; VILLES : les villes seules, une carte chacune
-const ROWS = () => Object.values(catalog).map(c => [c.itinerary, L.lang === 'en' ? c.labelEn : c.label, c.lengthKm, c.climbM, terrainOf(c.lengthKm, c.hillM),
+const ROWS = () => Object.values(catalog).map(c => [c.itinerary, cityLabel(c), c.lengthKm, c.climbM, terrainOf(c.lengthKm, c.hillM),
   c.variantOf && catalog[c.variantOf].itinerary, c.variant]);
 export const VILLES = () => ROWS().filter(v => !v[5]);
 const row = id => ROWS().find(v => v[0] === id);

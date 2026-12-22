@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 
 const OUT = process.argv[2] || 'dist';
-const COPY = ['index.html', 'sobre.html', 'legal.html', 'contact.html', 'en', 'app.html', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'llms.txt', 'og.png', 'og-en.png', 'favicon.ico', 'favicon-32.png',
+const COPY = ['index.html', 'sobre.html', 'legal.html', 'contact.html', 'en', 'de', 'es', 'app.html', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'llms.txt', 'og.png', 'og-en.png', 'favicon.ico', 'favicon-32.png',
   'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'css', 'fonts', 'img', 'gpx', 'music', 'views'];
 // empreinte du moteur de la ville (tout ville/js) : les calculs gardés sur l'appareil ne servent que pour le code qui les a produits
 const engine = createHash('sha1'); for (const f of readdirSync('ville/js', {recursive: true}).filter(f => f.endsWith('.js')).sort()) engine.update(f + readFileSync('ville/js/' + f));
@@ -39,7 +39,7 @@ writeFileSync(OUT + '/app.html', app);
 
 // service worker : la liste des fichiers à garder hors ligne suit le regroupement
 const gone = new Set([...sheets.map(s => './' + s), './ville/data/villes.json', './ville/data/vignettes.json', './ville/data/captures.json']);   // feuilles et catalogue des villes sont dans les paquets
-const sw = readFileSync('sw.js', 'utf8').replace(/^ {2}'(\.\/[^']+)',\n/gm, (l, f) =>
-  (f.startsWith('./src/') && f !== './src/entry.js') || gone.has(f) ? '' : l).replace("  './src/entry.js',\n", "  './src/entry.js',\n  './css/bundle.css',\n");
+const sw = readFileSync('sw.js', 'utf8').replace(/'(\.\/[^']+)', ?/g, (l, f) =>   // une ou plusieurs entrées par ligne
+  (f.startsWith('./src/') && f !== './src/entry.js') || gone.has(f) ? '' : l).replace(/^ {2}\n/gm, '').replace("  './src/entry.js',\n", "  './src/entry.js',\n  './css/bundle.css',\n");
 writeFileSync(OUT + '/sw.js', sw);
 console.log(`Version en ligne prête dans ${OUT}/ : ${sheets.length} feuilles et tous les modules regroupés.`);
