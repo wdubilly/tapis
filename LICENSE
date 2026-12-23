@@ -1,0 +1,27 @@
+Treadtrek — tous droits réservés / all rights reserved
+
+Copyright © 2026 l'éditeur de Treadtrek (voir https://treadtrek.club/legal.html).
+
+Le code de l'appli et du site Treadtrek (ce dépôt) est protégé par le droit d'auteur.
+Il est rendu visible, mais aucune licence n'est accordée : toute reproduction,
+modification, distribution ou réutilisation, totale ou partielle, est interdite
+sans l'accord écrit de l'éditeur. Pour une demande : https://treadtrek.club/contact.html
+
+Les musiques (dossier music/) sont © Drwil (membre de la Sacem) et Masta YoYo,
+tous droits réservés. Elles ne peuvent être écoutées que dans l'appli Treadtrek ;
+toute copie, diffusion ou réutilisation est interdite sans autorisation.
+
+Ce dépôt contient aussi des éléments de tiers, qui restent sous leur propre licence :
+- three.js (ville en 3D) : licence MIT, © the three.js authors ;
+- MapLibre GL JS (carte, chargée depuis un CDN) : licence BSD ;
+- polices Inter, Space Grotesk, Bricolage Grotesque, Fraunces : SIL Open Font License 1.1 ;
+- données des parcours : © les contributeurs d'OpenStreetMap, licence ODbL.
+
+---
+
+The code of the Treadtrek app and website (this repository) is protected by copyright.
+It is made visible, but no licence is granted: any reproduction, modification,
+distribution or reuse, in whole or in part, is forbidden without the publisher's
+written consent. Music (music/ folder) © Drwil (Sacem member) and Masta YoYo,
+all rights reserved, for listening within the Treadtrek app only.
+Third-party components listed above remain under their own licences.

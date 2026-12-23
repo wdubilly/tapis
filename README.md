@@ -168,3 +168,7 @@ npm run coverage   # tests + couverture 100 % + coverage/lcov.info
 npm run lines      # vérifie les 200 lignes maximum par fichier
 npm run build      # version en ligne dans dist/ (code et feuilles regroupés), faite par Netlify à chaque mise en ligne
 ```
+
+## Licence
+
+Tous droits réservés : code et musiques, voir [LICENSE](LICENSE). Les éléments de tiers (three.js, MapLibre, polices, données OpenStreetMap) gardent leur propre licence.

@@ -27,7 +27,7 @@ await build({entryPoints: LANG, bundle: true, minify: true, format: 'esm', targe
 // à la demande ; le transcodeur de textures (WebAssembly) copié tel quel. Sans compilation, app.html trouve three.js par sa carte
 // d'import (node_modules) : inutile en ligne, elle est retirée plus bas.
 await build({entryPoints: ['ville/js/walk.js', 'ville/js/pc/preview.js'], bundle: true, splitting: true, minify: true, format: 'esm', target: 'es2022',
-  outdir: OUT + '/ville/js', chunkNames: 'morceaux/[name]-[hash]', legalComments: 'none', logLevel: 'warning',
+  outdir: OUT + '/ville/js', chunkNames: 'morceaux/[name]-[hash]', legalComments: 'eof', logLevel: 'warning',   // eof : la licence MIT de three.js reste dans la version en ligne
   define: {'globalThis.__ENGINE_V__': JSON.stringify(engine.digest('hex').slice(0, 12))}});
 cpSync('ville/basis', OUT + '/ville/basis', {recursive: true});
 

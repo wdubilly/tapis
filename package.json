@@ -2,6 +2,7 @@
   "name": "tapis",
   "version": "1.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Appli web pour piloter un tapis de marche en Bluetooth",
   "scripts": {
