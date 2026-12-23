@@ -1,5 +1,6 @@
 // Anglais : les nouveautés des versions récentes (encadré « Quoi de neuf », src/news.js). Clé = texte français.
 export const EN_NEWS = {
+  'La basket à l\'éclair aussi en haut de l\'appli, avec la pastille de connexion du tapis sur son coin.': 'The lightning-bolt sneaker at the top of the app too, with the treadmill connection dot on its corner.',
   'La basket à l\'éclair partout : en haut des pages du site, dans le logo et dans l\'image qui accompagne un lien partagé.': 'The lightning-bolt sneaker everywhere: at the top of the website pages, in the logo and in the picture shown with a shared link.',
   'Nouvelle icône : une basket à l\'éclair sur fond de rayons, avec sa barre d\'XP, esprit jeu vidéo. Elle s\'affiche sur l\'écran d\'accueil du téléphone et dans l\'onglet du navigateur.': 'New icon: a lightning-bolt sneaker on a sunburst, with its XP bar, video-game style. It shows on your phone\'s home screen and in the browser tab.',
   'Appli plus légère à l\'ouverture : polices réduites aux caractères utilisés, image des salles allégée, et cartes des séances construites seulement quand on ouvre une salle. Moins de données et un accueil plus rapide.': 'Lighter app at start-up: fonts trimmed to the characters in use, a lighter rooms image, and session cards built only when you open a room. Less data and a faster home screen.',

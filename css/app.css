@@ -6,6 +6,8 @@ h1{font-size:22px}h2{font-size:20px;margin:0 0 12px}
 header{display:flex;align-items:center;gap:8px;padding:14px 16px 6px;color:var(--ink)}
 header h1{flex:1}
 .dot{width:12px;height:12px;border-radius:50%;background:#7b848c;flex:none}
+/* icône dans l'en-tête, pastille de connexion du tapis sur son coin ; écran étroit : l'icône seule (le nom reste lu par les lecteurs d'écran) */
+.hlogo{position:relative;flex:none;display:flex}.hlogo img{display:block;border-radius:9px}.hlogo .dot{position:absolute;right:-4px;bottom:-4px;border:2px solid var(--bg)} @media (max-width:379px){header .wm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header #cbtn{margin-left:auto}}
 .dot.on{background:#4cc471}.dot.sim,.dot.wait{background:#e0a21a}
 #cbtn{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;font-weight:600;color:var(--mute);padding:5px 8px;white-space:nowrap;border:1px solid var(--line);border-radius:99px;background:var(--panel);cursor:pointer}#cbtn:hover{border-color:var(--acc)}
 main{max-width:900px;margin:0 auto;padding:12px 16px 16px}
