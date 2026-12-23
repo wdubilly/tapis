@@ -1,5 +1,5 @@
 // L'onglet Marcher en quatre salles, quatre moods : chacun choisit le sien. Chaque salle a sa
-// couleur, sa vraie capture d'écran (img/salles.webp, une image pour les quatre), son ton et son défi ; en tête, le niveau (une minute marchée = 1 XP) et la série de jours.
+// couleur, sa vraie capture d'écran (img/salles.webp, une image pour les trois salles illustrées), son ton et son défi ; en tête, le niveau (une minute marchée = 1 XP) et la série de jours.
 // « Pour toi » : la salle la plus marchée ces derniers temps, une idée seulement, toutes restent ouvertes. Les quatre boutons gardent
 // leur identifiant (pvil, pmap, pill, tplan) et leur action.
 import { BONUS, challenge } from './weekly.js';

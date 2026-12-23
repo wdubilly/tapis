@@ -12,7 +12,7 @@ const read = f => readFileSync(join(out, f), 'utf8');
 
 test('assemblage : un seul fichier de code, sans import restant ; une seule feuille de style pour l\'appli', () => {
   const js = read('src/entry.js'); assert.doesNotMatch(js, /from ?["']\.\//); assert.ok(js.length > 20000);
-  assert.deepEqual(readdirSync(join(out, 'src')), ['entry.js', 'lang']); assert.match(js, /import\("\.\/lang\/de\.js"\)/);
+  assert.deepEqual(readdirSync(join(out, 'src')), ['entry.js', 'lang', 'news-old.js']); assert.match(js, /import\("\.\/lang\/de\.js"\)/);
   for (const f of readdirSync(join(out, 'src/lang'))) { assert.match(f, /^[a-z]{2}\.js$/); assert.doesNotMatch(read('src/lang/' + f), /from ?["']\.\//); }
   const app = read('app.html'); assert.deepEqual([...app.matchAll(/rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]), ['css/bundle.css']);
   assert.match(app, /<script type="module" src="src\/entry.js">/); for (const p of [app, read('index.html'), read('en/index.html')]) assert.match(p, /cloud\.umami\.is\/script\.js" data-website-id="[0-9a-f-]{36}" data-domains="treadtrek\.club"/); assert.match(read('css/bundle.css'), /url\(\.\.\/fonts\/inter\.woff2\)/);

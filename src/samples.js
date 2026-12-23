@@ -29,5 +29,5 @@ const card = ([f, n, km, dp]) =>
 // toutes dans la carte d'import ; sous « Mes parcours », en cartes, seulement celles pas encore ajoutées (rubrique masquée sinon)
 export function renderSamples() {
   const todo = SAMPLES.filter(([f]) => !ctx.progs.some(p => p.route && p.src === f));
-  $('samples').innerHTML = btns(SAMPLES); $('plibs').innerHTML = todo.map(card).join(''); $('plibx').hidden = !todo.length;
+  $('samples').innerHTML = btns(SAMPLES); $('plibs').innerHTML = $('plib').hidden ? '' : todo.map(card).join(''); $('plibx').hidden = !todo.length;   // cartes : salle ouverte seulement (editor.js)
 }

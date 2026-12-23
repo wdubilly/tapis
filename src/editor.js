@@ -23,8 +23,12 @@ const PEN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 
 // écran Parcours : l'accueil (tuiles) ou la liste « Mes parcours » (#parcours/mes-parcours)
 export const LIB = 'mes-parcours';
-export const showLib = on => { $('phome').hidden = on; $('plib').hidden = !on; for (const f of libHooks) f(on); };
+// cartes des séances construites salle ouverte seulement, et retirées en la quittant : l'accueil reste léger (moins d'éléments à afficher)
+let stale = false;
+export const showLib = on => { $('phome').hidden = on; $('plib').hidden = !on; if (on && stale) renderList(); if (!on) { $('plist').innerHTML = $('plibs').innerHTML = ''; stale = true; } for (const f of libHooks) f(on); };
 export function renderList() {
+  if ($('plib').hidden) { stale = true; renderSamples(); renderVilles(); return; }
+  stale = false;
   // chaque parcours enregistré est rangé dans son mode : ville, randonnée sur carte ou parcours illustré
   // séance illustrée : ses repères (difficulté, type, faite), la carte entière la choisit, « Modifier » en petit crayon ; les filtres la cachent
   $('plist').innerHTML = ctx.progs.map(p => { const il = !p.city && !p.route; return '<div class="card pitem" data-k="' + (p.city ? 'ville' : p.route ? 'rando' : 'illus') + '"' + ((il ? !keep(p) : p.route && !hikeKeep(p.name, km(p), dplus(p))) ? ' hidden' : '') + '>' + (p.route ? mapScene(esc(p.name), esc(info(p)), [traceD(p.route), profD(stepsEl(p))]) + hikeTags(p.name, km(p), Math.round(dplus(p))) + stageBar(p)

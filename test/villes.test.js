@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { setup, done, flush } from './helpers/setup.js';
 import { mkProg } from './helpers/prog.js';
 import { bindEditor } from '../src/bind-editor.js';
-import { renderList } from '../src/editor.js';
+import { renderList, showLib } from '../src/editor.js';
 import { L, loadLang } from '../src/i18n.js';
 import { run } from '../src/runstate.js';
 import { ctx } from '../src/store.js';
@@ -40,7 +40,7 @@ test('choisir une ville : son parcours plat (créé une seule fois, supprimable)
   assert.deepEqual([p.steps[1].say, p.steps[2].say, p.steps[3].say], ['', 'Fractionné : on accélère !', 'Récupère, allure tranquille.']);
   assert.equal(e.el('plib').hidden, true); assert.equal(e.el('psel').value, p.id); assert.equal(psel, 1); assert.equal(e.el('v-run').hidden, false);
   assert.match(e.el('psel').innerHTML, /Doha, souk Waqif/); assert.match(e.storage.getItem('tapis.programs.v1'), /"city":"doha-souq-waqif"/);
-  assert.match(e.el('plist').innerHTML, new RegExp('data-d="' + p.id + '">Supprimer'));
+  showLib(true); assert.match(e.el('plist').innerHTML, new RegExp('data-d="' + p.id + '">Supprimer'));
   p.steps[1].d = 600; assert.equal(villeProg('doha-souq-waqif'), p); assert.equal(ctx.progs.length, 2); assert.equal(p.steps[1].d, 600);
   done();
 });

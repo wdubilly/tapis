@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
 import { El } from './helpers/dom.js';
-import { renderList, drawList, openEdit, renderSteps, editSummary, ED } from '../src/editor.js';
+import { renderList, drawList, openEdit, renderSteps, editSummary, ED, showLib } from '../src/editor.js';
 import { ctx } from '../src/store.js';
 import { mkProg } from './helpers/prog.js';
 import { FIT } from '../src/fitlist.js';
@@ -42,4 +42,10 @@ test('renderList : aperçu de carte (tracé, profil, départ) dessiné à la vol
 test('renderList : « Supprimer » seulement pour un parcours importé d\'un GPX', async () => {
   const e = await setup(); ctx.progs = [mkProg(), {...mkProg(), id: 'g', route: [[45, 6], [45.01, 6]]}]; renderList(); const h = e.el('plist').innerHTML;
   assert.match(h, /class="pen" data-d="g" aria-label="Supprimer"/); assert.equal((h.match(/data-d=/g) || []).length, 1); done();
+});
+test('cartes des séances construites salle ouverte seulement, retirées en la quittant (accueil léger)', async () => {
+  const e = await setup(); ctx.progs = [mkProg()]; e.el('plib').hidden = true; renderList(); assert.equal(e.el('plist').innerHTML, '');
+  showLib(true); assert.match(e.el('plist').innerHTML, /class="card pitem"/); assert.notEqual(e.el('plibs').innerHTML, '');
+  renderList(); assert.match(e.el('plist').innerHTML, /class="card pitem"/, 'salle ouverte : liste actualisée');
+  showLib(false); assert.equal(e.el('plist').innerHTML, ''); assert.equal(e.el('plibs').innerHTML, ''); showLib(true); assert.match(e.el('plist').innerHTML, /pitem/); done();
 });

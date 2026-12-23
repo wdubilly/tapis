@@ -20,7 +20,9 @@ import { ZONES } from '../src/zone.js';
 import { BASIC, PARCOURS } from '../src/courses.js';
 import { GEN_N, LVL_N, SAY } from '../src/generator.js';
 import { PLANS } from '../src/plans.js';
-import { NEWS } from '../src/news.js';
+import { NEWS as RECENT } from '../src/news.js';
+import { OLD } from '../src/news-old.js';
+const NEWS = [...RECENT, ...OLD];   // toutes les versions
 
 const en = () => { L.lang = 'en'; }, fr = () => { L.lang = 'fr'; };
 test('langue : choix des Réglages, sinon celle du téléphone (une des dix langues de l\'appli, anglais sinon)', async () => {
@@ -92,7 +94,7 @@ test('parcours enregistrés : textes connus redonnés dans la langue de l\'appli
 test('dictionnaires chargés à la demande : une seule fois, rien en français ; sans réseau, l\'appli reste en français', async () => {
   await setup(); const calls = [], old = LOAD.it, zh = LOAD.zh; LOAD.it = async () => { calls.push('it'); return IT; };
   await loadLang('fr'); assert.deepEqual(calls, []); await loadLang('it'); await loadLang('it'); assert.deepEqual(calls, ['it'], 'une seule fois');
-  L.lang = 'it'; assert.equal(t('Démarrer'), 'Avvia'); assert.equal(t(NEWS[1][1][0]), EN[NEWS[1][1][0]], 'pas traduit : en anglais');
+  L.lang = 'it'; assert.equal(t('Démarrer'), 'Avvia'); assert.equal(t(NEWS.at(-1)[1][0]), EN[NEWS.at(-1)[1][0]], 'pas traduit : en anglais');
   LOAD.zh = async () => { throw new Error('hors ligne'); }; await loadLang('zh'); L.lang = 'zh'; assert.equal(t('Démarrer'), 'Start', 'chinois absent : anglais');
   assert.equal(cityLabel({label: 'Venise', labelEn: 'Venice'}), 'Venice'); LOAD.it = old; LOAD.zh = zh; fr(); done();
 });

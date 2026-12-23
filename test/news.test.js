@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setup, done } from './helpers/setup.js';
-import { NEWS, newsBadge, renderHistory, unseen } from '../src/news.js';
+import { NEWS, OLDNEWS, newsBadge, renderHistory, unseen } from '../src/news.js';
+import { OLD } from '../src/news-old.js';
 import { showReg } from '../src/regnav.js';
 import { APP_V } from '../src/config.js';
 import { L } from '../src/i18n.js';
@@ -23,7 +24,9 @@ test('nouveautés : après une mise à jour, pastille sur ⚙ et « Nouveautés 
 });
 test('historique des versions : toutes, la dernière dépliée, en anglais aussi', async () => {
   const e = await setup(); ctx.hist = [{at: 1}]; set.seenV = undefined; assert.equal(unseen().length, Math.min(3, NEWS.length));
-  renderHistory(); const h = e.el('vhist').innerHTML;
-  assert.equal((h.match(/<details/g) || []).length, NEWS.length); assert.match(h, new RegExp('^<details open><summary>Version ' + APP_V.replaceAll('.', '\\.')));
-  L.lang = 'en'; renderHistory(); assert.match(e.el('vhist').innerHTML, /Version /); L.lang = 'fr'; ctx.hist = []; set.seenV = APP_V; done();
+  await renderHistory(); const h = e.el('vhist').innerHTML;
+  assert.equal((h.match(/<details/g) || []).length, NEWS.length + OLD.length, 'anciennes versions chargées à l\'ouverture'); assert.match(h, new RegExp('^<details open><summary>Version ' + APP_V.replaceAll('.', '\\.')));
+  L.lang = 'en'; await renderHistory(); assert.match(e.el('vhist').innerHTML, /Version /); L.lang = 'fr'; const ld = OLDNEWS.load; OLDNEWS.load = () => Promise.reject(new Error('hors ligne')); await renderHistory();
+  assert.equal((e.el('vhist').innerHTML.match(/<details/g) || []).length, NEWS.length, 'sans réseau : les récentes'); OLDNEWS.load = ld;
+  ctx.hist = []; set.seenV = APP_V; done();
 });
