@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treadtrek, côté atelier : de l'ingénierie logicielle augmentée par l'IA</title>
+<meta name="description" content="Un produit complet en 13 jours : 150 versions, 1 942 tests, 100 % de couverture, dix langues. Comment un ingénieur pilote l'IA pour livrer un logiciel fiable.">
+<link rel="canonical" href="https://treadtrek.club/coulisses.html"><link rel="alternate" hreflang="fr" href="https://treadtrek.club/coulisses.html"><link rel="alternate" hreflang="en" href="https://treadtrek.club/en/engineering.html"><link rel="alternate" hreflang="x-default" href="https://treadtrek.club/en/engineering.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Treadtrek"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Treadtrek, côté atelier : de l'ingénierie logicielle augmentée par l'IA"><meta property="og:description" content="Un produit complet en 13 jours : 150 versions, 1 942 tests, 100 % de couverture, dix langues.">
+<meta property="og:url" content="https://treadtrek.club/coulisses.html"><meta property="og:image" content="https://treadtrek.club/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="img/brand/icon.svg"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="css/site.css">
+<script>/* même ambiance que l'appli (Réglages > Apparence) */try{const u=JSON.parse(localStorage.getItem('tapis.settings.v1')||'{}').ui||'energique';if(u==='energique'||u==='nature'){document.documentElement.dataset.ui=u;document.querySelector('meta[name=theme-color]')?.setAttribute('content',u==='nature'?'#f4efe2':'#fff6ec')}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="brand" href="./"><img src="img/brand/icon.svg" alt="" width="32" height="32"><span class="wm">tread<b>trek</b></span></a>
+  <a class="btn small" href="app">Ouvrir l'appli</a>
+</header>
+
+<main id="contenu" tabindex="-1">
+<section>
+  <h1>Treadtrek, côté atelier</h1>
+  <p class="lead">Un produit complet, en ligne, utilisé, livré en 13 jours par un ingénieur logiciel qui pilote l'IA. Pas une démo : une appli qui commande un vrai tapis en Bluetooth, en dix langues, avec ses tests, ses garde-fous et ses mises en ligne contrôlées.</p>
+  <p class="small">Wilfried, ingénieur logiciel · <a href="https://github.com/wdubilly" target="_blank" rel="noopener">GitHub</a></p>
+</section>
+
+<section class="green">
+  <h2>Les chiffres, vérifiables</h2>
+  <div class="stats">
+    <div><b>13 jours</b><span>du premier commit (11 décembre 2026) à aujourd'hui</span></div>
+    <div><b>150</b><span>versions mises en ligne, 406 commits</span></div>
+    <div><b>1 942</b><span>tests automatiques, couverture de 100 % imposée</span></div>
+    <div><b>348</b><span>passages des vérifications sur GitHub, chacun bloquant</span></div>
+    <div><b>10</b><span>langues, chargées à la demande</span></div>
+    <div><b>&lt; 200 Ko</b><span>à la première ouverture ; EcoIndex A pour le site, B pour l'appli</span></div>
+  </div>
+  <p class="small">Chiffres au 23 décembre 2026, tirés de l'historique du dépôt, public : <a href="https://github.com/wdubilly/tapis" target="_blank" rel="noopener">github.com/wdubilly/tapis</a>. Environ 5 300 lignes pour l'appli, 7 400 pour la ville en 3D, 14 000 pour les tests.</p>
+</section>
+
+<section>
+  <h2>Qui fait quoi</h2>
+  <h3>L'ingénieur</h3>
+  <p>Il décide du produit, fixe les priorités et les règles, relit ce qui compte, et valide chaque mise en ligne. Rien ne part en production sans son accord explicite.</p>
+  <h3>L'IA</h3>
+  <p>Elle écrit le code, les tests, la documentation et les traductions, prend les captures d'écran pour montrer chaque changement, et mesure : poids, couverture, EcoIndex. Elle travaille toujours sur une branche, jamais directement sur la version en ligne.</p>
+  <h3>Les garde-fous automatiques</h3>
+  <ul class="checks">
+    <li>200 lignes maximum par fichier : le code reste lisible et découpé.</li>
+    <li>100 % de couverture par les tests, sur chaque ligne, chaque branche, chaque fonction.</li>
+    <li>Un numéro de version obligatoire dès que l'appli change, avec ses nouveautés traduites.</li>
+    <li>Aucune faille connue tolérée dans les dépendances.</li>
+    <li>Sécurité : après une coupure, le tapis ne redémarre jamais tout seul.</li>
+    <li>Ces règles sont écrites dans un guide pour les agents (<code>AGENTS.md</code>) et vérifiées à chaque envoi : si l'une échoue, rien n'est mis en ligne.</li>
+  </ul>
+</section>
+
+<section class="green">
+  <h2>Un cycle réel, raconté</h2>
+  <p class="lead">Le 23 décembre, une question : « Niveau green IT, on est comment ? »</p>
+  <ol>
+    <li><b>Mesurer.</b> Le site est à A, mais l'appli est descendue à C : 275 Ko et 777 éléments à l'ouverture. Les chiffres affichés sur le site n'étaient plus vrais.</li>
+    <li><b>Corriger.</b> Polices réduites aux caractères utilisés, image des salles allégée, cartes construites seulement quand on ouvre une salle, anciennes notes de version chargées à la demande.</li>
+    <li><b>Remesurer.</b> 197 Ko, 376 éléments : l'appli passe à B.</li>
+    <li><b>Dire la vérité.</b> Le pied de page affiche désormais « A pour le site, B pour l'appli », et les questions fréquentes « moins de 200 Ko ».</li>
+  </ol>
+  <p>Le tout en une version, testée, validée, mise en ligne le jour même.</p>
+</section>
+
+<section>
+  <h2>Les difficultés maîtrisées</h2>
+  <ul class="checks">
+    <li>Bluetooth : le standard FTMS et les protocoles propres de plusieurs marques, avec un test de compatibilité qui ne démarre pas le tapis.</li>
+    <li>Un système physique : vitesse et pente commandées en direct, limites de sécurité, reprise après coupure.</li>
+    <li>De la 3D sur téléphone : de vraies villes, fluides, avec un réglage pour les appareils modestes.</li>
+    <li>Des données géographiques : traces GPX, relief retrouvé quand le fichier n'en a pas, randonnées découpées en étapes.</li>
+    <li>Une appli web installable qui fonctionne sans connexion et se met à jour proprement.</li>
+    <li>Dix langues, coach vocal compris, sans alourdir l'appli : chacun ne télécharge que la sienne.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Ce que l'IA ne décide pas</h2>
+  <ul class="checks">
+    <li>Ce que fait le produit, et pour qui.</li>
+    <li>La sécurité de l'utilisateur.</li>
+    <li>Les mises en ligne.</li>
+    <li>Les questions juridiques : licence, droits sur la musique, données personnelles.</li>
+  </ul>
+  <p>L'IA va vite. L'ingénieur fait en sorte qu'elle aille dans la bonne direction, et que ce qu'elle livre tienne en production.</p>
+</section>
+
+<section class="end">
+  <h2>Un projet à construire ?</h2>
+  <p><a class="btn" href="contact.html">Parlons-en</a></p>
+</section>
+</main>
+
+<footer>
+  <p>Treadtrek · <a href="app">L'appli</a> · <a href="./">Présentation</a> · <a href="contact.html">Contact</a> · <a href="legal.html">Mentions légales</a></p>
+</footer>
+</body>
+</html>

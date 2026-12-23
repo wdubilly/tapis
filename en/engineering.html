@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treadtrek, behind the scenes: AI-augmented software engineering</title>
+<meta name="description" content="A complete product in 13 days: 150 releases, 1,942 tests, 100% coverage, ten languages. How an engineer steers AI to ship reliable software.">
+<link rel="canonical" href="https://treadtrek.club/en/engineering.html"><link rel="alternate" hreflang="fr" href="https://treadtrek.club/coulisses.html"><link rel="alternate" hreflang="en" href="https://treadtrek.club/en/engineering.html"><link rel="alternate" hreflang="x-default" href="https://treadtrek.club/en/engineering.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Treadtrek"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Treadtrek, behind the scenes: AI-augmented software engineering"><meta property="og:description" content="A complete product in 13 days: 150 releases, 1,942 tests, 100% coverage, ten languages.">
+<meta property="og:url" content="https://treadtrek.club/en/engineering.html"><meta property="og:image" content="https://treadtrek.club/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="../img/brand/icon.svg"><link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="../css/site.css">
+<script>/* same look as the app (Settings > Appearance) */try{const u=JSON.parse(localStorage.getItem('tapis.settings.v1')||'{}').ui||'energique';if(u==='energique'||u==='nature'){document.documentElement.dataset.ui=u;document.querySelector('meta[name=theme-color]')?.setAttribute('content',u==='nature'?'#f4efe2':'#fff6ec')}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./"><img src="../img/brand/icon.svg" alt="" width="32" height="32"><span class="wm">tread<b>trek</b></span></a>
+  <a class="btn small" href="../app">Open the app</a>
+</header>
+
+<main id="contenu" tabindex="-1">
+<section>
+  <h1>Treadtrek, behind the scenes</h1>
+  <p class="lead">A complete product, live and in use, shipped in 13 days by a software engineer steering AI. Not a demo: an app that drives a real treadmill over Bluetooth, in ten languages, with its tests, its guardrails and controlled releases.</p>
+  <p class="small">Wilfried, software engineer · <a href="https://github.com/wdubilly" target="_blank" rel="noopener">GitHub</a></p>
+</section>
+
+<section class="green">
+  <h2>The figures, verifiable</h2>
+  <div class="stats">
+    <div><b>13 days</b><span>from the first commit (11 December 2026) to today</span></div>
+    <div><b>150</b><span>releases shipped, 406 commits</span></div>
+    <div><b>1,942</b><span>automated tests, 100% coverage enforced</span></div>
+    <div><b>348</b><span>check runs on GitHub, each one blocking</span></div>
+    <div><b>10</b><span>languages, loaded on demand</span></div>
+    <div><b>&lt; 200 KB</b><span>on first open; EcoIndex A for the website, B for the app</span></div>
+  </div>
+  <p class="small">Figures as of 23 December 2026, from the public repository's history: <a href="https://github.com/wdubilly/tapis" target="_blank" rel="noopener">github.com/wdubilly/tapis</a>. About 5,300 lines for the app, 7,400 for the 3D city, 14,000 for the tests.</p>
+</section>
+
+<section>
+  <h2>Who does what</h2>
+  <h3>The engineer</h3>
+  <p>Decides the product, sets priorities and rules, reviews what matters, and approves every release. Nothing reaches production without explicit approval.</p>
+  <h3>The AI</h3>
+  <p>Writes the code, tests, documentation and translations, takes screenshots to show every change, and measures: weight, coverage, EcoIndex. It always works on a branch, never directly on the live version.</p>
+  <h3>The automatic guardrails</h3>
+  <ul class="checks">
+    <li>200 lines per file at most: the code stays readable and well split.</li>
+    <li>100% test coverage, on every line, branch and function.</li>
+    <li>A new version number required whenever the app changes, with translated release notes.</li>
+    <li>No known vulnerability tolerated in dependencies.</li>
+    <li>Safety: after a dropout, the treadmill never restarts on its own.</li>
+    <li>These rules are written in a guide for the agents (<code>AGENTS.md</code>) and checked on every push: if one fails, nothing goes live.</li>
+  </ul>
+</section>
+
+<section class="green">
+  <h2>A real cycle, told</h2>
+  <p class="lead">On 23 December, one question: “How are we doing on green IT?”</p>
+  <ol>
+    <li><b>Measure.</b> The website is at A, but the app had slipped to C: 275 KB and 777 elements on open. The figures shown on the website were no longer true.</li>
+    <li><b>Fix.</b> Fonts trimmed to the characters in use, a lighter rooms image, cards built only when a room opens, old release notes loaded on demand.</li>
+    <li><b>Measure again.</b> 197 KB, 376 elements: the app moves up to B.</li>
+    <li><b>Tell the truth.</b> The footer now reads “A for the website, B for the app”, and the FAQ “under 200 KB”.</li>
+  </ol>
+  <p>All in one release, tested, approved and shipped the same day.</p>
+</section>
+
+<section>
+  <h2>The hard parts, handled</h2>
+  <ul class="checks">
+    <li>Bluetooth: the FTMS standard and several brands' own protocols, with a compatibility test that never starts the treadmill.</li>
+    <li>A physical system: live speed and incline control, safety limits, recovery after a dropout.</li>
+    <li>3D on a phone: real cities, smooth, with a setting for modest devices.</li>
+    <li>Geographic data: GPX tracks, elevation recovered when the file lacks it, long hikes split into stages.</li>
+    <li>An installable web app that works offline and updates cleanly.</li>
+    <li>Ten languages, voice coach included, without bloating the app: everyone downloads only their own.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What the AI does not decide</h2>
+  <ul class="checks">
+    <li>What the product does, and for whom.</li>
+    <li>User safety.</li>
+    <li>Releases.</li>
+    <li>Legal questions: licence, music rights, personal data.</li>
+  </ul>
+  <p>AI is fast. The engineer makes sure it goes in the right direction, and that what it ships holds up in production.</p>
+</section>
+
+<section class="end">
+  <h2>A project to build?</h2>
+  <p><a class="btn" href="contact.html">Let's talk</a></p>
+</section>
+</main>
+
+<footer>
+  <p>Treadtrek · <a href="../app">The app</a> · <a href="./">Home</a> · <a href="contact.html">Contact</a> · <a href="legal.html">Legal notice</a> · <a href="../coulisses.html" hreflang="fr">Français</a></p>
+</footer>
+</body>
+</html>
