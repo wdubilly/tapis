@@ -10,6 +10,7 @@ import { ctx, saveSet, set } from './store.js';
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 // Les dix plus récentes ici ; les plus anciennes dans news-old.js (y descendre la dernière quand on en ajoute une).
 export const NEWS = [
+  ['2.6.5', ['La ville en 3D n\'est plus « expérimentale » : elle est prête, sur l\'accueil de l\'appli comme sur le site.']],
   ['2.6.4', ['La basket à l\'éclair aussi en haut de l\'appli, avec la pastille de connexion du tapis sur son coin.']],
   ['2.6.3', ['La basket à l\'éclair partout : en haut des pages du site, dans le logo et dans l\'image qui accompagne un lien partagé.']],
   ['2.6.2', ['Nouvelle icône : une basket à l\'éclair sur fond de rayons, avec sa barre d\'XP, esprit jeu vidéo. Elle s\'affiche sur l\'écran d\'accueil du téléphone et dans l\'onglet du navigateur.']],
@@ -19,7 +20,6 @@ export const NEWS = [
   ['2.4.23', ['« Reprendre » ne propose plus une séance arrêtée dans ses toutes dernières minutes (le retour au calme) : elle compte comme allée au bout.']],
   ['2.4.22', ['Natural mood plus clair : chaque randonnée montre son terrain (Plat, Vallonné, Montagne), sa difficulté et « Faite ✓ » avec ton meilleur temps ; des filtres en pastilles (5 km ou moins, Plates, Vallonnées, Pas encore faites) ; toucher la carte la choisit, « Voir la carte », « Modifier » et « Supprimer » deviennent de petits boutons ; « Ajouter ma randonnée » (gpx.studio, import GPX) passe sous la liste, et « Mes randonnées importées » n\'apparaît que s\'il y en a.']],
   ['2.4.21', ['Training mood rangé : sur l\'accueil, un plan en cours n\'est plus qu\'une ligne « ▶ plan : séance du jour » sous le bonjour (sa carte n\'est plus sous les salles) ; dans la salle, le titre, une barre d\'avancement par semaine et les séances faites sur le total, les séances de la semaine avec leur difficulté et un ▶ sur la prochaine, les jours des rappels en pastilles, « Arrêter le plan » en petit lien. Sans plan, chaque plan est une carte : objectif, semaines, séances par semaine, niveau.']],
-  ['2.4.20', ['Fitness mood plus clair : chaque séance montre sa difficulté (Facile, Moyenne, Soutenue), son type (Plat, Côtes, Intervalles, Montée progressive) et « Faite ✓ » ; des filtres en pastilles (30 min ou moins, Facile, Côtes, Pas encore faites) ; toucher la carte la choisit, « Modifier » devient un crayon ; « Créer ma séance » passe sous la liste. Éditeur : une étape par ligne, touchée elle s\'ouvre ; « Enregistrer » toujours visible, « Supprimer » mis à part.']],
 ];
 const num = v => v.split('.').reduce((a, x) => a * 1000 + +x, 0);
 // nouveautés pas encore vues. Toute première ouverture (ni version vue, ni séance) : rien, tout est nouveau.

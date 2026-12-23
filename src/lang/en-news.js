@@ -1,5 +1,6 @@
 // Anglais : les nouveautés des versions récentes (encadré « Quoi de neuf », src/news.js). Clé = texte français.
 export const EN_NEWS = {
+  'La ville en 3D n\'est plus « expérimentale » : elle est prête, sur l\'accueil de l\'appli comme sur le site.': 'The 3D city is no longer “experimental”: it is ready, in the app and on the website.',
   'La basket à l\'éclair aussi en haut de l\'appli, avec la pastille de connexion du tapis sur son coin.': 'The lightning-bolt sneaker at the top of the app too, with the treadmill connection dot on its corner.',
   'La basket à l\'éclair partout : en haut des pages du site, dans le logo et dans l\'image qui accompagne un lien partagé.': 'The lightning-bolt sneaker everywhere: at the top of the website pages, in the logo and in the picture shown with a shared link.',
   'Nouvelle icône : une basket à l\'éclair sur fond de rayons, avec sa barre d\'XP, esprit jeu vidéo. Elle s\'affiche sur l\'écran d\'accueil du téléphone et dans l\'onglet du navigateur.': 'New icon: a lightning-bolt sneaker on a sunburst, with its XP bar, video-game style. It shows on your phone\'s home screen and in the browser tab.',
