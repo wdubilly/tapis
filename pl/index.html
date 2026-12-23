@@ -24,7 +24,7 @@
 <script>/* même ambiance que l'appli (Réglages > Apparence) */try{const u=JSON.parse(localStorage.getItem('tapis.settings.v1')||'{}').ui||'energique';if(u==='energique'||u==='nature'){document.documentElement.dataset.ui=u;document.querySelector('meta[name=theme-color]')?.setAttribute('content',u==='nature'?'#f4efe2':'#fff6ec')}}catch(e){}</script>
 <!-- mesure d'audience Umami : anonyme, sans cookie, seulement sur le site en ligne (pas en local) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fff7e01a-a027-4da1-9e2a-b0737e26a5c9" data-domains="treadtrek.club"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"pl","mainEntity":[{"@type":"Question","name":"Czy moja bieżnia jest zgodna?","acceptedAnswer":{"@type":"Answer","text":"Treadtrek działa z bieżniami nadającymi standardową usługę Bluetooth FTMS, która obejmuje większość nowszych połączonych bieżni, oraz z Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan i Pafers (własne protokoły, w trakcie weryfikacji). Przy pierwszym połączeniu aplikacja testuje bieżnię bez uruchamiania jej i mówi, co potrafi. Tryb symulatora pozwala wypróbować wszystko bez bieżni."}},{"@type":"Question","name":"Czy jest darmowa aplikacja do mojej bieżni lub walking pada?","acceptedAnswer":{"@type":"Answer","text":"Tak. Treadtrek to darmowa aplikacja, bez abonamentu i bez konta, do walking padów i bieżni Bluetooth. Do marszu to alternatywa dla Kinomap czy Zwift: miasta w 3D, prawdziwe wędrówki, treningi z przewodnikiem i plany treningowe, prosto w przeglądarce."}},{"@type":"Question","name":"Czy potrzebuję konta?","acceptedAnswer":{"@type":"Answer","text":"Nie. Treadtrek otwiera się w przeglądarce, bez rejestracji. Twoje trasy, profil i historia zostają na urządzeniu. Tylko anonimowa statystyka bez plików cookie liczy odwiedziny."}},{"@type":"Question","name":"Czy to darmowe?","acceptedAnswer":{"@type":"Answer","text":"Tak, za darmo i bez reklam."}},{"@type":"Question","name":"Czy Treadtrek zużywa dużo danych?","acceptedAnswer":{"@type":"Answer","text":"Bardzo mało: poniżej 200 KB przy pierwszym uruchomieniu, potem prawie nic. Muzyka i mapy wędrówek są pobierane raz i zostają na telefonie. Trening działa bez połączenia."}},{"@type":"Question","name":"Co się dzieje na zejściach?","acceptedAnswer":{"@type":"Answer","text":"Bieżnia nie może opadać, więc zejścia stają się płaskie. Podejścia są odtwarzane nachyleniem bieżni, do ustawionego przez ciebie maksymalnego nachylenia."}},{"@type":"Question","name":"Wędrówka na 16 km to dużo na bieżni…","acceptedAnswer":{"@type":"Answer","text":"Możesz ją skrócić z zachowaniem profilu (opcja «Maks. czas») albo przejść ją w kilku treningach: Treadtrek pamięta, gdzie przerwano."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"pl","mainEntity":[{"@type":"Question","name":"Czy moja bieżnia jest zgodna?","acceptedAnswer":{"@type":"Answer","text":"Treadtrek działa z bieżniami nadającymi standardową usługę Bluetooth FTMS, która obejmuje większość nowszych połączonych bieżni, oraz z Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan i Pafers (własne protokoły, w trakcie weryfikacji). Przy pierwszym połączeniu aplikacja testuje bieżnię bez uruchamiania jej i mówi, co potrafi. Tryb symulatora pozwala wypróbować wszystko bez bieżni."}},{"@type":"Question","name":"Czy jest darmowa aplikacja do mojej bieżni lub walking pada?","acceptedAnswer":{"@type":"Answer","text":"Tak. Treadtrek to darmowa aplikacja, bez abonamentu i bez konta, do walking padów i bieżni Bluetooth. Do marszu to alternatywa dla Kinomap czy Zwift: miasta w 3D, prawdziwe wędrówki, treningi z przewodnikiem i plany treningowe, prosto w przeglądarce."}},{"@type":"Question","name":"Czy potrzebuję konta?","acceptedAnswer":{"@type":"Answer","text":"Nie. Treadtrek otwiera się w przeglądarce, bez rejestracji. Twoje trasy, profil i historia zostają na urządzeniu. Tylko anonimowa statystyka bez plików cookie liczy odwiedziny."}},{"@type":"Question","name":"Czy to darmowe?","acceptedAnswer":{"@type":"Answer","text":"Tak, za darmo i bez reklam, i tak zostanie. Treadtrek to niezależny projekt, którego utrzymanie prawie nic nie kosztuje: bez konta, bez serwera obliczeniowego, wszystko dzieje się na twoim telefonie. Możesz go wesprzeć, jeśli chcesz."}},{"@type":"Question","name":"Czy Treadtrek zużywa dużo danych?","acceptedAnswer":{"@type":"Answer","text":"Bardzo mało: poniżej 200 KB przy pierwszym uruchomieniu, potem prawie nic. Muzyka i mapy wędrówek są pobierane raz i zostają na telefonie. Trening działa bez połączenia."}},{"@type":"Question","name":"Co się dzieje na zejściach?","acceptedAnswer":{"@type":"Answer","text":"Bieżnia nie może opadać, więc zejścia stają się płaskie. Podejścia są odtwarzane nachyleniem bieżni, do ustawionego przez ciebie maksymalnego nachylenia."}},{"@type":"Question","name":"Wędrówka na 16 km to dużo na bieżni…","acceptedAnswer":{"@type":"Answer","text":"Możesz ją skrócić z zachowaniem profilu (opcja «Maks. czas») albo przejść ją w kilku treningach: Treadtrek pamięta, gdzie przerwano."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Przejdź do treści</a>
@@ -36,8 +36,8 @@
 <main id="contenu" tabindex="-1">
 <section class="hero">
   <h1>Twoja bieżnia staje się spacerem</h1>
-  <p class="lead"><b class="moods">4 sale, 4 nastroje.</b> Wybierz swój: spaceruj po mieście w 3D, idź prawdziwym szlakiem z nachyleniem odwzorowującym teren, daj się prowadzić trenerowi głosowemu albo realizuj plan na kilka tygodni. Treadtrek steruje twoją bieżnią przez Bluetooth, prosto z przeglądarki.</p>
-  <p class="cta"><a class="btn" href="../app">Otwórz Treadtrek</a> <span>Za darmo · bez konta · nic do instalowania · ultralekka</span></p>
+  <p class="lead"><b class="moods">4 sale, 4 nastroje.</b> Zamień każdy trening w prawdziwy spacer: odkrywaj miasta w 3D, idź prawdziwymi szlakami, daj się prowadzić trenerowi. Treadtrek ustawia prędkość twojej bieżni przez Bluetooth, a także nachylenie, jeśli je ma.</p>
+  <p class="cta"><a class="btn" href="../app">Wypróbuj za darmo</a> <span>Bez konta · bez instalacji · nawet bez bieżni, dzięki symulatorowi<br><a href="#compat">Czy moja bieżnia jest zgodna?</a></span></p>
   <img class="heroshot" src="../img/hero.webp" width="960" height="659" alt="Trzy ekrany Treadtrek: ekran główny z twoim poziomem i wyzwaniem tygodnia, spacer po mieście 3D z twoim awatarem i podsumowanie treningu do udostępnienia" fetchpriority="high">
   <nav class="jump" aria-label="4 sale"><a href="#ville">Gaming mood</a><a href="#rando">Natural mood</a><a href="#parcours">Fitness mood</a><a href="#plan">Training mood</a></nav>
 </section>
@@ -84,14 +84,24 @@
       <li>Tygodniowe i dzienne cele kroków, serie, rekordy i podsumowanie na koniec planu.</li>
     </ul></div></section>
 
-<section class="split rev" id="jeu"><figure class="shot bare"><img src="../img/jeu.webp" width="894" height="794" alt="Lista miast z terenem i krótką pętlą każdego z nich oraz pracownia awatara z próbnikami kolorów" loading="lazy"></figure>
-  <div><p class="kick k1">Graj i rób postępy</p><h2>Twój awatar, twoje miasta, twoje wyzwania</h2>
-    <ul class="checks">
-      <li>Stwórz awatara: skóra, włosy, strój, plecak z twoim imieniem. Idzie przed tobą w miastach.</li>
-      <li>4 miasta na start, piąte w prezencie; pozostałe zdobywa się, chodząc (1 minuta = 1 XP).</li>
-      <li>Wyzwanie w każdy poniedziałek: 10 km, 2 miasta, 150 m przewyższenia… Zaliczone daje 60 XP.</li>
-      <li>Twój trening jako obrazek do udostępnienia: trasa, dystans, przewyższenie i kształt twojej pętli.</li>
-    </ul></div></section>
+<section class="split" id="compat">
+  <figure class="shot"><img src="../img/ecran-seance.webp" width="824" height="890" alt="Ekran Trening w Treadtrek: wybór trasy leśna ścieżka, z jej profilem wysokości" loading="lazy"></figure>
+  <div><h2>Czy twoja bieżnia jest zgodna?</h2>
+    <h3>Bieżnie</h3>
+    <p>Bieżnie nadające standard Bluetooth <b>FTMS</b> (Fitness Machine Service), który obejmuje większość nowszych połączonych bieżni, a także, przez ich własne protokoły (w trakcie weryfikacji): <b>Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan i Pafers</b>. Przy pierwszym połączeniu Treadtrek testuje bieżnię bez uruchamiania jej i mówi, co potrafi.</p>
+    <h3>Tętno</h3>
+    <p>Każdy pas lub zegarek, który nadaje tętno przez Bluetooth (standardowa usługa Heart Rate).</p>
+    <h3>Urządzenia</h3>
+    <ul>
+      <li><b>Android</b>: Chrome lub Edge.</li>
+      <li><b>Komputer</b> (Windows, Mac, Chromebook): Chrome lub Edge.</li>
+      <li><b>iPhone, iPad</b>: darmowa aplikacja Bluefy (Safari nie obsługuje Web Bluetooth).</li>
+    </ul>
+    <p>Zainstalowana na ekranie głównym aplikacja otwiera się jak prawdziwa aplikacja i działa offline (oprócz mapy i filmów online).</p>
+    <p><b>Nie masz bieżni pod ręką? Symulator pozwala wypróbować wszystko, bez podłączania czegokolwiek.</b></p>
+  </div>
+</section>
+
 <section>
   <h2>Jak to działa</h2>
   <ol class="steps">
@@ -101,6 +111,14 @@
   </ol>
 </section>
 
+<section class="split rev" id="jeu"><figure class="shot bare"><img src="../img/jeu.webp" width="894" height="794" alt="Lista miast z terenem i krótką pętlą każdego z nich oraz pracownia awatara z próbnikami kolorów" loading="lazy"></figure>
+  <div><p class="kick k1">Graj i rób postępy</p><h2>Twój awatar, twoje miasta, twoje wyzwania</h2>
+    <ul class="checks">
+      <li>Stwórz awatara: skóra, włosy, strój, plecak z twoim imieniem. Idzie przed tobą w miastach.</li>
+      <li>4 miasta na start, piąte w prezencie; pozostałe zdobywa się, chodząc (1 minuta = 1 XP).</li>
+      <li>Wyzwanie w każdy poniedziałek: 10 km, 2 miasta, 150 m przewyższenia… Zaliczone daje 60 XP.</li>
+      <li>Twój trening jako obrazek do udostępnienia: trasa, dystans, przewyższenie i kształt twojej pętli.</li>
+    </ul></div></section>
 <section>
   <h2>A także</h2>
   <div class="cards">
@@ -135,29 +153,12 @@
   <p class="lead">Poniżej 200 KB przy pierwszym otwarciu, potem prawie nic, bez reklam, bez trackerów: Treadtrek jest stworzony dla twojego telefonu i jego baterii. <a href="sobre.html">Liczby ekoprojektowania</a></p>
 </section>
 
-<section class="split rev">
-  <figure class="shot"><img src="../img/ecran-seance.webp" width="824" height="890" alt="Ekran Trening w Treadtrek: wybór trasy leśna ścieżka, z jej profilem wysokości" loading="lazy"></figure>
-  <div><h2>Zgodność</h2>
-    <h3>Bieżnie</h3>
-    <p>Bieżnie nadające standard Bluetooth <b>FTMS</b> (Fitness Machine Service), który obejmuje większość nowszych połączonych bieżni, a także, przez ich własne protokoły (w trakcie weryfikacji): <b>Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan i Pafers</b>. Przy pierwszym połączeniu Treadtrek testuje bieżnię bez uruchamiania jej i mówi, co potrafi.</p>
-    <h3>Tętno</h3>
-    <p>Każdy pas lub zegarek, który nadaje tętno przez Bluetooth (standardowa usługa Heart Rate).</p>
-    <h3>Urządzenia</h3>
-    <ul>
-      <li><b>Android</b>: Chrome lub Edge.</li>
-      <li><b>Komputer</b> (Windows, Mac, Chromebook): Chrome lub Edge.</li>
-      <li><b>iPhone, iPad</b>: darmowa aplikacja Bluefy (Safari nie obsługuje Web Bluetooth).</li>
-    </ul>
-    <p>Zainstalowana na ekranie głównym aplikacja otwiera się jak prawdziwa aplikacja i działa offline (oprócz mapy i filmów online).</p>
-  </div>
-</section>
-
 <section class="faq">
   <h2>Częste pytania</h2>
   <details><summary>Czy moja bieżnia jest zgodna?</summary><p>Treadtrek działa z bieżniami nadającymi standardową usługę Bluetooth FTMS, która obejmuje większość nowszych połączonych bieżni, oraz z Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan i Pafers (własne protokoły, w trakcie weryfikacji). Przy pierwszym połączeniu aplikacja testuje bieżnię bez uruchamiania jej i mówi, co potrafi. Tryb symulatora pozwala wypróbować wszystko bez bieżni.</p></details>
   <details><summary>Czy jest darmowa aplikacja do mojej bieżni lub walking pada?</summary><p>Tak. Treadtrek to darmowa aplikacja, bez abonamentu i bez konta, do walking padów i bieżni Bluetooth. Do marszu to alternatywa dla Kinomap czy Zwift: miasta w 3D, prawdziwe wędrówki, treningi z przewodnikiem i plany treningowe, prosto w przeglądarce.</p></details>
   <details><summary>Czy potrzebuję konta?</summary><p>Nie. Treadtrek otwiera się w przeglądarce, bez rejestracji. Twoje trasy, profil i historia zostają na urządzeniu. Tylko anonimowa statystyka bez plików cookie liczy odwiedziny.</p></details>
-  <details><summary>Czy to darmowe?</summary><p>Tak, za darmo i bez reklam.</p></details>
+  <details><summary>Czy to darmowe?</summary><p>Tak, za darmo i bez reklam, i tak zostanie. Treadtrek to niezależny projekt, którego utrzymanie prawie nic nie kosztuje: bez konta, bez serwera obliczeniowego, wszystko dzieje się na twoim telefonie. Możesz go wesprzeć, jeśli chcesz.</p></details>
   <details><summary>Czy Treadtrek zużywa dużo danych?</summary><p>Bardzo mało: poniżej 200 KB przy pierwszym uruchomieniu, potem prawie nic. Muzyka i mapy wędrówek są pobierane raz i zostają na telefonie. Trening działa bez połączenia.</p></details>
   <details><summary>Co się dzieje na zejściach?</summary><p>Bieżnia nie może opadać, więc zejścia stają się płaskie. Podejścia są odtwarzane nachyleniem bieżni, do ustawionego przez ciebie maksymalnego nachylenia.</p></details>
   <details><summary>Wędrówka na 16 km to dużo na bieżni…</summary><p>Możesz ją skrócić z zachowaniem profilu (opcja «Maks. czas») albo przejść ją w kilku treningach: Treadtrek pamięta, gdzie przerwano.</p></details>
@@ -165,7 +166,7 @@
 
 <section class="end">
   <h2>Gotowy na szlak?</h2>
-  <p><a class="btn" href="../app">Otwórz Treadtrek</a></p>
+  <p><a class="btn" href="../app">Wypróbuj za darmo</a></p>
 </section>
 </main>
 

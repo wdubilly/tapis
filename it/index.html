@@ -24,7 +24,7 @@
 <script>/* même ambiance que l'appli (Réglages > Apparence) */try{const u=JSON.parse(localStorage.getItem('tapis.settings.v1')||'{}').ui||'energique';if(u==='energique'||u==='nature'){document.documentElement.dataset.ui=u;document.querySelector('meta[name=theme-color]')?.setAttribute('content',u==='nature'?'#f4efe2':'#fff6ec')}}catch(e){}</script>
 <!-- mesure d'audience Umami : anonyme, sans cookie, seulement sur le site en ligne (pas en local) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fff7e01a-a027-4da1-9e2a-b0737e26a5c9" data-domains="treadtrek.club"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"it","mainEntity":[{"@type":"Question","name":"Il mio tapis roulant è compatibile?","acceptedAnswer":{"@type":"Answer","text":"Treadtrek funziona con i tapis roulant che trasmettono il servizio standard Bluetooth FTMS, che copre la maggior parte dei tapis connessi recenti, e con Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan e Pafers (protocolli propri, in fase di verifica). Alla prima connessione, l'app testa il tuo tapis roulant senza avviarlo e ti dice cosa sa fare. La modalità simulatore ti fa provare tutto senza tapis roulant."}},{"@type":"Question","name":"Esiste un'app gratuita per il mio tapis roulant o walking pad?","acceptedAnswer":{"@type":"Answer","text":"Sì. Treadtrek è un'app gratuita, senza abbonamento né account, per walking pad e tapis roulant Bluetooth. Per camminare è un'alternativa a Kinomap o Zwift: città in 3D, vere escursioni, sessioni guidate e piani di allenamento, direttamente nel browser."}},{"@type":"Question","name":"Serve un account?","acceptedAnswer":{"@type":"Answer","text":"No. Treadtrek si apre nel browser, senza registrazione. Percorsi, profilo e storico restano sul tuo dispositivo. Solo una statistica anonima, senza cookie, conta le visite."}},{"@type":"Question","name":"È gratis?","acceptedAnswer":{"@type":"Answer","text":"Sì, gratis e senza pubblicità."}},{"@type":"Question","name":"Treadtrek consuma molti dati?","acceptedAnswer":{"@type":"Answer","text":"Pochissimi: meno di 200 KB al primo avvio, poi quasi niente. Musica e mappe delle escursioni vengono scaricate una volta e restano sul telefono. Una sessione funziona senza connessione."}},{"@type":"Question","name":"Cosa succede in discesa?","acceptedAnswer":{"@type":"Answer","text":"Un tapis roulant non può scendere, quindi le discese diventano piano. Le salite sono riprodotte dalla pendenza del tapis, fino alla pendenza massima che hai impostato."}},{"@type":"Question","name":"Un'escursione di 16 km è lunga sul tapis roulant…","acceptedAnswer":{"@type":"Answer","text":"Puoi accorciarla mantenendo lo stesso profilo (l'opzione «Durata max»), o camminarla in più sessioni: Treadtrek ricorda dove ti sei fermato."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"it","mainEntity":[{"@type":"Question","name":"Il mio tapis roulant è compatibile?","acceptedAnswer":{"@type":"Answer","text":"Treadtrek funziona con i tapis roulant che trasmettono il servizio standard Bluetooth FTMS, che copre la maggior parte dei tapis connessi recenti, e con Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan e Pafers (protocolli propri, in fase di verifica). Alla prima connessione, l'app testa il tuo tapis roulant senza avviarlo e ti dice cosa sa fare. La modalità simulatore ti fa provare tutto senza tapis roulant."}},{"@type":"Question","name":"Esiste un'app gratuita per il mio tapis roulant o walking pad?","acceptedAnswer":{"@type":"Answer","text":"Sì. Treadtrek è un'app gratuita, senza abbonamento né account, per walking pad e tapis roulant Bluetooth. Per camminare è un'alternativa a Kinomap o Zwift: città in 3D, vere escursioni, sessioni guidate e piani di allenamento, direttamente nel browser."}},{"@type":"Question","name":"Serve un account?","acceptedAnswer":{"@type":"Answer","text":"No. Treadtrek si apre nel browser, senza registrazione. Percorsi, profilo e storico restano sul tuo dispositivo. Solo una statistica anonima, senza cookie, conta le visite."}},{"@type":"Question","name":"È gratis?","acceptedAnswer":{"@type":"Answer","text":"Sì, gratis e senza pubblicità, e resterà così. Treadtrek è un progetto indipendente che non costa quasi nulla da mantenere: niente account, niente server di calcolo, tutto avviene sul tuo telefono. Puoi sostenerlo se vuoi."}},{"@type":"Question","name":"Treadtrek consuma molti dati?","acceptedAnswer":{"@type":"Answer","text":"Pochissimi: meno di 200 KB al primo avvio, poi quasi niente. Musica e mappe delle escursioni vengono scaricate una volta e restano sul telefono. Una sessione funziona senza connessione."}},{"@type":"Question","name":"Cosa succede in discesa?","acceptedAnswer":{"@type":"Answer","text":"Un tapis roulant non può scendere, quindi le discese diventano piano. Le salite sono riprodotte dalla pendenza del tapis, fino alla pendenza massima che hai impostato."}},{"@type":"Question","name":"Un'escursione di 16 km è lunga sul tapis roulant…","acceptedAnswer":{"@type":"Answer","text":"Puoi accorciarla mantenendo lo stesso profilo (l'opzione «Durata max»), o camminarla in più sessioni: Treadtrek ricorda dove ti sei fermato."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Vai al contenuto</a>
@@ -36,8 +36,8 @@
 <main id="contenu" tabindex="-1">
 <section class="hero">
   <h1>Il tuo tapis roulant diventa una passeggiata</h1>
-  <p class="lead"><b class="moods">4 sale, 4 mood.</b> Scegli il tuo: passeggia in una città in 3D, segui una vera escursione con la pendenza che riproduce il terreno, lasciati guidare da un coach vocale o segui un piano di più settimane. Treadtrek comanda il tuo tapis roulant in Bluetooth, direttamente dal browser.</p>
-  <p class="cta"><a class="btn" href="../app">Apri Treadtrek</a> <span>Gratis · senza account · niente da installare · ultraleggera</span></p>
+  <p class="lead"><b class="moods">4 sale, 4 mood.</b> Trasforma ogni sessione in una vera passeggiata: esplora città in 3D, segui vere escursioni, lasciati guidare da un coach. Treadtrek regola la velocità del tuo tapis roulant in Bluetooth, e la pendenza se ce l'ha.</p>
+  <p class="cta"><a class="btn" href="../app">Prova gratis</a> <span>Senza account · senza installazione · anche senza tapis roulant, grazie al simulatore<br><a href="#compat">Il mio tapis roulant è compatibile?</a></span></p>
   <img class="heroshot" src="../img/hero.webp" width="960" height="659" alt="Tre schermate di Treadtrek: la home con il tuo livello e la sfida della settimana, una passeggiata in una città in 3D con il tuo avatar, e il riepilogo di una sessione da condividere" fetchpriority="high">
   <nav class="jump" aria-label="Le 4 sale"><a href="#ville">Gaming mood</a><a href="#rando">Natural mood</a><a href="#parcours">Fitness mood</a><a href="#plan">Training mood</a></nav>
 </section>
@@ -84,14 +84,24 @@
       <li>Obiettivi di passi settimanali e giornalieri, serie, record e un riepilogo di fine piano.</li>
     </ul></div></section>
 
-<section class="split rev" id="jeu"><figure class="shot bare"><img src="../img/jeu.webp" width="894" height="794" alt="L'elenco delle città con terreno e giro corto di ciascuna, e il laboratorio dell'avatar con le sue tinte" loading="lazy"></figure>
-  <div><p class="kick k1">Gioca e progredisci</p><h2>Il tuo avatar, le tue città, le tue sfide</h2>
-    <ul class="checks">
-      <li>Crea il tuo avatar: pelle, capelli, abbigliamento, uno zaino con il tuo nome. Cammina davanti a te nelle città.</li>
-      <li>4 città offerte all'inizio, una quinta in regalo; le altre si conquistano camminando (1 minuto = 1 XP).</li>
-      <li>Una sfida ogni lunedì: 10 km, 2 città, 150 m di dislivello… Riuscita, vale 60 XP.</li>
-      <li>La tua sessione in un'immagine da condividere: percorso, distanza, dislivello e la forma del tuo giro.</li>
-    </ul></div></section>
+<section class="split" id="compat">
+  <figure class="shot"><img src="../img/ecran-seance.webp" width="824" height="890" alt="Schermata Sessione di Treadtrek: scelta del percorso sentiero nel bosco, con il suo profilo altimetrico" loading="lazy"></figure>
+  <div><h2>Il tuo tapis roulant è compatibile?</h2>
+    <h3>Tapis roulant</h3>
+    <p>I tapis roulant che trasmettono lo standard Bluetooth <b>FTMS</b> (Fitness Machine Service), che copre la maggior parte dei tapis roulant connessi recenti, e anche, tramite i loro protocolli (in fase di verifica): <b>Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan e Pafers</b>. Alla prima connessione, Treadtrek testa il tuo tapis roulant senza avviarlo e ti dice cosa sa fare.</p>
+    <h3>Frequenza cardiaca</h3>
+    <p>Qualsiasi fascia o orologio che trasmetta la frequenza cardiaca in Bluetooth (servizio standard Heart Rate).</p>
+    <h3>Dispositivi</h3>
+    <ul>
+      <li><b>Android</b>: Chrome o Edge.</li>
+      <li><b>Computer</b> (Windows, Mac, Chromebook): Chrome o Edge.</li>
+      <li><b>iPhone, iPad</b>: l'app gratuita Bluefy (Safari non supporta il Web Bluetooth).</li>
+    </ul>
+    <p>Installata sulla schermata Home, l'app si apre come una vera app e funziona offline (tranne la mappa e i video online).</p>
+    <p><b>Niente tapis roulant a portata di mano? Il simulatore ti fa provare tutto, senza collegare nulla.</b></p>
+  </div>
+</section>
+
 <section>
   <h2>Come funziona</h2>
   <ol class="steps">
@@ -101,6 +111,14 @@
   </ol>
 </section>
 
+<section class="split rev" id="jeu"><figure class="shot bare"><img src="../img/jeu.webp" width="894" height="794" alt="L'elenco delle città con terreno e giro corto di ciascuna, e il laboratorio dell'avatar con le sue tinte" loading="lazy"></figure>
+  <div><p class="kick k1">Gioca e progredisci</p><h2>Il tuo avatar, le tue città, le tue sfide</h2>
+    <ul class="checks">
+      <li>Crea il tuo avatar: pelle, capelli, abbigliamento, uno zaino con il tuo nome. Cammina davanti a te nelle città.</li>
+      <li>4 città offerte all'inizio, una quinta in regalo; le altre si conquistano camminando (1 minuto = 1 XP).</li>
+      <li>Una sfida ogni lunedì: 10 km, 2 città, 150 m di dislivello… Riuscita, vale 60 XP.</li>
+      <li>La tua sessione in un'immagine da condividere: percorso, distanza, dislivello e la forma del tuo giro.</li>
+    </ul></div></section>
 <section>
   <h2>E inoltre</h2>
   <div class="cards">
@@ -135,29 +153,12 @@
   <p class="lead">Meno di 200 KB alla prima apertura, quasi niente dopo, niente pubblicità, niente tracker: Treadtrek è pensata per il tuo telefono e la sua batteria. <a href="sobre.html">I numeri dell'ecoprogettazione</a></p>
 </section>
 
-<section class="split rev">
-  <figure class="shot"><img src="../img/ecran-seance.webp" width="824" height="890" alt="Schermata Sessione di Treadtrek: scelta del percorso sentiero nel bosco, con il suo profilo altimetrico" loading="lazy"></figure>
-  <div><h2>Compatibilità</h2>
-    <h3>Tapis roulant</h3>
-    <p>I tapis roulant che trasmettono lo standard Bluetooth <b>FTMS</b> (Fitness Machine Service), che copre la maggior parte dei tapis roulant connessi recenti, e anche, tramite i loro protocolli (in fase di verifica): <b>Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan e Pafers</b>. Alla prima connessione, Treadtrek testa il tuo tapis roulant senza avviarlo e ti dice cosa sa fare.</p>
-    <h3>Frequenza cardiaca</h3>
-    <p>Qualsiasi fascia o orologio che trasmetta la frequenza cardiaca in Bluetooth (servizio standard Heart Rate).</p>
-    <h3>Dispositivi</h3>
-    <ul>
-      <li><b>Android</b>: Chrome o Edge.</li>
-      <li><b>Computer</b> (Windows, Mac, Chromebook): Chrome o Edge.</li>
-      <li><b>iPhone, iPad</b>: l'app gratuita Bluefy (Safari non supporta il Web Bluetooth).</li>
-    </ul>
-    <p>Installata sulla schermata Home, l'app si apre come una vera app e funziona offline (tranne la mappa e i video online).</p>
-  </div>
-</section>
-
 <section class="faq">
   <h2>Domande frequenti</h2>
   <details><summary>Il mio tapis roulant è compatibile?</summary><p>Treadtrek funziona con i tapis roulant che trasmettono il servizio standard Bluetooth FTMS, che copre la maggior parte dei tapis connessi recenti, e con Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan e Pafers (protocolli propri, in fase di verifica). Alla prima connessione, l'app testa il tuo tapis roulant senza avviarlo e ti dice cosa sa fare. La modalità simulatore ti fa provare tutto senza tapis roulant.</p></details>
   <details><summary>Esiste un'app gratuita per il mio tapis roulant o walking pad?</summary><p>Sì. Treadtrek è un'app gratuita, senza abbonamento né account, per walking pad e tapis roulant Bluetooth. Per camminare è un'alternativa a Kinomap o Zwift: città in 3D, vere escursioni, sessioni guidate e piani di allenamento, direttamente nel browser.</p></details>
   <details><summary>Serve un account?</summary><p>No. Treadtrek si apre nel browser, senza registrazione. Percorsi, profilo e storico restano sul tuo dispositivo. Solo una statistica anonima, senza cookie, conta le visite.</p></details>
-  <details><summary>È gratis?</summary><p>Sì, gratis e senza pubblicità.</p></details>
+  <details><summary>È gratis?</summary><p>Sì, gratis e senza pubblicità, e resterà così. Treadtrek è un progetto indipendente che non costa quasi nulla da mantenere: niente account, niente server di calcolo, tutto avviene sul tuo telefono. Puoi sostenerlo se vuoi.</p></details>
   <details><summary>Treadtrek consuma molti dati?</summary><p>Pochissimi: meno di 200 KB al primo avvio, poi quasi niente. Musica e mappe delle escursioni vengono scaricate una volta e restano sul telefono. Una sessione funziona senza connessione.</p></details>
   <details><summary>Cosa succede in discesa?</summary><p>Un tapis roulant non può scendere, quindi le discese diventano piano. Le salite sono riprodotte dalla pendenza del tapis, fino alla pendenza massima che hai impostato.</p></details>
   <details><summary>Un'escursione di 16 km è lunga sul tapis roulant…</summary><p>Puoi accorciarla mantenendo lo stesso profilo (l'opzione «Durata max»), o camminarla in più sessioni: Treadtrek ricorda dove ti sei fermato.</p></details>
@@ -165,7 +166,7 @@
 
 <section class="end">
   <h2>Pronto per il sentiero?</h2>
-  <p><a class="btn" href="../app">Apri Treadtrek</a></p>
+  <p><a class="btn" href="../app">Prova gratis</a></p>
 </section>
 </main>
 

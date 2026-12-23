@@ -24,7 +24,7 @@
 <script>/* même ambiance que l'appli (Réglages > Apparence) */try{const u=JSON.parse(localStorage.getItem('tapis.settings.v1')||'{}').ui||'energique';if(u==='energique'||u==='nature'){document.documentElement.dataset.ui=u;document.querySelector('meta[name=theme-color]')?.setAttribute('content',u==='nature'?'#f4efe2':'#fff6ec')}}catch(e){}</script>
 <!-- mesure d'audience Umami : anonyme, sans cookie, seulement sur le site en ligne (pas en local) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fff7e01a-a027-4da1-9e2a-b0737e26a5c9" data-domains="treadtrek.club"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is my walking treadmill compatible?","acceptedAnswer":{"@type":"Answer","text":"Treadtrek works with treadmills that broadcast the standard Bluetooth FTMS service (Fitness Machine Service), which covers most recent connected treadmills, and with Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan and Pafers. A simulator mode lets you try everything without a treadmill."}},{"@type":"Question","name":"Is there a free app for my walking pad or treadmill?","acceptedAnswer":{"@type":"Answer","text":"Yes. Treadtrek is a free app, with no subscription or account, for walking pads and Bluetooth treadmills. For walking, it is an alternative to Kinomap or Zwift: 3D cities, real hikes, guided sessions and training plans, right in the browser."}},{"@type":"Question","name":"Which phone or computer?","acceptedAnswer":{"@type":"Answer","text":"Android with Chrome or Edge, and Windows, Mac or Chromebook computers with Chrome or Edge. On iPhone and iPad, use the free Bluefy app, because Safari does not support Web Bluetooth."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Treadtrek opens in the browser, with no sign-up. Your routes, profile and history stay on your device."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes, Treadtrek is free and ad-free."}},{"@type":"Question","name":"Does Treadtrek use a lot of data?","acceptedAnswer":{"@type":"Answer","text":"Very little: less than 200 KB on first launch, then almost nothing. Music and hike maps are downloaded once and stay on the phone."}},{"@type":"Question","name":"Where can I find GPX hikes?","acceptedAnswer":{"@type":"Answer","text":"AllTrails, Komoot and Wikiloc all offer GPX downloads. To draw your own track, use gpx.studio or OpenRunner. Seven sample routes are also included in the app."}},{"@type":"Question","name":"What happens on downhills?","acceptedAnswer":{"@type":"Answer","text":"A walking treadmill cannot go downhill, so descents become flat. Climbs are reproduced by the treadmill incline, up to the maximum incline you have set."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is my walking treadmill compatible?","acceptedAnswer":{"@type":"Answer","text":"Treadtrek works with treadmills that broadcast the standard Bluetooth FTMS service (Fitness Machine Service), which covers most recent connected treadmills, and with Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan and Pafers. A simulator mode lets you try everything without a treadmill."}},{"@type":"Question","name":"Is there a free app for my walking pad or treadmill?","acceptedAnswer":{"@type":"Answer","text":"Yes. Treadtrek is a free app, with no subscription or account, for walking pads and Bluetooth treadmills. For walking, it is an alternative to Kinomap or Zwift: 3D cities, real hikes, guided sessions and training plans, right in the browser."}},{"@type":"Question","name":"Which phone or computer?","acceptedAnswer":{"@type":"Answer","text":"Android with Chrome or Edge, and Windows, Mac or Chromebook computers with Chrome or Edge. On iPhone and iPad, use the free Bluefy app, because Safari does not support Web Bluetooth."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Treadtrek opens in the browser, with no sign-up. Your routes, profile and history stay on your device."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes, free and ad-free, and it will stay that way. Treadtrek is an independent project that costs almost nothing to run: no account, no computing server, everything happens on your phone. You can support it if you wish."}},{"@type":"Question","name":"Does Treadtrek use a lot of data?","acceptedAnswer":{"@type":"Answer","text":"Very little: less than 200 KB on first launch, then almost nothing. Music and hike maps are downloaded once and stay on the phone."}},{"@type":"Question","name":"Where can I find GPX hikes?","acceptedAnswer":{"@type":"Answer","text":"AllTrails, Komoot and Wikiloc all offer GPX downloads. To draw your own track, use gpx.studio or OpenRunner. Seven sample routes are also included in the app."}},{"@type":"Question","name":"What happens on downhills?","acceptedAnswer":{"@type":"Answer","text":"A walking treadmill cannot go downhill, so descents become flat. Climbs are reproduced by the treadmill incline, up to the maximum incline you have set."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Skip to content</a>
@@ -36,8 +36,8 @@
 <main id="contenu" tabindex="-1">
 <section class="hero">
   <h1>Your walking treadmill becomes a walk</h1>
-  <p class="lead"><b class="moods">4 rooms, 4 moods.</b> Pick yours: stroll through a 3D city, follow a real hike whose incline matches the terrain, let a voice coach guide you or follow a plan over several weeks. Treadtrek drives your treadmill over Bluetooth, straight from the browser.</p>
-  <p class="cta"><a class="btn" href="../app">Open Treadtrek</a> <span>Free · no account · nothing to install · ultra-light</span></p>
+  <p class="lead"><b class="moods">4 rooms, 4 moods.</b> Turn every session into a real stroll: explore 3D cities, follow real hikes, let a coach guide you. Treadtrek sets your treadmill's speed over Bluetooth, and its incline if it has one.</p>
+  <p class="cta"><a class="btn" href="../app">Try it free</a> <span>No account · nothing to install · even without a treadmill, thanks to the simulator<br><a href="#compat">Is my treadmill compatible?</a></span></p>
   <img class="heroshot" src="../img/hero.webp" width="960" height="659" alt="Three Treadtrek screens: the home with your level and the weekly challenge, a walk in a 3D city with your avatar, and a session summary to share" fetchpriority="high">
   <nav class="jump" aria-label="The 4 rooms"><a href="#ville">Gaming mood</a><a href="#rando">Natural mood</a><a href="#parcours">Fitness mood</a><a href="#plan">Training mood</a></nav>
 </section>
@@ -84,14 +84,24 @@
       <li>Weekly and daily step goals, streaks, records and an end-of-plan summary.</li>
     </ul></div></section>
 
-<section class="split rev" id="jeu"><figure class="shot bare"><img src="../img/jeu.webp" width="894" height="794" alt="The city list with each terrain and short loop, and the avatar workshop with its swatches" loading="lazy"></figure>
-  <div><p class="kick k1">Play and progress</p><h2>Your avatar, your cities, your challenges</h2>
-    <ul class="checks">
-      <li>Make your avatar: skin, hair, outfit, a bag with your name. It walks ahead of you in the cities.</li>
-      <li>4 cities offered at the start, a fifth as a gift; the others are won by walking (1 minute = 1 XP).</li>
-      <li>A challenge every Monday: 10 km, 2 cities, 150 m of climb… Done, it earns 60 XP.</li>
-      <li>Your session as an image to share: route, distance, climb, and the shape of your loop.</li>
-    </ul></div></section>
+<section class="split" id="compat">
+  <figure class="shot"><img src="../img/ecran-seance.webp" width="824" height="890" alt="Treadtrek Session screen: choosing a forest trail route, with its elevation profile" loading="lazy"></figure>
+  <div><h2>Is your treadmill compatible?</h2>
+    <h3>Treadmills</h3>
+    <p>Treadmills that broadcast the standard Bluetooth <b>FTMS</b> service (Fitness Machine Service), which covers most recent connected treadmills, and also, through their own protocols (being validated): <b>Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan and Pafers</b>. On first connection, Treadtrek tests your treadmill without starting it and tells you what it can do.</p>
+    <h3>Heart rate</h3>
+    <p>Any strap or watch that broadcasts heart rate over Bluetooth (standard Heart Rate service).</p>
+    <h3>Devices</h3>
+    <ul>
+      <li><b>Android</b>: Chrome or Edge.</li>
+      <li><b>Computer</b> (Windows, Mac, Chromebook): Chrome or Edge.</li>
+      <li><b>iPhone, iPad</b>: the free Bluefy app (Safari does not support Web Bluetooth).</li>
+    </ul>
+    <p>Installed on your home screen, the app opens like a real app and works offline (except the map and online videos).</p>
+    <p><b>No treadmill at hand? The simulator lets you try everything, with nothing to connect.</b></p>
+  </div>
+</section>
+
 <section>
   <h2>How it works</h2>
   <ol class="steps">
@@ -101,6 +111,14 @@
   </ol>
 </section>
 
+<section class="split rev" id="jeu"><figure class="shot bare"><img src="../img/jeu.webp" width="894" height="794" alt="The city list with each terrain and short loop, and the avatar workshop with its swatches" loading="lazy"></figure>
+  <div><p class="kick k1">Play and progress</p><h2>Your avatar, your cities, your challenges</h2>
+    <ul class="checks">
+      <li>Make your avatar: skin, hair, outfit, a bag with your name. It walks ahead of you in the cities.</li>
+      <li>4 cities offered at the start, a fifth as a gift; the others are won by walking (1 minute = 1 XP).</li>
+      <li>A challenge every Monday: 10 km, 2 cities, 150 m of climb… Done, it earns 60 XP.</li>
+      <li>Your session as an image to share: route, distance, climb, and the shape of your loop.</li>
+    </ul></div></section>
 <section>
   <h2>And also</h2>
   <div class="cards">
@@ -135,29 +153,12 @@
   <p class="lead">Under 200 KB at first opening, next to nothing afterwards, no ads, no trackers: Treadtrek is built for your phone and its battery. <a href="sobre.html">The eco-design figures</a></p>
 </section>
 
-<section class="split rev">
-  <figure class="shot"><img src="../img/ecran-seance.webp" width="824" height="890" alt="Treadtrek Session screen: choosing a forest trail route, with its elevation profile" loading="lazy"></figure>
-  <div><h2>Compatibility</h2>
-    <h3>Treadmills</h3>
-    <p>Treadmills that broadcast the standard Bluetooth <b>FTMS</b> service (Fitness Machine Service), which covers most recent connected treadmills, and also, through their own protocols (being validated): <b>Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan and Pafers</b>. On first connection, Treadtrek tests your treadmill without starting it and tells you what it can do.</p>
-    <h3>Heart rate</h3>
-    <p>Any strap or watch that broadcasts heart rate over Bluetooth (standard Heart Rate service).</p>
-    <h3>Devices</h3>
-    <ul>
-      <li><b>Android</b>: Chrome or Edge.</li>
-      <li><b>Computer</b> (Windows, Mac, Chromebook): Chrome or Edge.</li>
-      <li><b>iPhone, iPad</b>: the free Bluefy app (Safari does not support Web Bluetooth).</li>
-    </ul>
-    <p>Installed on your home screen, the app opens like a real app and works offline (except the map and online videos).</p>
-  </div>
-</section>
-
 <section class="faq">
   <h2>Frequently asked questions</h2>
   <details><summary>Is my walking treadmill compatible?</summary><p>Treadtrek works with treadmills that broadcast the standard Bluetooth FTMS service, which covers most recent connected treadmills, and with Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan and Pafers (own protocols, being validated). On first connection, the app tests your treadmill without starting it and tells you what it can do. Simulator mode lets you try everything without a treadmill.</p></details>
   <details><summary>Is there a free app for my walking pad or treadmill?</summary><p>Yes. Treadtrek is a free app, with no subscription or account, for walking pads and Bluetooth treadmills. For walking, it is an alternative to Kinomap or Zwift: 3D cities, real hikes, guided sessions and training plans, right in the browser.</p></details>
   <details><summary>Do I need an account?</summary><p>No. Treadtrek opens in the browser, with no sign-up. Your routes, profile and history stay on your device. Only anonymous, cookie-free analytics count visits.</p></details>
-  <details><summary>Is it free?</summary><p>Yes, free and ad-free.</p></details>
+  <details><summary>Is it free?</summary><p>Yes, free and ad-free, and it will stay that way. Treadtrek is an independent project that costs almost nothing to run: no account, no computing server, everything happens on your phone. You can support it if you wish.</p></details>
   <details><summary>Does Treadtrek use a lot of data?</summary><p>Very little: less than 200 KB on first launch, then almost nothing. Music and hike maps are downloaded once and stay on your phone. A session runs without a connection.</p></details>
   <details><summary>What happens on downhills?</summary><p>A walking treadmill cannot go downhill, so descents become flat. Climbs are reproduced by the treadmill incline, up to the maximum incline you have set.</p></details>
   <details><summary>A 10-mile hike is long on a treadmill…</summary><p>You can shorten it while keeping the same profile (the “Max duration” option), or walk it over several sessions: Treadtrek remembers where you stopped.</p></details>
@@ -165,7 +166,7 @@
 
 <section class="end">
   <h2>Ready to hit the trail?</h2>
-  <p><a class="btn" href="../app">Open Treadtrek</a></p>
+  <p><a class="btn" href="../app">Try it free</a></p>
 </section>
 </main>
 

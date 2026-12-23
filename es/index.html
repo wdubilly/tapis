@@ -24,7 +24,7 @@
 <script>/* même ambiance que l'appli (Réglages > Apparence) */try{const u=JSON.parse(localStorage.getItem('tapis.settings.v1')||'{}').ui||'energique';if(u==='energique'||u==='nature'){document.documentElement.dataset.ui=u;document.querySelector('meta[name=theme-color]')?.setAttribute('content',u==='nature'?'#f4efe2':'#fff6ec')}}catch(e){}</script>
 <!-- mesure d'audience Umami : anonyme, sans cookie, seulement sur le site en ligne (pas en local) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fff7e01a-a027-4da1-9e2a-b0737e26a5c9" data-domains="treadtrek.club"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Es compatible mi cinta de caminar?","acceptedAnswer":{"@type":"Answer","text":"Treadtrek funciona con las cintas que emiten el servicio estándar Bluetooth FTMS, que cubre la mayoría de las cintas conectadas recientes, y con Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan y Pafers (protocolos propios, en validación). En la primera conexión, la app prueba tu cinta sin ponerla en marcha y te dice lo que sabe hacer. El modo simulador te deja probarlo todo sin cinta."}},{"@type":"Question","name":"¿Hay una app gratis para mi cinta de caminar o de correr?","acceptedAnswer":{"@type":"Answer","text":"Sí. Treadtrek es una app gratuita, sin suscripción ni cuenta, para walking pads y cintas de correr Bluetooth. Para caminar, es una alternativa a Kinomap o Zwift: ciudades en 3D, rutas reales, sesiones guiadas y planes de entrenamiento, directamente en el navegador."}},{"@type":"Question","name":"¿Necesito una cuenta?","acceptedAnswer":{"@type":"Answer","text":"No. Treadtrek se abre en el navegador, sin registro. Tus recorridos, tu perfil y tu historial se quedan en tu aparato. Solo una estadística anónima y sin cookies cuenta las visitas."}},{"@type":"Question","name":"¿Es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí, gratis y sin anuncios."}},{"@type":"Question","name":"¿Treadtrek consume muchos datos?","acceptedAnswer":{"@type":"Answer","text":"Muy pocos: menos de 200 KB la primera vez, luego casi nada. La música y los mapas de las rutas se descargan una vez y se quedan en tu teléfono. Una sesión funciona sin conexión."}},{"@type":"Question","name":"¿Qué pasa en las bajadas?","acceptedAnswer":{"@type":"Answer","text":"Una cinta de caminar no puede bajar, así que las bajadas se vuelven llano. Las subidas se reproducen con la inclinación de la cinta, hasta la inclinación máxima que hayas fijado."}},{"@type":"Question","name":"Una ruta de 16 km es larga en una cinta…","acceptedAnswer":{"@type":"Answer","text":"Puedes acortarla conservando el mismo perfil (opción «Duración máx.») o caminarla en varias sesiones: Treadtrek recuerda dónde lo dejaste."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Es compatible mi cinta de caminar?","acceptedAnswer":{"@type":"Answer","text":"Treadtrek funciona con las cintas que emiten el servicio estándar Bluetooth FTMS, que cubre la mayoría de las cintas conectadas recientes, y con Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan y Pafers (protocolos propios, en validación). En la primera conexión, la app prueba tu cinta sin ponerla en marcha y te dice lo que sabe hacer. El modo simulador te deja probarlo todo sin cinta."}},{"@type":"Question","name":"¿Hay una app gratis para mi cinta de caminar o de correr?","acceptedAnswer":{"@type":"Answer","text":"Sí. Treadtrek es una app gratuita, sin suscripción ni cuenta, para walking pads y cintas de correr Bluetooth. Para caminar, es una alternativa a Kinomap o Zwift: ciudades en 3D, rutas reales, sesiones guiadas y planes de entrenamiento, directamente en el navegador."}},{"@type":"Question","name":"¿Necesito una cuenta?","acceptedAnswer":{"@type":"Answer","text":"No. Treadtrek se abre en el navegador, sin registro. Tus recorridos, tu perfil y tu historial se quedan en tu aparato. Solo una estadística anónima y sin cookies cuenta las visitas."}},{"@type":"Question","name":"¿Es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí, gratis y sin publicidad, y así seguirá. Treadtrek es un proyecto independiente que casi no cuesta nada mantener: sin cuenta, sin servidor de cálculo, todo ocurre en tu teléfono. Puedes apoyarlo si quieres."}},{"@type":"Question","name":"¿Treadtrek consume muchos datos?","acceptedAnswer":{"@type":"Answer","text":"Muy pocos: menos de 200 KB la primera vez, luego casi nada. La música y los mapas de las rutas se descargan una vez y se quedan en tu teléfono. Una sesión funciona sin conexión."}},{"@type":"Question","name":"¿Qué pasa en las bajadas?","acceptedAnswer":{"@type":"Answer","text":"Una cinta de caminar no puede bajar, así que las bajadas se vuelven llano. Las subidas se reproducen con la inclinación de la cinta, hasta la inclinación máxima que hayas fijado."}},{"@type":"Question","name":"Una ruta de 16 km es larga en una cinta…","acceptedAnswer":{"@type":"Answer","text":"Puedes acortarla conservando el mismo perfil (opción «Duración máx.») o caminarla en varias sesiones: Treadtrek recuerda dónde lo dejaste."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Ir al contenido</a>
@@ -36,8 +36,8 @@
 <main id="contenu" tabindex="-1">
 <section class="hero">
   <h1>Tu cinta de caminar se convierte en un paseo</h1>
-  <p class="lead"><b class="moods">4 salas, 4 moods.</b> Elige el tuyo: pasea por una ciudad en 3D, sigue una ruta real cuya inclinación reproduce el terreno, déjate guiar por un entrenador de voz o sigue un plan de varias semanas. Treadtrek controla tu cinta por Bluetooth, directamente desde el navegador.</p>
-  <p class="cta"><a class="btn" href="../app">Abrir Treadtrek</a> <span>Gratis · sin cuenta · nada que instalar · ultraligera</span></p>
+  <p class="lead"><b class="moods">4 salas, 4 moods.</b> Convierte cada sesión en un paseo de verdad: explora ciudades en 3D, sigue rutas reales, deja que un entrenador te guíe. Treadtrek ajusta la velocidad de tu cinta por Bluetooth, y su inclinación si la tiene.</p>
+  <p class="cta"><a class="btn" href="../app">Probar gratis</a> <span>Sin cuenta · sin instalación · incluso sin cinta, gracias al simulador<br><a href="#compat">¿Mi cinta es compatible?</a></span></p>
   <img class="heroshot" src="../img/hero.webp" width="960" height="659" alt="Tres pantallas de Treadtrek: el inicio con tu nivel y el reto de la semana, un paseo por una ciudad en 3D con tu avatar y un resumen de sesión para compartir" fetchpriority="high">
   <nav class="jump" aria-label="Las 4 salas"><a href="#ville">Gaming mood</a><a href="#rando">Natural mood</a><a href="#parcours">Fitness mood</a><a href="#plan">Training mood</a></nav>
 </section>
@@ -84,14 +84,24 @@
       <li>Objetivos de pasos semanales y diarios, rachas, récords y un balance al final del plan.</li>
     </ul></div></section>
 
-<section class="split rev" id="jeu"><figure class="shot bare"><img src="../img/jeu.webp" width="894" height="794" alt="La lista de ciudades con el terreno y la vuelta corta de cada una, y el taller del avatar con sus muestras" loading="lazy"></figure>
-  <div><p class="kick k1">Juega y progresa</p><h2>Tu avatar, tus ciudades, tus retos</h2>
-    <ul class="checks">
-      <li>Crea tu avatar: piel, pelo, ropa, una mochila con tu nombre. Camina delante de ti por las ciudades.</li>
-      <li>4 ciudades de regalo al empezar, una quinta de propina; las demás se ganan caminando (1 minuto = 1 XP).</li>
-      <li>Un reto cada lunes: 10 km, 2 ciudades, 150 m de desnivel… Conseguido, da 60 XP.</li>
-      <li>Tu sesión como imagen para compartir: recorrido, distancia, desnivel y la forma de tu vuelta.</li>
-    </ul></div></section>
+<section class="split" id="compat">
+  <figure class="shot"><img src="../img/ecran-seance.webp" width="824" height="890" alt="Pantalla de sesión de Treadtrek: elección del recorrido Sendero del bosque, con su perfil de desnivel" loading="lazy"></figure>
+  <div><h2>¿Tu cinta es compatible?</h2>
+    <h3>Cintas</h3>
+    <p>Las cintas que emiten el estándar Bluetooth <b>FTMS</b> (Fitness Machine Service), que cubre la mayoría de las cintas conectadas recientes, y también, mediante sus propios protocolos (en validación): <b>Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan y Pafers</b>. En la primera conexión, Treadtrek prueba tu cinta sin ponerla en marcha y te dice lo que sabe hacer.</p>
+    <h3>Frecuencia cardíaca</h3>
+    <p>Cualquier banda o reloj que emita la frecuencia cardíaca por Bluetooth (servicio estándar Heart Rate).</p>
+    <h3>Aparatos</h3>
+    <ul>
+      <li><b>Android</b>: Chrome o Edge.</li>
+      <li><b>Ordenador</b> (Windows, Mac, Chromebook): Chrome o Edge.</li>
+      <li><b>iPhone, iPad</b>: la app gratuita Bluefy (Safari no admite el Bluetooth web).</li>
+    </ul>
+    <p>Instalada en la pantalla de inicio, la app se abre como una app de verdad y funciona sin conexión (salvo el mapa y los vídeos en línea).</p>
+    <p><b>¿No tienes cinta a mano? El simulador te deja probarlo todo, sin conectar nada.</b></p>
+  </div>
+</section>
+
 <section>
   <h2>Cómo funciona</h2>
   <ol class="steps">
@@ -101,6 +111,14 @@
   </ol>
 </section>
 
+<section class="split rev" id="jeu"><figure class="shot bare"><img src="../img/jeu.webp" width="894" height="794" alt="La lista de ciudades con el terreno y la vuelta corta de cada una, y el taller del avatar con sus muestras" loading="lazy"></figure>
+  <div><p class="kick k1">Juega y progresa</p><h2>Tu avatar, tus ciudades, tus retos</h2>
+    <ul class="checks">
+      <li>Crea tu avatar: piel, pelo, ropa, una mochila con tu nombre. Camina delante de ti por las ciudades.</li>
+      <li>4 ciudades de regalo al empezar, una quinta de propina; las demás se ganan caminando (1 minuto = 1 XP).</li>
+      <li>Un reto cada lunes: 10 km, 2 ciudades, 150 m de desnivel… Conseguido, da 60 XP.</li>
+      <li>Tu sesión como imagen para compartir: recorrido, distancia, desnivel y la forma de tu vuelta.</li>
+    </ul></div></section>
 <section>
   <h2>Y además</h2>
   <div class="cards">
@@ -135,29 +153,12 @@
   <p class="lead">Menos de 200 KB al abrirla por primera vez, casi nada después, sin anuncios ni rastreadores: Treadtrek está hecha para tu teléfono y su batería. <a href="sobre.html">Las cifras del ecodiseño</a></p>
 </section>
 
-<section class="split rev">
-  <figure class="shot"><img src="../img/ecran-seance.webp" width="824" height="890" alt="Pantalla de sesión de Treadtrek: elección del recorrido Sendero del bosque, con su perfil de desnivel" loading="lazy"></figure>
-  <div><h2>Compatibilidad</h2>
-    <h3>Cintas</h3>
-    <p>Las cintas que emiten el estándar Bluetooth <b>FTMS</b> (Fitness Machine Service), que cubre la mayoría de las cintas conectadas recientes, y también, mediante sus propios protocolos (en validación): <b>Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan y Pafers</b>. En la primera conexión, Treadtrek prueba tu cinta sin ponerla en marcha y te dice lo que sabe hacer.</p>
-    <h3>Frecuencia cardíaca</h3>
-    <p>Cualquier banda o reloj que emita la frecuencia cardíaca por Bluetooth (servicio estándar Heart Rate).</p>
-    <h3>Aparatos</h3>
-    <ul>
-      <li><b>Android</b>: Chrome o Edge.</li>
-      <li><b>Ordenador</b> (Windows, Mac, Chromebook): Chrome o Edge.</li>
-      <li><b>iPhone, iPad</b>: la app gratuita Bluefy (Safari no admite el Bluetooth web).</li>
-    </ul>
-    <p>Instalada en la pantalla de inicio, la app se abre como una app de verdad y funciona sin conexión (salvo el mapa y los vídeos en línea).</p>
-  </div>
-</section>
-
 <section class="faq">
   <h2>Preguntas frecuentes</h2>
   <details><summary>¿Es compatible mi cinta de caminar?</summary><p>Treadtrek funciona con las cintas que emiten el servicio estándar Bluetooth FTMS, que cubre la mayoría de las cintas conectadas recientes, y con Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan y Pafers (protocolos propios, en validación). En la primera conexión, la app prueba tu cinta sin ponerla en marcha y te dice lo que sabe hacer. El modo simulador te deja probarlo todo sin cinta.</p></details>
   <details><summary>¿Hay una app gratis para mi cinta de caminar o de correr?</summary><p>Sí. Treadtrek es una app gratuita, sin suscripción ni cuenta, para walking pads y cintas de correr Bluetooth. Para caminar, es una alternativa a Kinomap o Zwift: ciudades en 3D, rutas reales, sesiones guiadas y planes de entrenamiento, directamente en el navegador.</p></details>
   <details><summary>¿Necesito una cuenta?</summary><p>No. Treadtrek se abre en el navegador, sin registro. Tus recorridos, tu perfil y tu historial se quedan en tu aparato. Solo una estadística anónima y sin cookies cuenta las visitas.</p></details>
-  <details><summary>¿Es gratis?</summary><p>Sí, gratis y sin anuncios.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, gratis y sin publicidad, y así seguirá. Treadtrek es un proyecto independiente que casi no cuesta nada mantener: sin cuenta, sin servidor de cálculo, todo ocurre en tu teléfono. Puedes apoyarlo si quieres.</p></details>
   <details><summary>¿Treadtrek consume muchos datos?</summary><p>Muy pocos: menos de 200 KB la primera vez, luego casi nada. La música y los mapas de las rutas se descargan una vez y se quedan en tu teléfono. Una sesión funciona sin conexión.</p></details>
   <details><summary>¿Qué pasa en las bajadas?</summary><p>Una cinta de caminar no puede bajar, así que las bajadas se vuelven llano. Las subidas se reproducen con la inclinación de la cinta, hasta la inclinación máxima que hayas fijado.</p></details>
   <details><summary>Una ruta de 16 km es larga en una cinta…</summary><p>Puedes acortarla conservando el mismo perfil (opción «Duración máx.») o caminarla en varias sesiones: Treadtrek recuerda dónde lo dejaste.</p></details>
@@ -165,7 +166,7 @@
 
 <section class="end">
   <h2>¿Listo para salir al sendero?</h2>
-  <p><a class="btn" href="../app">Abrir Treadtrek</a></p>
+  <p><a class="btn" href="../app">Probar gratis</a></p>
 </section>
 </main>
 

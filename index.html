@@ -30,7 +30,7 @@
 const ici = ['', '#contenu', '#sobre', '#ville', '#rando', '#parcours', '#plan'].includes(location.hash);   // les sections de cette page restent ici
 if (!location.search.includes('site') && (!ici || matchMedia('(display-mode: standalone)').matches)) location.replace('app' + location.hash);
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Mon tapis de marche est-il compatible ?","acceptedAnswer":{"@type":"Answer","text":"Treadtrek fonctionne avec les tapis qui diffusent le service Bluetooth standard FTMS (Fitness Machine Service), c'est-à-dire la plupart des tapis connectés récents, et avec les Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan et Pafers. Un mode simulateur permet de tout essayer sans tapis."}},{"@type":"Question","name":"Une appli gratuite pour mon tapis de marche ou de course ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Treadtrek est une application gratuite, sans abonnement ni compte, pour tapis de marche, walking pad et tapis de course Bluetooth. Pour la marche, c'est une alternative à Kinomap ou Zwift : villes en 3D, randonnées réelles, séances guidées et plans d'entraînement, directement dans le navigateur."}},{"@type":"Question","name":"Sur quel téléphone ou ordinateur ?","acceptedAnswer":{"@type":"Answer","text":"Android avec Chrome ou Edge, et les ordinateurs Windows, Mac ou Chromebook avec Chrome ou Edge. Sur iPhone et iPad, utilise l'appli gratuite Bluefy, car Safari ne gère pas le Bluetooth web."}},{"@type":"Question","name":"Faut-il créer un compte ?","acceptedAnswer":{"@type":"Answer","text":"Non. Treadtrek s'ouvre dans le navigateur, sans inscription. Tes parcours, ton profil et ton historique restent sur ton appareil."}},{"@type":"Question","name":"Est-ce gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, Treadtrek est gratuit et sans publicité."}},{"@type":"Question","name":"Treadtrek consomme-t-il beaucoup de données ?","acceptedAnswer":{"@type":"Answer","text":"Très peu : moins de 200 Ko à la première ouverture, puis presque rien. Les musiques et les cartes des randonnées ne sont téléchargées qu'une fois et restent sur le téléphone."}},{"@type":"Question","name":"Où trouver des randonnées GPX ?","acceptedAnswer":{"@type":"Answer","text":"Sur Visorando, IGN Rando, Wikiloc, Komoot ou AllTrails, qui proposent le téléchargement en GPX. Pour dessiner ton propre tracé : gpx.studio ou OpenRunner. Sept parcours d'exemple sont aussi fournis dans l'appli."}},{"@type":"Question","name":"Que se passe-t-il dans les descentes ?","acceptedAnswer":{"@type":"Answer","text":"Un tapis de marche ne descend pas : les descentes deviennent du plat. Les montées sont reproduites par la pente du tapis, dans la limite de la pente maximale que tu as réglée."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Mon tapis de marche est-il compatible ?","acceptedAnswer":{"@type":"Answer","text":"Treadtrek fonctionne avec les tapis qui diffusent le service Bluetooth standard FTMS (Fitness Machine Service), c'est-à-dire la plupart des tapis connectés récents, et avec les Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan et Pafers. Un mode simulateur permet de tout essayer sans tapis."}},{"@type":"Question","name":"Une appli gratuite pour mon tapis de marche ou de course ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Treadtrek est une application gratuite, sans abonnement ni compte, pour tapis de marche, walking pad et tapis de course Bluetooth. Pour la marche, c'est une alternative à Kinomap ou Zwift : villes en 3D, randonnées réelles, séances guidées et plans d'entraînement, directement dans le navigateur."}},{"@type":"Question","name":"Sur quel téléphone ou ordinateur ?","acceptedAnswer":{"@type":"Answer","text":"Android avec Chrome ou Edge, et les ordinateurs Windows, Mac ou Chromebook avec Chrome ou Edge. Sur iPhone et iPad, utilise l'appli gratuite Bluefy, car Safari ne gère pas le Bluetooth web."}},{"@type":"Question","name":"Faut-il créer un compte ?","acceptedAnswer":{"@type":"Answer","text":"Non. Treadtrek s'ouvre dans le navigateur, sans inscription. Tes parcours, ton profil et ton historique restent sur ton appareil."}},{"@type":"Question","name":"Est-ce gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, gratuit et sans publicité, et ça le restera. Treadtrek est un projet indépendant qui ne coûte presque rien à faire tourner : pas de compte, pas de serveur de calcul, tout se passe sur ton téléphone. Tu peux le soutenir si tu le souhaites."}},{"@type":"Question","name":"Treadtrek consomme-t-il beaucoup de données ?","acceptedAnswer":{"@type":"Answer","text":"Très peu : moins de 200 Ko à la première ouverture, puis presque rien. Les musiques et les cartes des randonnées ne sont téléchargées qu'une fois et restent sur le téléphone."}},{"@type":"Question","name":"Où trouver des randonnées GPX ?","acceptedAnswer":{"@type":"Answer","text":"Sur Visorando, IGN Rando, Wikiloc, Komoot ou AllTrails, qui proposent le téléchargement en GPX. Pour dessiner ton propre tracé : gpx.studio ou OpenRunner. Sept parcours d'exemple sont aussi fournis dans l'appli."}},{"@type":"Question","name":"Que se passe-t-il dans les descentes ?","acceptedAnswer":{"@type":"Answer","text":"Un tapis de marche ne descend pas : les descentes deviennent du plat. Les montées sont reproduites par la pente du tapis, dans la limite de la pente maximale que tu as réglée."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -42,8 +42,8 @@ if (!location.search.includes('site') && (!ici || matchMedia('(display-mode: sta
 <main id="contenu" tabindex="-1">
 <section class="hero">
   <h1>Ton tapis de marche devient une balade</h1>
-  <p class="lead"><b class="moods">4 salles, 4 moods.</b> Choisis le tien : promène-toi dans une ville en 3D, suis une vraie randonnée dont la pente épouse le terrain, laisse un coach vocal te guider ou suis un plan sur plusieurs semaines. Treadtrek pilote ton tapis en Bluetooth, directement depuis le navigateur.</p>
-  <p class="cta"><a class="btn" href="app">Ouvrir Treadtrek</a> <span>Gratuit · sans compte · sans installation · ultra-léger</span></p>
+  <p class="lead"><b class="moods">4 salles, 4 moods.</b> Transforme chaque séance en vraie balade : explore des villes en 3D, suis de vraies randonnées, laisse un coach te guider. Treadtrek règle la vitesse de ton tapis en Bluetooth, et sa pente s'il en a une.</p>
+  <p class="cta"><a class="btn" href="app">Essayer gratuitement</a> <span>Sans compte · sans installation · même sans tapis, grâce au simulateur<br><a href="#compat">Mon tapis est-il compatible ?</a></span></p>
   <img class="heroshot" src="img/hero.webp" width="960" height="659" alt="Trois écrans de Treadtrek : l'accueil avec le niveau et le défi de la semaine, une promenade dans une ville en 3D avec son avatar, et le bilan d'une séance à partager" fetchpriority="high">
   <nav class="jump" aria-label="Les 4 salles"><a href="#ville">Gaming mood</a><a href="#rando">Natural mood</a><a href="#parcours">Fitness mood</a><a href="#plan">Training mood</a></nav>
 </section>
@@ -90,14 +90,24 @@ if (!location.search.includes('site') && (!ici || matchMedia('(display-mode: sta
       <li>Objectif de la semaine et de pas du jour, séries, records et bilan de fin de plan.</li>
     </ul></div></section>
 
-<section class="split rev" id="jeu"><figure class="shot bare"><img src="img/jeu.webp" width="894" height="794" alt="La liste des villes avec leur terrain et leur boucle courte, et l'atelier de l'avatar avec ses nuanciers" loading="lazy"></figure>
-  <div><p class="kick k1">Joue et progresse</p><h2>Ton avatar, tes villes, tes défis</h2>
-    <ul class="checks">
-      <li>Fais ton avatar : peau, cheveux, tenue, sac à ton nom. Il marche devant toi dans les villes.</li>
-      <li>4 villes offertes au départ, une cinquième en cadeau ; les autres se gagnent en marchant (1 minute = 1 XP).</li>
-      <li>Un défi chaque lundi : 10 km, 2 villes, 150 m de D+… Réussi, il rapporte 60 XP.</li>
-      <li>Ta séance en image, à partager : parcours, distance, D+, et la forme de ta boucle.</li>
-    </ul></div></section>
+<section class="split" id="compat">
+  <figure class="shot"><img src="img/ecran-seance.webp" width="824" height="890" alt="Écran Séance de Treadtrek : choix du parcours Sentier forestier et profil du relief" loading="lazy"></figure>
+  <div><h2>Ton tapis est-il compatible ?</h2>
+    <h3>Tapis</h3>
+    <p>Les tapis qui diffusent le service Bluetooth standard <b>FTMS</b> (Fitness Machine Service), c'est-à-dire la plupart des tapis connectés récents, et aussi, grâce à leurs protocoles propres (en cours de validation) : <b>Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan et Pafers</b>. Au premier branchement, Treadtrek teste la compatibilité de ton tapis sans le démarrer et te dit ce qu'il sait faire.</p>
+    <h3>Cardio</h3>
+    <p>Toute ceinture ou montre qui diffuse la fréquence cardiaque en Bluetooth (service standard Heart Rate).</p>
+    <h3>Appareils</h3>
+    <ul>
+      <li><b>Android</b> : Chrome ou Edge.</li>
+      <li><b>Ordinateur</b> (Windows, Mac, Chromebook) : Chrome ou Edge.</li>
+      <li><b>iPhone, iPad</b> : l'appli gratuite Bluefy (Safari ne gère pas le Bluetooth web).</li>
+    </ul>
+    <p>Installée sur l'écran d'accueil, l'appli s'ouvre comme une vraie appli et fonctionne sans internet (sauf la carte et les vidéos en ligne).</p>
+    <p><b>Pas de tapis sous la main ? Le simulateur te fait tout essayer, sans rien brancher.</b></p>
+  </div>
+</section>
+
 <section>
   <h2>Comment ça marche</h2>
   <ol class="steps">
@@ -107,6 +117,14 @@ if (!location.search.includes('site') && (!ici || matchMedia('(display-mode: sta
   </ol>
 </section>
 
+<section class="split rev" id="jeu"><figure class="shot bare"><img src="img/jeu.webp" width="894" height="794" alt="La liste des villes avec leur terrain et leur boucle courte, et l'atelier de l'avatar avec ses nuanciers" loading="lazy"></figure>
+  <div><p class="kick k1">Joue et progresse</p><h2>Ton avatar, tes villes, tes défis</h2>
+    <ul class="checks">
+      <li>Fais ton avatar : peau, cheveux, tenue, sac à ton nom. Il marche devant toi dans les villes.</li>
+      <li>4 villes offertes au départ, une cinquième en cadeau ; les autres se gagnent en marchant (1 minute = 1 XP).</li>
+      <li>Un défi chaque lundi : 10 km, 2 villes, 150 m de D+… Réussi, il rapporte 60 XP.</li>
+      <li>Ta séance en image, à partager : parcours, distance, D+, et la forme de ta boucle.</li>
+    </ul></div></section>
 <section>
   <h2>Et aussi</h2>
   <div class="cards">
@@ -141,29 +159,12 @@ if (!location.search.includes('site') && (!ici || matchMedia('(display-mode: sta
   <p class="lead">Moins de 200 Ko à la première ouverture, presque rien ensuite, ni publicité ni traceur : Treadtrek est pensé pour ton téléphone et sa batterie. <a href="sobre.html">Les chiffres de l'écoconception</a></p>
 </section>
 
-<section class="split rev">
-  <figure class="shot"><img src="img/ecran-seance.webp" width="824" height="890" alt="Écran Séance de Treadtrek : choix du parcours Sentier forestier et profil du relief" loading="lazy"></figure>
-  <div><h2>Compatibilité</h2>
-    <h3>Tapis</h3>
-    <p>Les tapis qui diffusent le service Bluetooth standard <b>FTMS</b> (Fitness Machine Service), c'est-à-dire la plupart des tapis connectés récents, et aussi, grâce à leurs protocoles propres (en cours de validation) : <b>Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan et Pafers</b>. Au premier branchement, Treadtrek teste la compatibilité de ton tapis sans le démarrer et te dit ce qu'il sait faire.</p>
-    <h3>Cardio</h3>
-    <p>Toute ceinture ou montre qui diffuse la fréquence cardiaque en Bluetooth (service standard Heart Rate).</p>
-    <h3>Appareils</h3>
-    <ul>
-      <li><b>Android</b> : Chrome ou Edge.</li>
-      <li><b>Ordinateur</b> (Windows, Mac, Chromebook) : Chrome ou Edge.</li>
-      <li><b>iPhone, iPad</b> : l'appli gratuite Bluefy (Safari ne gère pas le Bluetooth web).</li>
-    </ul>
-    <p>Installée sur l'écran d'accueil, l'appli s'ouvre comme une vraie appli et fonctionne sans internet (sauf la carte et les vidéos en ligne).</p>
-  </div>
-</section>
-
 <section class="faq">
   <h2>Questions fréquentes</h2>
   <details><summary>Mon tapis de marche est-il compatible ?</summary><p>Treadtrek fonctionne avec les tapis qui diffusent le service Bluetooth standard FTMS, c'est-à-dire la plupart des tapis connectés récents, et avec les Domyos (Decathlon), WalkingPad, FitShow, Sole, LifeSpan et Pafers (protocoles propres, en cours de validation). Au premier branchement, l'appli teste ton tapis sans le démarrer et te dit ce qu'il sait faire. Le mode simulateur permet de tout essayer sans tapis.</p></details>
   <details><summary>Une appli gratuite pour mon tapis de marche ou de course ?</summary><p>Oui. Treadtrek est une application gratuite, sans abonnement ni compte, pour tapis de marche, walking pad et tapis de course Bluetooth. Pour la marche, c'est une alternative à Kinomap ou Zwift : villes en 3D, randonnées réelles, séances guidées et plans d'entraînement, directement dans le navigateur.</p></details>
   <details><summary>Faut-il créer un compte ?</summary><p>Non. Treadtrek s'ouvre dans le navigateur, sans inscription. Tes parcours, ton profil et ton historique restent sur ton appareil. Seule une mesure d'audience anonyme, sans cookie, compte les visites.</p></details>
-  <details><summary>Est-ce gratuit ?</summary><p>Oui, gratuit et sans publicité.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, gratuit et sans publicité, et ça le restera. Treadtrek est un projet indépendant qui ne coûte presque rien à faire tourner : pas de compte, pas de serveur de calcul, tout se passe sur ton téléphone. Tu peux le soutenir si tu le souhaites.</p></details>
   <details><summary>Treadtrek consomme-t-il beaucoup de données ?</summary><p>Très peu : moins de 200 Ko à la première ouverture, puis presque rien. Les musiques et les cartes des randonnées ne sont téléchargées qu'une fois et restent sur ton téléphone. Une séance se déroule sans connexion.</p></details>
   <details><summary>Que se passe-t-il dans les descentes ?</summary><p>Un tapis de marche ne descend pas : les descentes deviennent du plat. Les montées sont reproduites par la pente du tapis, dans la limite de la pente maximale que tu as réglée.</p></details>
   <details><summary>Une randonnée de 15 km, c'est long sur un tapis…</summary><p>Tu peux la raccourcir en gardant le même profil (option « Durée max »), ou la marcher en plusieurs fois : Treadtrek garde l'endroit où tu t'es arrêté.</p></details>
@@ -171,7 +172,7 @@ if (!location.search.includes('site') && (!ici || matchMedia('(display-mode: sta
 
 <section class="end">
   <h2>Prêt à partir en randonnée ?</h2>
-  <p><a class="btn" href="app">Ouvrir Treadtrek</a></p>
+  <p><a class="btn" href="app">Essayer gratuitement</a></p>
 </section>
 </main>
 
