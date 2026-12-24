@@ -30,8 +30,10 @@ test('référencement : chaque adresse du plan du site existe, et chaque page pu
   const urls = [...read('sitemap.xml').matchAll(/<loc>https:\/\/treadtrek\.club([^<]*)<\/loc>/g)].map(m => m[1]);
   const file = u => u === '/app' ? 'app.html' : u.endsWith('/') ? u.slice(1) + 'index.html' : u.slice(1);
   for (const u of urls) assert.ok(existsSync(join(out, file(u))), u);
-  for (const page of ['/', '/en/', '/app', '/contact.html', '/en/contact.html', '/legal.html', '/en/legal.html'])
+  for (const page of ['/', '/en/', '/app', '/contact.html', '/en/contact.html', '/coulisses.html', '/en/engineering.html'])
     assert.ok(urls.includes(page), page);
+  // une page en noindex (mentions légales) n'a rien à faire dans le plan du site : Google le signale
+  for (const u of urls) assert.doesNotMatch(read(file(u)), /name="robots" content="[^"]*noindex/, u);
   assert.equal(new Set(urls).size, urls.length);
 });
 test('assemblage : présentation, parcours d\'exemple, manifeste et référencement présents', () => {
