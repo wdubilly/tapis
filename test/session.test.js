@@ -82,3 +82,11 @@ test('démarrage avec une vidéo déjà commencée : proposition de reprendre ou
   }
   done();
 });
+test('mesure anonyme : séance lancée puis terminée, avec son type, sa durée arrondie et le genre de tapis', async () => {
+  const e = await setup(); const sent = []; globalThis.umami = {track: (n, d) => sent.push([n, d])};
+  useProg(e); ctx.dev = fakeDev(); await begin(e);
+  assert.deepEqual(sent[0], ['séance lancée', {type: 'programme', tapis: 'vrai tapis', reprise: 'non'}]);
+  await stopRun(true); await flush();
+  assert.deepEqual(sent.at(-1), ['séance terminée', {type: 'programme', durée: 'moins de 10 min', 'au bout': 'oui', tapis: 'vrai tapis'}]);
+  delete globalThis.umami; done();
+});

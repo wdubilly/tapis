@@ -18,6 +18,7 @@ import { log } from './log.js';
 import { run } from './runstate.js';
 import { pauseRun } from './session.js';
 import { SIM } from './sim.js';
+import { track } from './usage.js';
 import { ctx, load, save, set } from './store.js';
 import { V } from './voice.js';
 
@@ -123,6 +124,7 @@ export async function attach(first) {
   // La réponse du tapis peut arriver avant l'affichage du protocole : le refus est retenu, puis affiché après lui.
   ctx.taken = false; d.onRefused = () => { ctx.taken = true; busyNote(t(TAKEN)); };
   await d.init(server, ctx.btDevice.name || ''); ctx.dev = d;
+  track('tapis connecté', {protocole: d.name, pilote: d.exp ? 'expérimental' : 'validé'});
   $('proto').innerHTML = '<div class="note">' + t('Protocole détecté :') + ' <b>' + esc(t(ctx.dev.name)) + '</b></div>';
   if (d.exp) $('proto').innerHTML += '<div class="note">' + t('Pilote pas encore validé sur un vrai tapis : garde le bouton d\'arrêt ou la télécommande du tapis à portée de main.') + '</div>';
   if (ctx.taken) busyNote(t(TAKEN));
@@ -155,7 +157,7 @@ export async function reconnect() {
 }
 // manual : un vrai tapis sans Bluetooth, réglé à la main d'après l'appli ; il fait gagner XP et villes avec une ceinture cardio, ou sur
 // la parole de l'utilisateur à la fin de la séance (honor.js)
-export async function startSim(manual = false) { await SIM.init(); ctx.dev = SIM; SIM.manual = manual; setConn('sim', t(manual ? 'Tapis sans Bluetooth' : 'Simulateur'));
+export async function startSim(manual = false) { await SIM.init(); ctx.dev = SIM; SIM.manual = manual; track('tapis connecté', {protocole: manual ? 'sans Bluetooth' : 'simulateur'}); setConn('sim', t(manual ? 'Tapis sans Bluetooth' : 'Simulateur'));
   $('proto').innerHTML = '<div class="note">' + (manual ? t('Tapis sans Bluetooth : règle ton tapis à la main sur la vitesse et la pente affichées. Pour gagner XP et villes, connecte une ceinture cardio, ou confirme à la fin que tu as marché.') : t('Mode simulateur : aucune commande n\'est envoyée à un vrai tapis.')) + '</div>'; }
 export function disconnect() { if (ctx.dev === SIM) { SIM.close(); SIM.manual = false; ctx.dev = null; live.speed = live.incline = null; setConn('', t('Connecter le tapis')); ui(); }
   else { ctx.userDisc = true; if (ctx.btDevice?.gatt?.connected) ctx.btDevice.gatt.disconnect(); else if (!ctx.reconnecting) { ctx.userDisc = false; setConn('', t('Connecter le tapis')); } } }

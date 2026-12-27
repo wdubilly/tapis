@@ -15,7 +15,9 @@ test('setConn : points de couleur et boutons', async () => {
   const f = await setup({bluetooth: false}); setConn('', 'x'); assert.equal(f.el('bconn').disabled, true); done();
 });
 test('connexion à un tapis FTMS : services, infos de l\'appareil, protocole', async () => {
-  const e = await setup(); const d = withBt(e, device('KT', ftmsSvc(), infoSvc())); await connect();
+  const e = await setup(); const sent = []; globalThis.umami = {track: (n, x) => sent.push([n, x])};
+  const d = withBt(e, device('KT', ftmsSvc(), infoSvc())); await connect(); delete globalThis.umami;
+  assert.deepEqual(sent, [['tapis connecté', {protocole: 'FTMS (standard)', pilote: 'validé'}]]);   // le protocole, jamais le nom du tapis
   assert.equal(ctx.dev, FTMS); assert.equal(ctx.btDevice, d); assert.equal(e.el('cstat').textContent, 'KT'); assert.match(e.el('svcs').innerHTML, /FTMS ✓/);
   assert.match(e.el('proto').innerHTML, /FTMS \(standard\)/); const log = logEl().textContent;
   assert.match(log, /Appareil : KT/); assert.match(log, /Fabricant : ACME/); assert.match(log, /Modèle : T1/); assert.match(log, /Firmware : v2/); assert.doesNotMatch(log, /Matériel/); done();

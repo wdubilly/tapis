@@ -34,6 +34,7 @@ import { bindFeel, feelDialog, feelHtml, feelTip } from './feel.js';
 export const KCAL_WHY = 'Calories de l\'effort seul : le tapis ou une montre en affichent souvent plus, parfois le double, car ils comptent aussi le repos ou un poids par défaut.';
 export const FEEL_DELAY_MS = 1500;
 import { stepTip } from './steps.js';
+import { bandOf, kindOf, tapOf, track } from './usage.js';
 
 /** Sans tapis, « Démarrer » allume le simulateur (crochet : les tests suivent la séance sans tapis, consignes seules). */
 export const NOTAP = {sim: startSim};
@@ -55,6 +56,7 @@ export async function startRun() {
   const zr = zoneRange(set.zone);
   Object.assign(run, {load:set.load,on:true, paused:false, acc:off, off, real:0, d0:kmAtTime(p, off), t0:Date.now(), idx:-1, prog:JSON.parse(JSON.stringify(p)), dist:0, climb:0, kcal:0, lastT:Date.now(), said:new Set(), samples:[], startAt:Date.now(), nextSample:off, hrSum:0, hrT:0, hrMax:0, nextHrSay:off + 300, steps:0,
     zr, zone:zr ? set.zone : '', zs:0, zi:0, tu:0, su:0, moved:false, beltStop:false, retried:false, tap:{}, tg:0, tAt:0, nextZ:off + (p.steps.length >= 3 && !off ? p.steps[0].d + 60 : 60), nextZSay:0, planKey:p.planKey || null, snapAt:0, stage:stageOf(p)});
+  track('séance lancée', {type: kindOf(p), tapis: tapOf(ctx.dev), reprise: off ? 'oui' : 'non'});
   if (zr) V.say(t('Zone cardio : entre {a} et {b} battements. J\'ajuste la pente et la vitesse pour t\'y garder.', {a: zr[0], b: zr[1]}));
   try { run.wake = await navigator.wakeLock?.request('screen'); } catch {}
   Vd.begin(); M.start(); Vd.resume(); Orient.start(); Vd.theater(true);
@@ -79,6 +81,7 @@ export async function stopRun(done) {
   localStorage.removeItem('tapis.cur'); keepPlace(run.prog, run.acc, end);
   if (end) save('tapis.lastDone', run.prog.id); else localStorage.removeItem('tapis.lastDone');
   const dur = walked();   // temps marché aujourd'hui (une reprise part du milieu du parcours)
+  track('séance terminée', {type: kindOf(run.prog), durée: bandOf(dur), 'au bout': end ? 'oui' : 'non', tapis: tapOf(ctx.dev)});
   try { await run.wake?.release(); } catch {} run.wake = null;
   if (ctx.dev) await ctx.dev.stop();
   beep(done ? 3 : 1); if (done) applause();
