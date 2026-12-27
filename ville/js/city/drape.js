@@ -22,45 +22,81 @@ const tooBig = (position, i, maxEdge) => {
     const n = U.subVectors(B, A).cross(V.subVectors(C, A));
     return Math.abs(n.y) >= FLAT_NORMAL * n.length();
 };
-/** La géométrie dont les triangles au sol trop grands sont coupés en deux, par le milieu du plus long côté, jusqu'à `maxEdge`. */
+/** Un tableau de nombres qui grandit (sommets créés, triangles émis), sans tableaux intermédiaires. */
+const grower = (n, Kind = Float32Array) => {
+    const g = { data: new Kind(Math.max(16, n)), length: 0 };
+    g.push = (x) => {
+        if (g.length === g.data.length) {
+            const bigger = new Kind(g.data.length * 2);
+            bigger.set(g.data);
+            g.data = bigger;
+        }
+        g.data[g.length++] = x;
+    };
+    return g;
+};
+/**
+ * La géométrie dont les triangles au sol trop grands sont coupés en deux, par le milieu du plus long côté, jusqu'à `maxEdge`.
+ * Les sommets (tous attributs à la suite) vivent dans un seul tableau, les triangles sont des indices : le chargement d'une ville
+ * en dépend.
+ */
 export function tessellated(geometry, maxEdge = DRAPE_EDGE_M) {
     const flat = geometry.index ? geometry.toNonIndexed() : geometry;
     const position = flat.getAttribute("position"), count = position.count - (position.count % 3);
-    const big = [];
+    const big = new Uint8Array(count / 3);
+    let cut = false;
     for (let i = 0; i < count; i += 3)
-        if (tooBig(position, i, maxEdge))
-            big.push(i);
-    if (big.length === 0)
+        cut = (big[i / 3] = tooBig(position, i, maxEdge) ? 1 : 0) === 1 || cut;
+    if (!cut)
         return geometry;
-    const names = Object.keys(flat.attributes), sources = names.map((n) => flat.getAttribute(n));
-    const out = names.map(() => []);
-    const vertexAt = (i) => sources.map((s) => Array.from(s.array.subarray(i * s.itemSize, (i + 1) * s.itemSize)));
-    const emit = (v) => v.forEach((values, k) => out[k].push(...values));
-    const mid = (a, b) => a.map((values, k) => values.map((x, c) => (x + b[k][c]) / 2));
-    const length = (a, b) => Math.hypot(a[0][0] - b[0][0], a[0][1] - b[0][1], a[0][2] - b[0][2]);
-    const split = (a, b, c) => {
-        const edges = [length(a, b), length(b, c), length(c, a)];
-        const longest = edges.indexOf(Math.max(...edges));
-        if (edges[longest] <= maxEdge)
-            return [a, b, c].forEach(emit);
-        const [x, y, z] = [[a, b, c], [b, c, a], [c, a, b]][longest];
-        const m = mid(x, y);
-        split(x, m, z);
-        split(m, y, z);
+    const sources = Object.entries(flat.attributes), stride = sources.reduce((s, [, a]) => s + a.itemSize, 0);
+    const at = sources.map((_, k) => sources.slice(0, k).reduce((s, [, a]) => s + a.itemSize, 0));
+    const posAt = at[sources.findIndex(([n]) => n === "position")];
+    // les sommets des triangles à couper, et ceux qu'on crée, à la suite ; un triangle gardé lit directement la source (indice −1 − i)
+    const verts = grower(1024), tris = grower(count, Int32Array);
+    const load = (i) => {
+        sources.forEach(([, a]) => { for (let c = 0; c < a.itemSize; c++) verts.push(a.array[i * a.itemSize + c]); });
+        return verts.length / stride - 1;
     };
-    const first = names.indexOf("position");
-    [sources[0], sources[first]] = [sources[first], sources[0]];
-    [names[0], names[first]] = [names[first], names[0]];
-    const isBig = new Set(big);
+    const d = (a, b) => Math.hypot(verts.data[a * stride + posAt] - verts.data[b * stride + posAt], verts.data[a * stride + posAt + 1] - verts.data[b * stride + posAt + 1], verts.data[a * stride + posAt + 2] - verts.data[b * stride + posAt + 2]);
+    const mid = (a, b) => {
+        for (let c = 0; c < stride; c++)
+            verts.push((verts.data[a * stride + c] + verts.data[b * stride + c]) / 2);
+        return verts.length / stride - 1;
+    };
+    const stack = [];
     for (let i = 0; i < count; i += 3) {
-        if (isBig.has(i))
-            split(vertexAt(i), vertexAt(i + 1), vertexAt(i + 2));
-        else
-            for (let k = 0; k < 3; k++)
-                emit(vertexAt(i + k));
+        if (!big[i / 3]) {
+            tris.push(-1 - i), tris.push(-2 - i), tris.push(-3 - i);
+            continue;
+        }
+        stack.push([load(i), load(i + 1), load(i + 2)]);
+        while (stack.length > 0) {
+            const [a, b, c] = stack.pop();
+            const [ab, bc, ca] = [d(a, b), d(b, c), d(c, a)], longest = Math.max(ab, bc, ca);
+            if (longest <= maxEdge) {
+                tris.push(a), tris.push(b), tris.push(c);
+                continue;
+            }
+            const [x, y, z] = longest === ab ? [a, b, c] : longest === bc ? [b, c, a] : [c, a, b];
+            const m = mid(x, y);
+            stack.push([m, y, z], [x, m, z]);
+        }
     }
     const result = new BufferGeometry();
-    names.forEach((n, k) => result.setAttribute(n, new Float32BufferAttribute(out[k], sources[k].itemSize, sources[k].normalized)));
+    sources.forEach(([name, a], k) => {
+        const size = a.itemSize, out = new Float32Array(tris.length * size);
+        for (let t = 0; t < tris.length; t++) {
+            const v = tris.data[t];
+            if (v < 0)
+                for (let c = 0; c < size; c++)
+                    out[t * size + c] = a.array[(-1 - v) * size + c];
+            else
+                for (let c = 0; c < size; c++)
+                    out[t * size + c] = verts.data[v * stride + at[k] + c];
+        }
+        result.setAttribute(name, new Float32BufferAttribute(out, size, a.normalized));
+    });
     result.userData = geometry.userData;
     return result;
 }

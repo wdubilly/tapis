@@ -10,6 +10,7 @@ import { ctx, saveSet, set } from './store.js';
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 // Les dix plus récentes ici ; les plus anciennes dans news-old.js (y descendre la dernière quand on en ajoute une).
 export const NEWS = [
+  ['2.6.7', ['Ville en 3D : elle se charge plus vite. Poser la ville sur son relief prend trois fois moins de temps, et l\'écran reste moins longtemps figé avant le départ.']],
   ['2.6.6', ['Statistiques anonymes : Treadtrek compte maintenant les séances lancées et terminées (leur type, leur durée arrondie) et le genre de tapis connecté, sans rien sur toi ni sur tes parcours. Ça aide à savoir ce qui sert vraiment.']],
   ['2.6.5', ['La ville en 3D n\'est plus « expérimentale » : elle est prête, sur l\'accueil de l\'appli comme sur le site.']],
   ['2.6.4', ['La basket à l\'éclair aussi en haut de l\'appli, avec la pastille de connexion du tapis sur son coin.']],
@@ -19,8 +20,6 @@ export const NEWS = [
   ['2.6.0', ['Treadtrek parle maintenant dix langues : en plus du français et de l\'anglais, l\'allemand, l\'espagnol, l\'italien, le portugais, le néerlandais, le polonais, le japonais et le chinois. Toute l\'appli (écrans, coach vocal, plans, villes et leurs descriptions), les dates, les nombres et les pages du site. Choix dans Réglages › Langue et unités, ou automatique selon la langue du téléphone.']],
   ['2.5.0', ['Grande traversée : une randonnée de plus d\'une heure se fait en plusieurs étapes. Avant de partir, choisis l\'étape du jour (30 min, 45 min, 1 h ou tout d\'un coup) ; à son terme la séance s\'arrête d\'elle-même et l\'endroit est gardé, la fois suivante tu repars de là. La carte de la randonnée montre l\'avancement (étape, km faits sur le total) et l\'arrivée est saluée. Une étape ne compte pas pour le meilleur temps.']],
   ['2.4.23', ['« Reprendre » ne propose plus une séance arrêtée dans ses toutes dernières minutes (le retour au calme) : elle compte comme allée au bout.']],
-  ['2.4.22', ['Natural mood plus clair : chaque randonnée montre son terrain (Plat, Vallonné, Montagne), sa difficulté et « Faite ✓ » avec ton meilleur temps ; des filtres en pastilles (5 km ou moins, Plates, Vallonnées, Pas encore faites) ; toucher la carte la choisit, « Voir la carte », « Modifier » et « Supprimer » deviennent de petits boutons ; « Ajouter ma randonnée » (gpx.studio, import GPX) passe sous la liste, et « Mes randonnées importées » n\'apparaît que s\'il y en a.']],
-  ['2.4.21', ['Training mood rangé : sur l\'accueil, un plan en cours n\'est plus qu\'une ligne « ▶ plan : séance du jour » sous le bonjour (sa carte n\'est plus sous les salles) ; dans la salle, le titre, une barre d\'avancement par semaine et les séances faites sur le total, les séances de la semaine avec leur difficulté et un ▶ sur la prochaine, les jours des rappels en pastilles, « Arrêter le plan » en petit lien. Sans plan, chaque plan est une carte : objectif, semaines, séances par semaine, niveau.']],
 ];
 const num = v => v.split('.').reduce((a, x) => a * 1000 + +x, 0);
 // nouveautés pas encore vues. Toute première ouverture (ni version vue, ni séance) : rien, tout est nouveau.

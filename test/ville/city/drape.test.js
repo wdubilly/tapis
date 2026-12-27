@@ -19,6 +19,10 @@ describe("la ville posée sur son relief (gen-16)", () => {
         expect(cut.getAttribute("position").count).toBeGreaterThan(30);
         expect(Math.max(...edges(cut))).toBeLessThanOrEqual(DRAPE_EDGE_M);
         expect(cut.getAttribute("color").array.every((c) => c === 0.5)).toBe(true);
+        // un grand sol (400 m) : beaucoup de sommets créés, l'aire et les bords gardés
+        const field = tessellated(new PlaneGeometry(400, 400).rotateX(-Math.PI / 2));
+        expect(Math.max(...edges(field))).toBeLessThanOrEqual(DRAPE_EDGE_M);
+        expect(field.getAttribute("position").count / 3).toBeGreaterThan(1000);
         const roof = new PlaneGeometry(40, 40).rotateX(-Math.PI / 2).translate(0, 7, 0);
         expect(tessellated(roof)).toBe(roof);
         const wall = new PlaneGeometry(40, 1);
@@ -26,6 +30,11 @@ describe("la ville posée sur son relief (gen-16)", () => {
         // mélange : un grand triangle au sol, un mur ; seul le premier est coupé
         const mix = new BufferGeometry().setAttribute("position", new Float32BufferAttribute([0, 0, 0, 0, 0, 30, 30, 0, 0, 0, 0, 0, 30, 0, 0, 0, 5, 0], 3));
         expect(tessellated(mix).getAttribute("position").count).toBeGreaterThan(6);
+        // le plus long côté en premier, au milieu ou en dernier : toujours coupé par son milieu
+        for (const tri of [[0, 0, 0, 30, 0, 0, 15, 0, 3], [15, 0, 3, 0, 0, 0, 30, 0, 0], [0, 0, 0, 15, 0, 3, 30, 0, 0]]) {
+            const one = tessellated(new BufferGeometry().setAttribute("position", new Float32BufferAttribute(tri, 3)));
+            expect(Math.max(...edges(one))).toBeLessThanOrEqual(DRAPE_EDGE_M);
+        }
     });
     it("chaque sommet monte de la hauteur du sol sous lui, et la retient", () => {
         const g = raised(new BufferGeometry().setAttribute("position", new Float32BufferAttribute([10, 1, 0, 0, 0, 20], 3)), slope);
