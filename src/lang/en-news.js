@@ -1,5 +1,6 @@
 // Anglais : les nouveautés des versions récentes (encadré « Quoi de neuf », src/news.js). Clé = texte français.
 export const EN_NEWS = {
+  'Mise à jour : l\'appli est voilée le temps de la mise à jour et du redémarrage, pour qu\'aucun appui ne se perde.': 'Update: the app is dimmed while it updates and restarts, so no tap gets lost.',
   'Historique plus rapide à ouvrir, même avec beaucoup de séances : dates et nombres sont écrits sans tout recalculer à chaque ligne.': 'History opens faster, even with many sessions: dates and numbers are written without recomputing everything on each line.',
   'Ville en 3D : elle se charge plus vite. Poser la ville sur son relief prend trois fois moins de temps, et l\'écran reste moins longtemps figé avant le départ.': '3D city: it loads faster. Laying the city on its terrain takes three times less time, and the screen stays frozen for less time before you set off.',
   'Statistiques anonymes : Treadtrek compte maintenant les séances lancées et terminées (leur type, leur durée arrondie) et le genre de tapis connecté, sans rien sur toi ni sur tes parcours. Ça aide à savoir ce qui sert vraiment.': 'Anonymous statistics: Treadtrek now counts sessions started and finished (their type, their rounded duration) and the kind of treadmill connected, with nothing about you or your routes. It helps to know what is really used.',
