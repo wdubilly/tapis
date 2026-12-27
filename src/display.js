@@ -2,9 +2,9 @@
 import { $, PAUSE } from './dom.js';
 import { inclineOf } from './adopt.js';
 import { kcalMode } from './energy.js';
-import { esc, fmt, n0, n1, nf } from './format.js';
+import { esc, fmt, n0, n1, nf, num } from './format.js';
 import { FTMS } from './ftms.js';
-import { L, t as tr } from './i18n.js';   // t est le temps écoulé dans gaugeUi()
+import { t as tr } from './i18n.js';   // t est le temps écoulé dans gaugeUi()
 import { dU, dst, sU, spd } from './units.js';
 import { heart, live } from './live.js';
 import { total } from './program.js';
@@ -17,6 +17,7 @@ import { Mp } from './mapview.js';
 import { Vd } from './video.js';
 import { paced } from './pace.js';
 import { stepGauge } from './steps.js';
+const TWO = {minimumFractionDigits:2, maximumFractionDigits:2};
 
 export function ui() {
   const p = run.prog && (run.on || run.acc) ? run.prog : paced(curProg());
@@ -25,7 +26,7 @@ export function ui() {
   const sp = live.speed ?? (run.on && !run.paused ? run.s : 0);
   $('rem').textContent = fmt(remainSec(p, t, sp)); $('ela').textContent = fmt(byDist(p) && run.on ? clock() : t); stepGauge();
   const km = ctx.dev === FTMS && live.dist != null && run.on ? live.dist : run.dist;
-  $('dist').textContent = dst(km).toLocaleString(L.loc, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' ' + dU();
+  $('dist').textContent = num(dst(km), TWO) + ' ' + dU();
   $('climb').textContent = Math.round(run.climb) + ' m';
   $('kcal').textContent = Math.round(run.kcal);
   $('steps').textContent = nf(run.steps || 0);

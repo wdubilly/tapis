@@ -1,13 +1,14 @@
 // Semaines, records et objectif hebdomadaire.
 import { $ } from './dom.js';
-import { esc, hm, n0, n1, nf, sum } from './format.js';
-import { L, t } from './i18n.js';
+import { day, esc, hm, n0, n1, nf, sum } from './format.js';
+import { t } from './i18n.js';
 import { ctx, set } from './store.js';
 import { U, dU, dst } from './units.js';
 import { goalDays } from './steps.js';
 
 export const weekStart = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); };
-export const dfmt = ts => new Date(ts).toLocaleDateString(L.loc, {weekday:'short', day:'numeric', month:'short'}) + ' · ' + new Date(ts).toLocaleTimeString(L.loc, {hour:'2-digit', minute:'2-digit'});
+const WDAY = {weekday:'short', day:'numeric', month:'short'}, HOUR = {hour:'2-digit', minute:'2-digit'}, FULL = {day:'numeric', month:'short', year:'numeric'};
+export const dfmt = ts => day(ts, WDAY) + ' · ' + day(ts, HOUR);
 // records : [champ, libellé, format, nom prononcé] (libellés en français, traduits à l'affichage)
 export const RECS = [['km', 'Plus longue distance', v => n1(dst(v)) + ' ' + dU(), 'distance'], ['climb', 'Plus de dénivelé', v => nf(v) + ' m', 'dénivelé'],
   ['dur', 'Plus longue séance', v => hm(v), 'durée'], ['steps', 'Plus de pas', v => nf(v), 'pas'], ['load', 'Plus lourd lest', v => n0(v) + ' kg', 'lest']];
@@ -33,5 +34,5 @@ export function renderGoals() {
     '<div><label for="ggs">' + t('Pas par jour') + '</label><input id="ggs" type="number" min="0" max="50000" step="500" inputmode="numeric" value="' + (set.stepGoal || '') + '" placeholder="' + t('Ex. {n}', {n: 10000}) + '"></div></div>' +
     (set.stepGoal ? '<p class="mute" style="margin:8px 0 0">' + t('Objectif de pas atteint {n} jour(s) sur les 7 derniers.', {n: goalDays()}) + '</p>' : '') + '</div>' +
     (ctx.hist.length ? '<div class="card"><h2>' + t('Records') + '</h2><div class="recs">' + RECS.map(([f, l, fm]) => { const r = ctx.hist.reduce((a, x) => (+x[f] || 0) > (+a?.[f] || 0) ? x : a, null);
-      return r ? '<div><b>' + fm(r[f]) + '</b>' + t(l) + '<br>' + esc(new Date(r.at).toLocaleDateString(L.loc, {day:'numeric', month:'short', year:'numeric'})) + '</div>' : ''; }).join('') + '</div></div>' : '');
+      return r ? '<div><b>' + fm(r[f]) + '</b>' + t(l) + '<br>' + esc(day(r.at, FULL)) + '</div>' : ''; }).join('') + '</div></div>' : '');
 }

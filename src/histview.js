@@ -2,14 +2,15 @@
 import { shareCard } from './sharecard.js';
 import { ask } from './dialog.js';
 import { $ } from './dom.js';
-import { download, esc, fmt, hm, n0, n1, nf, sum } from './format.js';
+import { day, download, esc, fmt, hm, n0, n1, nf, sum } from './format.js';
 import { dfmt, renderGoals, weekStart } from './history.js';
-import { L, retr, t } from './i18n.js';
+import { retr, t } from './i18n.js';
 import { ctx, saveHist, saveSet, set } from './store.js';
 import { tcx } from './tcx.js';
 import { THEMES } from './themes.js';
 import { U, dU, dst, sU, spd, toKm } from './units.js';
 import { FEELS, feelIcon } from './feel.js';
+const DM = {day:'numeric', month:'numeric'};
 
 export function renderHist() {
   renderGoals();
@@ -25,7 +26,7 @@ export function renderHist() {
       [Math.round(sum(cur, 'climb')) + ' m', t('de dénivelé')], [Math.round(sum(cur, 'kcal')), t('kcal estimées')], [nf(sum(cur, 'steps')), t('pas')]].map(([v, l]) => '<div><b>' + v + '</b><span>' + l + '</span></div>').join('') + '</div>' +
     '<div class="card"><h2 style="font-size:16px">' + (U.mi ? t('Miles par semaine') : t('Kilomètres par semaine')) + '</h2><div class="weeks">' +
       weeks.map((w, k) => '<div' + (k === 7 ? ' class="cur"' : '') + '><em>' + (wkm[k] ? n1(dst(wkm[k])) : '') + '</em><i style="height:' + (wkm[k] / mx * 100) + '%"></i>' +
-        new Date(w).toLocaleDateString(L.loc, {day:'numeric', month:'numeric'}) + '</div>').join('') + '</div></div>' +
+        day(w, DM) + '</div>').join('') + '</div></div>' +
     '<div class="kpis"><div><b>' + ctx.hist.length + '</b><span>' + t('séances au total') + '</span></div><div><b>' + n1(dst(sum(ctx.hist, 'km'))) + ' ' + dU() + '</b><span>' + t('au total') + '</span></div>' +
       '<div><b>' + hm(sum(ctx.hist, 'dur')) + '</b><span>' + t('au total') + '</span></div><div><b>' + Math.round(sum(ctx.hist, 'climb')) + ' m</b><span>' + t('de D+ au total') + '</span></div></div>' +
     ctx.hist.map(r => '<details class="card sess" data-id="' + esc(r.id) + '"><summary><span class="sw" style="background:' + (THEMES[r.theme] || THEMES.foret).ground + '"></span><div class="grow">' +

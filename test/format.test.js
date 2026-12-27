@@ -44,3 +44,10 @@ test('download crée un lien, clique, puis libère l\'adresse', async () => {
   assert.equal(a.download, 'a.txt'); assert.deepEqual(a.calls.map(c => c[0]), ['click', 'remove']);
   tick(2000); assert.equal(urls.length, 1); URL.revokeObjectURL = rev; done();
 });
+test('formateurs gardés : mêmes textes que toLocaleString, une date invalide reste « Invalid Date »', async () => {
+  const { L } = await import('../src/i18n.js'), o = {day:'numeric', month:'short'}, at = Date.UTC(2026, 11, 27, 12);
+  assert.equal(F.day(at, o), new Date(at).toLocaleDateString(L.loc, o));
+  assert.equal(F.day(at, o), F.day(at, o));   // le formateur gardé resert
+  assert.equal(F.day(NaN, o), 'Invalid Date');
+  assert.equal(F.num(1234.5, {maximumFractionDigits:0}), (1234.5).toLocaleString(L.loc, {maximumFractionDigits:0}));
+});

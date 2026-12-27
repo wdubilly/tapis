@@ -10,7 +10,7 @@ import { ctx, saveSet, set } from './store.js';
 // À chaque mise en ligne : ajouter en tête la nouvelle version (un test vérifie que la première est APP_V).
 // Les dix plus récentes ici ; les plus anciennes dans news-old.js (y descendre la dernière quand on en ajoute une).
 export const NEWS = [
-  ['2.6.7', ['Ville en 3D : elle se charge plus vite. Poser la ville sur son relief prend trois fois moins de temps, et l\'écran reste moins longtemps figé avant le départ.']],
+  ['2.6.7', ['Ville en 3D : elle se charge plus vite. Poser la ville sur son relief prend trois fois moins de temps, et l\'écran reste moins longtemps figé avant le départ.', 'Historique plus rapide à ouvrir, même avec beaucoup de séances : dates et nombres sont écrits sans tout recalculer à chaque ligne.']],
   ['2.6.6', ['Statistiques anonymes : Treadtrek compte maintenant les séances lancées et terminées (leur type, leur durée arrondie) et le genre de tapis connecté, sans rien sur toi ni sur tes parcours. Ça aide à savoir ce qui sert vraiment.']],
   ['2.6.5', ['La ville en 3D n\'est plus « expérimentale » : elle est prête, sur l\'accueil de l\'appli comme sur le site.']],
   ['2.6.4', ['La basket à l\'éclair aussi en haut de l\'appli, avec la pastille de connexion du tapis sur son coin.']],
