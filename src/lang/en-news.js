@@ -1,5 +1,6 @@
 // Anglais : les nouveautés des versions récentes (encadré « Quoi de neuf », src/news.js). Clé = texte français.
 export const EN_NEWS = {
+  'Statistiques anonymes : Treadtrek compte maintenant les séances lancées et terminées (leur type, leur durée arrondie) et le genre de tapis connecté, sans rien sur toi ni sur tes parcours. Ça aide à savoir ce qui sert vraiment.': 'Anonymous statistics: Treadtrek now counts sessions started and finished (their type, their rounded duration) and the kind of treadmill connected, with nothing about you or your routes. It helps to know what is really used.',
   'La ville en 3D n\'est plus « expérimentale » : elle est prête, sur l\'accueil de l\'appli comme sur le site.': 'The 3D city is no longer “experimental”: it is ready, in the app and on the website.',
   'La basket à l\'éclair aussi en haut de l\'appli, avec la pastille de connexion du tapis sur son coin.': 'The lightning-bolt sneaker at the top of the app too, with the treadmill connection dot on its corner.',
   'La basket à l\'éclair partout : en haut des pages du site, dans le logo et dans l\'image qui accompagne un lien partagé.': 'The lightning-bolt sneaker everywhere: at the top of the website pages, in the logo and in the picture shown with a shared link.',
